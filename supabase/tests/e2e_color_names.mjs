@@ -35,7 +35,7 @@ try {
   for (const [line, scope] of Object.entries(SCOPE)) {
     const groups = await catalog(scope);
     const sw = groups.flatMap((g) => g.swatches.map((s) => ({ ...s, famOfGroup: g.family })));
-    const both = sw.filter((s) => s.book_name && s.book_name !== s.display_name && !/\d/.test(s.book_name));
+    const both = sw.filter((s) => s.book_name && s.book_name !== s.display_name && !/\d/.test(s.book_name) && (line !== 'cellular' || s.family === 'light-filtering'));
     picks[line] = both.find((s) => !(sw.some((o) => o.id !== s.id && (o.display_name === s.book_name || o.book_name === s.book_name)))) || both[0] || null;   // prefer a name nothing else uses: the search then finds one color
     if (line === 'roller') check('public_catalog carries both names and the chosen name on every color', sw.length > 0 && sw.every((s) => 'book_name' in s && 'shown_name' in s && s.display_name), `${sw.length} roller colors`);
   }
