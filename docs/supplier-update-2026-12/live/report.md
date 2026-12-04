@@ -1,6 +1,6 @@
 # Supplier color update, Dec 2026: dry run on LIVE (round 2, with your answers)
 
-Generated 2026-12-04T15:46:39.516Z by `node scripts/supplier-update.mjs --dry --target live`. **Nothing was written anywhere.** Live was only READ.
+Generated 2026-12-04T16:11:58.351Z by `node scripts/supplier-update.mjs --dry --target live`. **Nothing was written anywhere.** Live was only READ.
 
 Inputs: 476 portal rows = 454 unique codes; 520 catalog photos; 104 portal price tiers. The live project holds 437 colors (1 hidden).
 
