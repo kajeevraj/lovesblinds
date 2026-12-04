@@ -86,3 +86,6 @@ Dated entries, newest last: what changed, what is on staging vs live, what waits
 
 ### 2026-12-05 book names, third pass: plain Roman (PR 26)
 - The "order form color words only" rule applies to SP drapery/tailored codes only. Plain Roman (BLH, SLH, SLHB, YLH, YLHB, XL ...) uses the ROMAN book list (CSV), then the tsv, then the new-colors JSON. Staging re-applied (manifest `docs/go-live-manifests/book-names-staging-2026-12-04T23-26-24-338Z.json`, 41 set): 858 of 866 have a book name; 8 hidden colors have none (YB120007, DZB4301/4303/4304, YHC38LB028, SP26018045, SP26030004, SP26045002). Next: owner runs migration 30 on live, then `book-names.mjs --apply --target live --confirm-live` and checks a few names per line.
+
+### 2026-12-05 book names APPLIED ON LIVE (PR 26)
+- Migration 30 on live (owner). `book-names.mjs --apply --target live --confirm-live`: 858 book names set, 8 hidden colors left without one. Manifest `docs/go-live-manifests/book-names-live-2026-12-04T23-34-30-603Z.json`. Undo: `node scripts/book-names.mjs --undo docs/go-live-manifests/book-names-live-2026-12-04T23-34-30-603Z.json --target live --confirm-live`. Switch on live = 'book'. Checked through public_catalog on live: every visible color on every line carries a book name and shown_name = book name.
