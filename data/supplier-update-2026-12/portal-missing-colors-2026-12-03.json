@@ -1,0 +1,3810 @@
+[
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS180001",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "JR180500001",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS180005",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "JR180500005",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS120006",
+  "portal_color_name": "Chocolate",
+  "supplier_internal_ref": "GR120160006",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "DTL1002",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "TL LH01.002",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS19005",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "GR190380005",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS0500007",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "GR057700007",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "ML5108",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "5108",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS203810",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "JR200493810",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YS203504",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "JR200493504",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH201",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "H0201",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "XS160001",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "G1600-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "XS160002",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "G1600-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLS1111",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "shantung1111",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLS1112",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "shantung1112",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLS1113",
+  "portal_color_name": "Silver",
+  "supplier_internal_ref": "shantung1113",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLS1114",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "shantung1114",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLS1115",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "shantung1115",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLU1101",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "uluru1101",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLU1102",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "uluru1102",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLU1103",
+  "portal_color_name": "Latte",
+  "supplier_internal_ref": "uluru1103",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLU1107",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "uluru1107",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "YLU1108",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "uluru1108",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH066",
+  "portal_color_name": "Frog White",
+  "supplier_internal_ref": "H0066",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH064",
+  "portal_color_name": "Cream Beige",
+  "supplier_internal_ref": "H0064",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH062",
+  "portal_color_name": "Latte",
+  "supplier_internal_ref": "H0062",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH181",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "H181",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH182",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "H182",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH183",
+  "portal_color_name": "Coffee",
+  "supplier_internal_ref": "H183",
+  "extra": ""
+ },
+ {
+  "portal_product": "19",
+  "product": "Solar",
+  "code": "MLH185",
+  "portal_color_name": "Black Chocolate",
+  "supplier_internal_ref": "H185",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB180004",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "BR180500004",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB180001",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "BR180500001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB180005",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "BR180500005",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB120006",
+  "portal_color_name": "Chocolate",
+  "supplier_internal_ref": "EBR120160006",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB120017",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "BR120160017",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MB5108",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "5108FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB050002",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "BR05770D0002",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB205908",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "BR200495908",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB10003",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "BAR001000003",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB010006",
+  "portal_color_name": "Dark Gray",
+  "supplier_internal_ref": "BAR00100006",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YB01015",
+  "portal_color_name": "Blue",
+  "supplier_internal_ref": "BAR001000015",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF0201",
+  "portal_color_name": "Linen Grey",
+  "supplier_internal_ref": "H0201FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "XB1700-4",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "G1700-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBU2001",
+  "portal_color_name": "Almond",
+  "supplier_internal_ref": "BOB.UBX02.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBU4001",
+  "portal_color_name": "Marshmallow",
+  "supplier_internal_ref": "BOB.UBX04.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBU5001",
+  "portal_color_name": "Soba",
+  "supplier_internal_ref": "BOB.UBX05.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBU8001",
+  "portal_color_name": "Ash",
+  "supplier_internal_ref": "BOB.UBX08.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBU9001",
+  "portal_color_name": "Steel",
+  "supplier_internal_ref": "BOB.UBX09.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBE1001",
+  "portal_color_name": "Moonlight",
+  "supplier_internal_ref": "BOC.EGA01.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBE2001",
+  "portal_color_name": "Alabaster",
+  "supplier_internal_ref": "BOC.EGA02.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBE3001",
+  "portal_color_name": "Dune",
+  "supplier_internal_ref": "BOC.EGA03.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "DBE7001",
+  "portal_color_name": "Cinder",
+  "supplier_internal_ref": "BOC.EGA07.001",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF181",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "H181FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF182",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "H182FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF183",
+  "portal_color_name": "Coffee",
+  "supplier_internal_ref": "H183FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF185",
+  "portal_color_name": "Black Chocolate",
+  "supplier_internal_ref": "H185FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF066",
+  "portal_color_name": "Frog White",
+  "supplier_internal_ref": "H0066FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF064",
+  "portal_color_name": "Cream Beige",
+  "supplier_internal_ref": "H0064FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "MBF062",
+  "portal_color_name": "Latte",
+  "supplier_internal_ref": "H0062FWLS",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBS1911",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "shantung1911",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBS1912",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "shantung1912",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBS1913",
+  "portal_color_name": "Silver",
+  "supplier_internal_ref": "shantung1913",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBS1914",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "shantung1914",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBS1915",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "shantung1915",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBU1901",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "uluru1901",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBU1902",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "uluru1902",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBU1903",
+  "portal_color_name": "Latte",
+  "supplier_internal_ref": "uluru1903",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBU1907",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "uluru1907",
+  "extra": ""
+ },
+ {
+  "portal_product": "20",
+  "product": "Blackout",
+  "code": "YBU1908",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "uluru1908",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "XSS30105",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "CV030105",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "XSS50M17",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "ML050M17",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "XSS050M03",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "ML050M03",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS050M01",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "PS05M01",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS050M16",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "PS05M16",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS50M03",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "PS05M03",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS50M17",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "PS05M17",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "YSSL1-507",
+  "portal_color_name": "Coffee",
+  "supplier_internal_ref": "SC-L1-507",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS23101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "EB23230101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS231919",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "EB23231919",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS6608640885",
+  "portal_color_name": "Black Grey",
+  "supplier_internal_ref": "EB66480885",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS66101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "EB66480101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS36152",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "EB36380152",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS00101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "SK0101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS00105",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "Sk0107",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSS00107",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "SK0105",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS050101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "EB48410101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS053132",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "EB48413132",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS053119",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "EB48413187",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS050819",
+  "portal_color_name": "Grey Black",
+  "supplier_internal_ref": "EB48410819",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS050808",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "EB48410808",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSB0001",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "BPSM01",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSB0016",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "BPSM16",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "HSB0017",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "BPSM17",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "XSS010101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "CV010101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "XSS010105",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "CV010105",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS010101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "EB54480101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS013132",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "EB54483132",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS013119",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "EB54483119",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS010819",
+  "portal_color_name": "Grey Black",
+  "supplier_internal_ref": "EB54480819",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS010808",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "EB54480808",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS030101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "EB48500101",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS033132",
+  "portal_color_name": "White Sand",
+  "supplier_internal_ref": "EB48503132",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS033119",
+  "portal_color_name": "White Grey",
+  "supplier_internal_ref": "EB48503119",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS030819",
+  "portal_color_name": "Grey Black",
+  "supplier_internal_ref": "EB48500819",
+  "extra": ""
+ },
+ {
+  "portal_product": "21",
+  "product": "Screen View",
+  "code": "WSS030808",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "EB48500808",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZB207",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "BL207",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "TZB211",
+  "portal_color_name": "Linen",
+  "supplier_internal_ref": "",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZB504",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "B504",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZB201",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZBK101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "BK101",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZBK103",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "BK103",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZBK105",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "BK105",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "YZBK106",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "BK106",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBLW02",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "SDLW-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBLW03",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "SDLW-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBLW04",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "SDLW-004",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBLW05",
+  "portal_color_name": "Golden Brown",
+  "supplier_internal_ref": "SDLW-005",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBJB01",
+  "portal_color_name": "Coffee",
+  "supplier_internal_ref": "SDJB-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBJB02",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "SDJB-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBJB03",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "SDJB-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBZW02",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "SDZW-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBZW03",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "SDZW-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBZW06",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "SDZW-006",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "DZBZW07",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "SDZW-007",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25051",
+  "portal_color_name": "Milk",
+  "supplier_internal_ref": "BF25051",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25052",
+  "portal_color_name": "Silver",
+  "supplier_internal_ref": "BF25052",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25053",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "HLA2505-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25054",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "HLA2505-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25031",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "HLA2503-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25032",
+  "portal_color_name": "Light Latte",
+  "supplier_internal_ref": "HLA2503-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25033",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "HLA2503-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "22",
+  "product": "Zebra",
+  "code": "BF25035",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "HLA2503-5",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "BO-YHC38LB008",
+  "portal_color_name": "Tile Clan",
+  "supplier_internal_ref": "38RLB008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "BO-YHC38LB028",
+  "portal_color_name": "Sky Blue",
+  "supplier_internal_ref": "38HSLB-028",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "BO-YHC38LB01",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "25HSLB001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "LF-YHC38SL11",
+  "portal_color_name": "Goose Yellow",
+  "supplier_internal_ref": "38HSL",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "LF-YHC38L008",
+  "portal_color_name": "Tile Clan",
+  "supplier_internal_ref": "38RL008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "LF-YRC38L028",
+  "portal_color_name": "Sky Blue",
+  "supplier_internal_ref": "38HSL-028",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC38L008",
+  "portal_color_name": "Tile Clan",
+  "supplier_internal_ref": "38RYL008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB0617",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB0617",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB005",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB008",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB0315",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB0315",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB14-4500",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB14-4500",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB021",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSLB021",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB5180",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "38HSLB5180",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB16-3915",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "38HSLB16-3915",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSLB025",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "38HSLB025",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL0617",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL0617",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL005",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL008",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL0315",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL0315",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL14-4500",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL14-4500",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL021",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL021",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL0180",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL0180",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL16-3915",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL16-3915",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "38HSL025",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "38HSL025",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC45L001",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "45RYL001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL001",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "45HSL001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL12-0105",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSL12-0105",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL14-4500",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSL14-4500",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL14-4202",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSL14-4202",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL16-3915",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "45HSL16-3915",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSL025",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "45HSL025",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC45LB001",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "45RYLB001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB001",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "45HSLB001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB12-0105",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSLB12-0105",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB14-4500",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSLB14-4500",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB14-4202",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSLB14-4202",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB16-3915",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "45HSLB16-3915",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "45HSLB025",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "45HSLB025",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB20",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "25HSLB020",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB002",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "25RYLB002",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB11",
+  "portal_color_name": "Goose Yellow",
+  "supplier_internal_ref": "25HSLB5130",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB630",
+  "portal_color_name": "Silver Mist",
+  "supplier_internal_ref": "25HSLB0630",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB003",
+  "portal_color_name": "Avocado Green",
+  "supplier_internal_ref": "25RYLB003",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB005",
+  "portal_color_name": "Blue",
+  "supplier_internal_ref": "25RYLB005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB007",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "25HSLB021",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB008",
+  "portal_color_name": "Tile Clan",
+  "supplier_internal_ref": "25HSLB023",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB009",
+  "portal_color_name": "Pink",
+  "supplier_internal_ref": "25HSLB017",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB019",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "38HSLB-019",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB022",
+  "portal_color_name": "Avocado Green",
+  "supplier_internal_ref": "38HSLB-022",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25LB028",
+  "portal_color_name": "Blue",
+  "supplier_internal_ref": "38HSLB-028",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25SL20",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "25HSL020",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25SL11",
+  "portal_color_name": "Goose Yellow",
+  "supplier_internal_ref": "25HSL106",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25SL630",
+  "portal_color_name": "Silver Mist",
+  "supplier_internal_ref": "25HSL0630",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YHC25SL01",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "25HSL001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L002",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "25RYL002",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L003",
+  "portal_color_name": "Avocado Green",
+  "supplier_internal_ref": "25RYL003",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L005",
+  "portal_color_name": "Blue",
+  "supplier_internal_ref": "25RYL005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L007",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "25HSL021",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L008",
+  "portal_color_name": "Tile Clan",
+  "supplier_internal_ref": "25HSL023",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YRC25L009",
+  "portal_color_name": "Pink",
+  "supplier_internal_ref": "25HSL017",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FSB1101",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38FSB1101",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FSB1102",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38FSB1102",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FSB1104",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "38FSB1104",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FSB1107",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38FSB1107",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FSB1119",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "38FSB1119",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FS1101",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38FS1101",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FS1102",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38FS1102",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FS1104",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "38FS1104",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FS1107",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38FS1107",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38FS1119",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "38FS1119",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB101",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38HKB101",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB102",
+  "portal_color_name": "Light Beige",
+  "supplier_internal_ref": "38HKB102",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB103",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38HKB103",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB104",
+  "portal_color_name": "Khaki Grey",
+  "supplier_internal_ref": "38HKB104",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB106",
+  "portal_color_name": "Dust Grey",
+  "supplier_internal_ref": "38HKB106",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HKB107",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38HKB107",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK101",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38HK101",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK102",
+  "portal_color_name": "Light Beige",
+  "supplier_internal_ref": "38HK102",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK103",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38HK103",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK104",
+  "portal_color_name": "Khaki Grey",
+  "supplier_internal_ref": "38HK104",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK106",
+  "portal_color_name": "Dust Grey",
+  "supplier_internal_ref": "38HK106",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH38HK107",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38HK107",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKDB0310",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "45HSLDB0310",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKDB0311",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "45HSLDB0311",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKDB0312",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "45HSLDB0312",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKDB0313",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "45HSLDB0313",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKD0310",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "45HSLD0310",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKD0311",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "45HSLD0311",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKD0312",
+  "portal_color_name": "Light Khaki",
+  "supplier_internal_ref": "45HSLD0312",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "ZH45HKD0313",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "45HSLD0313",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB01",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38WZXB001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB02",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38WZXB002",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB03",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "38WZXB003",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB05",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "38WZXB005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB06",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "38WZXB006",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB07",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38WZXB007",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZXB08",
+  "portal_color_name": "Light Beige",
+  "supplier_internal_ref": "38WZXB008",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX01",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "38WZX001",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX02",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "38WZX002",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX03",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "38WZX003",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX05",
+  "portal_color_name": "Night Black",
+  "supplier_internal_ref": "38WZX005",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX06",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "38WZX006",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX07",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "38WZX007",
+  "extra": ""
+ },
+ {
+  "portal_product": "26",
+  "product": "Cellular (also TDBU and Day&Night; availability varies slightly)",
+  "code": "YWC38ZX08",
+  "portal_color_name": "Light Beige",
+  "supplier_internal_ref": "38WZX008",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL241501",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24015-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL241601",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24016-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL241101",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24011-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL241001",
+  "portal_color_name": "Linen",
+  "supplier_internal_ref": "D24010-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL240701",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24007-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL240801",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24008-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL240901",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D24009-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLD28201",
+  "portal_color_name": "Cream White",
+  "supplier_internal_ref": "D/D2082-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLD28402",
+  "portal_color_name": "Linen",
+  "supplier_internal_ref": "D/D2084-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLS20501",
+  "portal_color_name": "Light Green",
+  "supplier_internal_ref": "D/STD2005-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLS20503",
+  "portal_color_name": "Sea Blue",
+  "supplier_internal_ref": "D/STD2005-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLS20701",
+  "portal_color_name": "Linen",
+  "supplier_internal_ref": "D/STD2007-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLS20801",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D/STD2008-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLK22801",
+  "portal_color_name": "Plain White",
+  "supplier_internal_ref": "D/KD2208-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLK22802",
+  "portal_color_name": "White Stripes",
+  "supplier_internal_ref": "D/KD2208-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL27001",
+  "portal_color_name": "Cream With White Stripes",
+  "supplier_internal_ref": "D/2070-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL27003",
+  "portal_color_name": "Cream With Linen Stripes",
+  "supplier_internal_ref": "D/2070-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL27004",
+  "portal_color_name": "Cream With Grey Stripes",
+  "supplier_internal_ref": "D/2070-004",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL27008",
+  "portal_color_name": "Cream With Black Stripes",
+  "supplier_internal_ref": "D/2070-008",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52708",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "GD5427-8",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52705",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "GD5427-5",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52706",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "GD5427-6",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52707",
+  "portal_color_name": "Light Green",
+  "supplier_internal_ref": "GD5427-7",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52909",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "GD5429-9",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52906",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "GD5429-6",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52907",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "GD5429-7",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLG52908",
+  "portal_color_name": "Tan",
+  "supplier_internal_ref": "GD5429-8",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR235205",
+  "portal_color_name": "Dark Khaki",
+  "supplier_internal_ref": "RL/23052-005",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR235201",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "RL/23052-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR235002",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "RL/23052-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR235203",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "RL/23052-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR235204",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "RL/23052-004",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM235205",
+  "portal_color_name": "Dark Khaki",
+  "supplier_internal_ref": "DLM/23052-005",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM235201",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "DLM/23052-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM235202",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "DLM/23052-002",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM235203",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "DLM/23052-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM235204",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "DLM/23052-004",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM230101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "DLM/23001-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM230103",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "DLM/23001-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR230101",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "RL/23001-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLR230103",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "RL/23001-003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM236009",
+  "portal_color_name": "Cream With Khaki Stripes",
+  "supplier_internal_ref": "DLM/23060-009",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM236001",
+  "portal_color_name": "Linen",
+  "supplier_internal_ref": "DLM/23060-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLM236005",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "DLM/23060-005",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL236701",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "D/23067-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL236201",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "D/23062-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL236301",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D/23063-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL236401",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D/23064-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XL236601",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "D/23066-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLH33315",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "WHS3033-15",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLH33302",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "WHS3033-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLH33307",
+  "portal_color_name": "Dark Khaki",
+  "supplier_internal_ref": "WHS3033-7",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLH33310",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "WHS3033-10",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLH33313",
+  "portal_color_name": "Khaki",
+  "supplier_internal_ref": "WHS3033-13",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLF240901",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "FW24009-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "XLF241801",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "FW24018-001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0066",
+  "portal_color_name": "H0066-L",
+  "supplier_internal_ref": "H0066-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0062",
+  "portal_color_name": "H0062-L",
+  "supplier_internal_ref": "H0062-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0065",
+  "portal_color_name": "H0065-L",
+  "supplier_internal_ref": "H0065-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLHB0066",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "H0066FWLS-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLHB0062",
+  "portal_color_name": "Beige Brown",
+  "supplier_internal_ref": "H0062FWLS-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLHB0065",
+  "portal_color_name": "Light Coffee",
+  "supplier_internal_ref": "H0065FWLS-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0121",
+  "portal_color_name": "Ivory White",
+  "supplier_internal_ref": "H0121-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0122",
+  "portal_color_name": "Light Coffee",
+  "supplier_internal_ref": "H0122-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0125",
+  "portal_color_name": "Medium Brown",
+  "supplier_internal_ref": "H0125-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0123",
+  "portal_color_name": "Gray Black",
+  "supplier_internal_ref": "H0123-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0301",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "H0301-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0302",
+  "portal_color_name": "Beige Gray",
+  "supplier_internal_ref": "H0302-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH0303",
+  "portal_color_name": "Medium Gray",
+  "supplier_internal_ref": "H0303-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH170560001",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "JM170560001",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH170560003",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "JM170560003",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH170560004",
+  "portal_color_name": "Light Beige Gray",
+  "supplier_internal_ref": "JM170560004",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB23021-1",
+  "portal_color_name": "Mix Beige",
+  "supplier_internal_ref": "BM23021-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB23021-2",
+  "portal_color_name": "Mix Gray",
+  "supplier_internal_ref": "BM23021-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB12016-1",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "KBM12016-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB12016-2",
+  "portal_color_name": "Brown",
+  "supplier_internal_ref": "KBM12016-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB12016-4",
+  "portal_color_name": "Coffee",
+  "supplier_internal_ref": "KBM12016-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH18050-1",
+  "portal_color_name": "Light Beige Gray",
+  "supplier_internal_ref": "JM18050-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH18050-2",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "JM18050-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH18050-3",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "JM18050-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB13009-1",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "KBM13009-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB13009-2",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "KBM13009-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB13009-3",
+  "portal_color_name": "Silvery Gray",
+  "supplier_internal_ref": "KBM13009-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "BLHM1201",
+  "portal_color_name": "Linen White",
+  "supplier_internal_ref": "FM1201",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "BLH1235",
+  "portal_color_name": "Linen Khaki",
+  "supplier_internal_ref": "FM1235",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "BLH1271",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "1271",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "BLH1201",
+  "portal_color_name": "Pure White",
+  "supplier_internal_ref": "1201",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH23021-1",
+  "portal_color_name": "Mix Beige",
+  "supplier_internal_ref": "GR23021-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLH23021-2",
+  "portal_color_name": "Mix Gray",
+  "supplier_internal_ref": "GR23021-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB17070-1",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "BM17070-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB17070-2",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "BM17070-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB17070-12",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "BM17070-12",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "SLHB17070-13",
+  "portal_color_name": "Light Silver Grey",
+  "supplier_internal_ref": "BM17070-13",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH3608",
+  "portal_color_name": "Linen White",
+  "supplier_internal_ref": "3608-L",
+  "extra": ""
+ },
+ {
+  "portal_product": "29",
+  "product": "Roman (plain)",
+  "code": "YLH3602",
+  "portal_color_name": "Linen Beige",
+  "supplier_internal_ref": "3602",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "YSLP101",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "SP101",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "YSLK901",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "SK901",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25031",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "HLA2503-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25032",
+  "portal_color_name": "Light Latte",
+  "supplier_internal_ref": "HLA2503-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25033",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "HLA2503-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25035",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "HLA2503-5",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25051",
+  "portal_color_name": "Milk",
+  "supplier_internal_ref": "HLA2505-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25052",
+  "portal_color_name": "Silver",
+  "supplier_internal_ref": "HLA2505-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25053",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "HLA2505-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "30",
+  "product": "Shangri-La",
+  "code": "BF25054",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "HLA2505-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1639",
+  "portal_color_name": "Grain Rain",
+  "supplier_internal_ref": "F1639",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1640",
+  "portal_color_name": "Vernal Equinox",
+  "supplier_internal_ref": "F1640",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1612",
+  "portal_color_name": "Linen Whisper",
+  "supplier_internal_ref": "F1612",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1609",
+  "portal_color_name": "Harvest Light",
+  "supplier_internal_ref": "F1609",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1608",
+  "portal_color_name": "Summer Start",
+  "supplier_internal_ref": "F1608",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "F1605",
+  "portal_color_name": "Hemp Breeze",
+  "supplier_internal_ref": "F1605",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "G1605",
+  "portal_color_name": "Parchment Light",
+  "supplier_internal_ref": "G1605",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "E1603-4",
+  "portal_color_name": "Moss Grain",
+  "supplier_internal_ref": "E1603-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "E1610-1",
+  "portal_color_name": "Clay Canvas",
+  "supplier_internal_ref": "E1610-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "E1617",
+  "portal_color_name": "Dune Weave",
+  "supplier_internal_ref": "E1617",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "Z2504",
+  "portal_color_name": "Minor Cold",
+  "supplier_internal_ref": "Z2504",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "Z2503",
+  "portal_color_name": "Mangrove Shade",
+  "supplier_internal_ref": "Z2503",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "Z2501",
+  "portal_color_name": "Reed Fold",
+  "supplier_internal_ref": "Z2501",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "Z2001",
+  "portal_color_name": "Pure Clarity",
+  "supplier_internal_ref": "Z2001",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "C1610",
+  "portal_color_name": "End Heat",
+  "supplier_internal_ref": "C1610",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "C1801",
+  "portal_color_name": "Autumn Whisper",
+  "supplier_internal_ref": "C1801",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "C1605",
+  "portal_color_name": "Equinox Light",
+  "supplier_internal_ref": "C1605",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "C1604",
+  "portal_color_name": "Major Snow",
+  "supplier_internal_ref": "C1604",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "B1616-1",
+  "portal_color_name": "Winter Veil",
+  "supplier_internal_ref": "B1616-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "B1601",
+  "portal_color_name": "Cold Dew",
+  "supplier_internal_ref": "B1601",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "B1609",
+  "portal_color_name": "White Dew",
+  "supplier_internal_ref": "B1609",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "A1606",
+  "portal_color_name": "Solar Heat",
+  "supplier_internal_ref": "A1606",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "A1607",
+  "portal_color_name": "Lush Grain",
+  "supplier_internal_ref": "A1607",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "A1605",
+  "portal_color_name": "Great Fire",
+  "supplier_internal_ref": "A1605",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "CY-D-139",
+  "portal_color_name": "Spring Wind",
+  "supplier_internal_ref": "CY-D-139",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "CY-D-140",
+  "portal_color_name": "Rain Water",
+  "supplier_internal_ref": "CY-D-140",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "CY-D-146",
+  "portal_color_name": "Awakening",
+  "supplier_internal_ref": "CY-D-146",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "B1604",
+  "portal_color_name": "Minor Snow",
+  "supplier_internal_ref": "B1604",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "B1616",
+  "portal_color_name": "Frost Lace",
+  "supplier_internal_ref": "B1616",
+  "extra": ""
+ },
+ {
+  "portal_product": "32",
+  "product": "Woven Wood",
+  "code": "CY-D-141",
+  "portal_color_name": "Major Cold",
+  "supplier_internal_ref": "CY-D-141",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3901-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3901-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3901-17(B)",
+  "portal_color_name": "Fog Gray",
+  "supplier_internal_ref": "ZDS3901-17(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3901-42(B)",
+  "portal_color_name": "Nebula Purple",
+  "supplier_internal_ref": "ZDS3901-42(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3902-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3902-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3903-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3903-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3904-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3904-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3905-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3905-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3006-1(A)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3006-1(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3906-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3906-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3006-2",
+  "portal_color_name": "Cream Yellow",
+  "supplier_internal_ref": "ZDS3006-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3006-17",
+  "portal_color_name": "Fog Gray",
+  "supplier_internal_ref": "ZDS3006-17",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3006-27",
+  "portal_color_name": "Snow White",
+  "supplier_internal_ref": "ZDS3006-27",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3006-42",
+  "portal_color_name": "Nebula Purple",
+  "supplier_internal_ref": "ZDS3006-42",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3907-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3907-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3008-8",
+  "portal_color_name": "Dark Pink",
+  "supplier_internal_ref": "ZDS3008-8",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3009-1(A)",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "ZDS3009-1(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3009-2(A)",
+  "portal_color_name": "Light Gray",
+  "supplier_internal_ref": "ZDS3009-2(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3009-3(A)",
+  "portal_color_name": "Dark Gray",
+  "supplier_internal_ref": "ZDS3009-3(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3009-4(A)",
+  "portal_color_name": "Obsidian Blue",
+  "supplier_internal_ref": "ZDS3009-4(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3009-5(A)",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "ZDS3009-5(A)",
+  "extra": ""
+ },
+ {
+  "portal_product": "33",
+  "product": "Dream Curtain",
+  "code": "ZDS3909-1(B)",
+  "portal_color_name": "Pearl White",
+  "supplier_internal_ref": "ZDS3909-1(B)",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP2604801",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "HVCR25045001",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP2603501",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "J2403501",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP2603901",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "HVCR25023039",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP2605001",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "J2405001",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP26045002",
+  "portal_color_name": "",
+  "supplier_internal_ref": "HVCR25045002",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP2605401",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "J2405401",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SP018045",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "HVCR25018045",
+  "extra": ""
+ },
+ {
+  "portal_product": "34",
+  "product": "Tailored Roman (all styles)",
+  "code": "SPT261001",
+  "portal_color_name": "",
+  "supplier_internal_ref": "LYT001",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J01",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "J01",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J02",
+  "portal_color_name": "Cream",
+  "supplier_internal_ref": "J02",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J06",
+  "portal_color_name": "Natural",
+  "supplier_internal_ref": "J06",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J07",
+  "portal_color_name": "Teak",
+  "supplier_internal_ref": "J07",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J08",
+  "portal_color_name": "Golden Oak",
+  "supplier_internal_ref": "J08",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J09",
+  "portal_color_name": "Medium Green",
+  "supplier_internal_ref": "J09",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J11",
+  "portal_color_name": "Cherry",
+  "supplier_internal_ref": "J11",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J12",
+  "portal_color_name": "Medium Brown",
+  "supplier_internal_ref": "J12",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J18",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "J18",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-019",
+  "portal_color_name": "Maple",
+  "supplier_internal_ref": "J-019",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-020",
+  "portal_color_name": "Pecan",
+  "supplier_internal_ref": "J-020",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-021",
+  "portal_color_name": "Oak",
+  "supplier_internal_ref": "J-021",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-022",
+  "portal_color_name": "Rosewood",
+  "supplier_internal_ref": "J-022",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J030",
+  "portal_color_name": "Grey",
+  "supplier_internal_ref": "J030",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J035",
+  "portal_color_name": "Charcoal Grey",
+  "supplier_internal_ref": "J035",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-036",
+  "portal_color_name": "Marble",
+  "supplier_internal_ref": "J-036",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-041",
+  "portal_color_name": "Walnut",
+  "supplier_internal_ref": "J-041",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J-043",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "J-043",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J045",
+  "portal_color_name": "Silk White",
+  "supplier_internal_ref": "J045",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "J046",
+  "portal_color_name": "Zebrano",
+  "supplier_internal_ref": "J046",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "012",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "012",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "B-1004",
+  "portal_color_name": "Natural",
+  "supplier_internal_ref": "B-1004",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "B-1007",
+  "portal_color_name": "Cherry",
+  "supplier_internal_ref": "B-1007",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "B-1012",
+  "portal_color_name": "Nut Brown",
+  "supplier_internal_ref": "B-1012",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "B-1017",
+  "portal_color_name": "Black",
+  "supplier_internal_ref": "B-1017",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "P-1015",
+  "portal_color_name": "Teak",
+  "supplier_internal_ref": "P-1015",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "P-1016",
+  "portal_color_name": "Cherry",
+  "supplier_internal_ref": "P-1016",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "P-1017",
+  "portal_color_name": "Mahogany",
+  "supplier_internal_ref": "P-1017",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "P-1019",
+  "portal_color_name": "Walnut",
+  "supplier_internal_ref": "P-1019",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "FX001",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "FX001",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N001",
+  "portal_color_name": "Pure White",
+  "supplier_internal_ref": "N001",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N002",
+  "portal_color_name": "Light Oak",
+  "supplier_internal_ref": "N002",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N003",
+  "portal_color_name": "Yellow Oak",
+  "supplier_internal_ref": "N003",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N005",
+  "portal_color_name": "Light Gray",
+  "supplier_internal_ref": "N005",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N006",
+  "portal_color_name": "White Oak",
+  "supplier_internal_ref": "N006",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N007",
+  "portal_color_name": "Light Walnut",
+  "supplier_internal_ref": "N007",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N009",
+  "portal_color_name": "Jet Black",
+  "supplier_internal_ref": "N009",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N010",
+  "portal_color_name": "Off White",
+  "supplier_internal_ref": "N010",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N011",
+  "portal_color_name": "Light Brown",
+  "supplier_internal_ref": "N011",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N013",
+  "portal_color_name": "Dark Green",
+  "supplier_internal_ref": "N013",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N016",
+  "portal_color_name": "Dark Brown",
+  "supplier_internal_ref": "N016",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N021",
+  "portal_color_name": "Coffee Brown",
+  "supplier_internal_ref": "N021",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N025",
+  "portal_color_name": "Cream White",
+  "supplier_internal_ref": "N025",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N026",
+  "portal_color_name": "Grayish White",
+  "supplier_internal_ref": "N026",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N027",
+  "portal_color_name": "Light Gray Wood",
+  "supplier_internal_ref": "N027",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N033",
+  "portal_color_name": "Dark Walnut",
+  "supplier_internal_ref": "N033",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N034",
+  "portal_color_name": "Light Ash Wood",
+  "supplier_internal_ref": "N034",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N036",
+  "portal_color_name": "Orange Brown",
+  "supplier_internal_ref": "N036",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N041",
+  "portal_color_name": "Dark Coffee",
+  "supplier_internal_ref": "N041",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N043",
+  "portal_color_name": "Medium Gray Wood",
+  "supplier_internal_ref": "N043",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N045",
+  "portal_color_name": "Deep Gray Wood",
+  "supplier_internal_ref": "N045",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N046",
+  "portal_color_name": "Black Walnut",
+  "supplier_internal_ref": "N046",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N051",
+  "portal_color_name": "Ivory White",
+  "supplier_internal_ref": "N051",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N052",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "N052",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N053",
+  "portal_color_name": "Silver Gray",
+  "supplier_internal_ref": "N053",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N055",
+  "portal_color_name": "Medium Gray",
+  "supplier_internal_ref": "N055",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N056",
+  "portal_color_name": "Light Coffee",
+  "supplier_internal_ref": "N056",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N057",
+  "portal_color_name": "Light Blue",
+  "supplier_internal_ref": "N057",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N058",
+  "portal_color_name": "Dark Blue",
+  "supplier_internal_ref": "N058",
+  "extra": ""
+ },
+ {
+  "portal_product": "39",
+  "product": "Venetian (wood)",
+  "code": "N059",
+  "portal_color_name": "Charcoal Black",
+  "supplier_internal_ref": "N059",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25051",
+  "portal_color_name": "Milk",
+  "supplier_internal_ref": "HLA2505-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25052",
+  "portal_color_name": "Silver",
+  "supplier_internal_ref": "HLA2505-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25053",
+  "portal_color_name": "Beige",
+  "supplier_internal_ref": "HLA2505-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25054",
+  "portal_color_name": "Kaki",
+  "supplier_internal_ref": "HLA2505-4",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25031",
+  "portal_color_name": "White",
+  "supplier_internal_ref": "HLA2503-1",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25032",
+  "portal_color_name": "Light Latte",
+  "supplier_internal_ref": "HLA2503-2",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25033",
+  "portal_color_name": "Light Grey",
+  "supplier_internal_ref": "HLA2503-3",
+  "extra": ""
+ },
+ {
+  "portal_product": "40",
+  "product": "Butterfly Blinds",
+  "code": "BF25035",
+  "portal_color_name": "Dark Grey",
+  "supplier_internal_ref": "HLA2503-5",
+  "extra": ""
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP2605001",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "J2405001",
+  "extra": "width_cm=295 unit_price=75"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP2603501",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "J2403501",
+  "extra": "width_cm=280 unit_price=75"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP2603901",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "HVCR25023039",
+  "extra": "width_cm=280 unit_price=75"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP2604801",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "J2404801/HVCR25045001",
+  "extra": "width_cm=300 unit_price=75"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP2605401",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "J2405401",
+  "extra": "width_cm=300 unit_price=93"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP26018045",
+  "portal_color_name": "Dark Gray",
+  "supplier_internal_ref": "HVCR25018045",
+  "extra": "width_cm=280 unit_price=116"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SP260030004",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "HVCR25003004",
+  "extra": "width_cm=300 unit_price=133"
+ },
+ {
+  "portal_product": "drapery",
+  "product": "Drapery",
+  "code": "SPT261001",
+  "portal_color_name": "Gray",
+  "supplier_internal_ref": "LYT001",
+  "extra": "width_cm=290 unit_price=150"
+ }
+]
