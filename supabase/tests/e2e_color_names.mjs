@@ -62,8 +62,10 @@ try {
     };
     const pickByCode = async (s) => {
       const code = s.styles?.length ? s.styles[0].code : s.supplier_code;
-      await page.locator('.s2-search').fill(code); await page.waitForTimeout(250);
-      return page.locator('.s2-sw').first();
+      if (await page.locator('.s2-search').count()) { await page.locator('.s2-search').fill(code); await page.waitForTimeout(250); }
+      const tile = page.locator(`.s2-sw[aria-label*="${code}"]`).first();
+      await tile.waitFor({ timeout: 8000 }).catch(() => {});
+      return (await tile.count()) ? tile : null;
     };
     for (const mode of ['book', 'ours']) {
       await setMode(mode);
@@ -72,6 +74,7 @@ try {
         const want = mode === 'book' ? s.book_name : s.display_name, other = mode === 'book' ? s.display_name : s.book_name;
         await openLine(line, s);
         const tile = await pickByCode(s);
+        if (!tile) { check(T(`${line}, switch=${mode}: the color ${s.supplier_code} is in the picker`), false, `no tile with that code on /products/${line}`); continue; }
         const label = (await tile.getAttribute('aria-label')) || '';
         check(T(`${line}, switch=${mode}: the picker names the color "${want}" with its code beside it`), label.startsWith(want) && label.includes(s.supplier_code.split('/')[0]) && !label.startsWith(other), label);
         await tile.click(); await page.waitForTimeout(300);
@@ -87,7 +90,9 @@ try {
     await page.goto(`${BASE}/`); await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* ignore */ } });
     for (const line of CART_LINES) {
       const s = picks[line]; if (!s) continue;
-      await openLine(line, s); const tile = await pickByCode(s); await tile.click(); await page.waitForTimeout(300);
+      await openLine(line, s); const tile = await pickByCode(s);
+      if (!tile) { check(T(`${line}: the color is in the picker (cart step)`), false); continue; }
+      await tile.click(); await page.waitForTimeout(300);
       await page.locator('#s2-w').fill('40'); await page.locator('#s2-h').fill('60');
       await page.waitForFunction(() => !document.querySelector('.s2-add-btn').disabled).catch(() => {});
       if (await page.locator('.s2-add-btn').isDisabled()) { check(T(`${line}: can be added to the cart`), false); continue; }

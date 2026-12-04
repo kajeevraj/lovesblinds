@@ -14,9 +14,9 @@ check('site_settings has the color_names row, "book" or "ours"', !!row && ['book
 
 const anonRead = await api('GET', '/rest/v1/site_settings?select=id,value', ANON);
 check('customers cannot read site_settings directly (they only get the chosen name from public_catalog)', anonRead.status >= 400 || (Array.isArray(anonRead.body) && anonRead.body.length === 0), `${anonRead.status} ${JSON.stringify(anonRead.body).slice(0, 80)}`);
-const anonWrite = await api('PATCH', '/rest/v1/site_settings?id=eq.color_names', ANON, { value: 'ours' }, { Prefer: 'return=representation' });
-check('customers cannot change the switch', anonWrite.status >= 400 || (Array.isArray(anonWrite.body) && anonWrite.body.length === 0), `${anonWrite.status}`);
-await guard.sharedRows('the switch refuses a value that is not book or ours (nothing changes)', async () => {
+await guard.sharedRows('the switch: a customer cannot change it and it refuses a value that is not book or ours (nothing changes)', async () => {
+  const anonWrite = await api('PATCH', '/rest/v1/site_settings?id=eq.color_names', ANON, { value: 'ours' }, { Prefer: 'return=representation' });
+  check('customers cannot change the switch', anonWrite.status >= 400 || (Array.isArray(anonWrite.body) && anonWrite.body.length === 0), `${anonWrite.status}`);
   const bad = await api('PATCH', '/rest/v1/site_settings?id=eq.color_names', SVC, { value: 'both' }, { Prefer: 'return=minimal' });
   check('the switch only accepts "book" or "ours"', bad.status >= 400 && /site_settings_color_names_check/.test(JSON.stringify(bad.body)), `${bad.status}`);
 });

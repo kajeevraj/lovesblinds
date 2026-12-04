@@ -649,6 +649,7 @@ a:focus-visible,
 /* ===== Stage 2 design (approved mockup): Playfair Display headings, Montserrat body ===== */
 :root {
   --s2-ink: #1E1A16; --s2-cream: #F7F2EA; --s2-card: #FFFDF9; --s2-brass: #7A5C2E; --s2-brass-deep: #5F4622;
+  --swatch-edge: #D6D2CA;   /* the mini-swatch outline: the page cream (#F7F2EA) about 13% darker, neutral, so white and cream tiles read against the page */
   --s2-brass-text: #6B4F24; --s2-line: #E4DACB; --s2-muted: #5E554B; --s2-sand: #D9BE8C;
 }
 .s2 { font-family: "Montserrat", sans-serif; color: var(--s2-ink); background: var(--s2-cream); }
@@ -824,7 +825,7 @@ a:focus-visible,
 .s2-chip.on { background: var(--s2-ink); border-color: var(--s2-ink); color: #fff; }
 .s2-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; }
 .s2-sw { padding: 0; border: none; background: none; text-align: left; color: var(--s2-ink); font-family: inherit; cursor: pointer; min-height: 44px; }
-.s2-sw-img { display: block; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; background: #E9E1D3; box-shadow: inset 0 0 0 1px rgba(30, 26, 22, 0.15); }
+.s2-sw-img { display: block; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; background: #E9E1D3; }
 .s2-sw.on .s2-sw-img { box-shadow: 0 0 0 3px var(--s2-cream), 0 0 0 5px var(--s2-ink); }
 .s2-sw-img img, .s2-sw-img canvas, .s2-sw-img .swatch-fallback { display: block; width: 100%; height: 100%; object-fit: cover; }
 .s2-sw-name { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; line-height: 1.25; }
@@ -1608,13 +1609,13 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 /* the color picker: a grid of real fabric swatches, a larger preview of the picked one, quiet filters */
 .s2-swgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 12px 10px; justify-items: center; max-height: 372px; overflow-y: auto; padding: 8px 6px; margin: 0 -6px; scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #CFC3B0 transparent; }
 .s2-swgrid .s2-sw { width: 52px; height: 52px; min-height: 44px; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; transition: transform .18s ease; }
-.s2-swgrid .s2-sw-img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(30, 26, 22, 0.14); transition: box-shadow .18s ease; }
+.s2-swgrid .s2-sw-img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 14px; transition: box-shadow .18s ease; }
 .s2-swgrid .s2-sw.on { transform: translateY(-2px); }
 .s2-swgrid .s2-sw.on .s2-sw-img { box-shadow: 0 0 0 2px var(--s2-cream), 0 0 0 3.5px var(--s2-ink), 0 5px 10px -3px rgba(30, 26, 22, .35); }
 @media (hover: hover) { .s2-swgrid .s2-sw:hover { transform: scale(1.08); } .s2-swgrid .s2-sw.on:hover { transform: translateY(-2px) scale(1.06); } }
 .s2-swgrid .s2-sw:focus-visible { outline: 2px solid var(--s2-brass); outline-offset: 3px; }
 .s2-swprev { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 12px; border: 1px solid var(--s2-line); border-radius: 12px; background: var(--s2-card); min-height: 88px; }
-.s2-swprev-img { flex: none; width: 72px; height: 72px; border-radius: 14px; overflow: hidden; background: #E9E1D3; box-shadow: inset 0 0 0 1px rgba(30, 26, 22, 0.14); }
+.s2-swprev-img { flex: none; width: 72px; height: 72px; border-radius: 14px; overflow: hidden; background: #E9E1D3; }
 .s2-swprev-img img, .s2-swprev-img .swatch-fallback { display: block; width: 100%; height: 100%; object-fit: cover; }
 .s2-swprev-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .s2-swprev-role { font: 600 11px/1.2 "Montserrat", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--s2-brass-text); }
@@ -1679,3 +1680,10 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .pv-chain-hit { position: absolute; top: 0; bottom: 0; min-width: 44px; cursor: grab; touch-action: none; }
 .pv-chain.grabbing .pv-chain-hit { cursor: grabbing; }
 .pv-chain:focus-visible { box-shadow: 0 0 0 2px var(--s2-brass, #b08d4f); border-radius: 10px; }
+
+/* Mini swatch outline (everywhere a small swatch appears: the picker grid, the selected-color preview, the cart and order dots, the chip over the photo): a 1px neutral border a little
+   darker than the page (--swatch-edge) plus a faint inset edge, so white and cream tiles never melt into the page. The corners stay as they were. The selected-state ring is a box-shadow
+   OUTSIDE the border box, so it sits outside this outline and is unchanged. (An inset shadow on the tile itself would be painted under the picture: the edge is an overlay.) */
+.s2-sw-img, .s2-swprev-img, .s2-dot { border: 1px solid var(--swatch-edge); box-sizing: border-box; position: relative; }
+.s2-sw-img::after, .s2-swprev-img::after, .s2-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); pointer-events: none; }
+.s2-photo-chip img { border: 1px solid var(--swatch-edge); box-sizing: border-box; outline: 1px solid rgba(0, 0, 0, 0.06); outline-offset: -1px; }
