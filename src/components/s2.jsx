@@ -129,7 +129,7 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
   const filters = FILTERS.filter((f) => entries.some((e) => f.members.includes(e.color)));
   const q = norm(query);
   const inFilter = (e) => { const f = FILTERS.find((x) => x.id === color); return !f || f.members.includes(e.color); };
-  const results = entries.filter((e) => inFilter(e) && (!q || norm(e.swatch.displayName).includes(q) || norm(e.swatch.code).includes(q)));
+  const results = entries.filter((e) => inFilter(e) && (!q || norm(e.swatch.displayName).includes(q) || norm(e.swatch.ourName || '').includes(q) || norm(e.swatch.bookName || '').includes(q) || norm(e.swatch.code).includes(q)));
   // a color with Classic and Slim has two codes until a style is picked; then the picked style's code is shown
   const codeOf = codeText || ((s) => (s.styles?.length ? s.styles.map((x) => x.code).join(" / ") : s.code));
   const picked = activeId ? entries.find((e) => e.swatch.id === activeId) : null;
@@ -158,7 +158,7 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
             const s = e.swatch;
             const on = activeId === s.id;
             return (
-              <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}`} title={labelOf(e)} onClick={() => onChoose(e)}>
+              <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}`} title={`${labelOf(e)} (${codeOf(s, on)})`} onClick={() => onChoose(e)}>
                 <span className="s2-sw-img"><SwatchTile swatch={s} size={96} /></span>
                 <span className="s2-sw-name s2-sr">{labelOf(e)}</span><span className="s2-sw-code s2-sr">{codeOf(s, on)}</span>
               </button>

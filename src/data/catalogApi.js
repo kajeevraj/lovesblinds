@@ -2,6 +2,7 @@
 // (fabric.line / fabric.specs, swatch.code / displayName / image / thumb ...), so nothing downstream changes.
 import { catalogPath, edgePath, storageUrl, thumb200Path, texFlatPath } from './catalogQuery.js';
 import { registerCatalog } from './swatchData.js';
+import { rememberNames } from '../lib/selection.js';
 import { resolveBands } from '../room/zebraBands.js';
 import { isTextureType } from '../lib/textureType.js';
 
@@ -33,7 +34,8 @@ export function mapRows(rows) {
         key: `${s.id}@${r.id}`,
         id: s.id, fabricId: s.fabric_id, line: s.product_line, lines: s.shown_in || shownIn, family: s.family || undefined,
         code: s.supplier_code,
-        displayName: s.display_name, colorFamily: s.color_family, previewColor: nn(s.preview_color),
+        displayName: s.shown_name || s.display_name, ourName: s.display_name, bookName: s.book_name || undefined,          // displayName = the name the site's switch picks (book or ours); both are kept for search and admin
+        colorFamily: s.color_family, previewColor: nn(s.preview_color),
         image: storageUrl(BASE, s.image_path), thumb: storageUrl(BASE, s.thumb_path), tile: storageUrl(BASE, thumb200Path(s.thumb_path)), tex: s.thumb_path ? storageUrl(BASE, texFlatPath(s.thumb_path)) : undefined,
         textureMode: s.texture_mode === 'photo' || s.texture_mode === 'pattern' ? s.texture_mode : undefined, textureType: isTextureType(s.texture_type) ? s.texture_type : undefined, textureSource: s.texture_source === 'generated' || s.texture_source === 'photo' ? s.texture_source : undefined, weave: nn(s.weave), weaveStrength: Number.isFinite(Number(s.weave_strength)) && s.weave_strength !== null ? Number(s.weave_strength) : undefined, ...zebraWidths(s, r), imageKind: s.image_kind,
         specs: compact({ width: nn(s.width), composition: nn(s.composition) }),
@@ -87,7 +89,9 @@ export function loadLineCatalog(lineKey, { retry = false } = {}) {
 
   const p = first.then(rows => {
     if (!usable(rows)) throw new Error('catalog is empty');
-    registerCatalog(mapRows(rows));
+    const mapped = mapRows(rows);
+    registerCatalog(mapped);
+    rememberNames(mapped.swatches);
     loaded.add(lineKey);
   }).finally(() => pending.delete(lineKey));
   pending.set(lineKey, p);

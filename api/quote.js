@@ -203,16 +203,23 @@ export async function lookupSwatches(ids, env = process.env) {
   const list = ids.map(id => `"${String(id).replace(/"/g, '')}"`).join(',');
   // A color can be in several lines (migration 9/10): same name and code everywhere, one price group per line. The `!fabric_id`
   // hint keeps PostgREST from reading the two paths between swatches and fabrics as one ambiguous relationship.
-  const select = 'id,product_line,family,display_name,supplier_code,supplier_color_name,styles,fabrics:fabrics!fabric_id(collection_name),swatch_links(product_line,family,fabrics(collection_name))';
+  const selectOf = (extra) => `id,product_line,family,display_name,${extra}supplier_code,supplier_color_name,styles,fabrics:fabrics!fabric_id(collection_name),swatch_links(product_line,family,fabrics(collection_name))`;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), LOOKUP_TIMEOUT_MS);
+  const headers = { apikey: key, Authorization: `Bearer ${key}` };
   try {
-    const res = await fetch(`${url}/rest/v1/swatches?select=${encodeURIComponent(select)}&id=in.(${encodeURIComponent(list)})`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-      signal: ctl.signal,
-    });
+    // book_name (migration 30) is asked for first; a project that does not have the column yet answers without it
+    let res = await fetch(`${url}/rest/v1/swatches?select=${encodeURIComponent(selectOf('book_name,'))}&id=in.(${encodeURIComponent(list)})`, { headers, signal: ctl.signal });
+    if (!res.ok && res.status === 400) res = await fetch(`${url}/rest/v1/swatches?select=${encodeURIComponent(selectOf(''))}&id=in.(${encodeURIComponent(list)})`, { headers, signal: ctl.signal });
     if (!res.ok) throw new Error(`catalog lookup failed (${res.status})`);
-    return new Map((await res.json()).map(r => [r.id, r]));
+    const rows = await res.json();
+    // which name customers see: the site-wide switch (site_settings 'color_names': 'book' or 'ours', default 'book'). The book name is used when the color has one.
+    let mode = 'book';
+    try {
+      const m = await fetch(`${url}/rest/v1/site_settings?select=value&id=eq.color_names`, { headers, signal: ctl.signal });
+      if (m.ok) { const v = await m.json(); if (Array.isArray(v) && v[0]?.value === 'ours') mode = 'ours'; }
+    } catch { /* the default stands */ }
+    return new Map(rows.map(r => [r.id, { ...r, shown_name: mode === 'book' && r.book_name ? r.book_name : r.display_name }]));
   } finally { clearTimeout(timer); }
 }
 
@@ -244,7 +251,7 @@ export function applyCatalog(line, rows) {
       ...p,
       line: where.line,
       family: where.family,
-      displayName: r.display_name,
+      displayName: r.shown_name ?? r.display_name,
       code: styleCode || (p.style ? p.code : r.supplier_code),
     };
     found++;

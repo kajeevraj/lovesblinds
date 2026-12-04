@@ -14,6 +14,7 @@ export function explain(err, ctx = {}) {
   if (/swatch_links_swatch_id_product_line_key/.test(text)) return 'This color is already linked into that line.';
   if (/swatch_links_family/.test(text)) return 'Cellular needs a family (light-filtering or blackout).';
   if (/swatches_display_name_per_(family|line)/.test(text)) return `That name is already used in ${where}.`;
+  if (/swatches_book_name_shape/.test(text)) return 'The supplier book name can’t contain numbers, double spaces, or start or end with a space.';
   if (/swatches_display_name_no_digit/.test(text)) return 'Color names can’t contain numbers.';
   if (/swatches_display_name_spacing/.test(text)) return 'Color names can’t contain double spaces.';
   if (/swatches_display_name_trimmed/.test(text)) return 'The color name can’t be empty or start or end with a space.';
