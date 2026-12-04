@@ -202,7 +202,9 @@ tr.is-selected td { background: var(--pale-sage); }
 
 /* Settings: color names switch; book name under the name in the colors list */
 .adm-radio { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
-.adm-radio input { margin-top: 4px; }
+.adm-field .adm-radio { display: flex; flex-direction: row; justify-content: flex-start; gap: 10px; align-items: flex-start; padding: 10px 0; cursor: pointer; text-align: left; }
+.adm .adm-field .adm-radio input[type=radio] { width: 20px; height: 20px; min-height: 0; padding: 0; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--sage); }
+.adm-field .adm-radio span { flex: 0 1 auto; text-align: left; }
 .adm-bookname { font-size: 12px; margin-top: 2px; }
 fieldset.adm-field { border: 0; padding: 0; margin: 0; }
 
