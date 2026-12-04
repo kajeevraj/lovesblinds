@@ -119,7 +119,7 @@ export async function buildPlan({ portal, photos, target: rawTarget, tiers = [],
   const buckets = { existing: [], typos: [], adds: [], skipped: [], attachB: [], noDestination: [], photoOnly: [] };
   const pending = [];
   for (const e of entries.values()) {
-    const hit = onSite.get(`${siteLine(e.line)}|${up(e.code)}`);
+    const hit = onSite.get(`${siteLine(e.line)}|${up(e.code)}`) || (e.line === 'butterfly' ? onSite.get(`shangri-la|${up(e.code)}`) : undefined);          // a BF color lives in Shangri-La once added
     if (hit) { buckets.existing.push({ e, ...hit }); continue; }
     const sk = SKIP.find((x) => upc(x.code) === up(e.code));
     if (sk) { buckets.skipped.push({ e, why: sk.why }); continue; }

@@ -101,7 +101,7 @@ export async function apply({ plan, target, TARGET, BASE, KEY, rest, MANIFEST_DI
     // placements in other lines (the BF colors: hidden in Zebra and in the Butterfly line)
     for (const a of r.alsoIn || []) {
       if (a.line === 'butterfly' && !migrated) continue;
-      const [lk] = await rest('POST', 'swatch_links', { swatch_id: id, fabric_id: holderId.get(a.holding), display_name: r.name, sort_order: 0, active: false, family: null });
+      const [lk] = await rest('POST', 'swatch_links', { swatch_id: id, fabric_id: holderId.get(a.holding), sort_order: 0, active: false, family: null });
       manifest.links.push({ id: lk.id, swatch_id: id, line: a.line }); save(); linked++;
     }
     process.stdout.write(`\r${added}/${todo.length - skipped.length} colors`);

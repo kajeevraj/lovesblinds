@@ -1,6 +1,6 @@
 {
  "target": "live",
- "at": "2026-12-04T15:33:35.508Z",
+ "at": "2026-12-04T15:46:39.519Z",
  "counts": {
   "portalRows": 476,
   "uniqueCodes": 454
@@ -100,7 +100,9 @@
    "rawCodes": [
     "YS180005"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"White Gray\" (White): family and name follow the supplier"
+   ],
    "portalName": "White Grey",
    "alsoOffered": [
     "Solar"
@@ -123,10 +125,10 @@
     "fabricId": "roller:solar:aries",
     "basis": "price tier 50.25 / 193.87 for Solar: 4 colors on the site, price group \"Aries\""
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Pigeon Gray",
+   "name": "Pebble White",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -169,7 +171,8 @@
     "YS120006"
    ],
    "notes": [
-    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen by code series: check the specs shown for it"
+    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen by code series: check the specs shown for it",
+    "photo reads Charcoal/Black, the supplier calls it \"Chocolate\" (Brown): family and name follow the supplier"
    ],
    "portalName": "Chocolate",
    "alsoOffered": [
@@ -193,10 +196,10 @@
     "fabricId": "roller:solar:taurus",
     "basis": "price tier 48.82 / 184.72 for Solar: 14 colors on the site, price group \"Taurus\""
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Brown",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Tar Black",
+   "name": "Henna Brown",
    "status": "visible",
    "textureType": "linen",
    "analysis": {
@@ -753,7 +756,9 @@
    "rawCodes": [
     "YLS1112"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Solar"
@@ -776,10 +781,10 @@
     "fabricId": "roller:solar:pisces",
     "basis": "price tier 45.94 / 169.3 for Solar: 2 colors on the site, price group \"Pisces\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Shell White",
+   "name": "Sand Beige",
    "status": "visible",
    "textureType": "smooth",
    "analysis": {
@@ -821,7 +826,9 @@
    "rawCodes": [
     "YLS1113"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Silver\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Silver",
    "alsoOffered": [
     "Solar"
@@ -844,10 +851,10 @@
     "fabricId": "roller:solar:pisces",
     "basis": "price tier 45.94 / 169.3 for Solar: 2 colors on the site, price group \"Pisces\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Gesso White",
+   "name": "Mist Gray",
    "status": "visible",
    "textureType": "smooth",
    "analysis": {
@@ -1160,7 +1167,9 @@
    "rawCodes": [
     "YLU1103"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Latte\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Latte",
    "alsoOffered": [
     "Solar"
@@ -1183,10 +1192,10 @@
     "fabricId": "roller:solar:pisces",
     "basis": "price tier 45.94 / 169.3 for Solar: 2 colors on the site, price group \"Pisces\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Blizzard White",
+   "name": "Oatmeal Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -1228,7 +1237,9 @@
    "rawCodes": [
     "YLU1107"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Light Gray\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Light Grey",
    "alsoOffered": [
     "Solar"
@@ -1251,10 +1262,10 @@
     "fabricId": "roller:solar:pisces",
     "basis": "price tier 45.94 / 169.3 for Solar: 2 colors on the site, price group \"Pisces\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Calico White",
+   "name": "Dove Gray",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -1435,7 +1446,8 @@
     "MLH064"
    ],
    "notes": [
-    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Cream Beige\" (Cream/Ivory): family and name follow the supplier"
    ],
    "portalName": "Cream Beige",
    "alsoOffered": [
@@ -1459,7 +1471,7 @@
     "fabricId": "roller:solar:taurus",
     "basis": "price tier 48.82 / 184.72 for Solar: 14 colors on the site, price group \"Taurus\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "name": "Cream Beige",
    "nameBasis": "portal name",
    "status": "visible",
@@ -1504,7 +1516,8 @@
     "MLH062"
    ],
    "notes": [
-    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 4 price groups that price the same (Taurus, Gemini, Libra, Scorpio); \"Taurus\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads Cream/Ivory, the supplier calls it \"Latte\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Latte",
    "alsoOffered": [
@@ -1528,10 +1541,10 @@
     "fabricId": "roller:solar:taurus",
     "basis": "price tier 48.82 / 184.72 for Solar: 14 colors on the site, price group \"Taurus\""
    },
-   "colorFamily": "Cream/Ivory",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Daffodil Cream",
+   "name": "Flax Beige",
    "status": "visible",
    "textureType": "linen",
    "analysis": {
@@ -1649,7 +1662,9 @@
    "rawCodes": [
     "MLH182"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Solar"
@@ -1680,10 +1695,10 @@
     "holding": "roller-solar",
     "label": "Roller solar (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Moonstone White",
+   "name": "Almond Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -1970,7 +1985,7 @@
    "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Dove Gray",
+   "name": "Cloud Gray",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -2012,7 +2027,9 @@
    "rawCodes": [
     "YB180005"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"White Gray\" (White): family and name follow the supplier"
+   ],
    "portalName": "White Grey",
    "alsoOffered": [
     "Blackout"
@@ -2035,10 +2052,10 @@
     "fabricId": "roller:blackout:stone",
     "basis": "price tier 54.56 / 221.5 for Blackout: 3 colors on the site, price group \"Stone\""
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Tin Gray",
+   "name": "Sandy White",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -2081,7 +2098,8 @@
     "YB120006"
    ],
    "notes": [
-    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen by code series: check the specs shown for it"
+    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen by code series: check the specs shown for it",
+    "photo reads Charcoal/Black, the supplier calls it \"Chocolate\" (Brown): family and name follow the supplier"
    ],
    "portalName": "Chocolate",
    "alsoOffered": [
@@ -2105,10 +2123,10 @@
     "fabricId": "roller:blackout:serenity",
     "basis": "price tier 53.12 / 212.29 for Blackout: 4 colors on the site, price group \"Serenity\""
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Brown",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Ebony Black",
+   "name": "Peat Brown",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -2275,7 +2293,8 @@
     "YB050002"
    ],
    "notes": [
-    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Eris\" chosen by code series: check the specs shown for it"
+    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Eris\" chosen by code series: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Beige",
    "alsoOffered": [
@@ -2299,10 +2318,10 @@
     "fabricId": "roller:blackout:eris",
     "basis": "price tier 48.82 / 184.72 for Blackout: 12 colors on the site, price group \"Eris\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Arctic White",
+   "name": "Wheat Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -2448,7 +2467,9 @@
    "rawCodes": [
     "MBF0201"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Linen Gray\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Linen Grey",
    "alsoOffered": [
     "Blackout"
@@ -2471,10 +2492,10 @@
     "fabricId": "roller:blackout:danaus",
     "basis": "price tier 51.68 / 203.08 for Blackout: 3 colors on the site, price group \"Danaus\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "the name says Gray but the photo reads White",
    "nameBasis": "from the photo",
-   "name": "Dandelion White",
+   "name": "Heather Gray",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -2516,7 +2537,9 @@
    "rawCodes": [
     "XB1700-4"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Cream\" (Cream/Ivory): family and name follow the supplier"
+   ],
    "portalName": "Cream",
    "alsoOffered": [
     "Blackout"
@@ -2539,10 +2562,10 @@
     "fabricId": "roller:blackout:pixels",
     "basis": "price tier 48.09 / 0 for Blackout: 1 color on the site, price group \"Pixels\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Bridal White",
+   "name": "Vanilla Cream",
    "status": "visible",
    "textureType": "linen",
    "analysis": {
@@ -3257,7 +3280,9 @@
    "rawCodes": [
     "MBF182"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Blackout"
@@ -3280,10 +3305,10 @@
     "fabricId": "roller:blackout:stone",
     "basis": "price tier 54.56 / 221.5 for Blackout: 3 colors on the site, price group \"Stone\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Sugar White",
+   "name": "Biscuit Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -3325,7 +3350,9 @@
    "rawCodes": [
     "MBF183"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Beige/Tan, the supplier calls it \"Coffee\" (Brown): family and name follow the supplier"
+   ],
    "portalName": "Coffee",
    "alsoOffered": [
     "Blackout"
@@ -3348,10 +3375,10 @@
     "fabricId": "roller:blackout:stone",
     "basis": "price tier 54.56 / 221.5 for Blackout: 3 colors on the site, price group \"Stone\""
    },
-   "colorFamily": "Beige/Tan",
+   "colorFamily": "Brown",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Shortbread Beige",
+   "name": "Hazelnut Brown",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -3532,7 +3559,8 @@
     "MBF064"
    ],
    "notes": [
-    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Cream Beige\" (Cream/Ivory): family and name follow the supplier"
    ],
    "portalName": "Cream Beige",
    "alsoOffered": [
@@ -3556,10 +3584,10 @@
     "fabricId": "roller:blackout:serenity",
     "basis": "price tier 53.12 / 212.29 for Blackout: 4 colors on the site, price group \"Serenity\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Gardenia White",
+   "name": "Ivory Cream",
    "status": "visible",
    "textureType": "smooth",
    "analysis": {
@@ -3602,7 +3630,8 @@
     "MBF062"
    ],
    "notes": [
-    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 2 price groups that price the same (Serenity, Serenity); \"Serenity\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Latte\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Latte",
    "alsoOffered": [
@@ -3626,10 +3655,10 @@
     "fabricId": "roller:blackout:serenity",
     "basis": "price tier 53.12 / 212.29 for Blackout: 4 colors on the site, price group \"Serenity\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Magnolia White",
+   "name": "Buff Beige",
    "status": "visible",
    "textureType": "linen",
    "analysis": {
@@ -3742,7 +3771,8 @@
     "YBS1912"
    ],
    "notes": [
-    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Beige",
    "alsoOffered": [
@@ -3766,10 +3796,10 @@
     "fabricId": "roller:blackout:pansy",
     "basis": "price tier 48.82 / 184.72 for Blackout: 12 colors on the site, price group \"Pansy\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Frosting White",
+   "name": "Dune Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -3839,7 +3869,7 @@
    "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Heather Gray",
+   "name": "Mouse Gray",
    "status": "visible",
    "textureType": "linen",
    "analysis": {
@@ -3909,7 +3939,7 @@
    "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Mouse Gray",
+   "name": "Tin Gray",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -4162,7 +4192,8 @@
     "YBU1903"
    ],
    "notes": [
-    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Latte\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Latte",
    "alsoOffered": [
@@ -4186,10 +4217,10 @@
     "fabricId": "roller:blackout:pansy",
     "basis": "price tier 48.82 / 184.72 for Blackout: 12 colors on the site, price group \"Pansy\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Iceberg White",
+   "name": "Hemp Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -4232,7 +4263,8 @@
     "YBU1907"
    ],
    "notes": [
-    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 3 price groups that price the same (Eris, Pansy, Violet); \"Pansy\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Light Gray\" (Gray): family and name follow the supplier"
    ],
    "portalName": "Light Grey",
    "alsoOffered": [
@@ -4256,10 +4288,10 @@
     "fabricId": "roller:blackout:pansy",
     "basis": "price tier 48.82 / 184.72 for Blackout: 12 colors on the site, price group \"Pansy\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Cloud White",
+   "name": "Pigeon Gray",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -4372,7 +4404,8 @@
     "XSS30105"
    ],
    "notes": [
-    "its tier has 5 price groups that price the same (Lumina, Danaus, Nestility, Spring, UrbanChic); \"Danaus\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 5 price groups that price the same (Lumina, Danaus, Nestility, Spring, UrbanChic); \"Danaus\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Gray\" (Gray): family and name follow the supplier"
    ],
    "portalName": "Grey",
    "alsoOffered": [
@@ -4396,10 +4429,10 @@
     "fabricId": "roller:screen-view:danaus",
     "basis": "price tier 51.68 / 203.08 for Screen View: 13 colors on the site, price group \"Danaus\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Moonlight White",
+   "name": "Marble Gray",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -4461,7 +4494,7 @@
    "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Marble Gray",
+   "name": "Moonstone Gray",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -4639,7 +4672,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Seashell White",
+   "name": "Gardenia White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -4707,7 +4740,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Icing White",
+   "name": "Frosting White",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -4775,7 +4808,7 @@
    "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Cloud Gray",
+   "name": "Titanium Gray",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -4851,7 +4884,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Eggshell White",
+   "name": "Shell White",
    "status": "hidden",
    "textureType": "mesh",
    "analysis": {
@@ -4927,7 +4960,7 @@
    "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Moonstone Gray",
+   "name": "Chrome Gray",
    "status": "hidden",
    "textureType": "mesh",
    "analysis": {
@@ -5044,7 +5077,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Crisp White",
+   "name": "Bridal White",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -5096,7 +5129,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Whisper White",
+   "name": "Crisp White",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -5156,7 +5189,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Dove White",
+   "name": "Seashell White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5226,7 +5259,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Bone White",
+   "name": "Eggshell White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5364,7 +5397,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Silk White",
+   "name": "Dove White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5426,7 +5459,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Jasmine White",
+   "name": "Whisper White",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -5478,7 +5511,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Coconut White",
+   "name": "Silk White",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -5641,7 +5674,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Cashmere White",
+   "name": "Bone White",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -5711,7 +5744,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Angel White",
+   "name": "Moonstone White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5754,7 +5787,8 @@
     "HSB0017"
    ],
    "notes": [
-    "its tier has 3 price groups that price the same (Gaea, Pixels, Stone); \"Gaea\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 3 price groups that price the same (Gaea, Pixels, Stone); \"Gaea\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads Gray, the supplier calls it \"White Gray\" (White): family and name follow the supplier"
    ],
    "portalName": "White Grey",
    "alsoOffered": [
@@ -5778,10 +5812,10 @@
     "fabricId": "roller:screen-view:gaea",
     "basis": "price tier 50.25 / 193.87 for Screen View: 10 colors on the site, price group \"Gaea\""
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Mist Gray",
+   "name": "Oyster White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5851,7 +5885,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Polar White",
+   "name": "Jasmine White",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -5921,7 +5955,7 @@
    "colorFamily": "Gray",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Titanium Gray",
+   "name": "Aluminum Gray",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -5989,7 +6023,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Salt White",
+   "name": "Coconut White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6057,7 +6091,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Paper White",
+   "name": "Cashmere White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6099,7 +6133,9 @@
    "rawCodes": [
     "WSS013119"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"White Gray\" (White): family and name follow the supplier"
+   ],
    "portalName": "White Grey",
    "alsoOffered": [
     "Screen View"
@@ -6122,10 +6158,10 @@
     "fabricId": "roller:screen-view:sundance",
     "basis": "price tier 49.53 / 189.3 for Screen View: 5 colors on the site, price group \"Sundance\""
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Chrome Gray",
+   "name": "Stardust White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6331,7 +6367,7 @@
    "colorFamily": "White",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Flour White",
+   "name": "Angel White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6399,7 +6435,7 @@
    "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Lace White",
+   "name": "Arctic White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6441,7 +6477,9 @@
    "rawCodes": [
     "WSS033119"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"White Gray\" (White): family and name follow the supplier"
+   ],
    "portalName": "White Grey",
    "alsoOffered": [
     "Screen View"
@@ -6464,10 +6502,10 @@
     "fabricId": "roller:screen-view:solarium",
     "basis": "price tier 48.09 / 180.09 for Screen View: 1 color on the site, price group \"Solarium\""
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Aluminum Gray",
+   "name": "Moonlight White",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -6712,7 +6750,9 @@
    "rawCodes": [
     "DZB201"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Zebra"
@@ -6735,10 +6775,10 @@
     "fabricId": "zebra:-:mercury",
     "basis": "price tier 56.66 / 202.77 for Zebra: 2 colors on the site, price group \"Mercury\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Gardenia White",
+   "name": "Flax Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -6852,6 +6892,7 @@
    ],
    "notes": [
     "its tier has 3 price groups that price the same (Sun, Earth Eclipse, Pluto); \"Earth Eclipse\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier",
     "the preview color the site will derive (#edece8) is 18 away from the photo average (#bdbbaf): check it on the preview"
    ],
    "portalName": "Beige",
@@ -6876,10 +6917,10 @@
     "fabricId": "zebra:-:earth-eclipse",
     "basis": "price tier 61.69 / 239.29 for Zebra: 12 colors on the site, price group \"Earth Eclipse\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Wisp White",
+   "name": "Taupe Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -7629,7 +7670,8 @@
     "DZBZW03"
    ],
    "notes": [
-    "its tier has 2 price groups that price the same (Neptune, Nebula); \"Neptune\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 2 price groups that price the same (Neptune, Nebula); \"Neptune\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Beige",
    "alsoOffered": [
@@ -7653,10 +7695,10 @@
     "fabricId": "zebra:-:neptune",
     "basis": "price tier 56.66 / 207.08 for Zebra: 8 colors on the site, price group \"Neptune\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Cloud White",
+   "name": "Wheat Beige",
    "status": "visible",
    "textureType": "mesh",
    "analysis": {
@@ -8094,7 +8136,8 @@
     "BF25053"
    ],
    "notes": [
-    "its tier has 2 price groups that price the same (Hermes, Cronus); \"Cronus\" chosen as the one with most colors in the tier: check the specs shown for it"
+    "its tier has 2 price groups that price the same (Hermes, Cronus); \"Cronus\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
    ],
    "portalName": "Beige",
    "alsoOffered": [
@@ -8144,10 +8187,10 @@
     "fabricId": "shangri-la:-:cronus",
     "basis": "price tier 72.76 / 228.55 for Shangri-La: 6 colors on the site, price group \"Cronus\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Crisp White",
+   "name": "Biscuit Beige",
    "status": "visible",
    "textureType": "slub",
    "analysis": {
@@ -8443,6 +8486,7 @@
    ],
    "notes": [
     "its tier has 2 price groups that price the same (Hermes, Cronus); \"Cronus\" chosen as the one with most colors in the tier: check the specs shown for it",
+    "photo reads White, the supplier calls it \"Light Latte\" (Beige/Tan): family and name follow the supplier",
     "the preview color the site will derive (#f1ebea) is 14 away from the photo average (#ccc5c2): check it on the preview"
    ],
    "portalName": "Light Latte",
@@ -8493,7 +8537,7 @@
     "fabricId": "shangri-la:-:cronus",
     "basis": "price tier 72.76 / 228.55 for Shangri-La: 6 colors on the site, price group \"Cronus\""
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "name": "Light Latte",
    "nameBasis": "portal name",
    "status": "visible",
@@ -11253,7 +11297,9 @@
    "rawCodes": [
     "YHC25LB002"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Brown, the supplier calls it \"Light Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Khaki",
    "alsoOffered": [
     "Cellular"
@@ -11301,10 +11347,10 @@
     "holding": "cellular-25mm",
     "label": "Cellular 25 mm cells (needs price sheet)"
    },
-   "colorFamily": "Brown",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Bronze Brown",
+   "name": "Tumbleweed Khaki",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -11440,6 +11486,7 @@
     "YHC25LB630"
    ],
    "notes": [
+    "photo reads Charcoal/Black, the supplier calls it \"Silver Mist\" (Gray): family and name follow the supplier",
     "the preview color the site will derive (#343939) is 22 away from the photo average (#666c6c): check it on the preview"
    ],
    "portalName": "Silver Mist",
@@ -11489,10 +11536,10 @@
     "holding": "cellular-25mm",
     "label": "Cellular 25 mm cells (needs price sheet)"
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Charcoal Black",
+   "name": "Haze Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -13352,7 +13399,9 @@
    "rawCodes": [
     "ZH38FSB1104"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Light Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Khaki",
    "alsoOffered": [
     "Cellular"
@@ -13400,10 +13449,10 @@
     "holding": "cellular-zh38fs",
     "label": "Cellular ZH38 FS (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Dolphin Gray",
+   "name": "Khaki Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14161,7 +14210,9 @@
    "rawCodes": [
     "ZH38HKB102"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Light Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Beige",
    "alsoOffered": [
     "Cellular"
@@ -14209,10 +14260,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Cinder Gray",
+   "name": "Cashew Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14254,7 +14305,9 @@
    "rawCodes": [
     "ZH38HKB103"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Cellular"
@@ -14302,10 +14355,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Mouse Gray",
+   "name": "Oat Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14347,7 +14400,9 @@
    "rawCodes": [
     "ZH38HKB104"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Khaki Gray\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Khaki Grey",
    "alsoOffered": [
     "Cellular"
@@ -14395,10 +14450,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Drizzle Gray",
+   "name": "Cedar Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14720,7 +14775,9 @@
    "rawCodes": [
     "ZH38HK102"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Light Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Beige",
    "alsoOffered": [
     "Cellular"
@@ -14768,10 +14825,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Nickel Gray",
+   "name": "Hemp Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14813,7 +14870,9 @@
    "rawCodes": [
     "ZH38HK103"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Cellular"
@@ -14861,10 +14920,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Concrete Gray",
+   "name": "Pearl Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -14906,7 +14965,9 @@
    "rawCodes": [
     "ZH38HK104"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Khaki Gray\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Khaki Grey",
    "alsoOffered": [
     "Cellular"
@@ -14954,10 +15015,10 @@
     "holding": "cellular-zh38hk",
     "label": "Cellular ZH38 HK (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Granite Gray",
+   "name": "Sesame Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15280,7 +15341,9 @@
    "rawCodes": [
     "ZH45HKDB0311"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Cellular"
@@ -15328,10 +15391,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Wolf Gray",
+   "name": "Twine Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15373,7 +15436,9 @@
    "rawCodes": [
     "ZH45HKDB0312"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Light Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Khaki",
    "alsoOffered": [
     "Cellular"
@@ -15421,10 +15486,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Lead Gray",
+   "name": "Ginger Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15467,6 +15532,7 @@
     "ZH45HKDB0313"
    ],
    "notes": [
+    "photo reads Charcoal/Black, the supplier calls it \"Light Gray\" (Gray): family and name follow the supplier",
     "the preview color the site will derive (#39373b) is 20 away from the photo average (#68666a): check it on the preview"
    ],
    "portalName": "Light Grey",
@@ -15516,10 +15582,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Graphite Black",
+   "name": "Quartz Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15656,7 +15722,9 @@
    "rawCodes": [
     "ZH45HKD0311"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Cellular"
@@ -15704,10 +15772,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Glacier White",
+   "name": "Flax Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15749,7 +15817,9 @@
    "rawCodes": [
     "ZH45HKD0312"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Light Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Khaki",
    "alsoOffered": [
     "Cellular"
@@ -15797,10 +15867,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Cement Gray",
+   "name": "Shortbread Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15843,6 +15913,7 @@
     "ZH45HKD0313"
    ],
    "notes": [
+    "photo reads Charcoal/Black, the supplier calls it \"Light Gray\" (Gray): family and name follow the supplier",
     "the preview color the site will derive (#39373b) is 20 away from the photo average (#68666a): check it on the preview"
    ],
    "portalName": "Light Grey",
@@ -15892,10 +15963,10 @@
     "holding": "cellular-zh45hkd",
     "label": "Cellular ZH45 HKD (needs price sheet)"
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Carbon Black",
+   "name": "Glacier Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -15937,7 +16008,9 @@
    "rawCodes": [
     "YWC38ZXB01"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Snow White\" (White): family and name follow the supplier"
+   ],
    "portalName": "Snow White",
    "alsoOffered": [
     "Cellular"
@@ -15973,10 +16046,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Shadow Gray",
+   "name": "Wisp White",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16057,7 +16130,7 @@
    "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Anchor Gray",
+   "name": "Mouse Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16100,6 +16173,7 @@
     "YWC38ZXB03"
    ],
    "notes": [
+    "photo reads Charcoal/Black, the supplier calls it \"Dark Gray\" (Gray): family and name follow the supplier",
     "the preview color the site will derive (#343938) is 18 away from the photo average (#5c6261): check it on the preview"
    ],
    "portalName": "Dark Grey",
@@ -16137,10 +16211,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "Charcoal/Black",
+   "colorFamily": "Gray",
    "nameWhy": "the name says Gray but the photo reads Charcoal/Black",
    "nameBasis": "from the photo",
-   "name": "Soot Black",
+   "name": "Titanium Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16263,7 +16337,9 @@
    "rawCodes": [
     "YWC38ZXB06"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Brown, the supplier calls it \"Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Khaki",
    "alsoOffered": [
     "Cellular"
@@ -16299,10 +16375,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "Brown",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Chestnut Brown",
+   "name": "Antique Khaki",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16344,7 +16420,9 @@
    "rawCodes": [
     "YWC38ZXB07"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Brown, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Cellular"
@@ -16380,10 +16458,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "Brown",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Nutmeg Brown",
+   "name": "Wicker Khaki",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16651,7 +16729,7 @@
    "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Asphalt Gray",
+   "name": "Wolf Gray",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -16838,7 +16916,7 @@
    "colorFamily": "Charcoal/Black",
    "nameWhy": "not an ordinary color name (night)",
    "nameBasis": "from the photo",
-   "name": "Ebony Black",
+   "name": "Carbon Black",
    "status": "hidden",
    "textureType": "linen",
    "analysis": {
@@ -16880,7 +16958,9 @@
    "rawCodes": [
     "YWC38ZX06"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Brown, the supplier calls it \"Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Khaki",
    "alsoOffered": [
     "Cellular"
@@ -16929,10 +17009,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "Brown",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Mocha Brown",
+   "name": "Desert Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -17068,7 +17148,9 @@
    "rawCodes": [
     "YWC38ZX08"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Light Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Light Beige",
    "alsoOffered": [
     "Cellular"
@@ -17117,10 +17199,10 @@
     "holding": "cellular-ywc38zx",
     "label": "Cellular YWC38 ZX (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Lotus White",
+   "name": "Oatmeal Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -17405,7 +17487,9 @@
    "rawCodes": [
     "XL240701"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Cream\" (Cream/Ivory): family and name follow the supplier"
+   ],
    "portalName": "Cream",
    "alsoOffered": [
     "Roman (plain)"
@@ -17438,10 +17522,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Cashmere White",
+   "name": "Custard Cream",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -20487,7 +20571,7 @@
    "colorFamily": "Cream/Ivory",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the portal name, no photo (provisional)",
-   "name": "Custard Cream",
+   "name": "Sunbeam Cream",
    "status": "hidden",
    "textureType": null,
    "analysis": null,
@@ -20519,7 +20603,9 @@
    "rawCodes": [
     "XLF241801"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Cream\" (Cream/Ivory): family and name follow the supplier"
+   ],
    "portalName": "Cream",
    "alsoOffered": [
     "Roman (plain)"
@@ -20552,10 +20638,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Rice White",
+   "name": "Buttercream Cream",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -20711,7 +20797,7 @@
    "colorFamily": "Cream/Ivory",
    "nameWhy": "not an ordinary color name (h, l)",
    "nameBasis": "from the photo",
-   "name": "Sunbeam Cream",
+   "name": "Primrose Cream",
    "status": "hidden",
    "textureType": "linen",
    "analysis": {
@@ -20909,7 +20995,9 @@
    "rawCodes": [
     "YLHB0062"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige Brown\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige Brown",
    "alsoOffered": [
     "Roman (plain)"
@@ -20942,7 +21030,7 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "name": "Beige Brown",
    "nameBasis": "portal name",
    "status": "hidden",
@@ -21065,7 +21153,9 @@
    "rawCodes": [
     "YLH0121"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Ivory White\" (Cream/Ivory): family and name follow the supplier"
+   ],
    "portalName": "Ivory White",
    "alsoOffered": [
     "Roman (plain)"
@@ -21098,7 +21188,7 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Cream/Ivory",
    "name": "Ivory White",
    "nameBasis": "portal name",
    "status": "hidden",
@@ -21142,7 +21232,9 @@
    "rawCodes": [
     "YLH0122"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Beige/Tan, the supplier calls it \"Light Coffee\" (Brown): family and name follow the supplier"
+   ],
    "portalName": "Light Coffee",
    "alsoOffered": [
     "Roman (plain)"
@@ -21175,10 +21267,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Beige/Tan",
+   "colorFamily": "Brown",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Fawn Beige",
+   "name": "Toffee Brown",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -21374,7 +21466,9 @@
    "rawCodes": [
     "YLH0301"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -21407,10 +21501,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Jasmine White",
+   "name": "Sand Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -21452,7 +21546,9 @@
    "rawCodes": [
     "YLH0302"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Beige Gray\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige Gray",
    "alsoOffered": [
     "Roman (plain)"
@@ -21485,10 +21581,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Fog Gray",
+   "name": "Buff Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -21530,7 +21626,9 @@
    "rawCodes": [
     "YLH0303"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Beige/Tan, the supplier calls it \"Medium Gray\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Medium Gray",
    "alsoOffered": [
     "Roman (plain)"
@@ -21563,10 +21661,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Beige/Tan",
+   "colorFamily": "Gray",
    "nameWhy": "the name says Gray but the photo reads Beige/Tan",
    "nameBasis": "from the photo",
-   "name": "Buff Beige",
+   "name": "Fog Gray",
    "status": "hidden",
    "textureType": "linen",
    "analysis": {
@@ -21686,7 +21784,9 @@
    "rawCodes": [
     "SLH170560003"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -21719,10 +21819,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Dandelion White",
+   "name": "Oatmeal Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -21841,7 +21941,9 @@
    "rawCodes": [
     "SLHB23021-1"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Mix Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Mix Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -21874,7 +21976,7 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "name": "Mix Beige",
    "nameBasis": "portal name",
    "status": "hidden",
@@ -21918,7 +22020,9 @@
    "rawCodes": [
     "SLHB23021-2"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Mix Gray\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Mix Gray",
    "alsoOffered": [
     "Roman (plain)"
@@ -21951,10 +22055,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "the name says Gray but the photo reads White",
    "nameBasis": "from the photo",
-   "name": "Whitewash White",
+   "name": "Cloud Gray",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -22154,7 +22258,9 @@
    "rawCodes": [
     "SLHB12016-4"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Beige/Tan, the supplier calls it \"Coffee\" (Brown): family and name follow the supplier"
+   ],
    "portalName": "Coffee",
    "alsoOffered": [
     "Roman (plain)"
@@ -22187,10 +22293,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Beige/Tan",
+   "colorFamily": "Brown",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Straw Beige",
+   "name": "Hazelnut Brown",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -22268,7 +22374,7 @@
    "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Ecru Beige",
+   "name": "Fawn Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -22388,7 +22494,9 @@
    "rawCodes": [
     "SLH18050-3"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -22421,10 +22529,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Calico White",
+   "name": "Almond Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -22544,7 +22652,9 @@
    "rawCodes": [
     "SLHB13009-2"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -22577,10 +22687,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "only a bare color word (customers could not tell the colors apart)",
    "nameBasis": "from the photo",
-   "name": "Organza White",
+   "name": "Flax Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -22776,7 +22886,9 @@
    "rawCodes": [
     "BLH1235"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Gray, the supplier calls it \"Linen Khaki\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Linen Khaki",
    "alsoOffered": [
     "Roman (plain)"
@@ -22809,10 +22921,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Gray",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "the name says Beige/Tan but the photo reads Gray",
    "nameBasis": "from the photo",
-   "name": "Dove Gray",
+   "name": "Straw Beige",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -23009,7 +23121,9 @@
    "rawCodes": [
     "SLH23021-1"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Mix Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Mix Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -23042,10 +23156,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Vapor White",
+   "name": "Wheat Beige",
    "status": "hidden",
    "textureType": "smooth",
    "analysis": {
@@ -23087,7 +23201,9 @@
    "rawCodes": [
     "SLH23021-2"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Mix Gray\" (Gray): family and name follow the supplier"
+   ],
    "portalName": "Mix Gray",
    "alsoOffered": [
     "Roman (plain)"
@@ -23120,10 +23236,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Gray",
    "nameWhy": "the name says Gray but the photo reads White",
    "nameBasis": "from the photo",
-   "name": "Gauze White",
+   "name": "Dove Gray",
    "status": "hidden",
    "textureType": "slub",
    "analysis": {
@@ -23357,7 +23473,7 @@
    "colorFamily": "Gray",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Cloud Gray",
+   "name": "Mist Gray",
    "status": "hidden",
    "textureType": "linen",
    "analysis": {
@@ -23476,7 +23592,9 @@
    "rawCodes": [
     "YLH3608"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads Cream/Ivory, the supplier calls it \"Linen White\" (White): family and name follow the supplier"
+   ],
    "portalName": "Linen White",
    "alsoOffered": [
     "Roman (plain)"
@@ -23509,10 +23627,10 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "Cream/Ivory",
+   "colorFamily": "White",
    "nameWhy": "already used in this line",
    "nameBasis": "from the photo",
-   "name": "Primrose Cream",
+   "name": "Dandelion White",
    "status": "hidden",
    "textureType": "linen",
    "analysis": {
@@ -23554,7 +23672,9 @@
    "rawCodes": [
     "YLH3602"
    ],
-   "notes": [],
+   "notes": [
+    "photo reads White, the supplier calls it \"Linen Beige\" (Beige/Tan): family and name follow the supplier"
+   ],
    "portalName": "Linen Beige",
    "alsoOffered": [
     "Roman (plain)"
@@ -23587,7 +23707,7 @@
     "holding": "roman-plain",
     "label": "Roman plain (needs price sheet)"
    },
-   "colorFamily": "White",
+   "colorFamily": "Beige/Tan",
    "name": "Linen Beige",
    "nameBasis": "portal name",
    "status": "hidden",
