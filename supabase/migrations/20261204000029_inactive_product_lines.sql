@@ -1,4 +1,4 @@
--- Migration 28: catalog rows for the product lines that are not on the site yet (Woven Wood, Venetian wood, Butterfly).
+-- Migration 29: catalog rows for the product lines that are not on the site yet (Woven Wood, Venetian wood, Butterfly).
 -- DRAFT FOR THE OWNER: not applied anywhere. Paste into the SQL Editor (staging first). Safe to re-run.
 --
 -- Why: fabrics, swatches and swatch_links only accept six product lines (catalog_schema, swatch_links), and swatches / fabrics only accept those six

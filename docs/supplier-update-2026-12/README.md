@@ -13,4 +13,4 @@ Made by `node scripts/supplier-update.mjs --dry --target live|staging` (read-onl
 **Staging:** the staging project did not answer (the proxy gets "connect_unreachable" for its host: a free project that was paused). The dry run against staging is therefore missing; restore the project in the Supabase dashboard and run `node scripts/supplier-update.mjs --dry --target staging`. Live was only read.
 
 Nothing has been written to any project. `--apply` (staging first, live with `--confirm-live`) and `--undo <manifest>` exist but have not been run. Migration 28
-(`supabase/migrations/20261204000028_inactive_product_lines.sql`) is written and not applied; it is needed before Woven Wood, Venetian wood and Butterfly colors can be stored.
+(`supabase/migrations/20261204000029_inactive_product_lines.sql`) is written and not applied; it is needed before Woven Wood, Venetian wood and Butterfly colors can be stored.

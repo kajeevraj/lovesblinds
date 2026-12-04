@@ -12,22 +12,24 @@ small{color:#6b6055}.pair{display:flex;gap:6px}.pair div{text-align:center;font-
 
 export async function writeSheets({ OUT, TARGET, plan, target, thumbB64, esc, lineName, groupText, siteBytes, photoBytes, DATA, sharp }) {
   const { buckets, differs } = plan;
-  const rows = [...buckets.adds, ...buckets.held];
-  // ---- contact sheet
-  let html = `<!doctype html><meta charset=utf-8><title>New colors, ${TARGET}</title><style>${CSS}</style><h1>New colors from the Dec 2026 supplier update (${TARGET}): ${rows.length}</h1><p><small>Photo = the supplier's catalog photo (a color with none is added hidden). Status: <span class="pill pv">shown</span> goes live on the site; <span class="pill ph">hidden</span> is added but customers do not see it, with the reason; <span class="pill pk">held</span> is not added until you decide. Names are what customers would see.</small></p>`;
-  for (const l of LINE_ORDER) {
-    const list = rows.filter((r) => r.line === l); if (!list.length) continue;
-    const dreamB = buckets.attachB.filter((b) => b.aNew && b.aNew.line === l);
-    html += `<section id="sec-${l}"><h2>${esc(lineName(l))} (${list.length})</h2><table><tr><th>Photo</th><th>Code</th><th>Proposed name</th><th>Portal name</th><th>Line / family</th><th>Color family</th><th>Price group</th><th>Status</th></tr>`;
-    for (const r of list) {
-      const img = r.photoBuf ? `<img src="${await thumbB64(r.photoBuf, 168)}" width=84 height=84>` : `<div class=nophoto>no photo</div>`;
-      const cls = r.held ? 'held' : r.hidden ? 'hid' : 'vis', pill = r.held ? '<span class="pill pk">held</span>' : r.hidden ? '<span class="pill ph">hidden</span>' : '<span class="pill pv">shown</span>';
-      html += `<tr class=${cls}><td>${img}</td><td><b>${esc(r.code)}</b>${r.styleB ? `<br><small>+ B style ${esc(r.styleB.join(', '))}</small>` : ''}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.nameBasis)}</small></td><td>${esc(r.portalName)}</td><td>${esc(lineName(r.line))}${r.family ? ` · ${esc(r.family)}` : ''}${r.collection ? `<br><small>${esc(r.collection.label)}</small>` : ''}</td><td>${esc(r.colorFamily)}${r.textureType ? `<br><small>${esc(r.textureType)}</small>` : ''}</td><td>${esc(groupText(r))}</td><td>${pill}<br><small>${esc(r.reasons.join('; '))}${r.notes.length ? `<br>${esc(r.notes.join('; '))}` : ''}</small></td></tr>`;
+  const rows = [...buckets.adds];
+  // ---- contact sheets: every new color (contact-sheet.html) and only the ones that would be visible (contact-sheet-visible.html)
+  const sheet = async (list, title, file, sec) => {
+    let html = `<!doctype html><meta charset=utf-8><title>${esc(title)}, ${TARGET}</title><style>${CSS}</style><h1>${esc(title)} (${TARGET}): ${list.length}</h1><p><small>Photo = the supplier's catalog photo (a color with none is added hidden). Status: <span class="pill pv">shown</span> goes live on the site; <span class="pill ph">hidden</span> is added but customers do not see it, with the reason. Names are what customers would see.</small></p>`;
+    for (const l of LINE_ORDER) {
+      const sub = list.filter((r) => r.line === l); if (!sub.length) continue;
+      html += `<section id="${sec}-${l}"><h2>${esc(lineName(l))} (${sub.length})</h2><table><tr><th>Photo</th><th>Code</th><th>Proposed name</th><th>Portal name</th><th>Line / family</th><th>Color family</th><th>Price group</th><th>Status</th></tr>`;
+      for (const r of sub) {
+        const img = r.photoBuf ? `<img src="${await thumbB64(r.photoBuf, 168)}" width=84 height=84>` : `<div class=nophoto>no photo</div>`;
+        const cls = r.hidden ? 'hid' : 'vis', pill = r.hidden ? '<span class="pill ph">hidden</span>' : '<span class="pill pv">shown</span>';
+        html += `<tr class=${cls}><td>${img}</td><td><b>${esc(r.code)}</b>${r.styleB ? `<br><small>+ B style ${esc(r.styleB.join(', '))}</small>` : ''}${r.alsoIn?.length ? `<br><small>also hidden in ${esc(r.alsoIn.map((a) => lineName(a.line)).join(', '))}</small>` : ''}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.nameBasis)}</small></td><td>${esc(r.portalName)}</td><td>${esc(lineName(r.line))}${r.family ? ` · ${esc(r.family)}` : ''}${r.collection ? `<br><small>${esc(r.collection.label)}</small>` : ''}</td><td>${esc(r.colorFamily)}${r.textureType ? `<br><small>${esc(r.textureType)}</small>` : ''}</td><td>${esc(groupText(r))}</td><td>${pill}<br><small>${esc(r.reasons.join('; '))}${r.notes.length ? `<br>${esc(r.notes.join('; '))}` : ''}</small></td></tr>`;
+      }
+      html += '</table></section>';
     }
-    html += '</table></section>';
-    void dreamB;
-  }
-  writeFileSync(join(OUT, 'contact-sheet.html'), html);
+    writeFileSync(join(OUT, file), html);
+  };
+  await sheet(rows, 'New colors from the Dec 2026 supplier update', 'contact-sheet.html', 'sec');
+  await sheet(rows.filter((r) => !r.hidden), 'New colors that become VISIBLE', 'contact-sheet-visible.html', 'vis');
 
   // ---- side by side (d)
   let sb = `<!doctype html><meta charset=utf-8><title>Catalog photo vs site photo, ${TARGET}</title><style>${CSS}</style><h1>Catalog photo differs clearly from the site photo (${differs.length})</h1><p><small>Left = what the site shows now, right = the new catalog photo. Score = color shift (lightness counts half; catalogs print brighter or darker than a studio photo). Nothing was replaced; tell me which to replace.</small></p><table><tr><th>Code</th><th>Site photo | Catalog photo</th><th>Color</th><th>Score</th></tr>`;
@@ -49,7 +51,7 @@ export async function writeSheets({ OUT, TARGET, plan, target, thumbB64, esc, li
   try {
     const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || '/opt/node22/lib/node_modules/playwright/index.mjs').catch(() => import('playwright'));
     const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1 });
-    for (const l of LINE_ORDER) { await pg.goto(`file://${join(OUT, 'contact-sheet.html')}`); const el = pg.locator(`#sec-${l}`); if (await el.count()) { await pg.waitForTimeout(200); await el.screenshot({ path: join(OUT, `contact-sheet-${l}.jpg`), type: 'jpeg', quality: 72 }); } }
+    for (const [f, pre, out] of [['contact-sheet.html', 'sec', 'contact-sheet'], ['contact-sheet-visible.html', 'vis', 'visible']]) for (const l of LINE_ORDER) { await pg.goto(`file://${join(OUT, f)}`); const el = pg.locator(`#${pre}-${l}`); if (await el.count()) { await pg.waitForTimeout(200); await el.screenshot({ path: join(OUT, `${out}-${l}.jpg`), type: 'jpeg', quality: 72 }); } }
     for (const f of ['side-by-side', 'typos']) { await pg.goto(`file://${join(OUT, f + '.html')}`); await pg.waitForTimeout(300); await pg.screenshot({ path: join(OUT, `${f}.jpg`), type: 'jpeg', quality: 72, fullPage: true }); }
     await b.close();
   } catch (e) { console.warn(`(no screenshots of the sheets: ${e.message})`); }

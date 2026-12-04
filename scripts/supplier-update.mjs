@@ -40,10 +40,11 @@ const rest = async (method, path, body, extra = {}) => {
   const t = await r.text(); if (!r.ok) throw new Error(`${method} ${path.split('?')[0]}: ${r.status} ${t.slice(0, 300)}`);
   return t ? JSON.parse(t) : null;
 };
-const readAll = async (table, select = '*') => { const out = []; for (let from = 0; ; from += 1000) { const page = await rest('GET', `${table}?select=${select}&order=id&limit=1000&offset=${from}`); out.push(...page); if (page.length < 1000) break; } return out; };
+const readAll = async (table, select = '*', order = 'id') => { const out = []; for (let from = 0; ; from += 1000) { const page = await rest('GET', `${table}?select=${select}&order=${order}&limit=1000&offset=${from}`); out.push(...page); if (page.length < 1000) break; } return out; };
 const loadTarget = async () => {
-  const [swatches, fabrics, links, productLines] = await Promise.all([readAll('swatches'), readAll('fabrics'), readAll('swatch_links'), readAll('product_lines')]);
-  return { swatches, fabrics, links, productLines };
+  const [swatches, fabrics, links, productLines, grids, gridFabrics] = await Promise.all([readAll('swatches'), readAll('fabrics'), readAll('swatch_links'), readAll('product_lines'),
+    readAll('price_grids', 'id,line_id,systems,variant,lining,scope,rows_are,row_axis,col_axis,cost,label,active'), readAll('grid_fabrics', 'grid_id,fabric_id', 'grid_id,fabric_id')]);
+  return { swatches, fabrics, links, productLines, grids, gridFabrics };
 };
 
 // ---- the photo checks (the same decisions the admin and the classify script make) ---------------------------------------------------------------------------------
@@ -93,6 +94,18 @@ if (MODE === 'undo') {
     if (cur.updated_at !== s.updatedAfter) { kept.push(`${s.id}: edited since, its styles are left as they are now`); continue; }
     await rest('PATCH', `swatches?id=eq.${encodeURIComponent(s.id)}`, { styles: s.before });
   }
+  for (const x of m.renames || []) {                               // the three code fixes
+    const cur = (await rest('GET', `swatches?select=id,supplier_code,updated_at&id=eq.${encodeURIComponent(x.id)}`))[0];
+    if (!cur) continue;
+    if (cur.updated_at !== x.updatedAfter || cur.supplier_code !== x.to) { kept.push(`${x.id}: edited since, its code stays ${cur.supplier_code}`); continue; }
+    await rest('PATCH', `swatches?id=eq.${encodeURIComponent(x.id)}`, { supplier_code: x.from });
+  }
+  for (const x of m.hides || []) {                                  // the colors that were hidden because the order form no longer lists them
+    const cur = (await rest('GET', `swatches?select=id,active,updated_at&id=eq.${encodeURIComponent(x.id)}`))[0];
+    if (!cur) continue;
+    if (cur.updated_at !== x.updatedAfter) { kept.push(`${x.id}: edited since, left as it is now`); continue; }
+    await rest('PATCH', `swatches?id=eq.${encodeURIComponent(x.id)}`, { active: true });
+  }
   for (const f of [...m.fabrics].reverse()) {
     const left = await rest('GET', `swatches?select=id&fabric_id=eq.${encodeURIComponent(f.id)}&limit=1`);
     if (left.length) { kept.push(`price group ${f.id}: still has colors (left)`); continue; }
@@ -114,8 +127,10 @@ catch (e) {
   if (TARGET === 'staging') console.error('A free Supabase project pauses after a week without use: open the staging project in the dashboard and click Restore project, then run again.');
   process.exit(2);
 }
-console.log(`${TARGET}: ${target.swatches.length} colors, ${target.fabrics.length} price groups, ${target.links.length} links read.`);
-const plan = await buildPlan({ portal, photos, target, analyze, siteBytes, photoBytes, compare });
+console.log(`${TARGET}: ${target.swatches.length} colors, ${target.fabrics.length} price groups, ${target.links.length} links, ${target.grids.length} price grids read.`);
+const { parseTiers, bare } = await import('./supplier-update/tiers.mjs');
+const tiers = parseTiers(readFileSync(join(DATA, 'portal-price-tiers.txt'), 'utf8'));
+const plan = await buildPlan({ portal, photos, target, tiers, analyze, siteBytes, photoBytes, compare });
 const { buckets, results, differs } = plan;
 // photo evidence for the typo candidates: does the catalog photo of the portal code look like the site's photo of the code it resembles?
 for (const t of buckets.typos) {
@@ -125,73 +140,91 @@ for (const t of buckets.typos) {
   const s = c && target.swatches.find((x) => x.product_line === t.e.line && x.supplier_code.toUpperCase() === c.code.toUpperCase());
   if (ph && s) { const sb = await siteBytes(s); if (sb) { const r = await compare(sb, ph); t.e.photoNote = `catalog photo of ${t.e.code} vs the site photo of ${s.supplier_code} "${s.display_name}": score ${r.score}${r.clear ? ' (clearly different: probably a different color)' : ' (looks the same: probably the same color)'}`; } }
   else if (!ph) t.e.photoNote = 'no catalog photo';
+  // the portal's price tier is evidence too: the same color is in the same tier as the code it is a typo of
+  const pid = t.e.portalProducts[0]?.id, tt = (c0) => (tiers.find((x) => String(x.product) === String(pid) && x.codes.some((y) => bare(y.code) === c0.toUpperCase())));
+  if (c) { const a = tt(t.e.code), bb = tt(c.code); if (a && bb) t.e.photoNote = `${t.e.photoNote ? t.e.photoNote + '; ' : ''}price tier of ${t.e.code} ${a === bb ? 'is the same as' : 'differs from'} ${c.code}'s (${a.p36}/${a.p96}${a === bb ? '' : ` vs ${bb.p36}/${bb.p96}`})${a === bb ? '' : ': probably a different color'}`; }
 }
-const gridList = await rest('GET', 'price_grids?select=grid_key,line_id,scope,systems,variant,lining,source_file,source_sheet,source_title&order=line_id,grid_key').catch(() => []);
-const lineSwatchCounts = Object.fromEntries(LINE_ORDER.map((l) => [l, 0]));
+const gridList = target.grids.map(({ cost, row_axis, col_axis, ...g }) => g);
+
+// site codes the order form no longer lists (roller, zebra, shangri-la, cellular: the lines the tier file covers completely)
+const { cellAlias } = await import('./supplier-update/tiers.mjs');
+const onForm = new Set([...tiers.flatMap((t) => t.codes.map((c) => bare(c.code))), ...portal.map((r) => bare(r.code))].flatMap((c) => [c, cellAlias(c)]));
+const notOnForm = target.swatches.filter((s) => ['roller', 'zebra', 'shangri-la', 'cellular'].includes(s.product_line) && !onForm.has(plan.renames.find((x) => x.id === s.id)?.to?.toUpperCase() || s.supplier_code.toUpperCase()));
+const hideIds = new Set(plan.hides.map((h) => h.id));
 
 // ---- the report ----------------------------------------------------------------------------------------------------------------------------------------------------
 const thumbB64 = async (buf, size = 120) => `data:image/jpeg;base64,${(await sharp(buf).rotate().resize(size, size, { fit: 'cover' }).jpeg({ quality: 68 }).toBuffer()).toString('base64')}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const lineName = (l) => LINE_LABEL[l] || l;
-const famLabel = (r) => (r.family ? ` · ${r.family}` : '');
 const groupText = (r) => (r.group?.fabricId ? `${target.fabrics.find((f) => f.id === r.group.fabricId)?.collection_name || r.group.fabricId}` : r.group?.holding ? `NEW hidden group: ${r.group.label}` : '(none)');
-
-const byLine = (arr, get = (x) => x.line ?? x.e?.line) => LINE_ORDER.map((l) => [l, arr.filter((x) => get(x) === l)]).filter(([, a]) => a.length);
-const allNew = [...buckets.adds, ...buckets.held];
+const allNew = buckets.adds;
 const md = [];
-md.push(`# Supplier color update, Dec 2026: dry run on ${TARGET.toUpperCase()}`, '',
-  `Generated ${new Date().toISOString()} by \`node scripts/supplier-update.mjs --dry --target ${TARGET}\`. **Nothing was written anywhere.** ${TARGET === 'live' ? 'Live was only READ (colors, price groups, links, product lines, price grid list).' : ''}`, '',
-  `Inputs: ${plan.portalRows} portal rows = ${plan.uniqueCodes} unique codes; ${photos.length} catalog photos. The ${TARGET} project holds ${target.swatches.length} colors (${target.swatches.filter((s) => !s.active).length} hidden).`, '');
+const shown = (l) => allNew.filter((r) => r.line === l && !r.hidden), hiddenOf = (l) => allNew.filter((r) => r.line === l && r.hidden);
+md.push(`# Supplier color update, Dec 2026: dry run on ${TARGET.toUpperCase()} (round 2, with your answers)`, '',
+  `Generated ${new Date().toISOString()} by \`node scripts/supplier-update.mjs --dry --target ${TARGET}\`. **Nothing was written anywhere.** ${TARGET === 'live' ? 'Live was only READ.' : ''}`, '',
+  `Inputs: ${plan.portalRows} portal rows = ${plan.uniqueCodes} unique codes; ${photos.length} catalog photos; ${tiers.length} portal price tiers. The ${TARGET} project holds ${target.swatches.length} colors (${target.swatches.filter((s) => !s.active).length} hidden).`, '');
 
-// summary table
-const sum = [];
+// 1. headline: visible per line
+md.push('## 1. How many colors become visible, per line', '', '| Line | New colors | Visible after apply | Hidden: needs price sheet | Hidden: no photo | Hidden: other | Code fixes (existing) |', '|---|---|---|---|---|---|---|');
+let totNew = 0, totVis = 0;
 for (const l of LINE_ORDER) {
-  const ex = buckets.existing.filter((x) => x.e.line === l), ty = buckets.typos.filter((x) => x.e.line === l), ad = [...buckets.adds, ...buckets.held].filter((r) => r.line === l);
-  if (!(ex.length || ty.length || ad.length)) continue;
-  sum.push(`| ${lineName(l)} | ${ex.filter((x) => !x.hidden).length} | ${ex.filter((x) => x.hidden).length} | ${ad.filter((r) => r.photo && !r.hidden).length} | ${ad.filter((r) => r.photo && r.hidden && !r.held).length} | ${ad.filter((r) => !r.photo && !r.held).length} | ${ad.filter((r) => r.held).length} | ${ty.length} |`);
+  const ad = allNew.filter((r) => r.line === l); if (!ad.length && !plan.renames.some((x) => x.line === l && !x.missing)) continue;
+  const vis = ad.filter((r) => !r.hidden), sheet = ad.filter((r) => r.hidden && r.needsSheet.length), nophoto = ad.filter((r) => r.hidden && !r.needsSheet.length && !r.photo), other = ad.filter((r) => r.hidden && !r.needsSheet.length && r.photo);
+  totNew += ad.length; totVis += vis.length;
+  md.push(`| ${lineName(l)} | ${ad.length} | **${vis.length}** | ${sheet.length} | ${nophoto.length} | ${other.length} | ${plan.renames.filter((x) => x.line === l && !x.missing).length} |`);
 }
-md.push('## Summary (colors per line)', '', '| Line | (a) on site, visible | (a) on site, HIDDEN | (b) new with photo, shown | (b) new with photo, hidden for another reason | (c) new, no photo (hidden) | held for your decision | (e) typo candidates (not added) |', '|---|---|---|---|---|---|---|---|', ...sum, '');
-md.push(`Dream Curtains B styles to attach to a matching A color: **${buckets.attachB.length}** (${buckets.attachB.filter((b) => b.aLive).length} to a color on the site${buckets.attachB.some((b) => b.aLive && !(b.aLive.styles || []).some((s) => s.code === b.e.code)) ? '' : ', all already attached'}, ${buckets.attachB.filter((b) => b.aNew).length} to a new color).`, '');
+md.push(`| **Total** | ${totNew} | **${totVis}** | | | | ${plan.renames.filter((x) => !x.missing).length} |`, '');
+md.push(`The 8 BF colors are counted under Shangri-La (visible there); they are also placed hidden in Zebra and in the Butterfly line. Dream Curtains B styles to attach: ${buckets.attachB.length} (${buckets.attachB.filter((b) => b.aLive).length} to colors on the site${buckets.attachB.every((b) => !b.aLive || (b.aLive.styles || []).some((s) => s.code === b.e.code)) ? ', all already attached' : ''}, ${buckets.attachB.filter((b) => b.aNew).length} to new colors).`, '');
+const otherHidden = allNew.filter((r) => r.hidden && !r.needsSheet.length && r.photo);
+if (otherHidden.length) md.push(`**Hidden for another reason (${otherHidden.length}):** ${otherHidden.map((r) => `${r.code} (${r.reasons.join('; ')})`).join('; ')}`, '');
 
-// why colors would be hidden
-const shownN = buckets.adds.filter((r) => !r.hidden).length, why = {};
-for (const r of allNew.filter((x) => x.hidden || x.held)) { const k = r.held ? 'held: plain Roman (your decision)' : r.reasons.some((x) => /needs a price group|no fabric collection|needs collection|no collection yet/.test(x)) ? 'needs a price group / collection (code series the site has not seen)' : r.collection || r.reasons.some((x) => /cellular code outside/.test(x)) ? 'new cellular collection: no price table' : ['woven-wood', 'wood', 'butterfly'].includes(r.line) ? 'line not active yet' : r.conflict ? 'photo and portal name disagree' : 'no catalog photo yet'; why[k] = (why[k] || 0) + 1; }
-md.push(`**After --apply ${shownN} of the ${allNew.length} new colors would be visible to customers; the other ${allNew.length - shownN} are added hidden (or held), by the first reason that applies:**`, '', ...Object.entries(why).map(([k, v]) => `- ${k}: ${v}`), `- (for reference, new colors with no catalog photo at all, whatever else applies: ${allNew.filter((r) => !r.photo).length}; with a photo: ${allNew.filter((r) => r.photo).length})`, '');
-const hiddenOnSite = target.swatches.filter((s) => !s.active);
-md.push(`Hidden colors that already exist in the ${TARGET} database: **${hiddenOnSite.length}** (${hiddenOnSite.map((s) => `${s.supplier_code} "${s.display_name}" in ${s.product_line}`).join('; ') || 'none'}). None of the portal codes is on the site as a hidden color; the only possible link is a typo candidate in (e).`, '');
-// decisions
-md.push('## What I need from you', '');
-const decisions = [];
-const plainRoman = buckets.held.length;
-decisions.push(`**Plain Roman (portal 29, ${plainRoman} fabrics, XL/YLH/SLH/BLH codes): held, not added.** See "Roman" below: the price table cannot tell me whether plain Roman fabrics price like our Roman line.`);
-const missingTables = [...new Set(allNew.filter((r) => r.collection).map((r) => r.collection.label))];
-decisions.push(`**Cellular price tables missing for: ${missingTables.join(', ') || 'none'}.** Those colors are planned hidden, each collection in its own hidden price group.`);
-decisions.push(`**Price groups:** ${allNew.filter((r) => r.group?.holding && !r.collection && !['woven-wood', 'wood', 'butterfly'].includes(r.line) && !r.held).length} new colors are in code series the site has never seen (or whose series is split across groups), so I did not guess a price group: they are planned hidden in a "needs price group" holder. Colors whose series matches existing colors take that group (basis shown in the lists).`);
-decisions.push(`**A new migration (28) is needed for Woven Wood, Venetian wood and Butterfly**: the database only accepts six product lines (\`product_line\` and \`shown_in\` checks on fabrics, swatches, swatch_links), and the admin screens know only those six. \`supabase/migrations/20261204000028_inactive_product_lines.sql\` is written but NOT applied anywhere; those ${allNew.filter((r) => ['woven-wood', 'wood', 'butterfly'].includes(r.line)).length} colors cannot be added before you paste it into the SQL Editor (staging first).`);
-decisions.push(`**Butterfly:** the 8 BF codes are offered in the portal under Zebra, Shangri-La and Butterfly with the same names. I placed them once, in Butterfly (hidden), and did not add them to Zebra or Shangri-La: tell me if they should also sell as Zebra or Shangri-La colors (their price groups would then have to be chosen).`);
-decisions.push(`**Typo candidates (${buckets.typos.length}):** none added. Their listing in (e) says what I think the real code is.`);
-decisions.push(`**Catalog photos that differ from the site's (${differs.length}):** side by side in \`side-by-side.html\`; no photo replaced.`);
-md.push(...decisions.map((d, i) => `${i + 1}. ${d}`), '');
+// 2. code fixes
+md.push('## 2. Code fixes on existing colors', '', '| Line | Color | Site code now | Portal code | Result |', '|---|---|---|---|---|', ...plan.renames.map((x) => `| ${lineName(x.line)} | ${x.name ? `"${x.name}"` : ''} | ${x.from} | ${x.to} | ${x.missing ? '**not found on the site, nothing to rename**' : x.clash ? `**blocked: ${x.to} already exists (${x.clash})**` : 'rename; id, name, photo, price group and history unchanged'} |`), '',
+  'Orders and carts: the cart and saved orders point at the color\'s **id**, which does not change, and the order email reads the **current** supplier code from the catalog when the order is sent, so a new order carries the new code and old saved orders keep what they sent. (Checked against the code in `api/quote.js` and `src/data/catalogApi.js`; staging is tested after apply.)', '');
+md.push('### Hidden because they are not on the supplier order form any more (not deleted)', '', '| Line | Code | Name | State now | Result |', '|---|---|---|---|---|', ...plan.hides.map((h) => `| ${lineName(h.line)} | ${h.code} | ${h.name ? `"${h.name}"` : ''} | ${h.missing ? 'not found' : h.alreadyHidden ? 'already hidden' : 'visible'} | ${h.missing ? '**not found on the site**' : h.alreadyHidden ? 'nothing to do' : 'will be hidden'} |`), '');
+const extraGone = notOnForm.filter((s) => !hideIds.has(s.id));
+md.push(`Cross-check: the site colors in Roller, Zebra, Shangri-La and Cellular whose code is on neither the portal list nor the price tiers: **${notOnForm.length}**${extraGone.length ? `; besides the five above: ${extraGone.map((s) => `${s.supplier_code} "${s.display_name}" (${s.product_line}, ${s.active ? 'visible' : 'hidden'})`).join('; ')}. I did NOT touch those.` : ' (exactly the five above).'}`, '');
+
+// 3. needs price sheet
+const sheetRows = [];
+for (const r of allNew) for (const n of r.needsSheet) sheetRows.push({ line: n.line, product: n.product, tier: n.tier || 'not on the price list', note: n.note, code: r.code, name: r.name });
+const sheetGroups = new Map(); for (const x of sheetRows) { const k = `${x.line}|${x.product}|${x.tier}`; const a = sheetGroups.get(k) || { ...x, codes: [] }; a.codes.push(x.code); sheetGroups.set(k, a); }
+md.push('## 3. Needs a price sheet (colors hidden because no color on the site shares their price tier)', '', `${[...new Set(sheetRows.map((x) => x.code))].length} colors (a BF color appears once for Zebra and once for Butterfly).`, '', '| Line | Portal product | Tier (36x48 / 96x96) | Colors | Codes |', '|---|---|---|---|---|', ...[...sheetGroups.values()].sort((a, b) => LINE_ORDER.indexOf(a.line) - LINE_ORDER.indexOf(b.line)).map((g) => `| ${lineName(g.line)} | ${g.product} | ${g.tier} | ${g.codes.length} | ${g.codes.join(', ')} |`), '');
+
+// 4. tier check
+md.push('## 4. Check: do our price groups order the same way as the portal tiers?', '', 'For every tier, the price groups of its starred colors and what **our supplier grid** costs for them at 36x48 and 96x96 (cost, not the portal price: only the order is compared).', '');
+for (const pr of plan.tierCheck) {
+  md.push(`**${pr.label}** (portal ${pr.product})`, '', '| Portal tier | Colors on site | New | Our price group(s): grid cost 36x48 / 96x96 |', '|---|---|---|---|', ...pr.rows.map((r) => `| ${r.p36 ?? '-'} / ${r.p96 ?? '-'} | ${r.onSite} | ${r.newCount} | ${r.groups.length ? r.groups.map((g) => `${g.name} ${g.c36?.toFixed(2) ?? '-'} / ${g.c96?.toFixed(2) ?? '-'}`).join('; ') : '(none)'} |`), '', pr.flips.length ? `Order differs: ${[...new Set(pr.flips)].join('; ')}` : 'Same order as the portal tiers.', '');
+}
+
+// 5. open questions
+md.push('## 5. Still open', '');
+const openTypos = buckets.typos;
+md.push(`- **Typo candidates you have not ruled on (${openTypos.length}, not added):** ${openTypos.map((t) => `${t.e.code} (${t.cands.filter((c) => c.code).map((c) => c.code).join('/') || 'no match'}${t.e.photoNote ? `; ${t.e.photoNote}` : ''})`).join('; ')}`);
+md.push(`- **Skipped by your rulings (${buckets.skipped.length}):** ${buckets.skipped.map((x) => `${x.e.code}`).join(', ')}`);
+const partial = allNew.filter((r) => r.line === 'cellular' && r.reasons.some((x) => /not offered as/.test(x)));
+if (partial.length) md.push(`- **Cellular colors the portal offers only as standard (not top-down/bottom-up or day & night), hidden:** ${partial.length}: ${partial.map((r) => r.code).join(', ')}. Our Cellular line sells all three systems, so I did not show them.`);
+md.push(`- **Catalog photos that differ from the site's (${differs.length}):** \`side-by-side.html\`; none replaced.`);
+md.push(`- **Migration 29** (Woven Wood, Venetian wood, Butterfly lines) is not applied on ${TARGET}: ${allNew.filter((r) => ['woven-wood', 'wood', 'butterfly'].includes(r.line)).length} colors in those lines (and the BF placement in Butterfly) wait for it. Paste \`supabase/migrations/20261204000029_inactive_product_lines.sql\` into the SQL Editor (staging first).`, '');
 
 // per line sections
 for (const l of LINE_ORDER) {
-  const ex = buckets.existing.filter((x) => x.e.line === l), ty = buckets.typos.filter((x) => x.e.line === l), ad = buckets.adds.filter((r) => r.line === l), hd = buckets.held.filter((r) => r.line === l);
-  if (!(ex.length || ty.length || ad.length || hd.length)) continue;
+  const ex = buckets.existing.filter((x) => x.e.line === l), ty = buckets.typos.filter((x) => x.e.line === l), ad = buckets.adds.filter((r) => r.line === l);
+  if (!(ex.length || ty.length || ad.length)) continue;
   md.push(`## ${lineName(l)}`, '');
   md.push(`### a) Already on the site (${ex.length})`, '');
   if (ex.length) {
     const hid = ex.filter((x) => x.hidden);
     md.push(`${ex.length - hid.length} visible, ${hid.length} hidden.${hid.length ? ' **Hidden** (you may want them shown): ' + hid.map((x) => `${x.swatch.supplier_code} "${x.swatch.display_name}" (${x.why.join(', ')})`).join('; ') : ''}`, '');
-    md.push(`Visible: ${ex.filter((x) => !x.hidden).map((x) => `${x.e.code}${x.kind === 'style' ? ` (style ${x.style} of ${x.swatch.supplier_code})` : ''}`).join(', ') || 'none'}`, '');
+    md.push(`Visible: ${ex.filter((x) => !x.hidden).map((x) => `${x.e.code}${x.kind === 'style' ? ` (style ${x.style} of ${x.swatch.supplier_code})` : ''}${x.swatch.renamedFrom ? ` (was ${x.swatch.renamedFrom})` : ''}`).join(', ') || 'none'}`, '');
   } else md.push('None.', '');
   const withPhoto = ad.filter((r) => r.photo), noPhoto = ad.filter((r) => !r.photo);
   md.push(`### b) New colors with a catalog photo (${withPhoto.length})`, '');
-  if (withPhoto.length) md.push('| Code | Proposed name | Portal name | Color family | Texture | Price group | Status |', '|---|---|---|---|---|---|---|', ...withPhoto.map((r) => `| ${r.code} | **${r.name}** (${r.nameBasis}) | ${r.portalName || ''} | ${r.colorFamily} | ${r.textureType} | ${groupText(r)}${r.group?.basis ? ` (${r.group.basis})` : ''} | ${r.status}${r.reasons.length ? `: ${r.reasons.join('; ')}` : ''}${r.notes.length ? ` · note: ${r.notes.join('; ')}` : ''} |`), '');
+  if (withPhoto.length) md.push('| Code | Proposed name | Portal name | Color family | Texture | Price group | Status |', '|---|---|---|---|---|---|---|', ...withPhoto.map((r) => `| ${r.code}${r.alsoIn.length ? ` (also hidden in ${r.alsoIn.map((a) => lineName(a.line)).join(', ')})` : ''} | **${r.name}** (${r.nameBasis}) | ${r.portalName || ''} | ${r.colorFamily} | ${r.textureType} | ${groupText(r)}${r.group?.basis ? ` (${r.group.basis})` : ''} | ${r.status}${r.reasons.length ? `: ${r.reasons.join('; ')}` : ''}${r.notes.length ? ` · note: ${r.notes.join('; ')}` : ''} |`), '');
   else md.push('None.', '');
   md.push(`### c) New colors WITHOUT a photo (${noPhoto.length}), added hidden until a photo exists`, '');
   if (noPhoto.length) md.push('| Code | Proposed name (provisional) | Portal name | Price group | Reason |', '|---|---|---|---|---|', ...noPhoto.map((r) => `| ${r.code}${r.styleB ? ` (+ B ${r.styleB.join(', ')})` : ''} | ${r.name} (${r.nameBasis}) | ${r.portalName || ''} | ${groupText(r)} | ${r.reasons.join('; ')} |`), '');
   else md.push('None.', '');
-  if (hd.length) md.push(`### Held for your decision (${hd.length})`, '', hd.map((r) => `${r.code} → "${r.name}"${r.photo ? '' : ' (no photo)'}`).join(', '), '');
   md.push(`### d) Catalog photo differs clearly from the site photo`, '');
   const dl = differs.filter((d) => ({ roller: 'roller', zebra: 'zebra', 'shangri-la': 'shangri-la', cellular: 'cellular', drapery: 'drapery' }[l]) === d.line);
   md.push(dl.length ? `${dl.length}: ${dl.map((d) => `${d.code} "${d.name}" (score ${d.score}, lightness ${d.dL > 0 ? '+' : ''}${d.dL})`).join('; ')}. Images in \`side-by-side.html\`.` : 'None.', '');
@@ -203,18 +236,15 @@ for (const l of LINE_ORDER) {
 md.push('## Other findings', '');
 if (buckets.noDestination.length) md.push(`- Not placeable: ${buckets.noDestination.map((x) => `${x.e.code} (${x.why})`).join('; ')}`);
 if (buckets.photoOnly.length) md.push(`- Catalog photos not used (${buckets.photoOnly.length}): ${buckets.photoOnly.map((p) => `${p.line}/${p.code} (${p.why})`).join('; ')}`);
-md.push('', '## Roman (plain): what I found', '',
-  `Our Roman line today sells the Drapery-line fabrics (SP codes) in five styles (flat, relax, hobble, ribble, plain fold) with a light-filtering or blackout lining. It prices from ${gridList.filter((g) => g.line_id === 'roman').length} grids, all \`scope = line\` (one grid per system x lining, no price group involved): ${gridList.filter((g) => g.line_id === 'roman').map((g) => `${g.systems.join('+')} / ${g.lining}`).join('; ')}, from \`${[...new Set(gridList.filter((g) => g.line_id === 'roman').map((g) => `${g.source_file} / ${g.source_sheet}`))].join(', ')}\`.`,
-  `Plain Roman (portal product 29, ${plainRoman} fabrics) is a separate portal product from Tailored Roman (34/41/42, our SP fabrics). The workbook has no sheet or label that says which of the two it prices, and no per-fabric prices, so **I cannot confirm plain Roman fabrics cost the same**. If they do, they could simply be added to the Roman line; if not, they need their own sheet. Nothing was added for them.`, '');
-md.push('## Cellular price tables', '', `The cellular price tables are ${gridList.filter((g) => g.line_id === 'cellular').map((g) => `${g.variant}/${g.lining}`).join(', ')} (from \`cellular.xlsx\`), all \`scope = line\`, with no cell-size label. They price our 38 mm line. Nothing in the workbook says they cover 25 mm, 45 mm, 38HS, ZH38 FS/HK, ZH45 HKD or YWC38 ZX, so I treat all of those as **not covered** and add them hidden: ${missingTables.join(', ')}.`, '');
+md.push('', '## Roman (plain)', '', `Plain Roman (portal product 29, ${allNew.filter((r) => r.line === 'roman-plain').length} fabrics) is added **hidden**, in the Roman line only, in a hidden holder price group, and is on the needs-price-sheet list: its portal price (about 52 to 75 at 36x48) is far below the tailored Roman tiers (106 and up), so it must not be priced from the tailored grids.`, '');
 
 mkdirSync(OUT, { recursive: true });
 const serial = (r) => { const { photoBuf, analysis, ...rest } = r; return { ...rest, analysis: analysis ? { ...analysis } : null, photoFile: r.photo?.photo || null }; };
-writeFileSync(join(OUT, 'plan.json'), JSON.stringify({ target: TARGET, at: new Date().toISOString(), counts: { portalRows: plan.portalRows, uniqueCodes: plan.uniqueCodes }, adds: buckets.adds.map(serial), held: buckets.held.map(serial), typos: buckets.typos.map((t) => ({ code: t.e.code, line: t.e.line, name: t.e.portalName, candidates: t.cands })), existing: buckets.existing.map((x) => ({ line: x.e.line, code: x.e.code, hidden: x.hidden, why: x.why, swatch: x.swatch.id })), attachB: buckets.attachB.map((b) => ({ code: b.e.code, aCode: b.aCode, onSite: !!b.aLive, newA: !!b.aNew })), differs: differs.map(({ photo, ...d }) => ({ ...d, photo: photo.photo })), photoOnly: buckets.photoOnly }, null, 1));
+writeFileSync(join(OUT, 'plan.json'), JSON.stringify({ target: TARGET, at: new Date().toISOString(), counts: { portalRows: plan.portalRows, uniqueCodes: plan.uniqueCodes }, adds: buckets.adds.map(serial), skipped: buckets.skipped.map((x) => ({ code: x.e.code, line: x.e.line, why: x.why })), renames: plan.renames, hides: plan.hides, tierCheck: plan.tierCheck, typos: buckets.typos.map((t) => ({ code: t.e.code, line: t.e.line, name: t.e.portalName, candidates: t.cands })), existing: buckets.existing.map((x) => ({ line: x.e.line, code: x.e.code, hidden: x.hidden, why: x.why, swatch: x.swatch.id })), attachB: buckets.attachB.map((b) => ({ code: b.e.code, aCode: b.aCode, onSite: !!b.aLive, newA: !!b.aNew })), differs: differs.map(({ photo, ...d }) => ({ ...d, photo: photo.photo })), photoOnly: buckets.photoOnly }, null, 1));
 writeFileSync(join(OUT, 'report.md'), md.join('\n'));
 await (await import('./supplier-update/sheets.mjs')).writeSheets({ OUT, TARGET, plan, target, thumbB64, esc, lineName, groupText, siteBytes, photoBytes, DATA, sharp });
 console.log(`report: ${join(OUT, 'report.md')}`);
-for (const l of LINE_ORDER) { const a = buckets.adds.filter((r) => r.line === l), h = buckets.held.filter((r) => r.line === l), e = buckets.existing.filter((x) => x.e.line === l), t = buckets.typos.filter((x) => x.e.line === l); if (a.length || h.length || e.length || t.length) console.log(`${lineName(l).padEnd(32)} on site ${String(e.length).padStart(3)} (hidden ${e.filter((x) => x.hidden).length}) | new ${String(a.length).padStart(3)} (with photo ${a.filter((r) => r.photo).length}, shown ${a.filter((r) => !r.hidden).length}) | held ${h.length} | typo candidates ${t.length}`); }
+for (const l of LINE_ORDER) { const a = buckets.adds.filter((r) => r.line === l), e = buckets.existing.filter((x) => x.e.line === l), t = buckets.typos.filter((x) => x.e.line === l); if (a.length || e.length || t.length) console.log(`${lineName(l).padEnd(32)} on site ${String(e.length).padStart(3)} (hidden ${e.filter((x) => x.hidden).length}) | new ${String(a.length).padStart(3)} (with photo ${a.filter((r) => r.photo).length}, shown ${a.filter((r) => !r.hidden).length}) | typo candidates ${t.length}`); }
 console.log(`photos differing clearly: ${differs.length}; dream B attachments: ${buckets.attachB.length}`);
 if (MODE === 'dry') { console.log('dry run, nothing written to the project (add --apply)'); process.exit(0); }
 
