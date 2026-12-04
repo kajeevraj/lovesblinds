@@ -294,3 +294,6 @@ Input data: `data/supplier-update-2026-12/` (portal gap list: 476 rows, 454 uniq
 
 ### 10b. Supplier update round 2 (2026-12-04)
 Price group of a new roller / zebra / Shangri-La / cellular color = the group of the starred colors in its portal price tier (same portal product); no starred color in the tier = hidden, on the needs-price-sheet list. Cellular is one price group, so a color must sit in a tier with site colors in all three systems (standard, top-down/bottom-up, day & night). Plain Roman is stored hidden (drapery product line, `shown_in = {roman}`) in a holder group. Renames keep the swatch id; hides use `active = false`. The staging run is applied; live waits for the owner's yes and migration 29 (inactive lines).
+
+## Dec 2026 supplier color update: live (2026-12-04)
+Applied to live after migration 29. Live holds 862 swatches, 534 visible in the public catalog. Manifest and undo command: see the latest entry in `docs/ai-handoff-log.md`. Remaining: 2 suites with one failing check each, 2 suites waiting on a live image-cache fill, and the open items listed there.
