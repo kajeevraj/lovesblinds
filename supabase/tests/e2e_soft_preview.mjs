@@ -80,7 +80,7 @@ function slowStructure(s, fx, fy, fw, fh) {
 }
 
 const LINES = {
-  cellular: { title: 'Cellular', white: 'YHC38SL01', dark: 'YHC38SL20', other: 'YHC38L012' },
+  cellular: { title: 'Cellular', white: 'YHC38SL01', dark: 'YHC38SL20', other: 'YRC38L012' },
   roman: { title: 'Roman', white: 'SP26057001', dark: 'SP26036003', other: 'SP26056005' },
   'shangri-la': { title: 'Shangri-La', white: 'YSLH201', dark: 'YSLP1004', other: 'YSLH203' },
 };
@@ -175,7 +175,7 @@ try {
   if (!ONLY.length || ONLY.includes('cellular')) for (const [vw, vh] of [[390, 844], [1280, 900]]) {
     const T = (s) => `[${vw}px] Cellular: ${s}`;
     const P = await open(vw, vh, 'cellular', 2), { page } = P;
-    await page.locator('.s2-swgrid .s2-sw').first().waitFor(); await P.pick('YHC38L012'); await P.fill('w', '40'); await P.fill('h', '64'); await P.ready();
+    await page.locator('.s2-swgrid .s2-sw').first().waitFor(); await P.pick('YRC38L012'); await P.fill('w', '40'); await P.fill('h', '64'); await P.ready();
     await P.setAmount(0); const up = await P.shot();
     const glass = lum(mean(up, 0.3, 0.3, 0.4, 0.3)), cloth = (s, fy) => lum(mean(s, 0.3, fy, 0.4, 0.02));
     check(T('raised, it stacks into a short bundle under the headrail (no roller): cloth to at most 9% of the height, clear glass below'), cloth(up, 0.04) < glass - 40 && cloth(up, 0.09) > cloth(up, 0.04) + 40 && cloth(up, 0.2) > glass - 15, `cloth at 4% ${cloth(up, 0.04).toFixed(0)}, at 9% (the rail's shadow on the glass) ${cloth(up, 0.09).toFixed(0)}, at 20% ${cloth(up, 0.2).toFixed(0)}, glass ${glass.toFixed(0)}`);
@@ -188,7 +188,7 @@ try {
     check(T('no seam or repeat grid on a 40 x 64 shade'), ss.sd < 4 && ss.line < 4, `slow structure ${ss.sd.toFixed(2)}, strongest line ${ss.line.toFixed(2)}`);
 
     // top-down/bottom-up
-    await P.top(); await P.card('Top-down/bottom-up').click(); await page.waitForTimeout(600); await P.pick('YHC38L012'); await P.ready(); await P.top();
+    await P.top(); await P.card('Top-down/bottom-up').click(); await page.waitForTimeout(600); await P.pick('YRC38L012'); await P.ready(); await P.top();
     const TOP = '[data-rail=top]', BOT = '[data-rail=bottom]';
     check(T('TDBU with Zero gravity has two handles: one on the top rail, one on the bottom rail'), (await page.locator('.pv-grip').count()) === 2 && (await page.locator(`.pv-grip${TOP}`).count()) === 1 && (await page.locator(`.pv-grip${BOT}`).count()) === 1
       && (await page.locator(TOP).getAttribute('aria-label')) === 'Top rail' && (await page.locator(BOT).getAttribute('aria-label')) === 'Bottom rail');

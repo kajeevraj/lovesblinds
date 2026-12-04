@@ -12,12 +12,12 @@ const pos = (line, o, name) => [['raised', 0], ['half', 50], ['lowered', 100]].m
 const SHEETS = {
   positions: { cols: 3, cells: [...pos('cellular', { codes: ['YHC38L007'] }, 'Cellular'), ...pos('roman', { codes: ['SP26005002'], cards: ROMAN }, 'Roman'), ...pos('shangri-la', { codes: ['YSLH204'] }, 'Shangri-La')] },
   cellular: { cols: 3, cells: [
-    ['Top-down/bottom-up, the top dropped', 'cellular', { pre: ['Top-down/bottom-up'], codes: ['YHC38L012'], amount: 90, upper: 45 }],
+    ['Top-down/bottom-up, the top dropped', 'cellular', { pre: ['Top-down/bottom-up'], codes: ['YRC38L012'], amount: 90, upper: 45 }],
     ['Top-down/bottom-up, motorized (Top rail and Bottom rail rows)', 'cellular', { pre: ['Top-down/bottom-up'], codes: ['YHC38L005'], cards: ['Motorized'], amount: 75, upper: 25 }],
     ['Day & Night, both cloths showing', 'cellular', { pre: ['Day & night'], codes: ['YHC38SL01', 'YHC38LB630'] }],
     ['Day & Night, switched to the day fabric', 'cellular', { pre: ['Day & night'], codes: ['YHC38SL01', 'YHC38LB630'], clicks: ['Day fabric'] }],
     ['Day & Night, switched to the night fabric', 'cellular', { pre: ['Day & night'], codes: ['YHC38SL01', 'YHC38LB630'], clicks: ['Night fabric'] }],
-    ['Standard, cord loop on the left (beige)', 'cellular', { codes: ['YHC38L003'], cards: ['Chain', 'Cord loop', 'Left'], dots: [['Cord loop color', 'Beige']], amount: 65 }],
+    ['Standard, cord loop on the left (beige)', 'cellular', { codes: ['YRC38L003'], cards: ['Chain', 'Cord loop', 'Left'], dots: [['Cord loop color', 'Beige']], amount: 65 }],
   ] },
   styles: { cols: 3, cells: [
     ['Shangri-La, vanes closed (privacy)', 'shangri-la', { codes: ['YSLP603'], amount: 100 }],
@@ -34,7 +34,7 @@ const SHEETS = {
   // handles side by side, and the chain coming straight out of the end of the cassette on every line that has one (with a zoomed crop of that end)
   review: { cols: 3, cells: [
     ['1. Shangri-La, motorized, half raised: nothing on the wall', 'shangri-la', { codes: ['YSLS903'], cards: ['Motorized'], amount: 50 }],
-    ['2. Cellular, rail color Night Black', 'cellular', { codes: ['YHC38L003'], dots: [['Rail color', 'Night Black']], amount: 60 }],
+    ['2. Cellular, rail color Night Black', 'cellular', { codes: ['YRC38L003'], dots: [['Rail color', 'Night Black']], amount: 60 }],
     ['2. Roman, headrail color Iron Gray', 'roman', { codes: ['SP26057001'], cards: ROMAN, dots: [['Headrail color', 'Iron Gray']], amount: 60 }],
     ['2. Shangri-La, cassette color Sand Beige', 'shangri-la', { codes: ['YSLP1004'], dots: [['Cassette color', 'Sand Beige']], amount: 60 }],
     ['3. Top-down/bottom-up, motorized: Stop on both rows', 'cellular', { pre: ['Top-down/bottom-up'], codes: ['YHC38L005'], cards: ['Motorized'], amount: 75, upper: 25 }],
@@ -47,9 +47,9 @@ const SHEETS = {
     ['4. Cellular blackout also dims the room a little', 'cellular', { pre: ['Blackout'], codes: ['YHC38LB005'], amount: 100 }],
   ] },
   chain: { cols: 5, cells: [
-    ...[['Roller', 'roller', { codes: ['YS180004'] }], ['Zebra', 'zebra', { codes: ['YZB208'] }], ['Cellular', 'cellular', { codes: ['YHC38L012'] }], ['Roman', 'roman', { codes: ['SP26005002'], cards: ROMAN }], ['Shangri-La', 'shangri-la', { codes: ['YSLH204'] }]]
+    ...[['Roller', 'roller', { codes: ['YS180004'] }], ['Zebra', 'zebra', { codes: ['YZB208'] }], ['Cellular', 'cellular', { codes: ['YRC38L012'] }], ['Roman', 'roman', { codes: ['SP26005002'], cards: ROMAN }], ['Shangri-La', 'shangri-la', { codes: ['YSLH204'] }]]
       .flatMap(([n, l, o]) => [[`7. ${n}, chain`, l, { ...o, cards: [...(o.cards || []), 'Chain'], amount: 60 }]]),
-    ...[['Roller', 'roller', { codes: ['YS180004'] }], ['Zebra', 'zebra', { codes: ['YZB208'] }], ['Cellular', 'cellular', { codes: ['YHC38L012'] }], ['Roman', 'roman', { codes: ['SP26005002'], cards: ROMAN }], ['Shangri-La', 'shangri-la', { codes: ['YSLH204'] }]]
+    ...[['Roller', 'roller', { codes: ['YS180004'] }], ['Zebra', 'zebra', { codes: ['YZB208'] }], ['Cellular', 'cellular', { codes: ['YRC38L012'] }], ['Roman', 'roman', { codes: ['SP26005002'], cards: ROMAN }], ['Shangri-La', 'shangri-la', { codes: ['YSLH204'] }]]
       .flatMap(([n, l, o]) => [[`7. ${n}, the cassette end, zoomed`, l, { ...o, cards: [...(o.cards || []), 'Chain'], amount: 60, zoom: true }]]),
   ] },
   colors: { cols: 3, cells: [
