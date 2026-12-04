@@ -105,13 +105,16 @@ try {
     text = await cartOf();
     for (const line of CART_LINES) { const s = picks[line]; if (!s) continue; check(T(`cart filled under "book", switch moved to ours: ${line} now shows "${s.display_name}"`), text.includes(s.display_name) && text.includes(s.supplier_code.split('/')[0])); }
     // the order email, under each position
-    for (const mode of ['ours', 'book']) {
-      await setMode(mode); sent = null;
-      await page.goto(`${BASE}/order?checkout=1`); await page.locator('#o-name').waitFor();
+    // the order is sent once (sending empties the cart); the server then looks the same order up under each switch position
+    await setMode('ours'); sent = null;
+    await page.goto(`${BASE}/order?checkout=1`); await page.locator('#o-name').waitFor();
       await page.locator('#o-name').fill('Test Customer'); await page.locator('#o-email').fill('test@example.com'); await page.locator('#o-phone').fill('555 010 2030');
       await page.locator('#o-street').fill('1 Test Street'); await page.locator('#o-city').fill('Testville'); await page.locator('#o-state').fill('WI'); await page.locator('#o-zip').fill('53000');
-      await page.getByRole('button', { name: 'Send my order' }).click(); await page.waitForTimeout(2500);
-      if (!sent) { check(T(`order email, switch=${mode}: the order was captured`), false); continue; }
+    await page.getByRole('button', { name: 'Send my order' }).click(); await page.waitForTimeout(2500);
+    check(T('the order was captured'), !!sent);
+    for (const mode of ['ours', 'book']) {
+      await setMode(mode);
+      if (!sent) continue;
       const out = await withCatalog(sent.lines, { SUPABASE_URL: URL_, SUPABASE_SERVICE_ROLE_KEY: SVC });
       check(T(`order email, switch=${mode}: the server's catalog lookup answered`), out.source === 'catalog', out.source);
       const body = out.lines.map((l) => `${l.description || ''} ${l.internalDescription || ''}`).join(' | ');
