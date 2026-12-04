@@ -4,11 +4,13 @@
 //   node scripts/book-names.mjs --apply [--target staging|live] [--confirm-live]   sets book_name (live also needs --confirm-live), saves a manifest in docs/go-live-manifests/
 //   node scripts/book-names.mjs --undo <manifest.json> [--target ...] [--confirm-live]   puts every book_name back as it was (one edited since is left alone and reported)
 //
-// Where each name comes from (first match wins):
+// Where each name comes from (first match wins). Drapery & Tailored Roman (product_line 'drapery') are different: the book list gives COLLECTION names there (Belle Epoque, Pompidou ...),
+// which stay out of customer-facing names, so those colors take the order form color word from portal-color-names-all.tsv (product 'drapery') only.
 //   1. data/supplier-update-2026-12/book-color-names.csv, column clean_name (typos and capitalisation fixed), matched by supplier code (after our renames: YRC38..., YS19005, ...);
 //      a Dream Curtains B-style code (a style of an A color) is matched to that color too, and the A color's own row wins if the two disagree.
-//   2. the supplier order form name (portal-missing-colors-2026-12-03.json), title-cased, with the typo fixes learned from the CSV (Kaki -> Khaki, Gream -> Cream ...).
-//   3. nothing: book_name stays empty, the site shows OUR name for that color. Those colors are listed in the report.
+//   2. data/supplier-update-2026-12/portal-color-names-all.tsv (order_form_name, typos already fixed by the owner; used as written), matched by supplier code
+//   3. the new colors' order form name (portal-missing-colors-2026-12-03.json), title-cased, with the typo fixes learned from the CSV (Kaki -> Khaki, Gream -> Cream ...).
+//   4. nothing: book_name stays empty, the site shows OUR name for that color. Those colors are listed in the report.
 // Never overwrites a book_name that someone already set to something else (reported instead). Needs migration 30 on the target (the dry run does not).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -64,6 +66,9 @@ const tidy = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const up = (c) => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '');
 const csv = parseCsv(readFileSync(join(DATA, 'book-color-names.csv'), 'utf8'));
 const portal = JSON.parse(readFileSync(join(DATA, 'portal-missing-colors-2026-12-03.json'), 'utf8'));
+const tsvLines = readFileSync(join(DATA, 'portal-color-names-all.tsv'), 'utf8').split(/\r?\n/).filter(Boolean).map((l) => l.split('\t'));
+const tsvByCode = new Map(), tsvDrapery = new Map();                                // order form name by code (drapery kept apart)
+for (const [prod, code, name] of tsvLines.slice(1)) { const n = tidy(name), k = up(code || ''); if (!n || !k) continue; (prod === 'drapery' ? tsvDrapery : tsvByCode).set(k, n); }
 const portalRows = Array.isArray(portal) ? portal : portal.rows || [];
 
 // the typo fixes, learned from the CSV: every word where the book's text differs from the clean text beyond capitalisation
@@ -93,22 +98,26 @@ const LINE_ORDER = ['roller', 'zebra', 'shangri-la', 'cellular', 'drapery', 'dre
 const plan = [], none = [], problems = [];
 for (const s of swatches) {
   let name = null, source = null, note = '';
-  const own = byCode.get(up(s.supplier_code));
-  if (own) { name = own.name; source = 'book list'; }
+  const isDrapery = s.product_line === 'drapery';
+  const own = isDrapery ? null : byCode.get(up(s.supplier_code));
+  if (isDrapery) { const n = tsvDrapery.get(up(s.supplier_code)); if (n) { name = n; source = 'order form (all colors list)'; } }
+  else if (own) { name = own.name; source = 'book list'; }
   else {
     // a Dream Curtains B style code (a style of this color)
     const st = (s.styles || []).map((x) => byCode.get(up(x.code))).find(Boolean);
     if (st) { name = st.name; source = 'book list (B style code)'; }
+    else if (tsvByCode.has(up(s.supplier_code))) { name = tsvByCode.get(up(s.supplier_code)); source = 'order form (all colors list)'; }
     else if (portalByCode.has(up(s.supplier_code))) { name = titleCase(portalByCode.get(up(s.supplier_code))); source = 'order form name (typos fixed)'; }
   }
-  if (own) for (const x of s.styles || []) { const o = byCode.get(up(x.code)); if (o && o.name !== own.name) note = `B style ${x.code} is "${o.name}" in the book list; the A color's name is used`; }
+  if (own && !isDrapery) for (const x of s.styles || []) { const o = byCode.get(up(x.code)); if (o && o.name !== own.name) note = `B style ${x.code} is "${o.name}" in the book list; the A color's name is used`; }
   if (name && hasDigit(name)) { problems.push(`${s.supplier_code}: "${name}" has a digit, so it cannot be a book name: left empty`); name = null; source = null; }
   const row = { id: s.id, line: s.product_line, code: s.supplier_code, ours: s.display_name, family: s.color_family, active: s.active, current: s.book_name ?? null, name, source, note };
-  if (!name) { none.push(row); continue; }
+  if (!name) { if (isDrapery && row.current && byCode.get(up(s.supplier_code))?.name === row.current) row.action = 'clear'; none.push(row); continue; }       // a collection name stored by the first run: taken out again
   plan.push(row);
 }
 for (const r of plan) {
   if (r.current === r.name) r.action = 'same';
+  else if (r.current && r.line === 'drapery' && byCode.get(up(r.code))?.name === r.current) r.action = 'replace';          // the collection name an earlier run stored: swap it for the order form color word
   else if (r.current) { r.action = 'keep'; problems.push(`${r.code}: already has the book name "${r.current}" (this run would set "${r.name}"): left as it is`); }
   else r.action = 'set';
 }
@@ -117,9 +126,9 @@ for (const r of plan) {
 mkdirSync(OUT, { recursive: true });
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|');
 let md = `# Book names (supplier book color names), ${TARGET}\n\nGenerated by \`node scripts/book-names.mjs --${MODE === 'apply' ? 'dry' : MODE} --target ${TARGET}\`. **Nothing was written.** ${withBook ? '' : '(The target does not have the book_name column yet: migration 30 is not there.) '}display_name (our name) and the color families are never touched.\n\n`;
-md += `${swatches.length} colors on ${TARGET}: **${plan.length} get a book name** (${plan.filter((r) => r.source === 'book list').length} from the book list, ${plan.filter((r) => r.source !== 'book list').length} from the order form name or a B style code), **${none.length} have none** and will show our name.\n\n`;
+md += `${swatches.length} colors on ${TARGET}: **${plan.length} get a book name** (${plan.filter((r) => r.source.startsWith('book list')).length} from the book list, ${plan.filter((r) => !r.source.startsWith('book list')).length} from the order form lists or a B style code), **${none.length} have none** and will show our name.\n\n`;
 md += '| Line | Colors | Book name | From the book list | From the order form | No book name |\n|---|---|---|---|---|---|\n';
-for (const l of LINE_ORDER) { const all = swatches.filter((s) => s.product_line === l); if (!all.length) continue; const p = plan.filter((r) => r.line === l); md += `| ${LINE_LABEL[l] || l} | ${all.length} | ${p.length} | ${p.filter((r) => r.source === 'book list').length} | ${p.filter((r) => r.source !== 'book list').length} | ${none.filter((r) => r.line === l).length} |\n`; }
+for (const l of LINE_ORDER) { const all = swatches.filter((s) => s.product_line === l); if (!all.length) continue; const p = plan.filter((r) => r.line === l); md += `| ${LINE_LABEL[l] || l} | ${all.length} | ${p.length} | ${p.filter((r) => r.source.startsWith('book list')).length} | ${p.filter((r) => r.source !== 'book list').length} | ${none.filter((r) => r.line === l).length} |\n`; }
 md += `\nThe book list has ${csv.length} rows; ${csv.filter((r) => !swatches.some((s) => up(s.supplier_code) === up(r.code) || (s.styles || []).some((x) => up(x.code) === up(r.code)))).length} of them are codes that are not on ${TARGET} (variants we do not sell, or colors not added): nothing to fill.\n\n`;
 if (problems.length) md += `## Needs a look (${problems.length})\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\n`;
 md += `## Colors with NO book name (${none.length}): the site shows our name for these\n\n`;
@@ -131,7 +140,7 @@ for (const l of LINE_ORDER) {
   md += '\n';
 }
 writeFileSync(join(OUT, 'report.md'), md); writeFileSync(join(OUT, 'plan.json'), JSON.stringify({ target: TARGET, plan, none, problems }, null, 1));
-console.log(`${swatches.length} colors on ${TARGET}: ${plan.length} get a book name (${plan.filter((r) => r.action === 'set').length} new, ${plan.filter((r) => r.action === 'same').length} already set, ${plan.filter((r) => r.action === 'keep').length} kept as they are), ${none.length} have none.`);
+console.log(`${swatches.length} colors on ${TARGET}: ${plan.length} get a book name (${plan.filter((r) => r.action === 'set').length} new, ${plan.filter((r) => r.action === 'replace').length} collection names replaced, ${none.filter((r) => r.action === 'clear').length} more collection names cleared (no order form name), ${plan.filter((r) => r.action === 'same').length} already set, ${plan.filter((r) => r.action === 'keep').length} kept as they are), ${none.length} have none.`);
 for (const l of LINE_ORDER) { const all = swatches.filter((s) => s.product_line === l); if (all.length) console.log(`  ${(LINE_LABEL[l] || l).padEnd(32)} ${String(all.length).padStart(4)} colors | book name ${String(plan.filter((r) => r.line === l).length).padStart(4)} | none ${String(none.filter((r) => r.line === l).length).padStart(4)}`); }
 console.log(`report: ${join(OUT, 'report.md')}`);
 if (MODE === 'dry') { console.log('dry run, nothing written to the project (add --apply)'); process.exit(0); }
@@ -141,10 +150,10 @@ mkdirSync(MANIFEST_DIR, { recursive: true });
 const manifest = { kind: 'book-names', target: TARGET, base: BASE, at: new Date().toISOString(), changes: [] };
 const file = join(MANIFEST_DIR, `book-names-${TARGET}-${manifest.at.replace(/[:.]/g, '-')}.json`);
 let done = 0;
-for (const r of plan.filter((x) => x.action === 'set')) {
-  const [row] = await rest('PATCH', `swatches?id=eq.${encodeURIComponent(r.id)}&book_name=is.null`, { book_name: r.name });
+for (const r of [...plan.filter((x) => x.action === 'set' || x.action === 'replace'), ...none.filter((x) => x.action === 'clear').map((x) => ({ ...x, name: null }))]) {
+  const [row] = await rest('PATCH', `swatches?id=eq.${encodeURIComponent(r.id)}&book_name=${r.action === 'replace' || r.action === 'clear' ? `eq.${encodeURIComponent(r.current)}` : 'is.null'}`, { book_name: r.name });
   if (!row) { console.log(`skipped ${r.code}: its book name was set by someone else meanwhile`); continue; }
-  manifest.changes.push({ id: r.id, code: r.code, before: null, after: r.name }); done++;
+  manifest.changes.push({ id: r.id, code: r.code, before: r.current ?? null, after: r.name }); done++;
   if (done % 25 === 0) writeFileSync(file, JSON.stringify(manifest, null, 1));
 }
 writeFileSync(file, JSON.stringify(manifest, null, 1));

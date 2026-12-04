@@ -197,7 +197,7 @@ try {
   const names = (await call('GET', '/rest/v1/fabrics?select=id,collection_name', svc)).body;
   const supp = (await call('GET', '/rest/v1/swatches?select=supplier_color_name&supplier_color_name=not.is.null', svc)).body;
   const payload = JSON.stringify(catAll.body);
-  // book_name / shown_name (migration 30) are the supplier book's color names; for Drapery and Tailored Roman the book names ARE collection names (Belle Epoque, Pompidou ...), stored on the owner's instruction, so those two fields are left out of this word search
+  // book_name / shown_name (migration 30) are the supplier book's color names; Drapery and Tailored Roman book names are the order form color words, not collection names (the first version stored collection names; replaced). The two fields are still left out of this word search because a color word can equal a collection word
   const payloadNoBook = JSON.stringify(catAll.body, (k, v) => (k === 'book_name' || k === 'shown_name' ? undefined : v));
   const leakedNames = names.filter((f) => new RegExp(`\\b${f.collection_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(payloadNoBook)).map((f) => f.collection_name);
   check('the public catalog contains no price group (collection) names', leakedNames.length === 0, leakedNames.length ? `FOUND: ${leakedNames.slice(0, 8).join(', ')}` : `${names.length} names checked against ${payload.length} bytes`);
