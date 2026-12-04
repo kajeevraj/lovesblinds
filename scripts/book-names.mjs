@@ -4,8 +4,8 @@
 //   node scripts/book-names.mjs --apply [--target staging|live] [--confirm-live]   sets book_name (live also needs --confirm-live), saves a manifest in docs/go-live-manifests/
 //   node scripts/book-names.mjs --undo <manifest.json> [--target ...] [--confirm-live]   puts every book_name back as it was (one edited since is left alone and reported)
 //
-// Where each name comes from (first match wins). Drapery & Tailored Roman (product_line 'drapery') are different: the book list gives COLLECTION names there (Belle Epoque, Pompidou ...),
-// which stay out of customer-facing names, so those colors take the order form color word from portal-color-names-all.tsv (product 'drapery') only.
+// Where each name comes from (first match wins). The SP drapery / tailored Roman codes (product_line 'drapery') are different: the book list gives COLLECTION names there (Belle Epoque, Pompidou ...),
+// which stay out of customer-facing names, so those colors take the order form color word from portal-color-names-all.tsv (product 'drapery') only. Plain Roman (BLH, SLH, SLHB, YLH, YLHB, XL ... codes) follows the normal order: its ROMAN book names from the CSV first.
 //   1. data/supplier-update-2026-12/book-color-names.csv, column clean_name (typos and capitalisation fixed), matched by supplier code (after our renames: YRC38..., YS19005, ...);
 //      a Dream Curtains B-style code (a style of an A color) is matched to that color too, and the A color's own row wins if the two disagree.
 //   2. data/supplier-update-2026-12/portal-color-names-all.tsv (order_form_name, typos already fixed by the owner; used as written), matched by supplier code
@@ -98,7 +98,7 @@ const LINE_ORDER = ['roller', 'zebra', 'shangri-la', 'cellular', 'drapery', 'dre
 const plan = [], none = [], problems = [];
 for (const s of swatches) {
   let name = null, source = null, note = '';
-  const isDrapery = s.product_line === 'drapery';
+  const isDrapery = s.product_line === 'drapery' && /^SP/i.test(s.supplier_code);                // the SP drapery / tailored codes only; plain Roman (BLH, SLH, SLHB, YLH, YLHB, XL ...) uses the ROMAN book list
   const own = isDrapery ? null : byCode.get(up(s.supplier_code));
   if (isDrapery) { const n = tsvDrapery.get(up(s.supplier_code)); if (n) { name = n; source = 'order form (all colors list)'; } }
   else if (own) { name = own.name; source = 'book list'; }
