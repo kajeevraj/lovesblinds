@@ -1,0 +1,562 @@
+{
+ "kind": "supplier-update",
+ "base": "https://wunqmporvkfurhkhevrf.supabase.co",
+ "target": "staging",
+ "at": "2026-12-04T16:01:47.584Z",
+ "swatches": [
+  {
+   "id": "woven-wood:F1639",
+   "updated_at": "2026-12-04T16:01:48.021157+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:F1640",
+   "updated_at": "2026-12-04T16:01:48.162631+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:F1612",
+   "updated_at": "2026-12-04T16:01:48.390278+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:F1609",
+   "updated_at": "2026-12-04T16:01:48.502858+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:F1608",
+   "updated_at": "2026-12-04T16:01:48.619491+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:F1605",
+   "updated_at": "2026-12-04T16:01:48.725759+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:G1605",
+   "updated_at": "2026-12-04T16:01:48.845015+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:E1603-4",
+   "updated_at": "2026-12-04T16:01:48.955426+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:E1610-1",
+   "updated_at": "2026-12-04T16:01:49.064825+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:E1617",
+   "updated_at": "2026-12-04T16:01:49.195349+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:Z2504",
+   "updated_at": "2026-12-04T16:01:49.301863+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:Z2503",
+   "updated_at": "2026-12-04T16:01:49.439994+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:Z2501",
+   "updated_at": "2026-12-04T16:01:49.628641+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:Z2001",
+   "updated_at": "2026-12-04T16:01:49.755142+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:C1610",
+   "updated_at": "2026-12-04T16:01:49.859285+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:C1801",
+   "updated_at": "2026-12-04T16:01:49.963161+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:C1605",
+   "updated_at": "2026-12-04T16:01:50.09081+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:C1604",
+   "updated_at": "2026-12-04T16:01:50.21931+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:B1616-1",
+   "updated_at": "2026-12-04T16:01:50.32445+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:B1601",
+   "updated_at": "2026-12-04T16:01:50.43219+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:B1609",
+   "updated_at": "2026-12-04T16:01:50.541163+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:A1606",
+   "updated_at": "2026-12-04T16:01:50.648408+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:A1607",
+   "updated_at": "2026-12-04T16:01:50.778605+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:A1605",
+   "updated_at": "2026-12-04T16:01:50.935348+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:CY-D-139",
+   "updated_at": "2026-12-04T16:01:51.137581+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:CY-D-140",
+   "updated_at": "2026-12-04T16:01:51.249302+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:CY-D-146",
+   "updated_at": "2026-12-04T16:01:51.358078+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:B1604",
+   "updated_at": "2026-12-04T16:01:51.537678+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:B1616",
+   "updated_at": "2026-12-04T16:01:51.640761+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "woven-wood:CY-D-141",
+   "updated_at": "2026-12-04T16:01:51.747687+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J01",
+   "updated_at": "2026-12-04T16:01:51.858466+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J02",
+   "updated_at": "2026-12-04T16:01:51.969383+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J06",
+   "updated_at": "2026-12-04T16:01:52.077015+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J07",
+   "updated_at": "2026-12-04T16:01:52.196925+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J08",
+   "updated_at": "2026-12-04T16:01:52.324014+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J09",
+   "updated_at": "2026-12-04T16:01:52.43468+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J11",
+   "updated_at": "2026-12-04T16:01:52.630846+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J12",
+   "updated_at": "2026-12-04T16:01:52.734558+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J18",
+   "updated_at": "2026-12-04T16:01:52.848274+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-019",
+   "updated_at": "2026-12-04T16:01:52.956818+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-020",
+   "updated_at": "2026-12-04T16:01:53.118709+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-021",
+   "updated_at": "2026-12-04T16:01:53.226553+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-022",
+   "updated_at": "2026-12-04T16:01:53.336515+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J030",
+   "updated_at": "2026-12-04T16:01:53.449792+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J035",
+   "updated_at": "2026-12-04T16:01:53.658293+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-036",
+   "updated_at": "2026-12-04T16:01:53.986405+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-041",
+   "updated_at": "2026-12-04T16:01:54.101961+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J-043",
+   "updated_at": "2026-12-04T16:01:54.21841+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J045",
+   "updated_at": "2026-12-04T16:01:54.339645+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:J046",
+   "updated_at": "2026-12-04T16:01:54.452561+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:012",
+   "updated_at": "2026-12-04T16:01:54.551298+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:B-1004",
+   "updated_at": "2026-12-04T16:01:54.665496+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:B-1007",
+   "updated_at": "2026-12-04T16:01:54.776192+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:B-1012",
+   "updated_at": "2026-12-04T16:01:54.892221+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:B-1017",
+   "updated_at": "2026-12-04T16:01:55.004546+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:P-1015",
+   "updated_at": "2026-12-04T16:01:55.127562+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:P-1016",
+   "updated_at": "2026-12-04T16:01:55.231423+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:P-1017",
+   "updated_at": "2026-12-04T16:01:55.368474+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:P-1019",
+   "updated_at": "2026-12-04T16:01:55.479808+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:FX001",
+   "updated_at": "2026-12-04T16:01:55.582428+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N001",
+   "updated_at": "2026-12-04T16:01:55.689562+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N002",
+   "updated_at": "2026-12-04T16:01:55.798877+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N003",
+   "updated_at": "2026-12-04T16:01:55.915485+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N005",
+   "updated_at": "2026-12-04T16:01:56.031814+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N006",
+   "updated_at": "2026-12-04T16:01:56.190228+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N007",
+   "updated_at": "2026-12-04T16:01:56.310074+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N009",
+   "updated_at": "2026-12-04T16:01:56.425047+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N010",
+   "updated_at": "2026-12-04T16:01:56.537676+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N011",
+   "updated_at": "2026-12-04T16:01:56.65226+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N013",
+   "updated_at": "2026-12-04T16:01:56.793547+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N016",
+   "updated_at": "2026-12-04T16:01:56.901535+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N021",
+   "updated_at": "2026-12-04T16:01:57.006627+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N025",
+   "updated_at": "2026-12-04T16:01:57.113257+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N026",
+   "updated_at": "2026-12-04T16:01:57.245964+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N027",
+   "updated_at": "2026-12-04T16:01:57.359898+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N033",
+   "updated_at": "2026-12-04T16:01:57.462042+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N034",
+   "updated_at": "2026-12-04T16:01:57.571219+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N036",
+   "updated_at": "2026-12-04T16:01:57.710699+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N041",
+   "updated_at": "2026-12-04T16:01:57.822474+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N043",
+   "updated_at": "2026-12-04T16:01:57.936567+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N045",
+   "updated_at": "2026-12-04T16:01:58.045019+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N046",
+   "updated_at": "2026-12-04T16:01:58.195058+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N051",
+   "updated_at": "2026-12-04T16:01:58.303658+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N052",
+   "updated_at": "2026-12-04T16:01:58.41497+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N053",
+   "updated_at": "2026-12-04T16:01:58.517958+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N055",
+   "updated_at": "2026-12-04T16:01:58.618136+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N056",
+   "updated_at": "2026-12-04T16:01:58.752121+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N057",
+   "updated_at": "2026-12-04T16:01:58.877192+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N058",
+   "updated_at": "2026-12-04T16:01:58.989926+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "wood:N059",
+   "updated_at": "2026-12-04T16:01:59.098111+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  }
+ ],
+ "fabrics": [
+  {
+   "id": "woven-wood:-:supplier-update-2026-12-woven-wood"
+  },
+  {
+   "id": "wood:-:supplier-update-2026-12-wood"
+  }
+ ],
+ "styleEdits": [],
+ "renames": [],
+ "hides": [],
+ "links": [],
+ "storage": [],
+ "productLines": []
+}

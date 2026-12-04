@@ -55,7 +55,10 @@ try {
   await page.getByRole('group', { name: 'Product lines' }).getByLabel('Cellular').check();
   await row('cellular').waitFor();
   const tc = await row('cellular').innerText();
-  check('a line with only one price group shows it as plain text, not a dropdown', /the only one in this line/.test(tc) && (await row('cellular').locator('select').count()) === 1 /* the family select only */ && !(await row('cellular').locator('label:has-text("Price group for")').count()), tc.replace(/\s+/g, ' ').slice(0, 200));
+  // Cellular had one price group; since the Dec 2026 update it has several (one per portal price tier), so it now gets a dropdown. Either way the row must be consistent:
+  // one group = plain text with no price-group dropdown, several = a dropdown.
+  const cSel = await row('cellular').locator('label:has-text("Price group for")').count(), cOnly = /the only one in this line/.test(tc);
+  check('a line shows its price group as plain text when it has only one, and as a dropdown when it has several', cOnly ? cSel === 0 : cSel === 1, tc.replace(/\s+/g, ' ').slice(0, 200));
   await page.getByRole('group', { name: 'Product lines' }).getByLabel('Cellular').uncheck();
 
   // the added line's button opens THAT line's price group (not the original line's); unsaved ticks are protected by a warning

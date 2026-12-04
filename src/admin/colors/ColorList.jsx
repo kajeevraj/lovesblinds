@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { LINE_LABELS, LINE_ORDER, FAMILY_LABELS } from '../lib/constants.js';
+import { LINE_LABELS, LINE_ORDER, INACTIVE_LINES, FAMILY_LABELS } from '../lib/constants.js';
 import { COLOR_FAMILY_LIST } from '../../data/colorFamilyList.js';
 import { imgUrl, updateRow } from '../lib/db.js';
 import { explain } from '../lib/errors.js';
@@ -63,7 +63,7 @@ export default function ColorList({ data, reload, setNotice, setError, onEdit })
         <label className="adm-field"><span>Product line</span>
           <select value={line} onChange={(e) => { setLine(e.target.value); setCollection(''); setShown(PAGE); }}>
             <option value="">All lines</option>
-            {LINE_ORDER.map((l) => <option key={l} value={l}>{LINE_LABELS[l]}</option>)}
+            {[...LINE_ORDER, ...INACTIVE_LINES].map((l) => <option key={l} value={l}>{LINE_LABELS[l]}{INACTIVE_LINES.includes(l) ? ' (not selling yet)' : ''}</option>)}
           </select>
         </label>
         <label className="adm-field"><span>Price group</span>

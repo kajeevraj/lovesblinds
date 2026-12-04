@@ -1,0 +1,6316 @@
+{
+ "target": "live",
+ "at": "2026-12-04T19:10:34.570Z",
+ "counts": {
+  "portalRows": 476,
+  "uniqueCodes": 454
+ },
+ "adds": [
+  {
+   "key": "zebra|YZB207",
+   "line": "zebra",
+   "family": null,
+   "code": "YZB207",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "22",
+     "label": "Zebra"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "22",
+     "name": "Light Grey"
+    }
+   ],
+   "refs": [
+    "BL207"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YZB207"
+   ],
+   "notes": [
+    "its tier has 2 price groups that price the same (Neptune, Nebula); \"Neptune\" chosen by code series: check the specs shown for it"
+   ],
+   "portalName": "Light Grey",
+   "alsoOffered": [
+    "Zebra"
+   ],
+   "reasons": [
+    "photo and portal name disagree (portal says \"Light Gray\" (Gray), the photo reads Blue): check the code against a physical swatch"
+   ],
+   "hidden": true,
+   "photo": {
+    "code": "YZB207",
+    "line": "zebra",
+    "photo": "photos/zebra/YZB207.jpg",
+    "catalog": "ZEBRA BLINDS",
+    "catalog_page": 5,
+    "width": 797,
+    "height": 797
+   },
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "zebra:-:neptune",
+    "basis": "price tier 56.66 / 207.08 for Zebra: 8 colors on the site, price group \"Neptune\""
+   },
+   "conflict": "portal says \"Light Gray\" (Gray), the photo reads Blue",
+   "colorFamily": "Gray",
+   "nameWhy": "already used in this line",
+   "nameBasis": "from the portal name; the photo disagrees (provisional)",
+   "name": "Flannel Gray",
+   "status": "hidden",
+   "textureType": "motif",
+   "analysis": {
+    "L": 57.0829272595292,
+    "hue": 286.1512082010918,
+    "chroma": 8.803141398680442,
+    "family": "Blue",
+    "avgHex": "#868898",
+    "previewHex": "#8a8c9b",
+    "previewDist": 1.6331506491224,
+    "textureType": "motif",
+    "textureConfidence": 0.33
+   },
+   "photoFile": "photos/zebra/YZB207.jpg"
+  },
+  {
+   "key": "zebra|YZB504",
+   "line": "zebra",
+   "family": null,
+   "code": "YZB504",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "22",
+     "label": "Zebra"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "22",
+     "name": "Brown"
+    }
+   ],
+   "refs": [
+    "B504"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YZB504"
+   ],
+   "notes": [],
+   "portalName": "Brown",
+   "alsoOffered": [
+    "Zebra"
+   ],
+   "reasons": [],
+   "hidden": false,
+   "photo": {
+    "code": "YZB504",
+    "line": "zebra",
+    "photo": "photos/zebra/YZB504.jpg",
+    "catalog": "ZEBRA BLINDS",
+    "catalog_page": 26,
+    "width": 798,
+    "height": 798
+   },
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "zebra:-:mercury",
+    "basis": "price tier 56.66 / 202.77 for Zebra: 2 colors on the site, price group \"Mercury\""
+   },
+   "colorFamily": "Brown",
+   "nameWhy": "only a bare color word (customers could not tell the colors apart)",
+   "nameBasis": "from the photo",
+   "name": "Cola Brown",
+   "status": "visible",
+   "textureType": "slub",
+   "analysis": {
+    "L": 27.405815991723358,
+    "hue": 61.58688276595137,
+    "chroma": 19.891518159812268,
+    "family": "Brown",
+    "avgHex": "#563b26",
+    "previewHex": "#6f533e",
+    "previewDist": 10.311730182230212,
+    "textureType": "slub",
+    "textureConfidence": 0.78
+   },
+   "photoFile": "photos/zebra/YZB504.jpg"
+  },
+  {
+   "key": "cellular|YRC38L028",
+   "line": "cellular",
+   "family": "light-filtering",
+   "code": "YRC38L028",
+   "style": null,
+   "prefix": "LF",
+   "portalProducts": [
+    {
+     "id": "26",
+     "label": "Cellular"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "26",
+     "name": "Sky Blue"
+    }
+   ],
+   "refs": [
+    "38HSL-028"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "LF-YRC38L028"
+   ],
+   "notes": [],
+   "portalName": "Sky Blue",
+   "alsoOffered": [
+    "Cellular"
+   ],
+   "reasons": [
+    "no catalog photo yet"
+   ],
+   "hidden": true,
+   "photo": null,
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "cellular:-:cellular-shades",
+    "basis": "price tiers 62.54 / 228.57 | 70.01 / 268.4 | 86.22 / 345.94 (standard | top-down-bottom-up | day & night) each hold colors on the site in this collection's lining"
+   },
+   "colorFamily": "Blue",
+   "nameWhy": "already used in this line",
+   "nameBasis": "from the portal name, no photo (provisional)",
+   "name": "Dusk Blue",
+   "status": "hidden",
+   "textureType": null,
+   "analysis": null,
+   "photoFile": null
+  },
+  {
+   "key": "cellular|YRC38L008",
+   "line": "cellular",
+   "family": "light-filtering",
+   "code": "YRC38L008",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "26",
+     "label": "Cellular"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "26",
+     "name": "Tile Clan"
+    }
+   ],
+   "refs": [
+    "38RYL008"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YRC38L008"
+   ],
+   "notes": [],
+   "portalName": "Tile Clan",
+   "alsoOffered": [
+    "Cellular"
+   ],
+   "reasons": [
+    "no catalog photo yet"
+   ],
+   "hidden": true,
+   "photo": null,
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "cellular:-:cellular-shades",
+    "basis": "price tiers 62.54 / 228.57 | 70.01 / 268.4 | 86.22 / 345.94 (standard | top-down-bottom-up | day & night) each hold colors on the site in this collection's lining"
+   },
+   "colorFamily": "Gray",
+   "nameWhy": "not an ordinary color name (tile, clan)",
+   "nameBasis": "from the portal name, no photo (provisional)",
+   "name": "Dolphin Gray",
+   "status": "hidden",
+   "textureType": null,
+   "analysis": null,
+   "photoFile": null
+  }
+ ],
+ "skipped": [
+  {
+   "code": "YS0500007",
+   "line": "roller",
+   "why": "no clear match on the site (skipped by the owner)"
+  },
+  {
+   "code": "YB10003",
+   "line": "roller",
+   "why": "no clear match on the site (skipped by the owner)"
+  },
+  {
+   "code": "YB01015",
+   "line": "roller",
+   "why": "no clear match on the site (skipped by the owner)"
+  },
+  {
+   "code": "YSLP101",
+   "line": "shangri-la",
+   "why": "same photo as YSLP1001 with a different name (skipped by the owner)"
+  },
+  {
+   "code": "SP2604801",
+   "line": "drapery",
+   "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP2603501",
+   "line": "drapery",
+   "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP2603901",
+   "line": "drapery",
+   "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP2605001",
+   "line": "drapery",
+   "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP2605401",
+   "line": "drapery",
+   "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP018045",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
+  },
+  {
+   "code": "SPT261001",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
+  },
+  {
+   "code": "SP260030004",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
+  }
+ ],
+ "renames": [
+  {
+   "id": "cellular:light-filtering:YHC38L002",
+   "line": "cellular",
+   "name": "Light Khaki",
+   "from": "YHC38L002",
+   "to": "YRC38L002",
+   "updatedAt": "2026-11-23T17:52:09.841077+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L003",
+   "line": "cellular",
+   "name": "Avocado Green",
+   "from": "YHC38L003",
+   "to": "YRC38L003",
+   "updatedAt": "2026-11-23T17:52:10.213062+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L012",
+   "line": "cellular",
+   "name": "Dark Khaki",
+   "from": "YHC38L012",
+   "to": "YRC38L012",
+   "updatedAt": "2026-11-23T17:52:10.872993+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L014",
+   "line": "cellular",
+   "name": "Dark Green",
+   "from": "YHC38L014",
+   "to": "YRC38L014",
+   "updatedAt": "2026-11-23T17:52:10.981992+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L019",
+   "line": "cellular",
+   "name": "Red",
+   "from": "YHC38L019",
+   "to": "YRC38L019",
+   "updatedAt": "2026-11-23T17:52:11.072044+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L022",
+   "line": "cellular",
+   "name": "Lake Blue",
+   "from": "YHC38L022",
+   "to": "YRC38L022",
+   "updatedAt": "2026-11-23T17:52:11.183449+00:00",
+   "clash": null
+  },
+  {
+   "line": "roller",
+   "from": "YS190005",
+   "to": "YS19005",
+   "missing": true
+  },
+  {
+   "line": "roller",
+   "from": "YSS-L1-507",
+   "to": "YSSL1-507",
+   "missing": true
+  },
+  {
+   "line": "cellular",
+   "from": "YHC38L11",
+   "to": "YHC38SL11",
+   "missing": true
+  }
+ ],
+ "hides": [
+  {
+   "line": "zebra",
+   "code": "DZB4301",
+   "id": "zebra:DZB4301",
+   "name": "Buff Beige",
+   "updatedAt": "2026-12-04T16:12:14.310141+00:00",
+   "alreadyHidden": true,
+   "missing": false
+  },
+  {
+   "line": "zebra",
+   "code": "DZB4303",
+   "id": "zebra:DZB4303",
+   "name": "Mocha Brown",
+   "updatedAt": "2026-12-04T16:12:14.586568+00:00",
+   "alreadyHidden": true,
+   "missing": false
+  },
+  {
+   "line": "zebra",
+   "code": "DZB4304",
+   "id": "zebra:DZB4304",
+   "name": "Cocoa Chocolate",
+   "updatedAt": "2026-12-04T16:12:14.812547+00:00",
+   "alreadyHidden": true,
+   "missing": false
+  },
+  {
+   "line": "roller",
+   "code": "YB120007",
+   "id": "roller:blackout:YB120007",
+   "name": "Nickel Gray",
+   "updatedAt": "2026-12-04T16:12:15.004115+00:00",
+   "alreadyHidden": true,
+   "missing": false
+  },
+  {
+   "line": "shangri-la",
+   "code": "YSLL901",
+   "id": "shangri-la:YSLL901",
+   "name": "Blossom White",
+   "updatedAt": "2026-12-04T16:12:15.289387+00:00",
+   "alreadyHidden": true,
+   "missing": false
+  }
+ ],
+ "tierCheck": [
+  {
+   "product": "19",
+   "label": "Solar",
+   "line": "roller",
+   "rows": [
+    {
+     "p36": 45.21,
+     "p96": 161.66,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "SAG",
+       "c36": 74.3255134060432,
+       "c96": 223.753066026589
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 45.94,
+     "p96": 0,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Aquarius",
+       "c36": 74.3255134060432,
+       "c96": null
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 45.94,
+     "p96": 169.3,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Pisces",
+       "c36": 74.3255134060432,
+       "c96": 223.753066026589
+      }
+     ],
+     "newCount": 12
+    },
+    {
+     "p36": 46.65,
+     "p96": 170.87,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Virgo",
+       "c36": 76.0524321261343,
+       "c96": 236.010426070765
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 47.38,
+     "p96": 0,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Capricorn",
+       "c36": 76.0524321261343,
+       "c96": null
+      }
+     ],
+     "newCount": 2
+    },
+    {
+     "p36": 47.38,
+     "p96": 175.51,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Leo",
+       "c36": 76.0524321261343,
+       "c96": 236.010426070765
+      }
+     ],
+     "newCount": 2
+    },
+    {
+     "p36": 48.82,
+     "p96": 184.72,
+     "onSite": 14,
+     "groups": [
+      {
+       "name": "Taurus",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Gemini",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Libra",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Scorpio",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      }
+     ],
+     "newCount": 7
+    },
+    {
+     "p36": 49.53,
+     "p96": 189.3,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 4
+    },
+    {
+     "p36": 50.25,
+     "p96": 193.87,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Aries",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      }
+     ],
+     "newCount": 2
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "20",
+   "label": "Blackout",
+   "line": "roller",
+   "rows": [
+    {
+     "p36": 48.09,
+     "p96": 0,
+     "onSite": 1,
+     "groups": [
+      {
+       "name": "Pixels",
+       "c36": 77.7793508462254,
+       "c96": null
+      }
+     ],
+     "newCount": 1
+    },
+    {
+     "p36": 48.09,
+     "p96": 180.09,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Gaea",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Sundance",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 48.82,
+     "p96": 184.72,
+     "onSite": 12,
+     "groups": [
+      {
+       "name": "Eris",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Pansy",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      },
+      {
+       "name": "Violet",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      }
+     ],
+     "newCount": 12
+    },
+    {
+     "p36": 49.53,
+     "p96": 0,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Breezy",
+       "c36": 79.4941932116306,
+       "c96": null
+      }
+     ],
+     "newCount": 3
+    },
+    {
+     "p36": 49.53,
+     "p96": 189.3,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Ushas",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      }
+     ],
+     "newCount": 9
+    },
+    {
+     "p36": 50.97,
+     "p96": 198.51,
+     "onSite": 7,
+     "groups": [
+      {
+       "name": "UrbanChic",
+       "c36": 80.3636907490192,
+       "c96": 258.524776656942
+      }
+     ],
+     "newCount": 1
+    },
+    {
+     "p36": 51.68,
+     "p96": 203.08,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Danaus",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      }
+     ],
+     "newCount": 1
+    },
+    {
+     "p36": 52.41,
+     "p96": 207.72,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Magic",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 53.12,
+     "p96": 212.29,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Serenity",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      },
+      {
+       "name": "Serenity",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      }
+     ],
+     "newCount": 5
+    },
+    {
+     "p36": 54.56,
+     "p96": 221.5,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Stone",
+       "c36": 84.674949371904,
+       "c96": 281.039127243117
+      }
+     ],
+     "newCount": 7
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "21",
+   "label": "Screen View",
+   "line": "roller",
+   "rows": [
+    {
+     "p36": 45.21,
+     "p96": 161.66,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Harmony",
+       "c36": 74.3255134060432,
+       "c96": 223.753066026589
+      }
+     ],
+     "newCount": 6
+    },
+    {
+     "p36": 47.38,
+     "p96": 175.51,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Ushas",
+       "c36": 76.0524321261343,
+       "c96": 236.010426070765
+      }
+     ],
+     "newCount": 5
+    },
+    {
+     "p36": 48.09,
+     "p96": 180.09,
+     "onSite": 1,
+     "groups": [
+      {
+       "name": "Solarium",
+       "c36": 77.7793508462254,
+       "c96": 245.028779386796
+      }
+     ],
+     "newCount": 6
+    },
+    {
+     "p36": 48.82,
+     "p96": 184.72,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 2
+    },
+    {
+     "p36": 49.53,
+     "p96": 189.3,
+     "onSite": 5,
+     "groups": [
+      {
+       "name": "Sundance",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      }
+     ],
+     "newCount": 6
+    },
+    {
+     "p36": 50.25,
+     "p96": 193.87,
+     "onSite": 10,
+     "groups": [
+      {
+       "name": "Gaea",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      },
+      {
+       "name": "Pixels",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      },
+      {
+       "name": "Stone",
+       "c36": 79.4941932116306,
+       "c96": 253.984067295024
+      }
+     ],
+     "newCount": 3
+    },
+    {
+     "p36": 51.68,
+     "p96": 203.08,
+     "onSite": 13,
+     "groups": [
+      {
+       "name": "Lumina",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      },
+      {
+       "name": "Danaus",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      },
+      {
+       "name": "Nestility",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      },
+      {
+       "name": "Spring",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      },
+      {
+       "name": "UrbanChic",
+       "c36": 82.9480306518128,
+       "c96": 272.020773927086
+      }
+     ],
+     "newCount": 5
+    },
+    {
+     "p36": 54.56,
+     "p96": 221.5,
+     "onSite": 8,
+     "groups": [
+      {
+       "name": "Serenity",
+       "c36": 84.674949371904,
+       "c96": 281.039127243117
+      },
+      {
+       "name": "Breezy",
+       "c36": 84.674949371904,
+       "c96": 281.039127243117
+      }
+     ],
+     "newCount": 3
+    },
+    {
+     "p36": 55.28,
+     "p96": 226.08,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Eris",
+       "c36": 88.9862079947888,
+       "c96": 303.553477829294
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 58.16,
+     "p96": 244.5,
+     "onSite": 8,
+     "groups": [
+      {
+       "name": "Purity",
+       "c36": 88.9862079947888,
+       "c96": 303.553477829294
+      }
+     ],
+     "newCount": 0
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "22",
+   "label": "Zebra",
+   "line": "zebra",
+   "rows": [
+    {
+     "p36": 56.66,
+     "p96": 202.77,
+     "onSite": 2,
+     "groups": [
+      {
+       "name": "Mercury",
+       "c36": 71.5923119317217,
+       "c96": 238.09062016558
+      }
+     ],
+     "newCount": 2
+    },
+    {
+     "p36": 56.66,
+     "p96": 207.08,
+     "onSite": 8,
+     "groups": [
+      {
+       "name": "Neptune",
+       "c36": 71.5923119317217,
+       "c96": 238.09062016558
+      },
+      {
+       "name": "Nebula",
+       "c36": 71.5923119317217,
+       "c96": 238.09062016558
+      }
+     ],
+     "newCount": 10
+    },
+    {
+     "p36": 57.38,
+     "p96": 211.72,
+     "onSite": 10,
+     "groups": [
+      {
+       "name": "Uranus",
+       "c36": 72.4618094691103,
+       "c96": 243.229525215749
+      },
+      {
+       "name": "Mars",
+       "c36": 72.4618094691103,
+       "c96": 242.129233270308
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 58.82,
+     "p96": 220.93,
+     "onSite": 9,
+     "groups": [
+      {
+       "name": "Jupiter",
+       "c36": 74.1887281892014,
+       "c96": 252.089713257143
+      },
+      {
+       "name": "Ceres",
+       "c36": 74.1887281892014,
+       "c96": 252.089713257143
+      }
+     ],
+     "newCount": 3
+    },
+    {
+     "p36": 59.54,
+     "p96": 225.5,
+     "onSite": 12,
+     "groups": [
+      {
+       "name": "Galaxy",
+       "c36": 75.046149371904,
+       "c96": 257.079933691428
+      },
+      {
+       "name": "Meteor",
+       "c36": 75.046149371904,
+       "c96": 257.079933691428
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 60.25,
+     "p96": 230.08,
+     "onSite": 10,
+     "groups": [
+      {
+       "name": "Venus",
+       "c36": 75.9035705546066,
+       "c96": 262.070154125715
+      },
+      {
+       "name": "Earth",
+       "c36": 75.9035705546066,
+       "c96": 262.070154125715
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 60.98,
+     "p96": 234.71,
+     "onSite": 5,
+     "groups": [
+      {
+       "name": "Polaris",
+       "c36": 76.7730680919952,
+       "c96": 267.06037456
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 61.69,
+     "p96": 239.29,
+     "onSite": 12,
+     "groups": [
+      {
+       "name": "Sun",
+       "c36": 77.6304892746977,
+       "c96": 272.050594994285
+      },
+      {
+       "name": "Earth Eclipse",
+       "c36": 77.6304892746977,
+       "c96": 272.050594994285
+      },
+      {
+       "name": "Pluto",
+       "c36": 77.6304892746977,
+       "c96": 272.050594994285
+      }
+     ],
+     "newCount": 4
+    },
+    {
+     "p36": 62.42,
+     "p96": 230.65,
+     "onSite": 13,
+     "groups": [
+      {
+       "name": "Saturn",
+       "c36": 78.4999868120863,
+       "c96": 277.040815428572
+      },
+      {
+       "name": "Tulip",
+       "c36": 78.4999868120863,
+       "c96": 277.040815428572
+      },
+      {
+       "name": "Orchid",
+       "c36": 78.4999868120863,
+       "c96": 277.040815428572
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 63.86,
+     "p96": 253.14,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Comet",
+       "c36": 80.2269055321774,
+       "c96": 289.086207311158
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 72.76,
+     "p96": 228.55,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 8
+    }
+   ],
+   "flips": [
+    "at 96 x 96 the portal charges 230.65 (tier 62.42/230.65) less than 234.71 (tier 60.98/234.71), but our grid costs 277.04 vs 267.06",
+    "at 96 x 96 the portal charges 230.65 (tier 62.42/230.65) less than 239.29 (tier 61.69/239.29), but our grid costs 277.04 vs 272.05"
+   ]
+  },
+  {
+   "product": "26",
+   "label": "Cellular",
+   "line": "cellular",
+   "rows": [
+    {
+     "p36": 54.91,
+     "p96": 187.86,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 10
+    },
+    {
+     "p36": 56.55,
+     "p96": 196.6,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 12
+    },
+    {
+     "p36": 56.92,
+     "p96": 198.57,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 6
+    },
+    {
+     "p36": 57.94,
+     "p96": 204.04,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 62.54,
+     "p96": 228.57,
+     "onSite": 19,
+     "groups": [
+      {
+       "name": "light-filtering (standard)",
+       "c36": 76.5297188571429,
+       "c96": 238.552341942857
+      }
+     ],
+     "newCount": 18
+    },
+    {
+     "p36": 64.36,
+     "p96": 238.28,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 5
+    },
+    {
+     "p36": 66.91,
+     "p96": 251.88,
+     "onSite": 16,
+     "groups": [
+      {
+       "name": "blackout (standard)",
+       "c36": 80.0688822857143,
+       "c96": 255.5403264
+      }
+     ],
+     "newCount": 19
+    },
+    {
+     "p36": 66,
+     "p96": 247.03,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 69.83,
+     "p96": 267.43,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 6
+    },
+    {
+     "p36": 73.47,
+     "p96": 286.86,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 6
+    },
+    {
+     "p36": 77.48,
+     "p96": 308.23,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 4
+    },
+    {
+     "p36": 80.76,
+     "p96": 325.72,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 4
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "27",
+   "label": "Cellular top-down/bottom-up",
+   "line": "cellular",
+   "rows": [
+    {
+     "p36": null,
+     "p96": null,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 12
+    },
+    {
+     "p36": 62.83,
+     "p96": 221.19,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 10
+    },
+    {
+     "p36": 65.04,
+     "p96": 233,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 66.07,
+     "p96": 238.46,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 70.01,
+     "p96": 268.4,
+     "onSite": 16,
+     "groups": [
+      {
+       "name": "light-filtering (top-down-bottom-up)",
+       "c36": 84.4928365714286,
+       "c96": 276.775306971429
+      }
+     ],
+     "newCount": 12
+    },
+    {
+     "p36": 71.01,
+     "p96": 264.82,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 5
+    },
+    {
+     "p36": 72.83,
+     "p96": 274.53,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 5
+    },
+    {
+     "p36": 78.29,
+     "p96": 303.68,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 6
+    },
+    {
+     "p36": 81.94,
+     "p96": 323.11,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 6
+    },
+    {
+     "p36": 82.12,
+     "p96": 324.08,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 83.03,
+     "p96": 328.94,
+     "onSite": 16,
+     "groups": [
+      {
+       "name": "blackout (top-down-bottom-up)",
+       "c36": 95.1103268571429,
+       "c96": 327.739260342857
+      }
+     ],
+     "newCount": 17
+    },
+    {
+     "p36": 86.31,
+     "p96": 346.43,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 4
+    },
+    {
+     "p36": 89.4,
+     "p96": 362.94,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 4
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "28",
+   "label": "Cellular day & night",
+   "line": "cellular",
+   "rows": [
+    {
+     "p36": null,
+     "p96": null,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 20
+    },
+    {
+     "p36": 71.19,
+     "p96": 265.79,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 22
+    },
+    {
+     "p36": 74.26,
+     "p96": 282.18,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 75.29,
+     "p96": 287.65,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    },
+    {
+     "p36": 83.76,
+     "p96": 332.82,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 10
+    },
+    {
+     "p36": 86.22,
+     "p96": 345.94,
+     "onSite": 16,
+     "groups": [
+      {
+       "name": "light-filtering (day-night)",
+       "c36": 88.032,
+       "c96": 293.763291428571
+      }
+     ],
+     "newCount": 7
+    },
+    {
+     "p36": 89.4,
+     "p96": 362.94,
+     "onSite": 16,
+     "groups": [
+      {
+       "name": "blackout (day-night)",
+       "c36": 98.6494902857143,
+       "c96": 344.7272448
+      }
+     ],
+     "newCount": 18
+    },
+    {
+     "p36": 90.32,
+     "p96": 367.8,
+     "onSite": 0,
+     "groups": [],
+     "newCount": 7
+    }
+   ],
+   "flips": []
+  },
+  {
+   "product": "30",
+   "label": "Shangri-La",
+   "line": "shangri-la",
+   "rows": [
+    {
+     "p36": 72.76,
+     "p96": 228.55,
+     "onSite": 6,
+     "groups": [
+      {
+       "name": "Hermes",
+       "c36": 72.7648899727472,
+       "c96": 228.551282688
+      },
+      {
+       "name": "Cronus",
+       "c36": 72.7648899727472,
+       "c96": 228.551282688
+      }
+     ],
+     "newCount": 9
+    },
+    {
+     "p36": 79.76,
+     "p96": 0,
+     "onSite": 1,
+     "groups": [
+      {
+       "name": "Alastor",
+       "c36": 79.7599800152382,
+       "c96": 252.334460928
+      }
+     ],
+     "newCount": 1
+    },
+    {
+     "p36": 79.76,
+     "p96": 252.33,
+     "onSite": 6,
+     "groups": [
+      {
+       "name": "Hera",
+       "c36": 79.7599800152382,
+       "c96": 252.334460928
+      },
+      {
+       "name": "Apollo",
+       "c36": 79.7599800152382,
+       "c96": 252.334460928
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 94.78,
+     "p96": 0,
+     "onSite": 4,
+     "groups": [
+      {
+       "name": "Aphrodite",
+       "c36": 94.7828508546031,
+       "c96": null
+      }
+     ],
+     "newCount": 0
+    },
+    {
+     "p36": 94.78,
+     "p96": 279.97,
+     "onSite": 3,
+     "groups": [
+      {
+       "name": "Erebus",
+       "c36": 94.7828508546031,
+       "c96": 279.97349492419
+      }
+     ],
+     "newCount": 0
+    }
+   ],
+   "flips": []
+  }
+ ],
+ "typos": [],
+ "existing": [
+  {
+   "line": "roller",
+   "code": "YS180001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS180001"
+  },
+  {
+   "line": "roller",
+   "code": "YS180005",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS180005"
+  },
+  {
+   "line": "roller",
+   "code": "YS120006",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS120006"
+  },
+  {
+   "line": "roller",
+   "code": "DTL1002",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:DTL1002"
+  },
+  {
+   "line": "roller",
+   "code": "YS19005",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS190005"
+  },
+  {
+   "line": "roller",
+   "code": "ML5108",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:ML5108"
+  },
+  {
+   "line": "roller",
+   "code": "YS203810",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS203810"
+  },
+  {
+   "line": "roller",
+   "code": "YS203504",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YS203504"
+  },
+  {
+   "line": "roller",
+   "code": "MLH201",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:MLH201"
+  },
+  {
+   "line": "roller",
+   "code": "XS160001",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:solar:XS160001"
+  },
+  {
+   "line": "roller",
+   "code": "XS160002",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:solar:XS160002"
+  },
+  {
+   "line": "roller",
+   "code": "YLS1111",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLS1111"
+  },
+  {
+   "line": "roller",
+   "code": "YLS1112",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLS1112"
+  },
+  {
+   "line": "roller",
+   "code": "YLS1113",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLS1113"
+  },
+  {
+   "line": "roller",
+   "code": "YLS1114",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLS1114"
+  },
+  {
+   "line": "roller",
+   "code": "YLS1115",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLS1115"
+  },
+  {
+   "line": "roller",
+   "code": "YLU1101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLU1101"
+  },
+  {
+   "line": "roller",
+   "code": "YLU1102",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLU1102"
+  },
+  {
+   "line": "roller",
+   "code": "YLU1103",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLU1103"
+  },
+  {
+   "line": "roller",
+   "code": "YLU1107",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLU1107"
+  },
+  {
+   "line": "roller",
+   "code": "YLU1108",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:YLU1108"
+  },
+  {
+   "line": "roller",
+   "code": "MLH066",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:MLH066"
+  },
+  {
+   "line": "roller",
+   "code": "MLH064",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:MLH064"
+  },
+  {
+   "line": "roller",
+   "code": "MLH062",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:solar:MLH062"
+  },
+  {
+   "line": "roller",
+   "code": "MLH181",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller solar (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:solar:MLH181"
+  },
+  {
+   "line": "roller",
+   "code": "MLH182",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller solar (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:solar:MLH182"
+  },
+  {
+   "line": "roller",
+   "code": "MLH183",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller solar (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:solar:MLH183"
+  },
+  {
+   "line": "roller",
+   "code": "MLH185",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller solar (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:solar:MLH185"
+  },
+  {
+   "line": "roller",
+   "code": "YB180004",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YB180004"
+  },
+  {
+   "line": "roller",
+   "code": "YB180001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YB180001"
+  },
+  {
+   "line": "roller",
+   "code": "YB180005",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YB180005"
+  },
+  {
+   "line": "roller",
+   "code": "YB120006",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YB120006"
+  },
+  {
+   "line": "roller",
+   "code": "YB120017",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:blackout:YB120017"
+  },
+  {
+   "line": "roller",
+   "code": "MB5108",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MB5108"
+  },
+  {
+   "line": "roller",
+   "code": "YB050002",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YB050002"
+  },
+  {
+   "line": "roller",
+   "code": "YB205908",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:blackout:YB205908"
+  },
+  {
+   "line": "roller",
+   "code": "YB010006",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:blackout:YB010006"
+  },
+  {
+   "line": "roller",
+   "code": "MBF0201",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF0201"
+  },
+  {
+   "line": "roller",
+   "code": "XB1700-4",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:XB1700-4"
+  },
+  {
+   "line": "roller",
+   "code": "DBU2001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBU2001"
+  },
+  {
+   "line": "roller",
+   "code": "DBU4001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBU4001"
+  },
+  {
+   "line": "roller",
+   "code": "DBU5001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBU5001"
+  },
+  {
+   "line": "roller",
+   "code": "DBU8001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBU8001"
+  },
+  {
+   "line": "roller",
+   "code": "DBU9001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBU9001"
+  },
+  {
+   "line": "roller",
+   "code": "DBE1001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBE1001"
+  },
+  {
+   "line": "roller",
+   "code": "DBE2001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBE2001"
+  },
+  {
+   "line": "roller",
+   "code": "DBE3001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBE3001"
+  },
+  {
+   "line": "roller",
+   "code": "DBE7001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:DBE7001"
+  },
+  {
+   "line": "roller",
+   "code": "MBF181",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF181"
+  },
+  {
+   "line": "roller",
+   "code": "MBF182",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF182"
+  },
+  {
+   "line": "roller",
+   "code": "MBF183",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF183"
+  },
+  {
+   "line": "roller",
+   "code": "MBF185",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF185"
+  },
+  {
+   "line": "roller",
+   "code": "MBF066",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF066"
+  },
+  {
+   "line": "roller",
+   "code": "MBF064",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF064"
+  },
+  {
+   "line": "roller",
+   "code": "MBF062",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:MBF062"
+  },
+  {
+   "line": "roller",
+   "code": "YBS1911",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBS1911"
+  },
+  {
+   "line": "roller",
+   "code": "YBS1912",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBS1912"
+  },
+  {
+   "line": "roller",
+   "code": "YBS1913",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBS1913"
+  },
+  {
+   "line": "roller",
+   "code": "YBS1914",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBS1914"
+  },
+  {
+   "line": "roller",
+   "code": "YBS1915",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBS1915"
+  },
+  {
+   "line": "roller",
+   "code": "YBU1901",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBU1901"
+  },
+  {
+   "line": "roller",
+   "code": "YBU1902",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBU1902"
+  },
+  {
+   "line": "roller",
+   "code": "YBU1903",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBU1903"
+  },
+  {
+   "line": "roller",
+   "code": "YBU1907",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBU1907"
+  },
+  {
+   "line": "roller",
+   "code": "YBU1908",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:blackout:YBU1908"
+  },
+  {
+   "line": "roller",
+   "code": "XSS30105",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:XSS30105"
+  },
+  {
+   "line": "roller",
+   "code": "XSS50M17",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:XSS50M17"
+  },
+  {
+   "line": "roller",
+   "code": "XSS050M03",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:XSS050M03"
+  },
+  {
+   "line": "roller",
+   "code": "HSS050M01",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS050M01"
+  },
+  {
+   "line": "roller",
+   "code": "HSS050M16",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS050M16"
+  },
+  {
+   "line": "roller",
+   "code": "HSS50M03",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS50M03"
+  },
+  {
+   "line": "roller",
+   "code": "HSS50M17",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS50M17"
+  },
+  {
+   "line": "roller",
+   "code": "YSSL1-507",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:YSS-L1-507"
+  },
+  {
+   "line": "roller",
+   "code": "WSS23101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller screen-view (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:screen-view:WSS23101"
+  },
+  {
+   "line": "roller",
+   "code": "WSS231919",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roller screen-view (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "roller:screen-view:WSS231919"
+  },
+  {
+   "line": "roller",
+   "code": "WSS6608640885",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS6608640885"
+  },
+  {
+   "line": "roller",
+   "code": "WSS66101",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS66101"
+  },
+  {
+   "line": "roller",
+   "code": "WSS36152",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS36152"
+  },
+  {
+   "line": "roller",
+   "code": "HSS00101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS00101"
+  },
+  {
+   "line": "roller",
+   "code": "HSS00105",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS00105"
+  },
+  {
+   "line": "roller",
+   "code": "HSS00107",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSS00107"
+  },
+  {
+   "line": "roller",
+   "code": "WSS050101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS050101"
+  },
+  {
+   "line": "roller",
+   "code": "WSS053132",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS053132"
+  },
+  {
+   "line": "roller",
+   "code": "WSS053119",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS053119"
+  },
+  {
+   "line": "roller",
+   "code": "WSS050819",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS050819"
+  },
+  {
+   "line": "roller",
+   "code": "WSS050808",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "roller:screen-view:WSS050808"
+  },
+  {
+   "line": "roller",
+   "code": "HSB0001",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSB0001"
+  },
+  {
+   "line": "roller",
+   "code": "HSB0016",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSB0016"
+  },
+  {
+   "line": "roller",
+   "code": "HSB0017",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:HSB0017"
+  },
+  {
+   "line": "roller",
+   "code": "XSS010101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:XSS010101"
+  },
+  {
+   "line": "roller",
+   "code": "XSS010105",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:XSS010105"
+  },
+  {
+   "line": "roller",
+   "code": "WSS010101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS010101"
+  },
+  {
+   "line": "roller",
+   "code": "WSS013132",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS013132"
+  },
+  {
+   "line": "roller",
+   "code": "WSS013119",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS013119"
+  },
+  {
+   "line": "roller",
+   "code": "WSS010819",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS010819"
+  },
+  {
+   "line": "roller",
+   "code": "WSS010808",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS010808"
+  },
+  {
+   "line": "roller",
+   "code": "WSS030101",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS030101"
+  },
+  {
+   "line": "roller",
+   "code": "WSS033132",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS033132"
+  },
+  {
+   "line": "roller",
+   "code": "WSS033119",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS033119"
+  },
+  {
+   "line": "roller",
+   "code": "WSS030819",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS030819"
+  },
+  {
+   "line": "roller",
+   "code": "WSS030808",
+   "hidden": false,
+   "why": [],
+   "swatch": "roller:screen-view:WSS030808"
+  },
+  {
+   "line": "zebra",
+   "code": "TZB211",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:TZB211"
+  },
+  {
+   "line": "zebra",
+   "code": "DZB201",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZB201"
+  },
+  {
+   "line": "zebra",
+   "code": "YZBK101",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:YZBK101"
+  },
+  {
+   "line": "zebra",
+   "code": "YZBK103",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:YZBK103"
+  },
+  {
+   "line": "zebra",
+   "code": "YZBK105",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:YZBK105"
+  },
+  {
+   "line": "zebra",
+   "code": "YZBK106",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:YZBK106"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBLW02",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBLW02"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBLW03",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBLW03"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBLW04",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBLW04"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBLW05",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "zebra:DZBLW05"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBJB01",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "zebra:DZBJB01"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBJB02",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBJB02"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBJB03",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "zebra:DZBJB03"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBZW02",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBZW02"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBZW03",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBZW03"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBZW06",
+   "hidden": false,
+   "why": [],
+   "swatch": "zebra:DZBZW06"
+  },
+  {
+   "line": "zebra",
+   "code": "DZBZW07",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "zebra:DZBZW07"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25051",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25051"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25052",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25052"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25053",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25053"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25054",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25054"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25031",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25031"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25032",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25032"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25033",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25033"
+  },
+  {
+   "line": "butterfly",
+   "code": "BF25035",
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
+   "swatch": "shangri-la:BF25035"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC38LB008",
+   "hidden": false,
+   "why": [],
+   "swatch": "cellular:blackout:YHC38LB008"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC38LB028",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:YHC38LB028"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC38LB01",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:YHC38LB01"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC38SL11",
+   "hidden": false,
+   "why": [],
+   "swatch": "cellular:light-filtering:YHC38L11"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC38L008",
+   "hidden": false,
+   "why": [],
+   "swatch": "cellular:light-filtering:YHC38L008"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB0617",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB0617"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB005",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB005"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB008",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB008"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB0315",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB0315"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB14-4500",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB14-4500"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB021",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB021"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB5180",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB5180"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB16-3915",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB16-3915"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSLB025",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:blackout:38HSLB025"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL0617",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL0617"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL005",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL005"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL008",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL008"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL0315",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL0315"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL14-4500",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL14-4500"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL021",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL021"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL0180",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL0180"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL16-3915",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL16-3915"
+  },
+  {
+   "line": "cellular",
+   "code": "38HSL025",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "cellular:light-filtering:38HSL025"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC45L001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC45L001"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL001"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL12-0105",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL12-0105"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL14-4500",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL14-4500"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL14-4202",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL14-4202"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL16-3915",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL16-3915"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSL025",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:45HSL025"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC45LB001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YRC45LB001"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB001"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB12-0105",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB12-0105"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB14-4500",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB14-4500"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB14-4202",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB14-4202"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB16-3915",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB16-3915"
+  },
+  {
+   "line": "cellular",
+   "code": "45HSLB025",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 45 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:45HSLB025"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB20",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB20"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB002",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB002"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB11",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB11"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB630",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB630"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB003",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB003"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB005",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB005"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB007",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB007"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB008",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB008"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB009",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB009"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB019",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB019"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB022",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB022"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25LB028",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YHC25LB028"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25SL20",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YHC25SL20"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25SL11",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YHC25SL11"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25SL630",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YHC25SL630"
+  },
+  {
+   "line": "cellular",
+   "code": "YHC25SL01",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YHC25SL01"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L002",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L002"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L003",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L003"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L005",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L005"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L007",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L007"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L008",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L008"
+  },
+  {
+   "line": "cellular",
+   "code": "YRC25L009",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular 25 mm cells (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YRC25L009"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FSB1101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38FSB1101"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FSB1102",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38FSB1102"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FSB1104",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38FSB1104"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FSB1107",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38FSB1107"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FSB1119",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38FSB1119"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FS1101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38FS1101"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FS1102",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38FS1102"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FS1104",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38FS1104"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FS1107",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38FS1107"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38FS1119",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 FS (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38FS1119"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB101"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB102",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB102"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB103",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB103"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB104",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB104"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB106",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB106"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HKB107",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH38HKB107"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK101"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK102",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK102"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK103",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK103"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK104",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK104"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK106",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK106"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH38HK107",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH38 HK (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH38HK107"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKDB0310",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH45HKDB0310"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKDB0311",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH45HKDB0311"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKDB0312",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH45HKDB0312"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKDB0313",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:ZH45HKDB0313"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKD0310",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH45HKD0310"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKD0311",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH45HKD0311"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKD0312",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH45HKD0312"
+  },
+  {
+   "line": "cellular",
+   "code": "ZH45HKD0313",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular ZH45 HKD (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:ZH45HKD0313"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB01",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB01"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB02",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB02"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB03",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB03"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB05",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB05"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB06",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB06"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB07",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB07"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZXB08",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:blackout:YWC38ZXB08"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX01",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX01"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX02",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX02"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX03",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX03"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX05",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX05"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX06",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX06"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX07",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX07"
+  },
+  {
+   "line": "cellular",
+   "code": "YWC38ZX08",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Cellular YWC38 ZX (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "cellular:light-filtering:YWC38ZX08"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL241501",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL241501"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL241601",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL241601"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL241101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL241101"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL241001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL241001"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL240701",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL240701"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL240801",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL240801"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL240901",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL240901"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLD28201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLD28201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLD28402",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLD28402"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLS20501",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLS20501"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLS20503",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLS20503"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLS20701",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLS20701"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLS20801",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLS20801"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLK22801",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLK22801"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLK22802",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLK22802"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL27001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL27001"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL27003",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL27003"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL27004",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL27004"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL27008",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL27008"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52708",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52708"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52705",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52705"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52706",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52706"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52707",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52707"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52909",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52909"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52906",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52906"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52907",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52907"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLG52908",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLG52908"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR235205",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR235205"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR235201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR235201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR235002",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR235002"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR235203",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR235203"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR235204",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR235204"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM235205",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM235205"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM235201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM235201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM235202",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM235202"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM235203",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM235203"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM235204",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM235204"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM230101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM230101"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM230103",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM230103"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR230101",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR230101"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLR230103",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLR230103"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM236009",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM236009"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM236001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM236001"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLM236005",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLM236005"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL236701",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL236701"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL236201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL236201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL236301",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL236301"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL236401",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL236401"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XL236601",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XL236601"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLH33315",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLH33315"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLH33302",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLH33302"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLH33307",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLH33307"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLH33310",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLH33310"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLH33313",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLH33313"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLF240901",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLF240901"
+  },
+  {
+   "line": "roman-plain",
+   "code": "XLF241801",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:XLF241801"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0066",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0066"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0062",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0062"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0065",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0065"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLHB0066",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLHB0066"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLHB0062",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLHB0062"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLHB0065",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLHB0065"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0121",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0121"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0122",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0122"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0125",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0125"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0123",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0123"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0301",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0301"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0302",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0302"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH0303",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH0303"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH170560001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH170560001"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH170560003",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH170560003"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH170560004",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH170560004"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB23021-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB23021-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB23021-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB23021-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB12016-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB12016-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB12016-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB12016-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB12016-4",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB12016-4"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH18050-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH18050-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH18050-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH18050-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH18050-3",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH18050-3"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB13009-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB13009-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB13009-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB13009-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB13009-3",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB13009-3"
+  },
+  {
+   "line": "roman-plain",
+   "code": "BLHM1201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:BLHM1201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "BLH1235",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:BLH1235"
+  },
+  {
+   "line": "roman-plain",
+   "code": "BLH1271",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:BLH1271"
+  },
+  {
+   "line": "roman-plain",
+   "code": "BLH1201",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:BLH1201"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH23021-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH23021-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLH23021-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLH23021-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB17070-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB17070-1"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB17070-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB17070-2"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB17070-12",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB17070-12"
+  },
+  {
+   "line": "roman-plain",
+   "code": "SLHB17070-13",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SLHB17070-13"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH3608",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH3608"
+  },
+  {
+   "line": "roman-plain",
+   "code": "YLH3602",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Roman plain (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:YLH3602"
+  },
+  {
+   "line": "shangri-la",
+   "code": "YSLK901",
+   "hidden": false,
+   "why": [],
+   "swatch": "shangri-la:YSLK901"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1639",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1639"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1640",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1640"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1612",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1612"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1609",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1609"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1608",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1608"
+  },
+  {
+   "line": "woven-wood",
+   "code": "F1605",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:F1605"
+  },
+  {
+   "line": "woven-wood",
+   "code": "G1605",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:G1605"
+  },
+  {
+   "line": "woven-wood",
+   "code": "E1603-4",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:E1603-4"
+  },
+  {
+   "line": "woven-wood",
+   "code": "E1610-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:E1610-1"
+  },
+  {
+   "line": "woven-wood",
+   "code": "E1617",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:E1617"
+  },
+  {
+   "line": "woven-wood",
+   "code": "Z2504",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:Z2504"
+  },
+  {
+   "line": "woven-wood",
+   "code": "Z2503",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:Z2503"
+  },
+  {
+   "line": "woven-wood",
+   "code": "Z2501",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:Z2501"
+  },
+  {
+   "line": "woven-wood",
+   "code": "Z2001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:Z2001"
+  },
+  {
+   "line": "woven-wood",
+   "code": "C1610",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:C1610"
+  },
+  {
+   "line": "woven-wood",
+   "code": "C1801",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:C1801"
+  },
+  {
+   "line": "woven-wood",
+   "code": "C1605",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:C1605"
+  },
+  {
+   "line": "woven-wood",
+   "code": "C1604",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:C1604"
+  },
+  {
+   "line": "woven-wood",
+   "code": "B1616-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:B1616-1"
+  },
+  {
+   "line": "woven-wood",
+   "code": "B1601",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:B1601"
+  },
+  {
+   "line": "woven-wood",
+   "code": "B1609",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:B1609"
+  },
+  {
+   "line": "woven-wood",
+   "code": "A1606",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:A1606"
+  },
+  {
+   "line": "woven-wood",
+   "code": "A1607",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:A1607"
+  },
+  {
+   "line": "woven-wood",
+   "code": "A1605",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:A1605"
+  },
+  {
+   "line": "woven-wood",
+   "code": "CY-D-139",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:CY-D-139"
+  },
+  {
+   "line": "woven-wood",
+   "code": "CY-D-140",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:CY-D-140"
+  },
+  {
+   "line": "woven-wood",
+   "code": "CY-D-146",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:CY-D-146"
+  },
+  {
+   "line": "woven-wood",
+   "code": "B1604",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:B1604"
+  },
+  {
+   "line": "woven-wood",
+   "code": "B1616",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:B1616"
+  },
+  {
+   "line": "woven-wood",
+   "code": "CY-D-141",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Woven Wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "woven-wood:CY-D-141"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3901-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3001-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3901-17",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3001-17"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3901-42",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3001-42"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3902-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3002-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3903-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3003-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3904-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3004-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3905-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3005-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3006-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3906-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3006-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-2"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3006-17",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-17"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3006-27",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-27"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3006-42",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3006-42"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3907-1",
+   "hidden": false,
+   "why": [],
+   "swatch": "dream-curtains:ZDS3007-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3008-8",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3008-8"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3009-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-1"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3009-2",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-2"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3009-3",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-3"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3009-4",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-4"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3009-5",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-5"
+  },
+  {
+   "line": "dream-curtains",
+   "code": "ZDS3909-1",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Dream Curtains (needs collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "dream-curtains:ZDS3009-1"
+  },
+  {
+   "line": "drapery",
+   "code": "SP26045002",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Drapery (needs fabric collection) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "drapery:SP26045002"
+  },
+  {
+   "line": "wood",
+   "code": "J01",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J01"
+  },
+  {
+   "line": "wood",
+   "code": "J02",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J02"
+  },
+  {
+   "line": "wood",
+   "code": "J06",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J06"
+  },
+  {
+   "line": "wood",
+   "code": "J07",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J07"
+  },
+  {
+   "line": "wood",
+   "code": "J08",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J08"
+  },
+  {
+   "line": "wood",
+   "code": "J09",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J09"
+  },
+  {
+   "line": "wood",
+   "code": "J11",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J11"
+  },
+  {
+   "line": "wood",
+   "code": "J12",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J12"
+  },
+  {
+   "line": "wood",
+   "code": "J18",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J18"
+  },
+  {
+   "line": "wood",
+   "code": "J-019",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-019"
+  },
+  {
+   "line": "wood",
+   "code": "J-020",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-020"
+  },
+  {
+   "line": "wood",
+   "code": "J-021",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-021"
+  },
+  {
+   "line": "wood",
+   "code": "J-022",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-022"
+  },
+  {
+   "line": "wood",
+   "code": "J030",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J030"
+  },
+  {
+   "line": "wood",
+   "code": "J035",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J035"
+  },
+  {
+   "line": "wood",
+   "code": "J-036",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-036"
+  },
+  {
+   "line": "wood",
+   "code": "J-041",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-041"
+  },
+  {
+   "line": "wood",
+   "code": "J-043",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J-043"
+  },
+  {
+   "line": "wood",
+   "code": "J045",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J045"
+  },
+  {
+   "line": "wood",
+   "code": "J046",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:J046"
+  },
+  {
+   "line": "wood",
+   "code": "012",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:012"
+  },
+  {
+   "line": "wood",
+   "code": "B-1004",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:B-1004"
+  },
+  {
+   "line": "wood",
+   "code": "B-1007",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:B-1007"
+  },
+  {
+   "line": "wood",
+   "code": "B-1012",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:B-1012"
+  },
+  {
+   "line": "wood",
+   "code": "B-1017",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:B-1017"
+  },
+  {
+   "line": "wood",
+   "code": "P-1015",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:P-1015"
+  },
+  {
+   "line": "wood",
+   "code": "P-1016",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:P-1016"
+  },
+  {
+   "line": "wood",
+   "code": "P-1017",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:P-1017"
+  },
+  {
+   "line": "wood",
+   "code": "P-1019",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:P-1019"
+  },
+  {
+   "line": "wood",
+   "code": "FX001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:FX001"
+  },
+  {
+   "line": "wood",
+   "code": "N001",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N001"
+  },
+  {
+   "line": "wood",
+   "code": "N002",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N002"
+  },
+  {
+   "line": "wood",
+   "code": "N003",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N003"
+  },
+  {
+   "line": "wood",
+   "code": "N005",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N005"
+  },
+  {
+   "line": "wood",
+   "code": "N006",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N006"
+  },
+  {
+   "line": "wood",
+   "code": "N007",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N007"
+  },
+  {
+   "line": "wood",
+   "code": "N009",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N009"
+  },
+  {
+   "line": "wood",
+   "code": "N010",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N010"
+  },
+  {
+   "line": "wood",
+   "code": "N011",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N011"
+  },
+  {
+   "line": "wood",
+   "code": "N013",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N013"
+  },
+  {
+   "line": "wood",
+   "code": "N016",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N016"
+  },
+  {
+   "line": "wood",
+   "code": "N021",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N021"
+  },
+  {
+   "line": "wood",
+   "code": "N025",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N025"
+  },
+  {
+   "line": "wood",
+   "code": "N026",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N026"
+  },
+  {
+   "line": "wood",
+   "code": "N027",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N027"
+  },
+  {
+   "line": "wood",
+   "code": "N033",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N033"
+  },
+  {
+   "line": "wood",
+   "code": "N034",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N034"
+  },
+  {
+   "line": "wood",
+   "code": "N036",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N036"
+  },
+  {
+   "line": "wood",
+   "code": "N041",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N041"
+  },
+  {
+   "line": "wood",
+   "code": "N043",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N043"
+  },
+  {
+   "line": "wood",
+   "code": "N045",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N045"
+  },
+  {
+   "line": "wood",
+   "code": "N046",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N046"
+  },
+  {
+   "line": "wood",
+   "code": "N051",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N051"
+  },
+  {
+   "line": "wood",
+   "code": "N052",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N052"
+  },
+  {
+   "line": "wood",
+   "code": "N053",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N053"
+  },
+  {
+   "line": "wood",
+   "code": "N055",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N055"
+  },
+  {
+   "line": "wood",
+   "code": "N056",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N056"
+  },
+  {
+   "line": "wood",
+   "code": "N057",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N057"
+  },
+  {
+   "line": "wood",
+   "code": "N058",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N058"
+  },
+  {
+   "line": "wood",
+   "code": "N059",
+   "hidden": true,
+   "why": [
+    "color hidden",
+    "price group \"Venetian wood (needs price sheet) · supplier update 2026-12\" hidden"
+   ],
+   "swatch": "wood:N059"
+  },
+  {
+   "line": "drapery",
+   "code": "SP26018045",
+   "hidden": true,
+   "why": [
+    "color hidden"
+   ],
+   "swatch": "drapery:SP26018045"
+  }
+ ],
+ "attachB": [],
+ "differs": [
+  {
+   "code": "YHC38SL11",
+   "line": "cellular",
+   "name": "Goose Yellow",
+   "swatchId": "cellular:light-filtering:YHC38L11",
+   "hidden": false,
+   "clear": true,
+   "score": 15.8,
+   "dL": -1.8,
+   "dChroma": 15.8,
+   "photo": "photos/cellular/YHC38SL11.jpg"
+  },
+  {
+   "code": "YHC38LB11",
+   "line": "cellular",
+   "name": "Goose Yellow",
+   "swatchId": "cellular:blackout:YHC38LB11",
+   "hidden": false,
+   "clear": true,
+   "score": 15.6,
+   "dL": -5.5,
+   "dChroma": 15.4,
+   "photo": "photos/cellular/YHC38LB11.jpg"
+  },
+  {
+   "code": "YZB3302",
+   "line": "zebra",
+   "name": "Biscuit Khaki",
+   "swatchId": "zebra:YZB3302",
+   "hidden": false,
+   "clear": true,
+   "score": 15.2,
+   "dL": -6.4,
+   "dChroma": 14.9,
+   "photo": "photos/zebra/YZB3302.jpg"
+  },
+  {
+   "code": "YHC38LB002",
+   "line": "cellular",
+   "name": "Light Khaki",
+   "swatchId": "cellular:blackout:YHC38LB002",
+   "hidden": false,
+   "clear": true,
+   "score": 15,
+   "dL": -25.7,
+   "dChroma": 7.9,
+   "photo": "photos/cellular/YHC38LB002.jpg"
+  },
+  {
+   "code": "YHC38SL630",
+   "line": "cellular",
+   "name": "Silver Mist",
+   "swatchId": "cellular:light-filtering:YHC38SL630",
+   "hidden": false,
+   "clear": true,
+   "score": 13,
+   "dL": -24.3,
+   "dChroma": 4.7,
+   "photo": "photos/cellular/YHC38SL630.jpg"
+  },
+  {
+   "code": "YHC38LB009",
+   "line": "cellular",
+   "name": "Pink",
+   "swatchId": "cellular:blackout:YHC38LB009",
+   "hidden": false,
+   "clear": true,
+   "score": 12.9,
+   "dL": -12.7,
+   "dChroma": 11.2,
+   "photo": "photos/cellular/YHC38LB009.jpg"
+  },
+  {
+   "code": "XS170001",
+   "line": "roller",
+   "name": "Breeze White",
+   "swatchId": "roller:solar:XS170001",
+   "hidden": false,
+   "clear": true,
+   "score": 12.8,
+   "dL": 25.3,
+   "dChroma": 2.1,
+   "photo": "photos/roller/XS170001.jpg"
+  },
+  {
+   "code": "YZB3006",
+   "line": "zebra",
+   "name": "Roasted Coffee",
+   "swatchId": "zebra:YZB3006",
+   "hidden": false,
+   "clear": true,
+   "score": 12.6,
+   "dL": -25,
+   "dChroma": 1.9,
+   "photo": "photos/zebra/YZB3006.jpg"
+  },
+  {
+   "code": "YZB210",
+   "line": "zebra",
+   "name": "Truffle Brown",
+   "swatchId": "zebra:YZB210",
+   "hidden": false,
+   "clear": true,
+   "score": 12.5,
+   "dL": -7.6,
+   "dChroma": 11.9,
+   "photo": "photos/zebra/YZB210.jpg"
+  },
+  {
+   "code": "YHCKB003",
+   "line": "cellular",
+   "name": "Latte Linen",
+   "swatchId": "cellular:blackout:YHCKB003",
+   "hidden": false,
+   "clear": true,
+   "score": 12,
+   "dL": -17.2,
+   "dChroma": 8.3,
+   "photo": "photos/cellular/YHCKB003.jpg"
+  },
+  {
+   "code": "YHCKB002",
+   "line": "cellular",
+   "name": "White Linen",
+   "swatchId": "cellular:blackout:YHCKB002",
+   "hidden": false,
+   "clear": true,
+   "score": 11.9,
+   "dL": -14.8,
+   "dChroma": 9.4,
+   "photo": "photos/cellular/YHCKB002.jpg"
+  },
+  {
+   "code": "YHCKB001",
+   "line": "cellular",
+   "name": "Beige Linen",
+   "swatchId": "cellular:blackout:YHCKB001",
+   "hidden": false,
+   "clear": true,
+   "score": 11.3,
+   "dL": -10.8,
+   "dChroma": 10,
+   "photo": "photos/cellular/YHCKB001.jpg"
+  },
+  {
+   "code": "YHCK003",
+   "line": "cellular",
+   "name": "Latte Linen",
+   "swatchId": "cellular:light-filtering:YHCK003",
+   "hidden": false,
+   "clear": true,
+   "score": 11.2,
+   "dL": -12.8,
+   "dChroma": 9.3,
+   "photo": "photos/cellular/YHCK003.jpg"
+  },
+  {
+   "code": "YHCK002",
+   "line": "cellular",
+   "name": "White Linen",
+   "swatchId": "cellular:light-filtering:YHCK002",
+   "hidden": false,
+   "clear": true,
+   "score": 11.1,
+   "dL": -2.6,
+   "dChroma": 11,
+   "photo": "photos/cellular/YHCK002.jpg"
+  },
+  {
+   "code": "YHC38LB630",
+   "line": "cellular",
+   "name": "Silver Mist",
+   "swatchId": "cellular:blackout:YHC38LB630",
+   "hidden": false,
+   "clear": true,
+   "score": 10.9,
+   "dL": -20.6,
+   "dChroma": 3.6,
+   "photo": "photos/cellular/YHC38LB630.jpg"
+  },
+  {
+   "code": "YZB5105",
+   "line": "zebra",
+   "name": "Almond Latte",
+   "swatchId": "zebra:YZB5105",
+   "hidden": false,
+   "clear": true,
+   "score": 10.7,
+   "dL": -13.7,
+   "dChroma": 8.2,
+   "photo": "photos/zebra/YZB5105.jpg"
+  },
+  {
+   "code": "YZB1007",
+   "line": "zebra",
+   "name": "Cinnamon Brown",
+   "swatchId": "zebra:YZB1007",
+   "hidden": false,
+   "clear": true,
+   "score": 10.7,
+   "dL": -3.2,
+   "dChroma": 10.6,
+   "photo": "photos/zebra/YZB1007.jpg"
+  },
+  {
+   "code": "YZB3-101",
+   "line": "zebra",
+   "name": "Parchment Beige",
+   "swatchId": "zebra:YZB3-101",
+   "hidden": false,
+   "clear": true,
+   "score": 10.7,
+   "dL": 5.1,
+   "dChroma": 10.4,
+   "photo": "photos/zebra/YZB3-101.jpg"
+  },
+  {
+   "code": "YB1901",
+   "line": "roller",
+   "name": "Feather White",
+   "swatchId": "roller:blackout:YB1901",
+   "hidden": false,
+   "clear": true,
+   "score": 10.7,
+   "dL": 21.3,
+   "dChroma": 0,
+   "photo": "photos/roller/YB1901.jpg"
+  },
+  {
+   "code": "YHC38SL01",
+   "line": "cellular",
+   "name": "Snow White",
+   "swatchId": "cellular:light-filtering:YHC38SL01",
+   "hidden": false,
+   "clear": true,
+   "score": 10.4,
+   "dL": -8.3,
+   "dChroma": 9.5,
+   "photo": "photos/cellular/YHC38SL01.jpg"
+  },
+  {
+   "code": "YZB3007",
+   "line": "zebra",
+   "name": "Bittersweet Chocolate",
+   "swatchId": "zebra:YZB3007",
+   "hidden": false,
+   "clear": true,
+   "score": 10.4,
+   "dL": -20.3,
+   "dChroma": 2.3,
+   "photo": "photos/zebra/YZB3007.jpg"
+  },
+  {
+   "code": "YZB1001",
+   "line": "zebra",
+   "name": "Dove White",
+   "swatchId": "zebra:YZB1001",
+   "hidden": false,
+   "clear": true,
+   "score": 10.4,
+   "dL": 3.2,
+   "dChroma": 10.3,
+   "photo": "photos/zebra/YZB1001.jpg"
+  },
+  {
+   "code": "YZB208",
+   "line": "zebra",
+   "name": "Twilight Gray",
+   "swatchId": "zebra:YZB208",
+   "hidden": false,
+   "clear": true,
+   "score": 10.2,
+   "dL": -13.3,
+   "dChroma": 7.7,
+   "photo": "photos/zebra/YZB208.jpg"
+  },
+  {
+   "code": "XB2300-4",
+   "line": "roller",
+   "name": "Toast Beige",
+   "swatchId": "roller:blackout:XB2300-4",
+   "hidden": false,
+   "clear": true,
+   "score": 10.1,
+   "dL": 20,
+   "dChroma": 1.2,
+   "photo": "photos/roller/XB2300-4.jpg"
+  },
+  {
+   "code": "XS230001",
+   "line": "roller",
+   "name": "Camel Beige",
+   "swatchId": "roller:solar:XS230001",
+   "hidden": false,
+   "clear": true,
+   "score": 10.1,
+   "dL": 19.7,
+   "dChroma": 2,
+   "photo": "photos/roller/XS230001.jpg"
+  },
+  {
+   "code": "YHCKB004",
+   "line": "cellular",
+   "name": "Coffee Linen",
+   "swatchId": "cellular:blackout:YHCKB004",
+   "hidden": false,
+   "clear": true,
+   "score": 9.9,
+   "dL": -10.7,
+   "dChroma": 8.3,
+   "photo": "photos/cellular/YHCKB004.jpg"
+  },
+  {
+   "code": "DBL2802",
+   "line": "roller",
+   "name": "Champagne Beige",
+   "swatchId": "roller:blackout:DBL2802",
+   "hidden": false,
+   "clear": true,
+   "score": 9.9,
+   "dL": 8.5,
+   "dChroma": 8.9,
+   "photo": "photos/roller/DBL2802.jpg"
+  },
+  {
+   "code": "YS180002",
+   "line": "roller",
+   "name": "Clean White",
+   "swatchId": "roller:solar:YS180002",
+   "hidden": false,
+   "clear": true,
+   "score": 9.8,
+   "dL": 19.6,
+   "dChroma": 0.3,
+   "photo": "photos/roller/YS180002.jpg"
+  },
+  {
+   "code": "XS160003",
+   "line": "roller",
+   "name": "Latte",
+   "swatchId": "roller:solar:XS160003",
+   "hidden": false,
+   "clear": true,
+   "score": 9.8,
+   "dL": 19.6,
+   "dChroma": 0.7,
+   "photo": "photos/roller/XS160003.jpg"
+  },
+  {
+   "code": "YHC38LB007",
+   "line": "cellular",
+   "name": "Light Grey",
+   "swatchId": "cellular:blackout:YHC38LB007",
+   "hidden": false,
+   "clear": true,
+   "score": 9.7,
+   "dL": -13.6,
+   "dChroma": 6.9,
+   "photo": "photos/cellular/YHC38LB007.jpg"
+  },
+  {
+   "code": "YHC38LB005",
+   "line": "cellular",
+   "name": "Blue",
+   "swatchId": "cellular:blackout:YHC38LB005",
+   "hidden": false,
+   "clear": true,
+   "score": 9.6,
+   "dL": -17.4,
+   "dChroma": 4.2,
+   "photo": "photos/cellular/YHC38LB005.jpg"
+  },
+  {
+   "code": "YHCK001",
+   "line": "cellular",
+   "name": "Beige Linen",
+   "swatchId": "cellular:light-filtering:YHCK001",
+   "hidden": false,
+   "clear": true,
+   "score": 9.5,
+   "dL": -2.8,
+   "dChroma": 9.4,
+   "photo": "photos/cellular/YHCK001.jpg"
+  },
+  {
+   "code": "YB050011",
+   "line": "roller",
+   "name": "Camel Khaki",
+   "swatchId": "roller:blackout:YB050011",
+   "hidden": false,
+   "clear": true,
+   "score": 9.3,
+   "dL": 16.3,
+   "dChroma": 4.5,
+   "photo": "photos/roller/YB050011.jpg"
+  },
+  {
+   "code": "YZB3-104",
+   "line": "zebra",
+   "name": "Umber Brown",
+   "swatchId": "zebra:YZB3-104",
+   "hidden": false,
+   "clear": true,
+   "score": 9.2,
+   "dL": -16.9,
+   "dChroma": 3.6,
+   "photo": "photos/zebra/YZB3-104.jpg"
+  },
+  {
+   "code": "YZB801",
+   "line": "zebra",
+   "name": "Silver Gray",
+   "swatchId": "zebra:YZB801",
+   "hidden": false,
+   "clear": true,
+   "score": 9.1,
+   "dL": 1.5,
+   "dChroma": 9.1,
+   "photo": "photos/zebra/YZB801.jpg"
+  }
+ ],
+ "photoOnly": [
+  {
+   "code": "YHC25SL20",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB20",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25SL11",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB11",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25SL630",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB630",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25SL01",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L002",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB002",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L003",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB003",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L005",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB005",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L007",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB007",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L008",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB008",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC25L009",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB009",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC45LB001",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YRC45L001",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC38LB01",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FS1104",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FS1107",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FSB1104",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FSB1107",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FS1102",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FSB1102",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FS1101",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FSB1101",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FS1119",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38FSB1119",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK104",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB104",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK101",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB101",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK102",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB102",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK103",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB103",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK106",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB106",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HK107",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH38HKB107",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX02",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB02",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX03",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB03",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX05",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB05",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX01",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB01",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX07",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB07",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX08",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB08",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZX06",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YWC38ZXB06",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKD0311",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKDB0311",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKDB0312",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKD0313",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKDB0313",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKD0310",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKDB0310",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "ZH45HKD0312",
+   "line": "cellular",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "DZBLW05",
+   "line": "zebra",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "DZBJB01",
+   "line": "zebra",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "DZBJB03",
+   "line": "zebra",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "DZBZW07",
+   "line": "zebra",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "SP26030004",
+   "line": "drapery",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "MLH181",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "MLH182",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "MLH183",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "MLH185",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "WSS23101",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "WSS231919",
+   "line": "roller",
+   "why": "site photo not in the local cache (hidden color)"
+  },
+  {
+   "code": "YHC25LB01",
+   "line": "cellular",
+   "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
+  },
+  {
+   "code": "ZH38HT8700",
+   "line": "cellular",
+   "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
+  },
+  {
+   "code": "ZH25HTS8700",
+   "line": "cellular",
+   "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
+  }
+ ]
+}

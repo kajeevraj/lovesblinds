@@ -65,6 +65,31 @@ if (seed) {
     else { writeCached(w.bucket, w.path, await sharp(src).resize(THUMB_PX, THUMB_PX, { fit: 'cover' }).webp({ quality: THUMB_QUALITY }).toBuffer()); fromSeed++; }
   }
 }
+// ---- 1a2. the Dec 2026 supplier-update photos (data/supplier-update-2026-12/photos): the same four files the apply (and the admin upload) makes from the original, built LOCALLY: no project is asked
+{
+  const DIR = join('data', 'supplier-update-2026-12'), idxFile = join(DIR, 'catalog-photos.json');
+  if (existsSync(idxFile)) {
+    const byCode = new Map(); for (const c of JSON.parse(readFileSync(idxFile, 'utf8'))) byCode.set(String(c.code).toUpperCase(), join(DIR, c.photo));
+    const cache = new Map();                                                                  // code -> the four pictures
+    const made = async (code, file) => {
+      if (!cache.has(code)) {
+        const buf = readFileSync(file);
+        cache.set(code, {
+          full: await sharp(buf).rotate().flatten({ background: '#fff' }).resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer(),
+          thumb: await sharp(buf).rotate().resize(320, 320, { fit: 'cover', position: 'centre' }).flatten({ background: '#fff' }).webp({ quality: 62 }).toBuffer(),
+          tile: await sharp(buf).rotate().resize(200, 200, { fit: 'cover', position: 'centre' }).flatten({ background: '#fff' }).webp({ quality: 60 }).toBuffer(),
+          texflat: (await makeTextureWebp(buf)).webp,
+        });
+      }
+      return cache.get(code);
+    };
+    for (const w of missing()) {
+      if (!w.swatch || w.swatch.style) continue;
+      const code = String(w.swatch.s.supplier_code || w.swatch.s.code || '').toUpperCase(), file = byCode.get(code); if (!file || !existsSync(file)) continue;
+      const m = await made(code, file); writeCached(w.bucket, w.path, m[w.swatch.kind]); fromSeed++;
+    }
+  }
+}
 // ---- 1b. the derived pictures, made LOCALLY from the photos with the very code the backfill scripts use (no project is asked)
 //   thumb200/ (the 200 px tile: scripts/backfill-thumbs.mjs) and texflat/ (the seamless Photo-crop texture: scripts/backfill-textures.mjs)
 let derived = 0;

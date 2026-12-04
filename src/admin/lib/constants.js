@@ -1,8 +1,12 @@
 export const LINE_LABELS = {
   roller: 'Roller', zebra: 'Zebra', 'shangri-la': 'Shangri-La', cellular: 'Cellular',
   'dream-curtains': 'Dream Curtains', drapery: 'Drapery & Roman',
+  // lines that are not on the site yet: their colors are stored hidden (migration 29) so they are ready when the line is built
+  'woven-wood': 'Woven Wood', wood: 'Venetian (wood)', butterfly: 'Butterfly',
 };
 export const LINE_ORDER = ['roller', 'zebra', 'shangri-la', 'cellular', 'drapery', 'dream-curtains'];
+// not selling yet: shown in the Colors filter so the hidden colors can be found, but not offered when adding a color or a price group
+export const INACTIVE_LINES = ['woven-wood', 'wood', 'butterfly'];
 // Where each line's records are listed on the site (Roman and Drapery share records).
 export const SHOWN_IN = {
   roller: ['roller'], zebra: ['zebra'], 'shangri-la': ['shangri-la'], cellular: ['cellular'],
