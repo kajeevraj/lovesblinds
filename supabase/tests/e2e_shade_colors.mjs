@@ -40,7 +40,7 @@ const run = async (label, vp, filter) => {
     for (const c of list.filter(filter)) {
       try {
         const r = await s.read(c.supplier_code); if (r.skipped) continue; n++;
-        const wrongColor = !r.id || !r.id.replace(/[^A-Za-z0-9]/g, '').includes(c.supplier_code.replace(/[^A-Za-z0-9]/g, ''));
+        const wrongColor = !r.id || (r.id !== c.id && !r.id.replace(/[^A-Za-z0-9]/g, '').includes(c.supplier_code.replace(/[^A-Za-z0-9]/g, '')));   // a renamed code keeps its swatch id (the Dec 2026 supplier update): the id still has to be the color's own
         const dead = r.dE > MAX_DE || r.db > MAX_DB || r.sdWave > (type === 'screen-view' ? MAX_WAVE_SCREEN : type === 'zebra' ? MAX_WAVE_ZEBRA : MAX_WAVE) || wrongColor;
         if (dead) bad.push(`${type} ${c.display_name} (${c.supplier_code}, ${c.color_family}): tile ${r.tile} face ${r.faceHex}, distance ${r.dE.toFixed(1)}, b* ${r.db.toFixed(1)}, wave ${r.sdWave.toFixed(1)}${wrongColor ? ` WRONG COLOR PICKED ${r.id}` : ''}`);
         const w = worst[type] || (worst[type] = { dE: 0, db: 0, wave: 0 }); w.dE = Math.max(w.dE, r.dE); w.db = Math.max(w.db, r.db); w.wave = Math.max(w.wave, r.sdWave);
