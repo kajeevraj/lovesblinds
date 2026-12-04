@@ -1,0 +1,14 @@
+{
+ "kind": "supplier-update",
+ "base": "https://wunqmporvkfurhkhevrf.supabase.co",
+ "target": "staging",
+ "at": "2026-12-04T16:02:14.696Z",
+ "swatches": [],
+ "fabrics": [],
+ "styleEdits": [],
+ "renames": [],
+ "hides": [],
+ "links": [],
+ "storage": [],
+ "productLines": []
+}

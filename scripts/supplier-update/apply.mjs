@@ -89,7 +89,17 @@ export async function apply({ plan, target, TARGET, BASE, KEY, rest, MANIFEST_DI
   for (const r of todo.filter((x) => !skipped.includes(x)).sort(order)) {
     const fabric = fabrics.get(fabricFor(r));
     const line = fabric.product_line, id = swatchId(line, r.family, r.code);
-    if (target.swatches.some((s) => s.id === id)) { console.warn(`skip ${id}: already there`); continue; }
+    if (target.swatches.some((s) => s.id === id)) {
+      // already there (a rerun): still make sure its other placements exist (the BF colors need Butterfly once migration 29 is in)
+      for (const a of r.alsoIn || []) {
+        if (a.line === 'butterfly' && !migrated) continue;
+        const have = await rest('GET', `swatch_links?select=id&swatch_id=eq.${encodeURIComponent(id)}&product_line=eq.${a.line}`);
+        if (have.length) continue;
+        const [lk] = await rest('POST', 'swatch_links', { swatch_id: id, fabric_id: holderId.get(a.holding), sort_order: 0, active: false, family: null });
+        manifest.links.push({ id: lk.id, swatch_id: id, line: a.line }); save(); linked++;
+      }
+      continue;
+    }
     let paths = { image_path: '', thumb_path: '' };                                              // a color with no photo yet: empty paths (the admin shows no picture; the site hides it)
     if (r.photo) paths = await uploadPhoto(line, r.code, readFileSync(join(DATA, r.photo.photo)));
     const styles = line === 'dream-curtains' ? [{ code: r.code, style: 'A', ...paths }, ...(r.styleB || []).map((c) => ({ code: c, style: 'B', ...paths }))] : null;
