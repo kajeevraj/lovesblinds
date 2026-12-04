@@ -94,6 +94,8 @@ try {
   // Settings: the color-name switch (one shared setting: changed and put back inside guard.sharedRows, staging only)
   await page.getByRole('button', { name: /^Settings/ }).click();
   await page.getByRole('heading', { name: 'Color names shown to customers' }).waitFor();
+  await page.getByRole('radio').first().waitFor();                                       // the radios appear once the stored setting has loaded
+  await page.waitForTimeout(300);
   const swNow = (await api('GET', '/rest/v1/site_settings?select=value&id=eq.color_names', svc)).body?.[0]?.value;
   check('Settings shows the color-name switch with both choices, at the stored position', (await page.getByRole('radio').count()) === 2 && (await page.getByRole('radio', { name: /Supplier book names/ }).isChecked()) === (swNow !== 'ours'), String(swNow));
   await noOverflow(page, 'settings');
