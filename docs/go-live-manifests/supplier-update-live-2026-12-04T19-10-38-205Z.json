@@ -1,0 +1,87 @@
+{
+ "kind": "supplier-update",
+ "base": "https://njhlhjdbcesidgixycxj.supabase.co",
+ "target": "live",
+ "at": "2026-12-04T19:10:38.205Z",
+ "swatches": [
+  {
+   "id": "zebra:YZB207",
+   "updated_at": "2026-12-04T19:10:41.52444+00:00",
+   "image_path": "full/zebra/yzb207-2fe931c9ee.jpg",
+   "thumb_path": "thumb/zebra/yzb207-2fe931c9ee.webp"
+  },
+  {
+   "id": "zebra:YZB504",
+   "updated_at": "2026-12-04T19:10:42.947003+00:00",
+   "image_path": "full/zebra/yzb504-4224a29d05.jpg",
+   "thumb_path": "thumb/zebra/yzb504-4224a29d05.webp"
+  },
+  {
+   "id": "cellular:light-filtering:YRC38L028",
+   "updated_at": "2026-12-04T19:10:43.056033+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  },
+  {
+   "id": "cellular:light-filtering:YRC38L008",
+   "updated_at": "2026-12-04T19:10:43.182728+00:00",
+   "image_path": "",
+   "thumb_path": ""
+  }
+ ],
+ "fabrics": [],
+ "styleEdits": [],
+ "renames": [
+  {
+   "id": "cellular:light-filtering:YHC38L002",
+   "from": "YHC38L002",
+   "to": "YRC38L002",
+   "updatedAfter": "2026-12-04T19:10:38.548767+00:00"
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L003",
+   "from": "YHC38L003",
+   "to": "YRC38L003",
+   "updatedAfter": "2026-12-04T19:10:38.907252+00:00"
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L012",
+   "from": "YHC38L012",
+   "to": "YRC38L012",
+   "updatedAfter": "2026-12-04T19:10:39.29275+00:00"
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L014",
+   "from": "YHC38L014",
+   "to": "YRC38L014",
+   "updatedAfter": "2026-12-04T19:10:39.492727+00:00"
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L019",
+   "from": "YHC38L019",
+   "to": "YRC38L019",
+   "updatedAfter": "2026-12-04T19:10:39.680782+00:00"
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L022",
+   "from": "YHC38L022",
+   "to": "YRC38L022",
+   "updatedAfter": "2026-12-04T19:10:39.938828+00:00"
+  }
+ ],
+ "hides": [],
+ "links": [],
+ "storage": [
+  "full/zebra/yzb207-2fe931c9ee.jpg",
+  "thumb/zebra/yzb207-2fe931c9ee.webp",
+  "thumb200/zebra/yzb207-2fe931c9ee.webp",
+  "texflat/zebra/yzb207-2fe931c9ee.webp",
+  "tex256/zebra/yzb207-2fe931c9ee.webp",
+  "full/zebra/yzb504-4224a29d05.jpg",
+  "thumb/zebra/yzb504-4224a29d05.webp",
+  "thumb200/zebra/yzb504-4224a29d05.webp",
+  "texflat/zebra/yzb504-4224a29d05.webp",
+  "tex256/zebra/yzb504-4224a29d05.webp"
+ ],
+ "productLines": []
+}

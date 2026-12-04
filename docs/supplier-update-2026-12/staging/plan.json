@@ -1,11 +1,257 @@
 {
  "target": "staging",
- "at": "2026-12-04T16:02:12.022Z",
+ "at": "2026-12-04T19:10:08.363Z",
  "counts": {
   "portalRows": 476,
   "uniqueCodes": 454
  },
- "adds": [],
+ "adds": [
+  {
+   "key": "zebra|YZB207",
+   "line": "zebra",
+   "family": null,
+   "code": "YZB207",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "22",
+     "label": "Zebra"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "22",
+     "name": "Light Grey"
+    }
+   ],
+   "refs": [
+    "BL207"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YZB207"
+   ],
+   "notes": [
+    "its tier has 2 price groups that price the same (Neptune, Nebula); \"Neptune\" chosen by code series: check the specs shown for it"
+   ],
+   "portalName": "Light Grey",
+   "alsoOffered": [
+    "Zebra"
+   ],
+   "reasons": [
+    "photo and portal name disagree (portal says \"Light Gray\" (Gray), the photo reads Blue): check the code against a physical swatch"
+   ],
+   "hidden": true,
+   "photo": {
+    "code": "YZB207",
+    "line": "zebra",
+    "photo": "photos/zebra/YZB207.jpg",
+    "catalog": "ZEBRA BLINDS",
+    "catalog_page": 5,
+    "width": 797,
+    "height": 797
+   },
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "zebra:-:neptune",
+    "basis": "price tier 56.66 / 207.08 for Zebra: 8 colors on the site, price group \"Neptune\""
+   },
+   "conflict": "portal says \"Light Gray\" (Gray), the photo reads Blue",
+   "colorFamily": "Gray",
+   "nameWhy": "already used in this line",
+   "nameBasis": "from the portal name; the photo disagrees (provisional)",
+   "name": "Flannel Gray",
+   "status": "hidden",
+   "textureType": "motif",
+   "analysis": {
+    "L": 57.0829272595292,
+    "hue": 286.1512082010918,
+    "chroma": 8.803141398680442,
+    "family": "Blue",
+    "avgHex": "#868898",
+    "previewHex": "#8a8c9b",
+    "previewDist": 1.6331506491224,
+    "textureType": "motif",
+    "textureConfidence": 0.33
+   },
+   "photoFile": "photos/zebra/YZB207.jpg"
+  },
+  {
+   "key": "zebra|YZB504",
+   "line": "zebra",
+   "family": null,
+   "code": "YZB504",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "22",
+     "label": "Zebra"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "22",
+     "name": "Brown"
+    }
+   ],
+   "refs": [
+    "B504"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YZB504"
+   ],
+   "notes": [],
+   "portalName": "Brown",
+   "alsoOffered": [
+    "Zebra"
+   ],
+   "reasons": [],
+   "hidden": false,
+   "photo": {
+    "code": "YZB504",
+    "line": "zebra",
+    "photo": "photos/zebra/YZB504.jpg",
+    "catalog": "ZEBRA BLINDS",
+    "catalog_page": 26,
+    "width": 798,
+    "height": 798
+   },
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "zebra:-:mercury",
+    "basis": "price tier 56.66 / 202.77 for Zebra: 2 colors on the site, price group \"Mercury\""
+   },
+   "colorFamily": "Brown",
+   "nameWhy": "only a bare color word (customers could not tell the colors apart)",
+   "nameBasis": "from the photo",
+   "name": "Cola Brown",
+   "status": "visible",
+   "textureType": "slub",
+   "analysis": {
+    "L": 27.405815991723358,
+    "hue": 61.58688276595137,
+    "chroma": 19.891518159812268,
+    "family": "Brown",
+    "avgHex": "#563b26",
+    "previewHex": "#6f533e",
+    "previewDist": 10.311730182230212,
+    "textureType": "slub",
+    "textureConfidence": 0.78
+   },
+   "photoFile": "photos/zebra/YZB504.jpg"
+  },
+  {
+   "key": "cellular|YRC38L028",
+   "line": "cellular",
+   "family": "light-filtering",
+   "code": "YRC38L028",
+   "style": null,
+   "prefix": "LF",
+   "portalProducts": [
+    {
+     "id": "26",
+     "label": "Cellular"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "26",
+     "name": "Sky Blue"
+    }
+   ],
+   "refs": [
+    "38HSL-028"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "LF-YRC38L028"
+   ],
+   "notes": [],
+   "portalName": "Sky Blue",
+   "alsoOffered": [
+    "Cellular"
+   ],
+   "reasons": [
+    "no catalog photo yet"
+   ],
+   "hidden": true,
+   "photo": null,
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "cellular:-:cellular-shades",
+    "basis": "price tiers 62.54 / 228.57 | 70.01 / 268.4 | 86.22 / 345.94 (standard | top-down-bottom-up | day & night) each hold colors on the site in this collection's lining"
+   },
+   "colorFamily": "Blue",
+   "nameWhy": "already used in this line",
+   "nameBasis": "from the portal name, no photo (provisional)",
+   "name": "Dusk Blue",
+   "status": "hidden",
+   "textureType": null,
+   "analysis": null,
+   "photoFile": null
+  },
+  {
+   "key": "cellular|YRC38L008",
+   "line": "cellular",
+   "family": "light-filtering",
+   "code": "YRC38L008",
+   "style": null,
+   "prefix": null,
+   "portalProducts": [
+    {
+     "id": "26",
+     "label": "Cellular"
+    }
+   ],
+   "portalNames": [
+    {
+     "product": "26",
+     "name": "Tile Clan"
+    }
+   ],
+   "refs": [
+    "38RYL008"
+   ],
+   "extras": [],
+   "rawCodes": [
+    "YRC38L008"
+   ],
+   "notes": [],
+   "portalName": "Tile Clan",
+   "alsoOffered": [
+    "Cellular"
+   ],
+   "reasons": [
+    "no catalog photo yet"
+   ],
+   "hidden": true,
+   "photo": null,
+   "needsSheet": [],
+   "alsoIn": [],
+   "shownIn": null,
+   "group": {
+    "fabricId": "cellular:-:cellular-shades",
+    "basis": "price tiers 62.54 / 228.57 | 70.01 / 268.4 | 86.22 / 345.94 (standard | top-down-bottom-up | day & night) each hold colors on the site in this collection's lining"
+   },
+   "colorFamily": "Gray",
+   "nameWhy": "not an ordinary color name (tile, clan)",
+   "nameBasis": "from the portal name, no photo (provisional)",
+   "name": "Dolphin Gray",
+   "status": "hidden",
+   "textureType": null,
+   "analysis": null,
+   "photoFile": null
+  }
+ ],
  "skipped": [
   {
    "code": "YS0500007",
@@ -51,9 +297,78 @@
    "code": "SP2605401",
    "line": "drapery",
    "why": "tailored-Roman SP code with a missing zero (skipped by the owner)"
+  },
+  {
+   "code": "SP018045",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
+  },
+  {
+   "code": "SPT261001",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
+  },
+  {
+   "code": "SP260030004",
+   "line": "drapery",
+   "why": "looks like a typo of another SP code; skipped by the owner (PR 25 follow-up)"
   }
  ],
  "renames": [
+  {
+   "id": "cellular:light-filtering:YHC38L002",
+   "line": "cellular",
+   "name": "Light Khaki",
+   "from": "YHC38L002",
+   "to": "YRC38L002",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L003",
+   "line": "cellular",
+   "name": "Avocado Green",
+   "from": "YHC38L003",
+   "to": "YRC38L003",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L012",
+   "line": "cellular",
+   "name": "Dark Khaki",
+   "from": "YHC38L012",
+   "to": "YRC38L012",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L014",
+   "line": "cellular",
+   "name": "Dark Green",
+   "from": "YHC38L014",
+   "to": "YRC38L014",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L019",
+   "line": "cellular",
+   "name": "Red",
+   "from": "YHC38L019",
+   "to": "YRC38L019",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
+  {
+   "id": "cellular:light-filtering:YHC38L022",
+   "line": "cellular",
+   "name": "Lake Blue",
+   "from": "YHC38L022",
+   "to": "YRC38L022",
+   "updatedAt": "2026-11-10T13:42:28.667693+00:00",
+   "clash": null
+  },
   {
    "line": "roller",
    "from": "YS190005",
@@ -1148,143 +1463,7 @@
    "flips": []
   }
  ],
- "typos": [
-  {
-   "code": "YZB207",
-   "line": "zebra",
-   "name": "Light Grey",
-   "candidates": [
-    {
-     "code": "YZB2007",
-     "name": "Teak Brown",
-     "portalNameThere": "Brown",
-     "line": "zebra",
-     "where": "on the site",
-     "kind": "a zero missing or extra",
-     "onSiteHidden": false,
-     "verdict": "portal names differ: probably a different color, your call"
-    }
-   ]
-  },
-  {
-   "code": "YZB504",
-   "line": "zebra",
-   "name": "Brown",
-   "candidates": [
-    {
-     "code": "YZB5004",
-     "name": "Platinum Gray",
-     "portalNameThere": "Gray",
-     "line": "zebra",
-     "where": "on the site",
-     "kind": "a zero missing or extra",
-     "onSiteHidden": false,
-     "verdict": "portal names differ: probably a different color, your call"
-    }
-   ]
-  },
-  {
-   "code": "YRC38L028",
-   "line": "cellular",
-   "name": "Sky Blue",
-   "candidates": [
-    {
-     "code": "YHC38L028",
-     "portalNameThere": null,
-     "line": "cellular",
-     "where": "not on the site either",
-     "kind": "one letter of the series differs (all 38 mm cellular codes start YHC38)",
-     "onSiteHidden": null,
-     "verdict": "unknown"
-    }
-   ]
-  },
-  {
-   "code": "YRC38L008",
-   "line": "cellular",
-   "name": "Tile Clan",
-   "candidates": [
-    {
-     "code": "YHC38L008",
-     "name": "Tile Clan",
-     "portalNameThere": "Tile Clan",
-     "line": "cellular",
-     "where": "on the site",
-     "kind": "one letter of the series differs (all 38 mm cellular codes start YHC38)",
-     "onSiteHidden": false,
-     "verdict": "same portal name: probably the same color"
-    }
-   ]
-  },
-  {
-   "code": "SP018045",
-   "line": "drapery",
-   "name": "Black",
-   "candidates": [
-    {
-     "code": "SP26018045",
-     "name": "Dark Gray",
-     "portalNameThere": "Dark Gray",
-     "line": "drapery",
-     "where": "on the site or in the portal list",
-     "kind": "the \"26\" is missing",
-     "onSiteHidden": true,
-     "verdict": "portal names differ: probably a different color, your call"
-    },
-    {
-     "code": "SP26018045",
-     "name": "Dark Gray",
-     "portalNameThere": "Dark Gray",
-     "line": "drapery",
-     "where": "on the site or in the portal list",
-     "kind": "the \"26\" is missing",
-     "onSiteHidden": true,
-     "verdict": "portal names differ: probably a different color, your call"
-    }
-   ]
-  },
-  {
-   "code": "SPT261001",
-   "line": "drapery",
-   "name": "Gray",
-   "candidates": [
-    {
-     "code": null,
-     "name": null,
-     "line": "drapery",
-     "where": "",
-     "kind": "malformed: not the usual SP26 + 6 digits shape, and no code on the site is one digit away"
-    }
-   ]
-  },
-  {
-   "code": "SP260030004",
-   "line": "drapery",
-   "name": "Gray",
-   "candidates": [
-    {
-     "code": "SP26003004",
-     "name": "Storm Gray",
-     "portalNameThere": null,
-     "line": "drapery",
-     "where": "on the site",
-     "kind": "a zero missing or extra",
-     "onSiteHidden": false,
-     "verdict": "unknown"
-    },
-    {
-     "code": "SP26030004",
-     "name": "Marble White",
-     "portalNameThere": null,
-     "line": "drapery",
-     "where": "on the site",
-     "kind": "a zero missing or extra",
-     "onSiteHidden": true,
-     "verdict": "unknown"
-    }
-   ]
-  }
- ],
+ "typos": [],
  "existing": [
   {
    "line": "roller",
@@ -2169,57 +2348,81 @@
   {
    "line": "butterfly",
    "code": "BF25051",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25051"
   },
   {
    "line": "butterfly",
    "code": "BF25052",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25052"
   },
   {
    "line": "butterfly",
    "code": "BF25053",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25053"
   },
   {
    "line": "butterfly",
    "code": "BF25054",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25054"
   },
   {
    "line": "butterfly",
    "code": "BF25031",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25031"
   },
   {
    "line": "butterfly",
    "code": "BF25032",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25032"
   },
   {
    "line": "butterfly",
    "code": "BF25033",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25033"
   },
   {
    "line": "butterfly",
    "code": "BF25035",
-   "hidden": false,
-   "why": [],
+   "hidden": true,
+   "why": [
+    "price group \"Butterfly (needs price sheet) · supplier update 2026-12\" hidden",
+    "placement hidden"
+   ],
    "swatch": "shangri-la:BF25035"
   },
   {
@@ -6621,16 +6824,6 @@
   },
   {
    "code": "ZH25HTS8700",
-   "line": "cellular",
-   "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
-  },
-  {
-   "code": "YRC38L002",
-   "line": "cellular",
-   "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
-  },
-  {
-   "code": "YRC38L003",
    "line": "cellular",
    "why": "the catalog shows it, the portal list does not have it and the site does not have it: not added"
   }

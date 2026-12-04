@@ -4,7 +4,7 @@
 // `target` = { swatches, fabrics, links, productLines }  (every row, hidden ones too: read with the service role, READ-ONLY).
 import { familyFromName } from '../../src/data/colorFamilyList.js';
 import { tidyPortalName, judgePortalName, nameFromPhoto, hintFromPortalName, disambiguate, wordsOf } from './names.mjs';
-import { RENAMES, HIDE, SKIP } from './decisions.mjs';
+import { RENAMES, HIDE, SKIP, REAL_COLORS } from './decisions.mjs';
 import { bare, tiersByCode, inRange, cellAlias, up as upc } from './tiers.mjs';
 import { PRODUCT_SCOPE, fabricCost, verifyTiers } from './tier-check.mjs';
 
@@ -165,7 +165,7 @@ export async function buildPlan({ portal, photos, target: rawTarget, tiers = [],
   };
   const afterTypo = [];
   for (const e of pending) {
-    const c = typoOf(e);
+    const c = REAL_COLORS.includes(up(e.code)) ? [] : typoOf(e);
     if (c.length) buckets.typos.push({ e, cands: c }); else afterTypo.push(e);
   }
 
