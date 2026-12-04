@@ -29,7 +29,8 @@ const catalog = async (scope) => (await call('POST', '/rest/v1/rpc/public_catalo
 const picks = {}, whites = {};
 for (const [line, scope] of Object.entries(SCOPE)) {
   const sw = (await catalog(scope)).flatMap((g) => g.swatches);
-  picks[line] = sw.filter((s) => line !== 'cellular' || s.family === 'light-filtering').find((s) => s.book_name && s.book_name !== s.display_name && !/\d/.test(s.book_name) && !sw.some((o) => o.id !== s.id && (o.book_name === s.book_name || o.display_name === s.book_name))) || null;
+  const cand = sw.filter((s) => (line !== 'cellular' || s.family === 'light-filtering') && s.book_name && s.book_name !== s.display_name && !/\d/.test(s.book_name));
+  picks[line] = cand.find((s) => !sw.some((o) => o.id !== s.id && (o.book_name === s.book_name || o.display_name === s.book_name))) || cand[0] || null;      // a name nothing else uses, else the first
   const w = sw.filter((s) => /white|ivory|cream|snow|pearl/i.test(`${s.display_name} ${s.book_name || ''}`));
   whites[line] = w.length ? w.map((s) => `${s.display_name}${s.book_name ? ` / ${s.book_name}` : ''}`).slice(0, 6) : [];
 }
