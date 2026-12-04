@@ -102,7 +102,7 @@ async function localImage(p, method) {
 const READ_RPCS = new Set([
   'public_catalog', 'public_options', 'estimate_price', 'estimate_price_for_swatch', 'estimate_price_debug', 'estimate_price_debug_for_swatch',
   'hardware_estimate', 'hardware_parts', 'hardware_breakdown', 'drapery_estimate', 'drapery_parts', 'drapery_breakdown', 'zigbee_hub_price',
-  'is_admin', 'swatch_display_names', 'swatch_order_count', 'size_limits',
+  'is_admin', 'color_name_mode', 'swatch_display_names', 'swatch_order_count', 'size_limits',
 ]);
 // Internal price functions that tests call as an anonymous or non-admin user to check they are REFUSED. They only read, and price_import_apply is
 // allowed only with a payload that changes nothing (empty grids, nothing to remove, no adders, no meta), so a hole in the database's permissions
@@ -148,7 +148,7 @@ function judge(method, urlStr, bodyText, headers = {}) {
   method = String(method || 'GET').toUpperCase();
   if (u.host !== HOST) {
     // another Supabase project (a site built for live while the test targets staging, or the other way round): reading is fine, writing never
-    if (u.host.endsWith('.supabase.co') && !/^(GET|HEAD|OPTIONS)$/.test(method) && !/^\/auth\/v1\/(token|logout|user)/.test(u.pathname) && !/\/rpc\/(public_|estimate_|hardware_|drapery_|zigbee_|is_admin|swatch_display_names|size_limits)/.test(u.pathname)) return `${method} ${u.pathname} goes to a different Supabase project (${u.host}) than the one this test targets (${HOST})`;
+    if (u.host.endsWith('.supabase.co') && !/^(GET|HEAD|OPTIONS)$/.test(method) && !/^\/auth\/v1\/(token|logout|user)/.test(u.pathname) && !/\/rpc\/(public_|estimate_|hardware_|drapery_|zigbee_|is_admin|color_name_mode|swatch_display_names|size_limits)/.test(u.pathname)) return `${method} ${u.pathname} goes to a different Supabase project (${u.host}) than the one this test targets (${HOST})`;
     return null;                                                    // not Supabase (the site's own /api, Google, ...)
   }
   if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return null;

@@ -42,10 +42,11 @@ export const SECTION_LABELS = { curtains: "Curtains", "dream-curtains": "Dream C
 const label = (list, id) => list.find(x => x.id === id)?.label || id;
 
 // Customers see the display name and the code, never the supplier's collection or color name.
-// Picks saved before display names existed are filled in from their swatch id by the fallback, when one is set.
+// The name is the one the site's color-name switch picks (supplier book name or ours): a name the catalog or the database gave for the pick's swatch id wins over the
+// name saved with the pick, so a cart or a saved order follows the switch. Picks saved before display names existed are filled in the same way.
 let nameFallback = null;
 export const setNameFallback = (fn) => { nameFallback = fn; };
-export const displayNameOf = (p) => p.displayName || nameFallback?.(p.swatchId) || p.code;
+export const displayNameOf = (p) => nameFallback?.(p.swatchId) || p.displayName || p.code;
 export const pickText = (p) => `${displayNameOf(p)} (${p.code})`;
 
 // Internal only (order email to us, spreadsheet): supplier collection, supplier color name and code.

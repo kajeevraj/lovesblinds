@@ -36,7 +36,7 @@ export default function ColorList({ data, reload, setNotice, setError, onEdit })
       if (colorFamily && s.color_family !== colorFamily) return false;
       if (status === 'active' && !s.active) return false;
       if (status === 'hidden' && s.active) return false;
-      if (needle && !(s.display_name.toLowerCase().includes(needle) || s.supplier_code.toLowerCase().includes(needle))) return false;
+      if (needle && !(s.display_name.toLowerCase().includes(needle) || (s.book_name || '').toLowerCase().includes(needle) || s.supplier_code.toLowerCase().includes(needle))) return false;
       return true;
     });
   }, [data.swatches, placementsBy, q, line, collection, colorFamily, status]);
@@ -90,7 +90,7 @@ export default function ColorList({ data, reload, setNotice, setError, onEdit })
       </p>
 
       <table className="adm-table">
-        <thead><tr><th>Photo</th><th>Name</th><th>Supplier code</th><th>Price group</th><th>Product lines</th><th>Family</th><th>Color family</th><th>Status</th><th><span className="adm-sr">Actions</span></th></tr></thead>
+        <thead><tr><th>Photo</th><th>Name <small>(ours, and the supplier book&rsquo;s)</small></th><th>Supplier code</th><th>Price group</th><th>Product lines</th><th>Family</th><th>Color family</th><th>Status</th><th><span className="adm-sr">Actions</span></th></tr></thead>
         <tbody>
           {rows.slice(0, shown).map((s) => {
             const f = fabricById.get(s.fabric_id);
@@ -98,7 +98,7 @@ export default function ColorList({ data, reload, setNotice, setError, onEdit })
             return (
               <tr key={s.id} className={s.active && !hiddenByCollection ? '' : 'is-hidden'}>
                 <td data-label="Photo"><img className="adm-thumb" src={imgUrl(s.thumb_path)} alt="" loading="lazy" width="48" height="48" /></td>
-                <td data-label="Name" className="adm-name"><button className="adm-link" onClick={() => onEdit(s.id)}>{s.display_name}</button></td>
+                <td data-label="Name" className="adm-name"><button className="adm-link" onClick={() => onEdit(s.id)}>{s.display_name}</button><div className="adm-muted adm-bookname" data-testid="book-name">{s.book_name ? <>Book: {s.book_name}</> : <>Book: —</>}</div></td>
                 <td data-label="Supplier code"><code>{s.supplier_code}</code></td>
                 <td data-label="Price group">{(placementsBy.get(s.id) || []).length > 1 ? (placementsBy.get(s.id) || []).map((p) => `${fabricById.get(p.fabricId)?.collection_name || '—'} (${LINE_LABELS[p.line]})`).join(', ') : f?.collection_name}</td>
                 <td data-label="Product lines">{(placementsBy.get(s.id) || []).map((p) => LINE_LABELS[p.line]).join(', ')}</td>

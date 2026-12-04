@@ -190,19 +190,21 @@ try {
   // the existing site is untouched
   const catAll = await est(anon, 'public_catalog', { p_scope: ['roller', 'zebra', 'shangri-la', 'cellular', 'roman', 'drapery', 'dream-curtains'] });
   const idsAll = new Set((catAll.body || []).flatMap((g) => g.swatches.map((x) => x.id)));
-  check('the public catalog shows the expected colors (534 visible to anonymous visitors, through public_catalog: 436 before the Dec 2026 supplier update plus 98 new; SP26030004 is hidden since migration 20)', idsAll.size === 534, `${idsAll.size} colors`);
+  check('the public catalog shows the expected colors (535 visible to anonymous visitors, through public_catalog: 436 before the Dec 2026 supplier update plus 99 new; SP26030004 is hidden since migration 20)', idsAll.size === 535, `${idsAll.size} colors`);
 
   // ------------------------------------------------------------------ PRIVACY: what the customer side can learn
   console.log('\n=== PRIVACY (customer side)');
   const names = (await call('GET', '/rest/v1/fabrics?select=id,collection_name', svc)).body;
   const supp = (await call('GET', '/rest/v1/swatches?select=supplier_color_name&supplier_color_name=not.is.null', svc)).body;
   const payload = JSON.stringify(catAll.body);
-  const leakedNames = names.filter((f) => new RegExp(`\\b${f.collection_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(payload)).map((f) => f.collection_name);
+  // book_name / shown_name (migration 30) are the supplier book's color names; Drapery and Tailored Roman book names are the order form color words, not collection names (the first version stored collection names; replaced). The two fields are still left out of this word search because a color word can equal a collection word
+  const payloadNoBook = JSON.stringify(catAll.body, (k, v) => (k === 'book_name' || k === 'shown_name' ? undefined : v));
+  const leakedNames = names.filter((f) => new RegExp(`\\b${f.collection_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(payloadNoBook)).map((f) => f.collection_name);
   check('the public catalog contains no price group (collection) names', leakedNames.length === 0, leakedNames.length ? `FOUND: ${leakedNames.slice(0, 8).join(', ')}` : `${names.length} names checked against ${payload.length} bytes`);
   check('the public catalog contains no price group ids', !names.some((f) => payload.includes(f.id)), `${names.length} ids checked`);
   // exactly these fields and no others (a supplier color name such as "White" is also an ordinary word, so values cannot be searched; the keys can)
   const GROUP_KEYS = 'composition,extra_specs,family,id,opacity,openness,product_line,shown_in,sort_order,swatches,thickness,use_area,weight,width,line_band_solid_in,line_band_sheer_in';       // line_band_*: the line's default Zebra band widths in inches (migration 24): display fields
-  const SWATCH_KEYS = 'color_family,composition,display_name,family,fabric_id,id,image_kind,image_path,preview_color,roman_styles,shown_in,sort_order,styles,supplier_code,thumb_path,width,product_line,texture_mode,texture_type,texture_source,weave,weave_strength,zebra_solid_in,zebra_sheer_in';       // preview_color (migration 20) is the color the swatch shows as, and texture_mode / weave / weave_strength / zebra_*_in (migrations 24 and 25) how the fabric is drawn: display fields
+  const SWATCH_KEYS = 'color_family,composition,book_name,display_name,family,fabric_id,id,image_kind,image_path,preview_color,roman_styles,shown_in,shown_name,sort_order,styles,supplier_code,thumb_path,width,product_line,texture_mode,texture_type,texture_source,weave,weave_strength,zebra_solid_in,zebra_sheer_in';       // preview_color (migration 20) is the color the swatch shows as, and texture_mode / weave / weave_strength / zebra_*_in (migrations 24 and 25) how the fabric is drawn: display fields
   const okKeys = (o, allowed) => Object.keys(o).every((k) => allowed.split(',').includes(k));
   const badKeys = (catAll.body || []).filter((g) => !okKeys(g, GROUP_KEYS) || g.swatches.some((x) => !okKeys(x, SWATCH_KEYS))).length;
   check('the public catalog carries only display fields: no supplier color names, grades, extra costs, costs or price information', badKeys === 0 && !/supplier_color_name|"grade"|extra_cost|"price|"cost|markup|collection_name|multiplier/i.test(payload), `${(catAll.body || []).length} groups with unexpected fields: ${badKeys}`);

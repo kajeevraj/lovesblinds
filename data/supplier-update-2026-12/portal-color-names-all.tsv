@@ -1,0 +1,505 @@
+portal_product	code	order_form_name
+21	XSS000101	White
+21	XSS000105	White Grey
+21	XSS000107	White Sand
+21	XSS000505	Grey
+21	XSS000540	Dark Grey
+21	XSS000405	Black Grey
+21	XSS000539	Chocolate
+21	XSS000404	Black
+21	XSS030101	White
+21	XSS30105	Grey
+21	XSS030107	Sand
+21	XSS050M01	White
+21	XSS050M16	Linen
+21	XSS50M17	Grey
+21	XSS050M03	Black
+21	HSS050M01	White
+21	HSS050M16	White Sand
+21	HSS50M03	White Grey
+21	HSS50M17	Dark Grey
+21	YSS-T10-301	White
+21	YSS-T10-302	Khaki
+21	YSS-T10-303	Grey
+21	YSS-T11-101	White
+21	YSS-T11-102	Light Grey
+21	YSS-T11-103	Dark Gray
+21	YSS-T12-301	White
+21	YSS-T12-302	Khaki
+21	YSS-T12-303	Light Grey
+21	YSS-T12-304	Dark Gray
+21	YSS-T12-305	Brown
+21	YSS-L2-501	White
+21	YSS-L2-502	Khaki
+21	YSS-L2-503	Latte
+21	YSS-L2-505	Grey
+21	YSS-L2-506	Black
+21	YSS-L1-501	Khaki
+21	YSS-L1-502	Light Grey
+21	YSS-L1-503	Dark Gray
+21	YSS-L1-504	Black
+21	YSS-L1-506	Brown
+21	YSSL1-507	Coffee
+21	YSS-T8-801	White
+21	YSS-T8-802	Khaki
+21	YSS-T8-804	Chocolate
+21	YSS-T8-803	Black
+21	YSS-A12-102	Khaki
+21	YSS-A12-103	White Grey
+21	YSS-A12-106	Grey
+21	YSS-A12-110	Black
+21	WSS360172	White Linen
+21	WSS360105	White Grey
+21	WSS360839	Coffee Brown
+21	WSS23101	White
+21	WSS231919	Grey
+21	WSS481277	White Slate
+21	WSS660864	Dark Bronze
+21	WSS6608640885	Black Grey
+21	WSS660105	White Grey
+21	WSS660182	White Sandstone
+21	WSS66101	White
+21	WSS36152	White Sand
+21	WSS360101	White
+21	WSS436408	Dark Bronze
+21	WSS438178	Black Grey
+21	WSS385858	Bronze
+21	WSS380192	White Linen
+21	HSS00101	White
+21	HSS00105	White Sand
+21	HSS00107	White Grey
+21	WSS050101	White
+21	WSS053132	White Sand
+21	WSS053119	White Grey
+21	WSS050819	Grey Black
+21	WSS050808	Black
+21	HSB0001	White
+21	HSB0016	White Sand
+21	HSB0017	White Grey
+21	XSS010101	White
+21	XSS010105	Grey
+21	WSS010101	White
+21	WSS013132	White Sand
+21	WSS013119	White Grey
+21	WSS010819	Grey Black
+21	WSS010808	Black
+21	WSS030101	White
+21	WSS033132	White Sand
+21	WSS033119	White Grey
+21	WSS030819	Grey Black
+21	WSS030808	Black
+19	YS180002	White
+19	YS180003	Beige
+19	YS180004	Grey
+19	YS180006	Black
+19	YS180001	Khaki
+19	YS180005	White Grey
+19	YS120001	White
+19	YS120002	Beige
+19	YS120004	Coffee
+19	YS120006	Chocolate
+19	YS120007	Black
+19	DTL1002	White
+19	YS190001	Beige
+19	YS190002	Khaki
+19	YS19005	Brown
+19	YS190007	Grey
+19	YS050002	Beige
+19	YS050009	Dark Gray
+19	ML5108	White
+19	YS208608	Blue
+19	YS203905	Beige
+19	YS205908	Cream
+19	YS200804	Grey
+19	YS203810	Off White
+19	YS203504	Light Grey
+19	XS230201	White
+19	XS230210	Grey
+19	XS230001	Beige
+19	XS230002	Khaki
+19	XS230003	Grey
+19	MLH201	Light Grey
+19	XS140001	Hybrid
+19	XS140003	Cube
+19	XS140004	Pinstripe
+19	XS140006	Wide Stripe
+19	XS1805101	White
+19	XS1805103	Light Grey
+19	XS1805104	Dark Gray
+19	XS160001	Beige
+19	XS160002	Cream
+19	XS160003	Latte
+19	XS160004	Coffee
+19	XS160005	Black
+19	XS170001	Beige
+19	XS170003	Cream
+20	YB180002	White
+20	YB180003	Beige
+20	YB180004	Grey
+20	YB180006	Black
+20	YB180001	Khaki
+20	YB180005	White Grey
+20	YB120001	White
+20	YB120002	Beige
+20	YB120004	Latte
+20	YB120006	Chocolate
+20	YB120017	Grey
+20	DBL2002	White
+20	YB190001	Beige
+20	YB190002	Khaki
+20	YB190005	Brown
+20	YB190007	Grey
+20	YB050011	Khaki
+20	YB050007	Light Grey
+20	YB050009	Dark Gray
+20	MB5108	White
+20	YB050002	Beige
+20	YB204304	White Gray
+20	YB203504	Light Grey
+20	YB200804	Dark Gray
+20	YB208608	Blue
+20	YB203905	White
+20	YB203810	Off White
+20	YB202905	Brown
+20	YB205908	Beige
+20	YB010001	White
+20	YB010006	Dark Gray
+20	YB010016	Light Grey
+20	YB053206320	Black
+20	YB050252	Grey
+20	YB055100	Off White
+20	YB055220	Khaki
+20	XB2300-4	Beige
+20	XB2300-5	Khaki
+20	XB2300-6	Grey
+20	MBF0201	Linen Grey
+20	XB1700-2	Beige
+20	XB1700-4	Cream
+20	YB1901	White
+20	YB1905	Grey
+20	YB1906	Black
+20	DBL2802	Beige
+20	DBL2602	White
+20	DBL3302	Chocolate
+20	DBL2902	Light Brown
+20	DBL3102	Grey
+20	DBG1001	White
+20	DBG2001	Ivory
+20	DBG6001	Grey
+20	DBG7001	Black
+22	YZB201	White
+22	YZB202	Beige
+22	YZB207	Light Grey
+22	YZB208	Dark Gray
+22	YZB210	Brown
+22	TZB211	Linen
+22	YZB801	Light Grey
+22	YZB802	Khaki
+22	YZB804	Dark Gray
+22	YZB807	Chocolate
+22	YZB901	White
+22	YZB902	Khaki
+22	YZB904	Dark Gray
+22	YZB2001	Beige
+22	YZB2003	Khaki
+22	YZB2005	Gray
+22	YZB2007	Brown
+22	YZB2008	Chocolate
+22	YZB3001	Gray
+22	YZB3003	Khaki
+22	YZB3004	Latte
+22	YZB3006	Coffee
+22	YZB3007	Chocolate
+22	YZB3302	Khaki
+22	YZB3303	Latte
+22	YZB3304	Gray
+22	YZB3305	Coffee
+22	YZB3306	Chocolate
+22	YZB5001	White
+22	YZB5003	Khaki
+22	YZB5004	Gray
+22	YZB5005	Latte
+22	YZB5006	Black
+22	YZB5101	White
+22	YZB5103	Khaki
+22	YZB5104	Gray
+22	YZB5105	Brown
+22	YZB5109	Black
+22	YZB5201	White
+22	YZB5203	Beige
+22	YZB5205	Brown
+22	YZB5206	Silver
+22	YZB5207	Gray
+22	YZB1001	White
+22	YZB1002	Beige
+22	YZB1003	Khaki
+22	YZB1005	Dark Gray
+22	YZB1007	Brown
+22	YZB1011	Crimson
+22	YZB1012	Black
+22	YZB1021	Light Grey
+22	YZB501	Off White
+22	YZB502	Khaki
+22	YZB504	Brown
+22	YZB3-101	Beige
+22	YZB3-102	Light Grey
+22	YZB3-103	Dark Gray
+22	YZB3-104	Brown
+22	YZB5-101	White
+22	YZB5-102	Khaki
+22	YZB5-103	Gray
+22	YZB5-104	Brown
+22	YZB6-101	White
+22	YZB6-102	Beige
+22	YZB6-104	Gray
+22	YZB6-106	Brown
+22	YZB6-108	Black
+22	YZB50-101	White
+22	YZB50-102	Beige
+22	YZB50-103	Khaki
+22	YZB50-104	Light Grey
+22	YZB50-105	Dark Gray
+22	YZB50-106	Black
+22	DZB3101	White
+22	DZB3103	Beige
+22	DZB3104	Gray
+22	DZB3105	Black
+22	DZB3501	Beige
+22	DZB3502	Khaki
+22	DZB3503	Gray
+22	DZB3504	Brown
+22	YZBK201	White
+22	YZBK203	Grey
+22	YZBK206	Khaki
+22	YZBK207	Black
+22	YZBK501	Black White
+22	YZBK503	Black Grey
+22	YZBK504	Black Brown
+30	YSLM602	Goose Yellow
+30	YSLM605	Linen
+30	YSLM604	Silver Grey
+30	YSLH201	Snow White
+30	YSLH204	Light Grey
+30	YSLH203	Khaki
+30	YSLS901	White
+30	YSLS903	Latte
+30	YSLS905	Ash Grey
+30	YSLP102	Cream
+30	YSLP103	Dark Grey
+30	YSLP1001	White
+30	YSLP1003	Ash Grey
+30	YSLP1002	Goose Yellow
+30	YSLP1004	Chocolate
+30	YSLK901	Light Grey
+30	YSLK904	Linen Ash
+30	YSLP601	White
+30	YSLP603	Glacier
+30	YSLP605	Light Grey
+30	YSLP608	Latte
+26	YHC38LB20	Night Black
+26	YHC38LB11	Goose Yellow
+26	YHC38LB630	Silver Mist
+26	YHC38SL01	Snow White
+26	YHCKB002	White Linen
+26	YHCKB001	Beige Linen
+26	YHCKB004	Coffee Linen
+26	YHCKB003	Latte Linen
+26	YHC38LB002	Light Khaki
+26	YHC38LB003	Avocado Green
+26	YHC38LB005	Blue
+26	YHC38LB007	Light Gray
+26	YHC38LB009	Pink
+26	YHC38LB012	Dark Khaki
+26	YHC38LB014	Cyan Green
+26	YHC38LB019	Red
+26	YHC38LB022	Lake Blue
+26	YHC38SL20	Night Black
+26	YHC38SL11	Goose Yellow
+26	YHC38SL630	Silver Mist
+26	YHCK002	White Linen
+26	YHCK001	Beige Linen
+26	YHCK004	Coffee Linen
+26	YHCK003	Latte Linen
+26	YRC38L002	Light Khaki
+26	YRC38L003	Avocado Green
+26	YHC38L005	Blue
+26	YHC38L007	Light Gray
+26	YHC38L009	Pink
+26	YRC38L012	Dark Khaki
+26	YRC38L014	Cyan Green
+26	YRC38L019	Red
+26	YRC38L022	Lake Blue
+26	YRC38L008	Tile Clan
+26	YRC38L028	Sky Blue
+33	ZDS3001-1	Pearl White
+33	ZDS3001-2	Cream Yellow
+33	ZDS3001-17	Fog Gray
+33	ZDS3001-18	Glacier Gray
+33	ZDS3001-27	Snow White
+33	ZDS3001-42	Nebula Purple
+33	ZDS3002-1	Pearl White
+33	ZDS3002-2	Cream Yellow
+33	ZDS3002-17	Fog Gray
+33	ZDS3002-18	Glacier Gray
+33	ZDS3002-27	Snow White
+33	ZDS3003-1	Pearl White
+33	ZDS3003-17	Fog Gray
+33	ZDS3003-27	Snow White
+33	ZDS3003-41	Light Pink
+33	ZDS3003-42	Nebula Purple
+33	ZDS3004-1	Pearl White
+33	ZDS3004-2	Cream Yellow
+33	ZDS3004-17	Fog Gray
+33	ZDS3004-18	Glacier Gray
+33	ZDS3004-27	Snow White
+33	ZDS3005-1	Pearl White
+33	ZDS3005-17	Fog Gray
+33	ZDS3005-18	Glacier Gray
+33	ZDS3005-27	Snow White
+33	ZDS3006-1	Pearl White
+33	ZDS3006-2	Cream Yellow
+33	ZDS3006-17	Fog Gray
+33	ZDS3006-27	Snow White
+33	ZDS3006-42	Nebula Purple
+33	ZDS3007-1	Pearl White
+33	ZDS3007-2	Cream Yellow
+33	ZDS3007-17	Fog Gray
+33	ZDS3007-18	Glacier Gray
+33	ZDS3007-27	Snow White
+33	ZDS3008-1	Pearl White
+33	ZDS3008-2	Snow White
+33	ZDS3008-3	Cream Yellow
+33	ZDS3008-4	Light Beige
+33	ZDS3008-5	Light Gray
+33	ZDS3008-6	Ash Blue
+33	ZDS3008-7	Fog Gray
+33	ZDS3008-8	Dark Pink
+33	ZDS3008-9	Rich Brown
+33	ZDS3008-10	Charcoal Gray
+33	ZDS3009-1	Beige
+33	ZDS3009-2	Light Gray
+33	ZDS3009-3	Dark Gray
+33	ZDS3009-4	Obsidian Blue
+33	ZDS3009-5	Black
+drapery	SP26023042	Light Gray
+drapery	SP26049004	White
+drapery	SP26049005	Off White
+drapery	SP26049006	Beige
+drapery	SP26049008	Taupe
+drapery	SP26057001	White
+drapery	SP26057002	Gray
+drapery	SP26057003	White
+drapery	SP26019000	Off White
+drapery	SP26019001	Off White
+drapery	SP26019002	Beige
+drapery	SP26019010	Dark Brown
+drapery	SP26019015	Medium Gray
+drapery	SP26019016	Black
+drapery	SP26019018	Light Gray
+drapery	SP26019037	Black
+drapery	SP26020013	Gray
+drapery	SP26020042	Black
+drapery	SP26020099	White
+drapery	SP26032002	Off White
+drapery	SP26056014	Black
+drapery	SP26018041	Flaxen Gray
+drapery	SP26018099	Off White
+drapery	SP26050001	Beige
+drapery	SP26050002	Coffee White
+drapery	SP26050004	Coffee Rice White
+drapery	SP26050005	Light Gray Beige
+drapery	SP26050008	Off White
+drapery	SP26050009	Flaxen
+drapery	SP26050010	Light Coffee
+drapery	SP26050011	White
+drapery	SP26050012	Light Gray Coffee
+drapery	SP26041001	Flax Rice White
+drapery	SP26041004	Brown
+drapery	SP26041007	Black
+drapery	SP26046001	Off White
+drapery	SP26046002	Beige
+drapery	SP26046007	Gray
+drapery	SP26047001	Off White
+drapery	SP26047002	Beige
+drapery	SP26047005	Brown
+drapery	SP26047007	Flaxen Gray
+drapery	SP26047013	Black
+drapery	SP26053001	Oat
+drapery	SP26053006	Dark Gray
+drapery	SP26003001	Off White
+drapery	SP26003003	Oat
+drapery	SP26003004	Light Linen Gray
+drapery	SP26003005	Dark Linen Gray
+drapery	SP26003009	Light Coffee
+drapery	SP26014001	Off White
+drapery	SP26014002	Gray White
+drapery	SP26014004	Light Linen Gray
+drapery	SP26014005	Medium Gray
+drapery	SP26014012	Dark Gray
+drapery	SP26015001	Flax Grid White
+drapery	SP26015002	Light Beige
+drapery	SP26015008	Brown Coffee
+drapery	SP26015012	Light Linen Gray
+drapery	SP26015016	Charcoal Gray
+drapery	SP26026001	Off White
+drapery	SP26026002	Flax White
+drapery	SP26026004	Light Coffee
+drapery	SP26026020	Navy Blue
+drapery	SP26027002	Light Coffee
+drapery	SP26027004	Gray Coffee
+drapery	SP26027008	Dark Gray
+drapery	SP26029001	Off White
+drapery	SP26029002	Light Gray
+drapery	SP26029003	Light Coffee
+drapery	SP26029006	Flaxen Gray
+drapery	SP26029008	Dark Gray
+drapery	SP26030001	Off White
+drapery	SP26030002	Beige
+drapery	SP26030009	Taupe
+drapery	SP26031001	Light Linen
+drapery	SP26031002	Light Gray
+drapery	SP26031004	Charcoal Ash
+drapery	SP26040001	Off White
+drapery	SP26040002	Light Brown
+drapery	SP26040004	Light Linen Gray
+drapery	SP26048001	Beige Gray
+drapery	SP26048002	Dark Beige Gray
+drapery	SP26048008	Coffee
+drapery	SP26048009	Dark Gray
+drapery	SP26055002	Off White
+drapery	SP26056001	Off White
+drapery	SP26056003	Off White
+drapery	SP26056004	Brown Coffee
+drapery	SP26056005	Dark Brown
+drapery	SP26056007	Black
+drapery	SP26056008	Off White
+drapery	SP26056011	Brown
+drapery	SP26060001	Beige
+drapery	SP26060002	Brown
+drapery	SP26060003	Dark Gray
+drapery	SP26062001	Blue
+drapery	SP26062004	Navy Blue
+drapery	SP26062005	Khaki
+drapery	SP26062006	Navy Blue
+drapery	SP26006001	Silver Gray
+drapery	SP26006002	Dark Gray
+drapery	SP26006004	Grey Brown
+drapery	SP26006010	Dark Brown
+drapery	SP26006011	Black
+drapery	SP26001001	Light Khaki
+drapery	SP26001004	Dark Gray
+drapery	SP26002001	Off White
+drapery	SP26002004	Light Gray
+drapery	SP26002014	Dark Gray
+drapery	SP26002018	Black Brown
+drapery	SP26004001	Off White
+drapery	SP26004002	Light Coffee Gray
+drapery	SP26005001	Flax White
+drapery	SP26005002	Mottled Gray
+drapery	SP26025001	Off White
+drapery	SP26025002	Oat
+drapery	SP26025005	Gray
+drapery	SP26010001	Off White
+drapery	SP26010002	Light Gray
+drapery	SP26036003	Black
+drapery	SP26024001	Off White

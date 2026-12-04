@@ -1,0 +1,254 @@
+{
+ "kind": "book-names",
+ "target": "staging",
+ "base": "https://wunqmporvkfurhkhevrf.supabase.co",
+ "at": "2026-12-04T23:26:24.338Z",
+ "changes": [
+  {
+   "id": "drapery:BLH1201",
+   "code": "BLH1201",
+   "before": null,
+   "after": "Pure White"
+  },
+  {
+   "id": "drapery:BLH1235",
+   "code": "BLH1235",
+   "before": null,
+   "after": "Linen Khaki"
+  },
+  {
+   "id": "drapery:BLH1271",
+   "code": "BLH1271",
+   "before": null,
+   "after": "Snow White"
+  },
+  {
+   "id": "drapery:BLHM1201",
+   "code": "BLHM1201",
+   "before": null,
+   "after": "Linen White"
+  },
+  {
+   "id": "drapery:SLH170560001",
+   "code": "SLH170560001",
+   "before": null,
+   "after": "White"
+  },
+  {
+   "id": "drapery:SLH170560003",
+   "code": "SLH170560003",
+   "before": null,
+   "after": "Beige"
+  },
+  {
+   "id": "drapery:SLH170560004",
+   "code": "SLH170560004",
+   "before": null,
+   "after": "Light Beige Gray"
+  },
+  {
+   "id": "drapery:SLH18050-1",
+   "code": "SLH18050-1",
+   "before": null,
+   "after": "Light Beige Gray"
+  },
+  {
+   "id": "drapery:SLH18050-2",
+   "code": "SLH18050-2",
+   "before": null,
+   "after": "White"
+  },
+  {
+   "id": "drapery:SLH18050-3",
+   "code": "SLH18050-3",
+   "before": null,
+   "after": "Beige"
+  },
+  {
+   "id": "drapery:SLH23021-1",
+   "code": "SLH23021-1",
+   "before": null,
+   "after": "Mix Beige"
+  },
+  {
+   "id": "drapery:SLH23021-2",
+   "code": "SLH23021-2",
+   "before": null,
+   "after": "Mix Gray"
+  },
+  {
+   "id": "drapery:SLHB12016-1",
+   "code": "SLHB12016-1",
+   "before": null,
+   "after": "White"
+  },
+  {
+   "id": "drapery:SLHB12016-2",
+   "code": "SLHB12016-2",
+   "before": null,
+   "after": "Brown"
+  },
+  {
+   "id": "drapery:SLHB12016-4",
+   "code": "SLHB12016-4",
+   "before": null,
+   "after": "Coffee"
+  },
+  {
+   "id": "drapery:SLHB13009-1",
+   "code": "SLHB13009-1",
+   "before": null,
+   "after": "White"
+  },
+  {
+   "id": "drapery:SLHB13009-2",
+   "code": "SLHB13009-2",
+   "before": null,
+   "after": "Beige"
+  },
+  {
+   "id": "drapery:SLHB13009-3",
+   "code": "SLHB13009-3",
+   "before": null,
+   "after": "Silvery Gray"
+  },
+  {
+   "id": "drapery:SLHB17070-1",
+   "code": "SLHB17070-1",
+   "before": null,
+   "after": "White"
+  },
+  {
+   "id": "drapery:SLHB17070-12",
+   "code": "SLHB17070-12",
+   "before": null,
+   "after": "Light Grey"
+  },
+  {
+   "id": "drapery:SLHB17070-13",
+   "code": "SLHB17070-13",
+   "before": null,
+   "after": "Light Silver Grey"
+  },
+  {
+   "id": "drapery:SLHB17070-2",
+   "code": "SLHB17070-2",
+   "before": null,
+   "after": "Beige"
+  },
+  {
+   "id": "drapery:SLHB23021-1",
+   "code": "SLHB23021-1",
+   "before": null,
+   "after": "Mix Beige"
+  },
+  {
+   "id": "drapery:SLHB23021-2",
+   "code": "SLHB23021-2",
+   "before": null,
+   "after": "Mix Gray"
+  },
+  {
+   "id": "drapery:XL240701",
+   "code": "XL240701",
+   "before": null,
+   "after": "Cream"
+  },
+  {
+   "id": "drapery:XLF241801",
+   "code": "XLF241801",
+   "before": null,
+   "after": "Cream"
+  },
+  {
+   "id": "drapery:YLH0062",
+   "code": "YLH0062",
+   "before": null,
+   "after": "Beige Brown"
+  },
+  {
+   "id": "drapery:YLH0065",
+   "code": "YLH0065",
+   "before": null,
+   "after": "Light Coffee"
+  },
+  {
+   "id": "drapery:YLH0066",
+   "code": "YLH0066",
+   "before": null,
+   "after": "Snow White"
+  },
+  {
+   "id": "drapery:YLH0121",
+   "code": "YLH0121",
+   "before": null,
+   "after": "Ivory White"
+  },
+  {
+   "id": "drapery:YLH0122",
+   "code": "YLH0122",
+   "before": null,
+   "after": "Light Coffee"
+  },
+  {
+   "id": "drapery:YLH0123",
+   "code": "YLH0123",
+   "before": null,
+   "after": "Gray Black"
+  },
+  {
+   "id": "drapery:YLH0125",
+   "code": "YLH0125",
+   "before": null,
+   "after": "Medium Brown"
+  },
+  {
+   "id": "drapery:YLH0301",
+   "code": "YLH0301",
+   "before": null,
+   "after": "Beige"
+  },
+  {
+   "id": "drapery:YLH0302",
+   "code": "YLH0302",
+   "before": null,
+   "after": "Beige Gray"
+  },
+  {
+   "id": "drapery:YLH0303",
+   "code": "YLH0303",
+   "before": null,
+   "after": "Medium Gray"
+  },
+  {
+   "id": "drapery:YLH3602",
+   "code": "YLH3602",
+   "before": null,
+   "after": "Linen Beige"
+  },
+  {
+   "id": "drapery:YLH3608",
+   "code": "YLH3608",
+   "before": null,
+   "after": "Linen White"
+  },
+  {
+   "id": "drapery:YLHB0062",
+   "code": "YLHB0062",
+   "before": null,
+   "after": "Beige Brown"
+  },
+  {
+   "id": "drapery:YLHB0065",
+   "code": "YLHB0065",
+   "before": null,
+   "after": "Light Coffee"
+  },
+  {
+   "id": "drapery:YLHB0066",
+   "code": "YLHB0066",
+   "before": null,
+   "after": "Snow White"
+  }
+ ]
+}

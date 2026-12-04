@@ -91,6 +91,24 @@ try {
   await page.getByRole('button', { name: 'Menu' }).click();
   check('phone menu lists Colors, Products, Pricing and Orders, with Suppliers and Analytics as coming soon', (await page.getByText('Coming soon').count()) === 2 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
   await page.screenshot({ path: `${OUT}/04-menu-mobile.png` });
+  // Settings: the color-name switch (one shared setting: changed and put back inside guard.sharedRows, staging only)
+  await page.getByRole('button', { name: /^Settings/ }).click();
+  await page.getByRole('heading', { name: 'Color names shown to customers' }).waitFor();
+  await page.getByRole('radio').first().waitFor();                                       // the radios appear once the stored setting has loaded
+  await page.waitForTimeout(300);
+  const swNow = (await api('GET', '/rest/v1/site_settings?select=value&id=eq.color_names', svc)).body?.[0]?.value;
+  check('Settings shows the color-name switch with both choices, at the stored position', (await page.getByRole('radio').count()) === 2 && (await page.getByRole('radio', { name: /Supplier book names/ }).isChecked()) === (swNow !== 'ours'), String(swNow));
+  await noOverflow(page, 'settings');
+  await guard.sharedRows('the color-name switch: change it in the admin, then put it back', async () => {
+    const to = swNow === 'ours' ? /Supplier book names/ : /Our names/, toValue = swNow === 'ours' ? 'book' : 'ours';
+    await page.getByRole('radio', { name: to }).check();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.getByText(/^Saved\./).waitFor();
+    const after = (await api('GET', '/rest/v1/site_settings?select=value&id=eq.color_names', svc)).body?.[0]?.value;
+    check('saving the switch stores it, and the public catalog follows', after === toValue, `${swNow} -> ${after}`);
+    await api('PATCH', '/rest/v1/site_settings?id=eq.color_names', { ...svc, 'Content-Type': 'application/json' }, { value: swNow || 'book' });
+  });
+  await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('button', { name: /^Colors/ }).click();
   const ords = await api('GET', `/rest/v1/orders?select=id`, admin.hdr);
   check('opening /admin as the admin did not create a customer order', Array.isArray(ords.body) && ords.body.length === 0, `orders for admin: ${ords.body.length}`);
@@ -154,12 +172,20 @@ try {
   await page.getByRole('button', { name: 'Zzqx Browser Test' }).first().click();
   await page.getByRole('heading', { name: 'Zzqx Browser Test' }).waitFor();
   await page.getByLabel(/^Display name/).fill('Zzqx Browser Renamed');
+  await page.getByLabel(/^Supplier book name/).fill('Zzqx Book 7');
+  check('a supplier book name with a number is flagged immediately', /can’t contain numbers/.test(await page.locator('.adm-field', { has: page.getByLabel(/^Supplier book name/) }).innerText()));
+  await page.getByLabel(/^Supplier book name/).fill('Zzqx Book Name');
   await page.locator('input[type=file]').first().setInputFiles(await png('green', '#3f8f4a'));
   await page.getByText(/Suggested from the photo: Green/).waitFor();
   await page.getByRole('button', { name: 'Save changes' }).click();
   await page.getByText(/Saved “Zzqx Browser Renamed”/).waitFor();
   const r1b = await row('ZZE2E1');
   check('edit saved a new name and photo with new file names', r1b.display_name === 'Zzqx Browser Renamed' && r1b.image_path !== r1.image_path && r1b.thumb_path !== r1.thumb_path && r1b.id === r1.id, `${r1.thumb_path} -> ${r1b.thumb_path}`);
+  check('the book name was saved beside our name (display name unchanged by it)', r1b.book_name === 'Zzqx Book Name' && r1b.display_name === 'Zzqx Browser Renamed', String(r1b.book_name));
+  { const bad = await api('PATCH', `/rest/v1/swatches?id=eq.${encodeURIComponent(r1b.id)}`, { ...svc, Prefer: 'return=minimal' }, { book_name: 'Has 5 digits' });
+    check('the database refuses a book name with a digit', bad.status >= 400 && /swatches_book_name_shape/.test(JSON.stringify(bad.body)), `${bad.status} ${JSON.stringify(bad.body).slice(0, 120)}`); }
+  await page.getByLabel('Search name or code').fill('Zzqx Book Name'); await page.waitForTimeout(200);
+  check('the Colors list shows both names and finds the color by its book name', /Book: Zzqx Book Name/.test(await page.locator('.adm-table').textContent()) && /Zzqx Browser Renamed/.test(await page.locator('.adm-table').textContent()));
   check('the replaced photo files were removed from storage', !(await stored(r1.image_path)) && !(await stored(r1.thumb_path)) && (await stored(r1b.image_path)));
   await page.getByLabel('Search name or code').fill('ZZE2E1');
   await page.getByRole('button', { name: 'Zzqx Browser Renamed' }).first().click();

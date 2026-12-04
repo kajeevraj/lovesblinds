@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { activeLines, activeLinesIn, activeLocations, needsLocationStep, LOCATION_LABELS, MOUNTS, getMechanism, getLine, resolveLineId } from './data/lines.js';
 import { SITE } from './data/site.js';
-import { summarize, describeItem, describeInternal, displayNameOf } from './lib/selection.js';
+import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
@@ -284,6 +284,8 @@ export function ProductsPage({ navigate, location, setLocation }) {
 export function OrdersPage({ viewId, orderAgain, navigate, orders, activeOrderId, openOrder, createOrder, renameOrder, deleteOrder, user, signOut, signInWithGoogle, supabaseEnabled, quoteCount, ordersLength, dbError }) {
   const [editingId, setEditingId] = useState(null);
   const [editingName, setEditingName] = useState('');
+  const orderItems = useMemo(() => (orders || []).flatMap((o) => o.items || []), [orders]);
+  useMissingNames(orderItems);                  // saved orders show the color name the site's switch picks now (book or ours)
   const [pendingDelete, setPendingDelete] = useState(null);
 
   if (!supabaseEnabled) {

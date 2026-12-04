@@ -37,6 +37,7 @@ export default function ColorEditor({ swatchId: editId, data, reload, onDone, on
   const [newColl, setNewColl] = useState(emptyCollection());
   const [newCollFamily, setNewCollFamily] = useState('screen-view');
   const [name, setName] = useState(existing?.display_name || '');
+  const [bookName, setBookName] = useState(existing?.book_name || '');
   const [code, setCode] = useState(existing?.supplier_code || '');
   const [suppName, setSuppName] = useState(existing?.supplier_color_name || '');
   const [extra, setExtra] = useState(String(existing?.extra_cost ?? 0));
@@ -91,6 +92,8 @@ export default function ColorEditor({ swatchId: editId, data, reload, onDone, on
 
   // the name and code must be free in EVERY line ticked (a clash names the other color)
   const nameProblem = lineOrdered.map((l) => checkName(name, { line: l, family: famOf(l), selfId: existing?.id, swatches: data.swatches, fabrics: data.fabrics, links: data.links })).find(Boolean) || '';
+  // the supplier book's name: may repeat (inside a line too), but no numbers and no stray spaces, like the database says
+  const bookProblem = bookName === '' ? '' : bookName !== bookName.trim() ? 'Remove the space at the start or end.' : /\s{2,}/.test(bookName) ? 'Remove the double space.' : /[0-9]/.test(bookName) ? 'Color names can’t contain numbers.' : '';
   const codeProblem = lineOrdered.map((l) => checkCode(code, { line: l, selfId: existing?.id, swatches: data.swatches, links: data.links })).find(Boolean) || '';
   const bProblem = bCode.trim() && dream ? checkCode(bCode, { line: 'dream-curtains', selfId: existing?.id, swatches: data.swatches, links: data.links }) || (bCode.trim().toLowerCase() === code.trim().toLowerCase() ? 'Style B needs its own code.' : '') : '';
   const romanProblem = showRoman && ROMAN_STYLE_LIST.some((s) => roman[s.id].available && roman[s.id].linings.length === 0) ? 'Pick at least one lining for each available Roman style.' : '';
@@ -114,7 +117,7 @@ export default function ColorEditor({ swatchId: editId, data, reload, onDone, on
   const hasStrengthCol = data.swatches.some((x) => 'weave_strength' in x);                  // false until migration 25 is applied: then the slider is not shown
   const hasTexCols = data.swatches.some((x) => 'texture_mode' in x);                       // false until migration 24 is applied: then the zebra band widths are never sent
   const hasTypeCols = data.swatches.some((x) => 'texture_type' in x);                      // false until migration 27 is applied: then the Texture type and source are never sent
-  const problems = [pcProblem, texProblem, nameProblem, codeProblem, bProblem, romanProblem, extraProblem, collNameClash && 'That price group name is already used in this line.'].filter(Boolean);
+  const problems = [pcProblem, texProblem, nameProblem, bookProblem, codeProblem, bProblem, romanProblem, extraProblem, collNameClash && 'That price group name is already used in this line.'].filter(Boolean);
   const canSave = !busy && missing.length === 0 && problems.length === 0;
 
   const choosePhoto = (which) => async (e) => {
@@ -172,6 +175,8 @@ export default function ColorEditor({ swatchId: editId, data, reload, onDone, on
       const { styles, uploaded: upB } = await buildStyles(main); uploaded.push(...upB);
       const fields = {
         display_name: trimmedName, supplier_code: code.trim(), supplier_color_name: suppName.trim() || null,
+        // sent only when set or already stored, so saving keeps working on a project that does not have migration 30 yet
+        ...(bookName.trim() ? { book_name: bookName.trim() } : existing && 'book_name' in existing ? { book_name: null } : {}),
         color_family: colorFamily, image_path: main.image_path, thumb_path: main.thumb_path,
         grade: showRoman || existing?.grade ? (grade || null) : null,
         width: width.trim() || null, composition: composition.trim() || null,
@@ -296,10 +301,14 @@ export default function ColorEditor({ swatchId: editId, data, reload, onDone, on
 
       <div className="adm-card">
         <h2>Color</h2>
-        <label className="adm-field"><span>Display name <small>(what customers see, in every line; no numbers)</small></span>
+        <label className="adm-field"><span>Display name <small>(our name; customers see it when the site shows our names. Same in every line; no numbers)</small></span>
           <input value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!nameProblem} autoComplete="off" />
           {nameProblem ? <em className="adm-field-error">{nameProblem}</em>
             : trimmedName && lineOrdered.length > 0 && <em className="adm-field-ok">Free in {lineOrdered.map((l) => scopeLabel(l, famOf(l))).join(', ')}.</em>}
+        </label>
+        <label className="adm-field"><span>Supplier book name <small>(the name printed in the supplier’s book; customers see it when the site shows book names. May repeat; no numbers; empty = our display name is shown)</small></span>
+          <input value={bookName} onChange={(e) => setBookName(e.target.value)} aria-invalid={!!bookProblem} autoComplete="off" />
+          {bookProblem && <em className="adm-field-error">{bookProblem}</em>}
         </label>
         <div className="adm-grid2">
           <label className="adm-field"><span>{dream ? 'Supplier code (Style A)' : 'Supplier code'}</span>
