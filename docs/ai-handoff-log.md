@@ -32,3 +32,9 @@ Dated entries, newest last: what changed, what is on staging vs live, what waits
 **Waits for approval**: migration 27 on live; `classify-textures --apply`; `apply-color-fixes --fixes part4 --apply`; merging PR 21.
 
 **Tests**: full `node scripts/run-tests.mjs`, start to finish: 61/61 suites passed. Earlier full runs each had one timing flake that was fixed before the final run (the shade probe's page load under load, two soft-preview checks that used fixed waits for motors and glides, the admin browser idle check that raced between two tabs). The container restarted three times during these runs; the last run completed without a restart.
+
+## 2026-12-04 — supplier color update, step 1 (`claude/supplier-colors-2026-12`): dry run only
+**What changed**: `scripts/supplier-update.mjs` (`--dry`, `--apply`, `--undo`; code in `scripts/supplier-update/`), draft `supabase/migrations/20261204000028_inactive_product_lines.sql`, dry-run output in `docs/supplier-update-2026-12/live/` (report, contact sheets, side-by-side photos, typo list, plan.json). Branch = main + `origin/data/supplier-update-2026-12`.
+**Staging vs live**: nothing written anywhere. The live dry run only READ rows (public storage was not touched: site photos come from `.image-cache`, filled from the repo's own source photos). Staging was unreachable (paused project), so there is no staging dry run yet.
+**Waits for approval**: the owner's yes on the dry run and on the open decisions in the report (plain Roman, price groups, cellular price tables, Butterfly placement, typo candidates, migration 28). `--apply` and `--undo` are written but have NOT been run or tested against a database. Step 2 (apply on staging, check preview, apply on live), step 3 (ordering check), screenshots, the full suite and the PR are not done.
+**Tests**: none run yet (no app code changed).
