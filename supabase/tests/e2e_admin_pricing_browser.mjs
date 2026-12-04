@@ -37,7 +37,7 @@ try {
 
   // ------------------------------------------------------------ Products
   await menu('Products'); await page.getByRole('heading', { name: 'Products' }).waitFor();
-  check('Products lists the 10 lines (6 live, 4 archived) plus hidden woven wood', (await page.locator('.adm-table tbody tr').count()) === 11, `${await page.locator('.adm-table tbody tr').count()} rows`);
+  check('Products lists the 10 lines (6 live, 4 archived), hidden woven wood, and the not-yet-selling wood and butterfly lines', (await page.locator('.adm-table tbody tr').count()) === 12, `${await page.locator('.adm-table tbody tr').count()} rows`);
   await noOverflow('products list'); await page.screenshot({ path: `${OUT}/p1-products.png`, fullPage: true });
   await page.getByRole('button', { name: 'Zebra / Dual Shades' }).first().click();
   await page.getByRole('tab', { name: 'Options' }).click();

@@ -190,7 +190,7 @@ try {
   // the existing site is untouched
   const catAll = await est(anon, 'public_catalog', { p_scope: ['roller', 'zebra', 'shangri-la', 'cellular', 'roman', 'drapery', 'dream-curtains'] });
   const idsAll = new Set((catAll.body || []).flatMap((g) => g.swatches.map((x) => x.id)));
-  check('the public catalog is unchanged (436 colors visible to anonymous visitors, through public_catalog; SP26030004 is hidden since migration 20)', idsAll.size === 436, `${idsAll.size} colors`);
+  check('the public catalog shows the expected colors (534 visible to anonymous visitors, through public_catalog: 436 before the Dec 2026 supplier update plus 98 new; SP26030004 is hidden since migration 20)', idsAll.size === 534, `${idsAll.size} colors`);
 
   // ------------------------------------------------------------------ PRIVACY: what the customer side can learn
   console.log('\n=== PRIVACY (customer side)');
