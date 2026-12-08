@@ -404,3 +404,14 @@ button.adm-stat:hover { border-color: var(--charcoal); }
 .adm-statuspicker-list li { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; cursor: pointer; min-height: 40px; }
 .adm-statuspicker-list li.is-active { background: var(--pale-sand); }
 .adm-statuspicker-list .adm-badge { font-size: 13px; padding: 4px 12px; }
+
+/* audit fixes */
+.adm-field .adm-inline .adm-btn { white-space: nowrap; flex: none; }
+.adm-statusrow { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none; border: 0; padding: 6px 4px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--charcoal); min-height: 40px; }
+.adm-statusrow:hover { background: var(--pale-sand); }
+@media (max-width: 640px) {
+  .adm-grid4, .adm-grid3 { grid-template-columns: 1fr 1fr; }
+  .adm-savebar { position: static; box-shadow: none; }
+  .adm-main { padding: 20px 14px 56px; }
+}
+@media (max-width: 420px) { .adm-grid4, .adm-grid3, .adm-grid2 { grid-template-columns: 1fr; } .adm-span2 { grid-column: auto; } }
