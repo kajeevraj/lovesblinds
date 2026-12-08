@@ -23,7 +23,8 @@
   "texture_gen_tests",
   "admin_order_edit_tests",
   "financials_tests",
-  "promo_tests"
+  "promo_tests",
+  "order_ui_tests"
  ],
  "readOnly": [
   "api_catalog_tests",

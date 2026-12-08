@@ -54,7 +54,7 @@ const intl = internalEmailHtml(customer, lines, 'a note', totals);
 check('customer email: each item has its estimate, the total, "Plus 1 item priced by email" and the estimate sentence', cust.includes(`$${wantRoller.price} each`) && cust.includes('Price by email') && cust.includes('Estimated total') && /Plus 1 item priced by email/.test(cust) && cust.includes(ESTIMATE_NOTE));
 const dcode = dream.styles.find((x) => x.style === 'B').code, acode = dream.styles.find((x) => x.style === 'A').code;
 check('customer email: Dream Curtains show the style name and the picked style\'s code like any other line, not the other style\'s code or "Style B"', /Slim/.test(cust) && cust.includes(dcode) && !cust.includes(acode) && !/Style [AB]/.test(cust), dcode);
-check('customer email counts blinds ("3 blinds")', /, 3 blinds/.test(cust) && !/qty/.test(cust));
+check('customer email counts blinds ("3 blinds")', /for 3 blinds/.test(cust) && !/qty/.test(cust));
 check('customer email: no price group names and no cost, markup, grid or deduction wording', leak(cust).length === 0 && !/markup|cost\b|grid|deduction|price group|collection/i.test(cust), leak(cust).join(', '));
 check('internal email: the style name with its letter', /ZDS\d/.test(intl) && /Slim \(Style B\)/.test(intl));
 check('internal email: the price group (supplier collection) for the Roller window', groups.some((g) => intl.includes(g)));
