@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { explain } from '../lib/errors.js';
 import { STATUSES, statusLabel, money, whenShort, totalText, itemCount } from '../orders/format.js';
+import { loadMoney } from '../financials/FinancialsSection.jsx';
+import { summarize, rangeFor, inRange } from '../financials/calc.js';
 
 // The admin home: what needs attention now, and the last orders. Reads only sent_orders (a small select; no catalog).
 const DAY = 86400000;
@@ -9,6 +11,8 @@ const DAY = 86400000;
 export default function DashboardSection({ go }) {
   const [orders, setOrders] = useState(null);
   const [err, setErr] = useState('');
+  const [fin, setFin] = useState(null);
+  useEffect(() => { loadMoney().then((r) => setFin(r.list), () => setFin([])); }, []);
   useEffect(() => {
     let live = true;
     supabase.from('sent_orders').select('id,created_at,customer,lines,total,by_email_count,status').order('created_at', { ascending: false }).limit(500)
@@ -21,10 +25,10 @@ export default function DashboardSection({ go }) {
 
   const now = Date.now();
   const within = (days) => orders.filter((o) => now - new Date(o.created_at).getTime() < days * DAY);
-  const last30 = within(30).filter((o) => o.status !== 'cancelled');
-  const sum = (list) => list.reduce((n, o) => n + (Number(o.total) || 0), 0);
   const count = (id) => orders.filter((o) => o.status === id).length;
-  const open = orders.filter((o) => ['new', 'confirmed', 'ordered'].includes(o.status));
+  const month = fin ? summarize(fin.filter((m) => m.counted && inRange(m.created_at, rangeFor('this-month')))) : null;
+  const owed = fin ? summarize(fin.filter((m) => m.counted)).outstanding : null;
+  const pct = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
 
   return (
     <div>
@@ -32,8 +36,8 @@ export default function DashboardSection({ go }) {
       <div className="adm-stats">
         <button className="adm-stat is-attention" onClick={() => go('orders')}><span>New orders to review</span><strong>{count('new')}</strong><small>Waiting for you to confirm</small></button>
         <div className="adm-stat"><span>Orders in the last 7 days</span><strong>{within(7).length}</strong><small>{within(30).length} in the last 30 days</small></div>
-        <div className="adm-stat"><span>Estimated sales, last 30 days</span><strong>{money(sum(last30))}</strong><small>Estimates sent, before any changes</small></div>
-        <div className="adm-stat"><span>Open orders</span><strong>{open.length}</strong><small>{money(sum(open))} estimated</small></div>
+        <button className="adm-stat" onClick={() => go('financials')}><span>Revenue this month</span><strong>{month ? money(month.revenue + month.shipping) : '…'}</strong><small>{month ? `${month.orders} confirmed order${month.orders === 1 ? '' : 's'}` : 'Loading'}</small></button>
+        <button className="adm-stat" onClick={() => go('financials')}><span>Profit this month</span><strong>{month ? money(month.profit) : '…'}</strong><small>{month ? `${pct(month.margin)} margin · ${owed > 0 ? `${money(owed)} still owed` : 'nothing owed'}` : 'Loading'}</small></button>
       </div>
 
       <div className="adm-detail-grid">

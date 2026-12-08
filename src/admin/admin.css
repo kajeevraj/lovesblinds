@@ -296,3 +296,28 @@ button.adm-stat:hover { border-color: var(--charcoal); }
   .adm-totals { justify-content: flex-start; }
   .adm-totals div { text-align: left; }
 }
+
+/* financials */
+.adm-fin-bar { justify-content: space-between; margin-bottom: 16px; }
+.adm-fin-bar .adm-tabs { margin: 0; }
+.adm-stat.is-good { border-left: 4px solid var(--sage); }
+.adm-num td:not(:first-child):not(.adm-name), .adm-num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.adm-num td.adm-name, .adm-num th:nth-child(2) { text-align: left; }
+.adm-tag-quiet { background: #f1eee8; color: var(--ink-60); font-weight: 500; }
+.adm-paid { color: var(--sage-dark); font-weight: 600; }
+.adm-chart { margin-bottom: 16px; }
+.adm-chart-box { position: relative; }
+.adm-chart svg { width: 100%; height: auto; display: block; }
+.adm-grid-line { stroke: #ece8e1; stroke-width: 1; }
+.adm-base-line { stroke: #b9b3a8; stroke-width: 1; }
+.adm-axis { font: 11px var(--sans); fill: var(--ink-60); }
+.adm-legend { display: flex; gap: 16px; font-size: 13px; margin-bottom: 6px; }
+.adm-legend i, .adm-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.adm-tip { position: absolute; top: 0; transform: translateX(-50%); background: #fff; border: 1px solid #e2ddd3; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(44,44,42,.12); pointer-events: none; white-space: nowrap; display: grid; gap: 2px; }
+.adm-money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.adm-money div { background: #faf8f4; border-radius: 8px; padding: 8px 10px; display: grid; }
+.adm-money span { font-size: 12px; color: var(--ink-60); }
+.adm-money strong { font-size: 16px; }
+.adm-money small { font-size: 11.5px; color: var(--ink-60); }
+.adm-detail-side .adm-grid2 { grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: end; }
+@media (max-width: 860px) { .adm-num td:not(:first-child) { text-align: right; } }
