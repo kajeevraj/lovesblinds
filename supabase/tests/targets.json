@@ -22,7 +22,8 @@
   "soft_layout_tests",
   "texture_gen_tests",
   "admin_order_edit_tests",
-  "financials_tests"
+  "financials_tests",
+  "promo_tests"
  ],
  "readOnly": [
   "api_catalog_tests",
@@ -72,7 +73,8 @@
   "e2e_admin_texture",
   "e2e_color_names",
   "live_migration30_tests",
-  "live_migration35_tests"
+  "live_migration35_tests",
+  "live_migration37_tests"
  ],
  "expectedFailures": {
   "e2e_admin_pricing_browser": [

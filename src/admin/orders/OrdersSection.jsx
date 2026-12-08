@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { explain } from '../lib/errors.js';
 import { updateRow } from '../lib/db.js';
-import { loadVersions, downloadSheet } from './api.js';
+import { loadVersions, downloadSheet, selectOrders } from './api.js';
 import OrderEditor from './OrderEditor.jsx';
 import { orderMoney } from '../financials/calc.js';
 import {
@@ -10,11 +10,13 @@ import {
 } from './format.js';
 
 export { STATUSES };
+const net = (total, o) => (total > 0 ? Math.max(0, total - (Number(o.discount) || 0)) : total);
 
 // Orders the site accepted (table sent_orders, migration 14). The order as the customer sent it never changes (Version 1);
 // an admin's edit is saved as a new version (order_versions, migration 35) and the newest version is the current one.
 const LIMIT = 200;
 const COLUMNS = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides,current_version';
+const PROMO_COLUMNS = 'promo_code,discount';      // migration 37
 const MONEY_COLUMNS = 'final_price,shipping_charged,shipping_cost,tax,supplier_cost,paid_amount,paid_at,payment_note';      // migration 36
 const COLUMNS_OLD = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides';   // before migration 35
 
@@ -26,10 +28,9 @@ export default function OrdersSection({ sub, go }) {
   const [q, setQ] = useState('');
 
   const reload = useCallback(async () => {
-    let { data, error: err } = await supabase.from('sent_orders').select(`${COLUMNS},${MONEY_COLUMNS}`).order('created_at', { ascending: false }).limit(LIMIT);
-    if (err && /final_price|shipping_|supplier_cost|paid_|payment_note|tax/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS).order('created_at', { ascending: false }).limit(LIMIT));   // migration 36 not run yet
-    if (err && /current_version/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS_OLD).order('created_at', { ascending: false }).limit(LIMIT));
-    if (err) { setError(/sent_orders/.test(err.message || '') ? 'The orders table is not set up yet (run migration 14 in Supabase).' : explain(err)); return; }
+    let data;
+    try { ({ data } = await selectOrders([`${COLUMNS},${MONEY_COLUMNS},${PROMO_COLUMNS}`, `${COLUMNS},${MONEY_COLUMNS}`, COLUMNS, COLUMNS_OLD], LIMIT)); }
+    catch (err) { setError(/sent_orders/.test(err.message || '') ? 'The orders table is not set up yet (run migration 14 in Supabase).' : explain(err)); return; }
     setOrders(data); setError('');
     const edited = data.filter((o) => o.current_version > 1).map((o) => o.id);
     if (edited.length) {
@@ -85,7 +86,7 @@ export default function OrdersSection({ sub, go }) {
                 <td data-label="Date">{whenShort(o.created_at)}</td>
                 <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => go('orders', o.id)}>{v.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{v.customer?.email}</div></td>
                 <td data-label="Items">{itemCount(v.lines)} {itemCount(v.lines) === 1 ? 'blind' : 'blinds'}</td>
-                <td data-label="Estimated total">{totalText(v.total, v.by_email_count)}{o.current_version > 1 && <span className="adm-tag" title="Edited by us after it was sent">Edited · v{o.current_version}</span>}</td>
+                <td data-label="Estimated total">{totalText(net(v.total, o), v.by_email_count)}{o.promo_code && o.discount > 0 && <span className="adm-tag" title={`Promo code ${o.promo_code}`}>{o.promo_code}</span>}{o.current_version > 1 && <span className="adm-tag" title="Edited by us after it was sent">Edited · v{o.current_version}</span>}</td>
                 <td data-label="Status"><span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span></td>
               </tr>
             );
@@ -181,7 +182,7 @@ function OrderDetail({ order, onBack, onChanged }) {
 
       <div className="adm-detail-grid">
         <div className="adm-detail-main">
-          <ItemsCard v={v} diff={diff} />
+          <ItemsCard v={v} diff={diff} promo={order.promo_code && order.discount > 0 ? { code: order.promo_code, discount: Math.min(order.discount, v.total || 0) } : null} />
         </div>
         <div className="adm-detail-side">
           <StatusCard order={order} onSaved={onChanged} />
@@ -202,12 +203,13 @@ function OrderDetail({ order, onBack, onChanged }) {
   );
 }
 
-function ItemsCard({ v, diff }) {
+function ItemsCard({ v, diff, promo }) {
   const lines = v.lines || [];
   const over16 = lines.some((l) => l.remote?.over16);
   const anyRemote = lines.some((l) => l.remote);
   const cost = v.cost_total;
-  const margin = v.total > 0 && cost > 0 && !v.by_email_count ? v.total - cost : null;
+  const net = (v.total || 0) - (promo?.discount || 0);
+  const margin = net > 0 && cost > 0 && !v.by_email_count ? net - cost : null;
   return (
     <div className="adm-card">
       <h2 className="adm-h2">Items ({itemCount(lines)})</h2>
@@ -237,9 +239,10 @@ function ItemsCard({ v, diff }) {
         })}
       </tbody></table>
       <div className="adm-totals">
-        <div><span>Estimated total</span><strong>{totalText(v.total, v.by_email_count)}</strong></div>
+        {promo && <div><span>Promo code {promo.code}</span><strong>−{money(promo.discount)}</strong></div>}
+        <div><span>Estimated total</span><strong>{totalText(net, v.by_email_count)}</strong></div>
         <div><span>Our cost</span><strong>{cost > 0 ? money(cost, 2) : '—'}</strong></div>
-        {margin != null && <div><span>Margin (estimate)</span><strong>{money(margin, 2)} · {Math.round((margin / v.total) * 100)}%</strong></div>}
+        {margin != null && <div><span>Margin (estimate)</span><strong>{money(margin, 2)} · {Math.round((margin / net) * 100)}%</strong></div>}
       </div>
       {cost == null && <p className="adm-muted adm-small">Orders sent before Dec 8 2026 did not save our cost. Edit the order to work it out.</p>}
     </div>
@@ -318,7 +321,7 @@ function MoneyCard({ order, current, onSaved }) {
       </div>
       <div className="adm-grid2">
         {MONEY_FIELDS.map(([k, label, help]) => (
-          <label key={k} className="adm-field"><span>{label}</span><input inputMode="decimal" placeholder={k === 'final_price' ? String(current.total ?? '') : k === 'supplier_cost' && current.cost_total ? String(current.cost_total) : ''} value={f[k]} onChange={set(k)} title={help} /></label>
+          <label key={k} className="adm-field"><span>{label}</span><input inputMode="decimal" placeholder={k === 'final_price' ? String(Math.max(0, (current.total ?? 0) - (order.discount || 0)) || '') : k === 'supplier_cost' && current.cost_total ? String(current.cost_total) : ''} value={f[k]} onChange={set(k)} title={help} /></label>
         ))}
         <label className="adm-field"><span>Paid on</span><input type="date" value={f.paid_at} onChange={set('paid_at')} /></label>
         <label className="adm-field"><span>Payment note</span><input maxLength={1000} placeholder="e.g. Zelle, deposit 50%" value={f.payment_note} onChange={set('payment_note')} /></label>

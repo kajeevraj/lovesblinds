@@ -90,6 +90,47 @@ function quoteLine(it, p) {
   };
 }
 
+// "Have a promo code?" The code is checked on the server (api/promo.js), which says what it takes off. It is only a preview: the server
+// checks the code again, with its own estimates, when the order is sent.
+function PromoBox({ promo, setPromo, lines, email, disabled }) {
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const check = async (c, quiet) => {
+    if (!quiet) { setBusy(true); setMsg(''); }
+    try {
+      const res = await fetch('/api/promo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c, email: email || undefined, lines }) });
+      const j = await res.json().catch(() => ({}));
+      if (j.ok) { setPromo({ code: j.code, discount: j.discount, description: j.description, kind: j.kind, value: j.value }); setMsg(''); setCode(''); setOpen(false); }
+      else { if (quiet) setPromo(null); setMsg(j.message || 'We could not check that code just now. Please try again.'); }
+    } catch { setMsg('We could not reach our server. Please check your connection and try again.'); }
+    if (!quiet) setBusy(false);
+  };
+  // the cart changed: check the code again so the amount stays right
+  const key = JSON.stringify(lines.map((l) => [l.category, l.qty, l.estimate?.unit]));
+  useEffect(() => { if (promo) check(promo.code, true); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [key]);
+  if (promo) {
+    return (
+      <div className="s2-promo s2-promo-on" role="status">
+        <span><strong>{promo.code}</strong> applied{promo.kind === 'percent' ? ` (${promo.value}% off)` : ''}: −{money(promo.discount)}</span>
+        <button type="button" className="s2-link" onClick={() => { setPromo(null); setMsg(''); }} disabled={disabled}>Remove</button>
+      </div>
+    );
+  }
+  if (!open) return <div className="s2-promo"><button type="button" className="s2-link" onClick={() => setOpen(true)}>Have a promo code?</button>{msg && <span className="s2-error" role="alert">{msg}</span>}</div>;
+  return (
+    <form className="s2-promo" onSubmit={(e) => { e.preventDefault(); if (code.trim()) check(code.trim()); }}>
+      <label className="s2-label" htmlFor="o-promo">Promo code</label>
+      <div className="s2-promo-row">
+        <input id="o-promo" className="s2-input" value={code} autoComplete="off" autoCapitalize="characters" spellCheck="false" maxLength={30} onChange={(e) => { setCode(e.target.value); setMsg(''); }} aria-invalid={!!msg} />
+        <button type="submit" className="s2-btn s2-btn-line" disabled={busy || !code.trim()}>{busy ? 'Checking…' : 'Apply'}</button>
+      </div>
+      {msg && <span className="s2-error" role="alert">{msg}</span>}
+    </form>
+  );
+}
+
 export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubmitted, user, search = '' }) {
   const cart = useCart();
   const { items, prices, incomplete } = cart;
@@ -103,6 +144,10 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
   const [error, setError] = useState(null);
   const [sent, setSent] = useState(null);                // { copySent, lines, total, byEmail } once the order has gone
   const [showItems, setShowItems] = useState(false);     // "See items" in the checkout summary
+  const [promo, setPromo] = useState(() => { try { return JSON.parse(sessionStorage.getItem('lb_promo') || 'null'); } catch { return null; } });   // { code, discount, ... } once a promo code has been applied
+  useEffect(() => { try { if (promo) sessionStorage.setItem('lb_promo', JSON.stringify(promo)); else sessionStorage.removeItem('lb_promo'); } catch { /* private mode */ } }, [promo]);
+  const quoteLines = items.map((it, i) => quoteLine(it, prices[i]));
+  const off = promo && total > 0 ? Math.min(promo.discount, total) : 0;                     // the discount shown (the server works it out again when the order is sent)
 
   // start from the customer's saved profile (only fills fields they have not typed into)
   useEffect(() => {
@@ -141,8 +186,9 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), address, shipTo: addressLine(address) },
-          lines: [...items.map((it, i) => quoteLine(it, prices[i])), ...(cart.hub.on ? [hubLine(cart.hub.price)] : [])],
+          lines: [...quoteLines, ...(cart.hub.on ? [hubLine(cart.hub.price)] : [])],
           notes: form.notes.trim(),
+          promoCode: promo?.code || undefined,
           zx_kv_q7: form.zx_kv_q7,
         }),
       }).catch(() => null);
@@ -155,7 +201,8 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
       // it reached us: a problem saving it to the customer's account is only logged and never turns the success into an error
       try { if (onOrderSent && activeOrderId) Promise.resolve(onOrderSent(activeOrderId, withPrices, { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), address, notes: form.notes.trim() }, { on: cart.hub.on, price: cart.hub.price })).catch((e) => console.error('[order] not saved to the account:', e)); onSubmitted?.(); }
       catch (e) { console.error('[order] not saved to the account:', e); }
-      setSent({ copySent: !!data.customerCopy, total, byEmail, lines: [...items.map((it, i) => ({ id: it.id, title: detailsOf(it).title, room: roomText(it), qty: Math.max(1, it.qty || 1), p: prices[i], blinds: true })), ...(cart.hub.on ? [{ id: 'hub', title: 'Zigbee hub', room: '', qty: 1, p: { kind: 'price', price: cart.hub.price }, blinds: false }] : [])] });
+      setPromo(null);
+      setSent({ copySent: !!data.customerCopy, total, byEmail, promo: data.promo || null, promoError: data.promoError || null, lines: [...items.map((it, i) => ({ id: it.id, title: detailsOf(it).title, room: roomText(it), qty: Math.max(1, it.qty || 1), p: prices[i], blinds: true })), ...(cart.hub.on ? [{ id: 'hub', title: 'Zigbee hub', room: '', qty: 1, p: { kind: 'price', price: cart.hub.price }, blinds: false }] : [])] });
     } catch (err) {
       setError(err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(err?.message || '') ? NETWORK_TEXT : (err.message || `Something went wrong. Please try again, or email us at ${SITE.email} or call ${SITE.phone}.`));
     } finally {
@@ -182,7 +229,9 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
                 </li>
               ))}
             </ul>
-            <div className="s2-total-row"><span>Estimated total</span><strong>{sent.total > 0 ? money(sent.total) : 'Price by email'}</strong></div>
+            {sent.promo && sent.total > 0 && <div className="s2-promo-line"><span>Promo code {sent.promo.code}</span><span>−{money(sent.promo.discount)}</span></div>}
+            <div className="s2-total-row"><span>Estimated total</span><strong>{sent.total > 0 ? money(sent.total - (sent.promo ? sent.promo.discount : 0)) : 'Price by email'}</strong></div>
+            {sent.promoError && <div className="s2-total-plus">{sent.promoError} Your order was sent without it. Reply to our email and we will sort it out.</div>}
             {sent.byEmail > 0 && sent.total > 0 && <div className="s2-total-plus">Plus {sent.byEmail} item{sent.byEmail === 1 ? '' : 's'} priced by email</div>}
           </section>
           <a className="s2-btn s2-btn-brass" href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }}>Back to home</a>
@@ -201,7 +250,7 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
         {!checkout && <UndoBar />}
         {checkout && (
           <div className="s2-co-summary">
-            <span><strong>{blinds(items.reduce((n, it) => n + Math.max(1, it.qty || 1), 0))}</strong> · {loading ? '…' : total > 0 ? money(total) : 'Price by email'}{total > 0 && byEmail > 0 ? ` + ${byEmail} by email` : ''}</span>
+            <span><strong>{blinds(items.reduce((n, it) => n + Math.max(1, it.qty || 1), 0))}</strong> · {loading ? '…' : total > 0 ? money(total - off) : 'Price by email'}{total > 0 && byEmail > 0 ? ` + ${byEmail} by email` : ''}{off > 0 ? ` (after ${promo.code})` : ''}</span>
             <button type="button" className="s2-link" aria-expanded={showItems} onClick={() => setShowItems((v) => !v)}>{showItems ? 'Hide items' : 'See items'}</button>
           </div>
         )}
@@ -233,7 +282,9 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
               {total > 0 || (!loading && byEmail === 0) ? (
                 <>
                   <HubTotalRow cart={cart} />
-                  <div className="s2-total-row"><span>Estimated total</span><strong>{loading ? '…' : money(total)}</strong></div>
+                  {!loading && total > 0 && <PromoBox promo={promo} setPromo={setPromo} lines={quoteLines} email={form.email} />}
+                  {off > 0 && <div className="s2-promo-line"><span>Promo code {promo.code}</span><span>−{money(off)}</span></div>}
+                  <div className="s2-total-row"><span>Estimated total</span><strong>{loading ? '…' : money(total - off)}</strong></div>
                   {byEmail > 0 && <div className="s2-total-plus">Plus {byEmail} item{byEmail === 1 ? '' : 's'} priced by email</div>}
                   <p className="s2-total-note">{ESTIMATE_TEXT}</p>
                 </>
@@ -294,6 +345,7 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
               </div>
               {/* a field people never see; a bot that fills it in is ignored */}
               <div className="spam-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="zx_kv_q7" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.zx_kv_q7} onChange={set('zx_kv_q7')} /></label></div>
+              {total > 0 && <PromoBox promo={promo} setPromo={setPromo} lines={quoteLines} email={form.email} disabled={sending} />}
               {fixCount > 0 && <div className="s2-fix-summary" role="alert">{fixCount} thing{fixCount === 1 ? '' : 's'} to fix</div>}
               {error && <div className="s2-send-error" role="alert">{error}</div>}
               <button type="button" className="s2-btn s2-btn-brass s2-send" disabled={sending} onClick={send}>{sending ? 'Sending…' : 'Send my order'}</button>

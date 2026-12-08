@@ -63,3 +63,16 @@ export function colorsForLine(line) {
   }
   return colorCache.get(line);
 }
+
+// Reads sent_orders with the richest column list the database has: each entry of `tiers` is tried in turn and an answer that complains
+// about a missing column (a migration that has not been run yet) moves on to the next. Returns { data, tier }.
+export async function selectOrders(tiers, limit = 200, tweak = (q) => q) {
+  let last = null;
+  for (const [i, cols] of tiers.entries()) {
+    const { data, error } = await tweak(supabase.from('sent_orders').select(cols).order('created_at', { ascending: false }).limit(limit));
+    if (!error) return { data, tier: i };
+    last = error;
+    if (!/column|schema cache|does not exist|current_version|final_price|promo_code|discount/i.test(error.message || '')) break;
+  }
+  throw last;
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { explain } from '../lib/errors.js';
 import { ORIGINAL, statusLabel, whenShort } from '../orders/format.js';
+import { selectOrders } from '../orders/api.js';
 import { orderMoney, summarize, byMonth, byProductLine, rangeFor, inRange, toCsv, COUNTED } from './calc.js';
 
 // Revenue, supplier cost, margin, markup, discounts and what is still owed: per order, per month and per product line.
@@ -18,10 +19,8 @@ const times = (v) => (v == null ? '—' : `${v.toFixed(2)}×`);
 const SERIES = [{ key: 'revenue', label: 'Revenue', color: '#257de0' }, { key: 'cost', label: 'Supplier cost', color: '#f47230' }];
 
 export async function loadMoney() {
-  let { data, error } = await supabase.from('sent_orders').select(`${BASE_COLS},${MONEY_COLS}`).order('created_at', { ascending: false }).limit(2000);
-  let ready = true;
-  if (error && /final_price|shipping|supplier_cost|paid_|tax/.test(error.message || '')) { ready = false; ({ data, error } = await supabase.from('sent_orders').select(BASE_COLS).order('created_at', { ascending: false }).limit(2000)); }
-  if (error) throw error;
+  const { data, tier } = await selectOrders([`${BASE_COLS},${MONEY_COLS},promo_code,discount`, `${BASE_COLS},${MONEY_COLS}`, BASE_COLS], 2000);
+  const ready = tier < 2;
   const edited = data.filter((o) => o.current_version > 1).map((o) => o.id);
   const latest = {};
   if (edited.length) {
@@ -73,7 +72,7 @@ export default function FinancialsSection({ go }) {
         <Stat label="Supplier cost" value={usd(t.cost + t.shipCost)} note={t.shipCost ? `incl. ${usd(t.shipCost)} shipping` : 'products at our cost'} />
         <Stat label="Gross profit" value={usd(t.profit)} note={`margin ${pct(t.margin)}`} accent />
         <Stat label="Average markup" value={times(t.markup)} note="revenue ÷ supplier cost" />
-        <Stat label="Discounts given" value={usd(t.discount)} note="estimate minus agreed price" />
+        <Stat label="Discounts given" value={usd(t.discount)} note="promo codes and price cuts" />
         <Stat label="Still owed" value={usd(t.outstanding)} note={`${usd(t.paid)} paid so far`} />
         <Stat label="Tax collected" value={usd(t.tax)} note="passed on, not revenue" />
         <Stat label="Waiting to confirm" value={usd(pending.revenue)} note={`${pending.orders} new order${pending.orders === 1 ? '' : 's'} (estimates)`} />

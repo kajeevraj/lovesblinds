@@ -14,7 +14,7 @@ export const LIMITS = {
   orderBytes: 200_000, contactBytes: 20_000,
   items: 50, qty: MAX_QTY, notes: 2000, name: 100, email: 200, phone: 40, line1: 200, text: 3000, picks: 8,
   size: 1000,
-  orderPerIpHour: 5, orderPerEmailHour: 3, contactPerIpHour: 5, contactPerEmailHour: 3,
+  orderPerIpHour: 5, orderPerEmailHour: 3, contactPerIpHour: 5, contactPerEmailHour: 3, promoPerIpHour: 30,
 };
 
 // A form field people never see; bots fill it in. Its name is deliberately meaningless (not name, email, phone or website) so a browser's

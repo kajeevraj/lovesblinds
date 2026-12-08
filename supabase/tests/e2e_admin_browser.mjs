@@ -89,7 +89,7 @@ try {
   check('admin sees the Colors manager with every swatch', /^\d+ of [4-9]\d\d colors/.test(total.trim()), total.trim());
   await noOverflow(page, 'color list'); await page.screenshot({ path: `${OUT}/03-list-mobile.png` });
   await page.getByRole('button', { name: 'Menu' }).click();
-  check('phone menu lists Dashboard, Orders, Colors, Products, Pricing and Settings, with three screens marked soon', (await page.locator('.adm-side').getByText('Soon', { exact: true }).count()) === 3 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
+  check('phone menu lists Dashboard, Orders, Colors, Products, Pricing and Settings, with two screens marked soon', (await page.locator('.adm-side').getByText('Soon', { exact: true }).count()) === 2 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
   await page.screenshot({ path: `${OUT}/04-menu-mobile.png` });
   // Settings: the color-name switch (one shared setting: changed and put back inside guard.sharedRows, staging only)
   await page.getByRole('button', { name: /^Settings/ }).click();

@@ -12,7 +12,9 @@ const qtyOf = (l) => Math.max(1, Number(l.qty) || 1);
 export function orderMoney(order, version) {
   const v = version || order;
   const lines = v.lines || [];
-  const estimate = n(v.total) || 0;
+  const gross = n(v.total) || 0;
+  const promo = Math.min(n(order.discount) || 0, gross);          // a promo code the customer used at checkout (a fixed amount, kept when an admin edits the order)
+  const estimate = gross - promo;
   const final = n(order.final_price);
   const revenue = final ?? estimate;
   let listCost = n(v.cost_total);
@@ -41,7 +43,8 @@ export function orderMoney(order, version) {
   return {
     id: order.id, created_at: order.created_at, name: v.customer?.name || order.customer?.name || '', status: order.status,
     counted: COUNTED.includes(order.status), isFinal: final != null, estimate, revenue: r2(revenue), shipping, shipCost, tax,
-    discount: final != null && estimate > final ? r2(estimate - final) : 0,
+    promoCode: order.promo_code || null, promo: r2(promo),
+    discount: r2(promo + (final != null && estimate > final ? estimate - final : 0)),
     cost: costKnown ? r2(cost) : null, costKnown, profit,
     margin: costKnown && revenue + shipping > 0 ? profit / (revenue + shipping) : null,
     markup: costKnown && cost > 0 ? revenue / cost : null,
