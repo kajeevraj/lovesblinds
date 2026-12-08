@@ -64,4 +64,8 @@ check('double-stack prices both shades with the bottom rail choice (supplier ded
   const w = priceRequestFromItem({ id: 'roller' }, { selection: { mode: 'double-stack', picks: [pk, { swatchId: 'y' }], extras: { bottomWrap: 'none' } }, mech: 'zero-gravity', width: 40, length: 60 });
   return w.options.control === 'zero-gravity' && w.options.wrap_bottom_rail === 'none' && w.options.back_swatch_id === 'y';
 })());
+check('Roman: the style goes to the price function (Tailored Roman tiers depend on it), with the lining', (() => {
+  const r = priceRequestFromItem({ id: 'roman' }, { selection: { lineId: 'roman', style: 'hobble', lining: 'blackout', picks: [{ swatchId: 'drapery:SP26019001' }] }, mech: 'zero-gravity', width: 30, length: 70 });
+  return r && r.line === 'roman' && r.options.style === 'hobble' && r.options.lining === 'blackout' && r.options.control === 'zero-gravity';
+})());
 console.log(bad ? `\n${bad} FAILED` : '\nall passed'); process.exit(bad ? 1 : 0);

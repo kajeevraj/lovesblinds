@@ -51,7 +51,8 @@ export function priceRequest(line, c, mech, width, height) {
       // Day & Night is priced from the second (night) color's block; both colors' extra costs count
       r = c.type === 'day-night' ? (c.day && c.night ? base(c.night, { type: 'day-night', day_swatch_id: c.day.swatchId }) : null) : base(c.pick, { type: c.type });
       break;
-    case 'roman': r = c.lining ? base(c.pick, { lining: c.lining }) : null; break;
+    // the style decides which Tailored Roman price the supplier charges (Relax/Flat, Plain fold/Ribble, Hobble)
+    case 'roman': r = c.lining ? base(c.pick, { lining: c.lining, ...(c.romanStyle ? { style: c.romanStyle } : {}) }) : null; break;
     case 'drapery':
       if (c.section === 'curtains') return curtainRequest(c, w, h, sized);
       r = base(c.dream, {}, 'dream-curtains');
@@ -73,7 +74,7 @@ export function priceRequestFromItem(line, item) {
   const c = {
     mode: sel.mode, front: p0, back: p1, wrap, bottomWrap: sel.extras?.bottomWrap,
     pick: p0, type: sel.type, day: p0, night: p1,
-    lining: sel.lining, section: sel.section, dream: p0,
+    lining: sel.lining, romanStyle: sel.style, section: sel.section, dream: p0,
     styleId: styleIdFromSaved(sel.pleat), fullness: sel.fullness, hardware: sel.hardware,
   };
   return priceRequest(line, c, item.mech ?? item.mechId, item.width, item.length ?? item.height);
