@@ -4,6 +4,7 @@ import { explain } from '../lib/errors.js';
 import { updateRow } from '../lib/db.js';
 import { loadVersions, downloadSheet } from './api.js';
 import OrderEditor from './OrderEditor.jsx';
+import { orderMoney } from '../financials/calc.js';
 import {
   STATUSES, statusLabel, money, when, whenShort, itemCount, totalText, sizeText, remoteText, unitPrice, qtyOf, address, uidOf, diffVersions,
 } from './format.js';
@@ -14,6 +15,7 @@ export { STATUSES };
 // an admin's edit is saved as a new version (order_versions, migration 35) and the newest version is the current one.
 const LIMIT = 200;
 const COLUMNS = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides,current_version';
+const MONEY_COLUMNS = 'final_price,shipping_charged,shipping_cost,tax,supplier_cost,paid_amount,paid_at,payment_note';      // migration 36
 const COLUMNS_OLD = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides';   // before migration 35
 
 export default function OrdersSection({ sub, go }) {
@@ -24,7 +26,8 @@ export default function OrdersSection({ sub, go }) {
   const [q, setQ] = useState('');
 
   const reload = useCallback(async () => {
-    let { data, error: err } = await supabase.from('sent_orders').select(COLUMNS).order('created_at', { ascending: false }).limit(LIMIT);
+    let { data, error: err } = await supabase.from('sent_orders').select(`${COLUMNS},${MONEY_COLUMNS}`).order('created_at', { ascending: false }).limit(LIMIT);
+    if (err && /final_price|shipping_|supplier_cost|paid_|payment_note|tax/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS).order('created_at', { ascending: false }).limit(LIMIT));   // migration 36 not run yet
     if (err && /current_version/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS_OLD).order('created_at', { ascending: false }).limit(LIMIT));
     if (err) { setError(/sent_orders/.test(err.message || '') ? 'The orders table is not set up yet (run migration 14 in Supabase).' : explain(err)); return; }
     setOrders(data); setError('');
@@ -182,6 +185,7 @@ function OrderDetail({ order, onBack, onChanged }) {
         </div>
         <div className="adm-detail-side">
           <StatusCard order={order} onSaved={onChanged} />
+          <MoneyCard order={order} current={latestV} onSaved={onChanged} />
           <div className="adm-card">
             <h2 className="adm-h2">Customer</h2>
             <dl className="adm-kv">
@@ -267,6 +271,62 @@ function StatusCard({ order, onSaved }) {
       {err && <p className="adm-error" role="alert">{err}</p>}
       {msg && <p className="adm-notice" role="status">{msg}</p>}
       <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
+    </div>
+  );
+}
+
+// What was agreed and paid (migration 36). Empty boxes mean "use the estimate / the price-list cost".
+const MONEY_FIELDS = [
+  ['final_price', 'Agreed price (products)', 'The price you and the customer agreed, after any discount. Empty = the estimate.'],
+  ['shipping_charged', 'Shipping charged', ''],
+  ['tax', 'Tax collected', ''],
+  ['supplier_cost', 'Supplier invoice', 'What the supplier actually charged. Empty = our price-list cost.'],
+  ['shipping_cost', 'Shipping we paid', ''],
+  ['paid_amount', 'Paid so far', ''],
+];
+function MoneyCard({ order, current, onSaved }) {
+  const has = order.final_price !== undefined;                     // false until migration 36 has been run
+  const init = () => Object.fromEntries([...MONEY_FIELDS.map(([k]) => [k, order[k] == null ? '' : String(order[k])]), ['paid_at', order.paid_at ? order.paid_at.slice(0, 10) : ''], ['payment_note', order.payment_note || '']]);
+  const [f, setF] = useState(init);
+  const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  if (!has) return <div className="adm-card"><h2 className="adm-h2">Money</h2><p className="adm-muted adm-small">Recording the agreed price, shipping and payments needs migration 36 in Supabase.</p></div>;
+  const draft = { ...order, ...Object.fromEntries(MONEY_FIELDS.map(([k]) => [k, f[k] === '' ? null : Number(f[k])])) };
+  const m = orderMoney(draft, current);
+  const dirty = JSON.stringify(f) !== JSON.stringify(init());
+  const save = async () => {
+    setErr(''); setMsg('');
+    const patch = {};
+    for (const [k, label] of MONEY_FIELDS) {
+      const v = f[k].trim() === '' ? null : Number(f[k].replace(/[$,]/g, ''));
+      if (v != null && !(v >= 0)) { setErr(`${label} is not an amount.`); return; }
+      patch[k] = v;
+    }
+    patch.paid_at = f.paid_at ? new Date(`${f.paid_at}T12:00:00`).toISOString() : null;
+    patch.payment_note = f.payment_note.trim() || null;
+    setBusy(true);
+    try { const row = await updateRow('sent_orders', order.id, patch); onSaved({ id: row.id, ...patch }); setMsg('Saved.'); } catch (e) { setErr(explain(e)); }
+    setBusy(false);
+  };
+  const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.value })); setMsg(''); };
+  return (
+    <div className="adm-card">
+      <h2 className="adm-h2">Money</h2>
+      <div className="adm-money">
+        <div><span>Revenue</span><strong>{money(m.revenue + m.shipping, 2)}</strong>{!m.isFinal && <small>estimate</small>}</div>
+        <div><span>Profit</span><strong>{m.profit != null ? money(m.profit, 2) : '—'}</strong>{m.margin != null && <small>{Math.round(m.margin * 100)}% margin</small>}</div>
+        <div><span>Still owed</span><strong>{money(m.outstanding, 2)}</strong></div>
+      </div>
+      <div className="adm-grid2">
+        {MONEY_FIELDS.map(([k, label, help]) => (
+          <label key={k} className="adm-field"><span>{label}</span><input inputMode="decimal" placeholder={k === 'final_price' ? String(current.total ?? '') : k === 'supplier_cost' && current.cost_total ? String(current.cost_total) : ''} value={f[k]} onChange={set(k)} title={help} /></label>
+        ))}
+        <label className="adm-field"><span>Paid on</span><input type="date" value={f.paid_at} onChange={set('paid_at')} /></label>
+        <label className="adm-field"><span>Payment note</span><input maxLength={1000} placeholder="e.g. Zelle, deposit 50%" value={f.payment_note} onChange={set('payment_note')} /></label>
+      </div>
+      {m.discount > 0 && <p className="adm-small adm-muted">Discount from the estimate: {money(m.discount, 2)}</p>}
+      {err && <p className="adm-error" role="alert">{err}</p>}
+      {msg && <p className="adm-notice" role="status">{msg}</p>}
+      <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save money details'}</button>
     </div>
   );
 }

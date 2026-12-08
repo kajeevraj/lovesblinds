@@ -5,6 +5,7 @@ import PricingSection from './pricing/PricingSection.jsx';
 import OrdersSection from './orders/OrdersSection.jsx';
 import SettingsSection from './settings/SettingsSection.jsx';
 import DashboardSection from './dashboard/DashboardSection.jsx';
+import FinancialsSection from './financials/FinancialsSection.jsx';
 
 // The admin frame: a grouped sidebar, and the section on screen kept in the address (/admin?s=orders&id=...), so a refresh or the
 // browser's back button keeps your place and an order can be linked to.
@@ -12,7 +13,7 @@ const GROUPS = [
   { label: null, items: [{ id: 'dashboard', label: 'Dashboard', icon: 'dashboard' }] },
   { label: 'Sales', items: [
     { id: 'orders', label: 'Orders', icon: 'orders' },
-    { id: 'financials', label: 'Financials', icon: 'financials', soon: true },
+    { id: 'financials', label: 'Financials', icon: 'financials' },
     { id: 'promos', label: 'Promo codes', icon: 'promos', soon: true },
     { id: 'customers', label: 'Customers', icon: 'customers', soon: true },
   ] },
@@ -58,6 +59,7 @@ export default function Shell({ user, signOut }) {
   switch (section) {
     case 'dashboard': body = <DashboardSection go={go} />; break;
     case 'orders': body = <OrdersSection sub={sub} go={go} />; break;
+    case 'financials': body = <FinancialsSection go={go} />; break;
     case 'colors': body = <ColorsSection />; break;
     case 'products': body = <ProductsSection />; break;
     case 'pricing': body = <PricingSection />; break;

@@ -21,7 +21,8 @@
   "color_fixes_tests",
   "soft_layout_tests",
   "texture_gen_tests",
-  "admin_order_edit_tests"
+  "admin_order_edit_tests",
+  "financials_tests"
  ],
  "readOnly": [
   "api_catalog_tests",
