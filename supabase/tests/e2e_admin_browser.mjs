@@ -82,14 +82,14 @@ try {
 
   // ---------- admin at phone width
   const { ctx, page } = await newPage(admin);
-  await page.goto(`${BASE}/admin`);
+  await page.goto(`${BASE}/admin?s=colors`);
   await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
   await page.getByText(/of \d+ colors/).waitFor();
   const total = await page.getByText(/of \d+ colors/).textContent();
   check('admin sees the Colors manager with every swatch', /^\d+ of [4-9]\d\d colors/.test(total.trim()), total.trim());
   await noOverflow(page, 'color list'); await page.screenshot({ path: `${OUT}/03-list-mobile.png` });
   await page.getByRole('button', { name: 'Menu' }).click();
-  check('phone menu lists Colors, Products, Pricing and Orders, with Suppliers and Analytics as coming soon', (await page.getByText('Coming soon').count()) === 2 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
+  check('phone menu lists Dashboard, Orders, Colors, Products, Pricing and Settings, with four screens marked soon', (await page.locator('.adm-side').getByText('Soon', { exact: true }).count()) === 4 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
   await page.screenshot({ path: `${OUT}/04-menu-mobile.png` });
   // Settings: the color-name switch (one shared setting: changed and put back inside guard.sharedRows, staging only)
   await page.getByRole('button', { name: /^Settings/ }).click();

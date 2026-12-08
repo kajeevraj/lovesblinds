@@ -38,14 +38,14 @@ try {
     return route.continue();
   });
   // the swatch photos come from the local copy (the site built for the test reads them from scripts/image-server.mjs; staging has none, and the live project is never asked)
-  const edit = async (code, heading) => { await page.goto(`${BASE}/admin`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor(); await page.getByLabel('Search name or code').fill(code); await page.waitForTimeout(400); await page.getByRole('button', { name: heading }).first().click(); await page.getByRole('heading', { name: heading.source ? heading : heading }).first().waitFor(); };
+  const edit = async (code, heading) => { await page.goto(`${BASE}/admin?s=colors`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor(); await page.getByLabel('Search name or code').fill(code); await page.waitForTimeout(400); await page.getByRole('button', { name: heading }).first().click(); await page.getByRole('heading', { name: heading.source ? heading : heading }).first().waitFor(); };
   const prev = () => page.getByLabel('Texture preview');
   const ready = async () => { await page.waitForFunction(() => document.querySelector('canvas[aria-label="Texture preview"]')?.dataset.ready === '1'); await page.waitForTimeout(300); };
   const mode = () => prev().getAttribute('data-mode'), hexOf = () => prev().getAttribute('data-color');
   const solidShare = () => prev().evaluate((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, half = c.height / 2, L = []; for (let y = 0; y < half; y++) { let t = 0; for (let x = 0; x < c.width; x++) { const i = (y * c.width + x) * 4; t += 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; } L.push(t / c.width); } const mid = (Math.max(...L) + Math.min(...L)) / 2; return L.filter((v) => v < mid).length / L.length; });
 
   // ---- the Zebra line: one default for every color ----
-  await page.goto(`${BASE}/admin`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
+  await page.goto(`${BASE}/admin?s=colors`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
   await page.locator('.adm-nav-item', { hasText: /^Products/ }).click(); await page.getByRole('heading', { name: 'Products' }).waitFor();
   await page.getByRole('button', { name: 'Zebra / Dual Shades' }).first().click();
   const lsolid = page.getByLabel('Line solid band width in inches'), lsheer = page.getByLabel('Line sheer band width in inches');
