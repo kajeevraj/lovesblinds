@@ -31,9 +31,9 @@ try {
   const noOverflow = async (label) => { const w = await page.evaluate(() => document.documentElement.scrollWidth); check(`no sideways scroll at 390 px: ${label}`, w <= 390, `page is ${w} px wide`); };
   const menu = async (name) => { await page.getByRole('button', { name: 'Menu' }).click(); await page.locator('.adm-side').getByRole('button', { name: new RegExp(`^${name}`) }).click(); };
 
-  await page.goto(`${BASE}/admin`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
-  const labels = await page.evaluate(() => [...document.querySelectorAll('.adm-nav-item')].map((e) => e.textContent.replace('Coming soon', ' (soon)')));
-  check('menu has Colors, Products, Pricing, Orders, Settings, then Suppliers and Analytics as coming soon', labels.join('|').replace(/\s+/g, ' ') === 'Colors|Products|Pricing|Orders|Settings|Suppliers (soon)|Analytics (soon)', labels.join(' | '));
+  await page.goto(`${BASE}/admin?s=colors`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
+  const labels = await page.evaluate(() => [...document.querySelectorAll('.adm-nav-item')].map((e) => e.textContent.replace(/Soon$/, ' (soon)')));
+  check('menu: Dashboard, then Sales, Catalog and Setup groups, with the screens still to come marked soon', labels.join('|').replace(/\s+/g, ' ') === 'Dashboard|Orders|Financials (soon)|Promo codes (soon)|Customers (soon)|Colors|Products|Pricing|Suppliers (soon)|Settings', labels.join(' | '));
 
   // ------------------------------------------------------------ Products
   await menu('Products'); await page.getByRole('heading', { name: 'Products' }).waitFor();

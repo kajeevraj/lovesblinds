@@ -28,7 +28,7 @@ try {
     if (req.method() === 'GET') { const res = await route.fetch(); let rows; try { rows = await res.json(); } catch { return route.fulfill({ response: res }); } if (Array.isArray(rows)) rows = rows.map((r) => (r.supplier_code === 'YS180006' ? { ...r, preview_color: '#2a5d9f' } : 'preview_color' in r ? r : { ...r, preview_color: null })); return route.fulfill({ response: res, body: JSON.stringify(rows), headers: { ...res.headers(), 'content-length': undefined } }); }       // the color under test carries an override; every other row has the column (empty)
     return route.continue();
   });
-  await page.goto(`${BASE}/admin`);
+  await page.goto(`${BASE}/admin?s=colors`);
   await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
   await page.getByLabel('Search name or code').fill('YS180006'); await page.waitForTimeout(300);
   await page.getByRole('button', { name: /Jet Black/ }).first().click();

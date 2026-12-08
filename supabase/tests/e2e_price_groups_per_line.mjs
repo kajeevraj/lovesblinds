@@ -36,7 +36,7 @@ try {
   const page = await ctx.newPage(); page.setDefaultTimeout(30000); let warned = '', dismissNext = false;
   page.on('dialog', (d) => { if (dismissNext) { warned = d.message(); dismissNext = false; d.dismiss(); } else d.accept(); });
   const purges = []; page.on('request', (r) => { if (/\/api\/catalog-purge/.test(r.url())) purges.push(r.postData()); });
-  const open = async () => { await page.goto(`${BASE}/admin`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor(); await page.getByLabel('Search name or code').fill(code); await page.getByRole('button', { name }).first().click(); await page.getByRole('heading', { name }).waitFor(); await page.locator('summary', { hasText: 'Pricing details' }).click(); };
+  const open = async () => { await page.goto(`${BASE}/admin?s=colors`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor(); await page.getByLabel('Search name or code').fill(code); await page.getByRole('button', { name }).first().click(); await page.getByRole('heading', { name }).waitFor(); await page.locator('summary', { hasText: 'Pricing details' }).click(); };
   const row = (l) => page.locator(`details.adm-details [data-line="${l}"]`);
 
   await open();

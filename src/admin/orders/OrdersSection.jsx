@@ -1,52 +1,44 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
-import { formatInches } from '../../lib/inches.js';
 import { explain } from '../lib/errors.js';
 import { updateRow } from '../lib/db.js';
-import { REMOTE_NAME, REMOTE_TYPES } from '../../lib/remote.js';
+import { loadVersions, downloadSheet } from './api.js';
+import OrderEditor from './OrderEditor.jsx';
+import {
+  STATUSES, statusLabel, money, when, whenShort, itemCount, totalText, sizeText, remoteText, unitPrice, qtyOf, address, uidOf, diffVersions,
+} from './format.js';
 
-// Orders the site accepted (table sent_orders, migration 14). Admins read them and change only the status and a note;
-// the database refuses any other change to a sent order.
-export const STATUSES = [
-  { id: 'new', label: 'New' },
-  { id: 'confirmed', label: 'Confirmed' },
-  { id: 'ordered', label: 'Ordered' },
-  { id: 'shipped', label: 'Shipped' },
-];
+export { STATUSES };
+
+// Orders the site accepted (table sent_orders, migration 14). The order as the customer sent it never changes (Version 1);
+// an admin's edit is saved as a new version (order_versions, migration 35) and the newest version is the current one.
 const LIMIT = 200;
-const COLUMNS_NEW = 'id,created_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides';        // with migration 20
-const COLUMNS = 'id,created_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides';
-const COLUMNS_OLD = 'id,created_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note';      // before migration 19
+const COLUMNS = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides,current_version';
+const COLUMNS_OLD = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides';   // before migration 35
 
-const money = (n) => `$${Number(n).toLocaleString('en-US')}`;
-const when = (iso) => new Date(iso).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-const whenShort = (iso) => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-const statusLabel = (id) => STATUSES.find((s) => s.id === id)?.label || id;
-const itemCount = (o) => (o.lines || []).reduce((n, l) => n + (Number(l.qty) || 1), 0);
-const totalText = (o) => (o.total > 0 ? `${money(o.total)}${o.by_email_count ? ` + ${o.by_email_count} by email` : ''}` : 'Price by email');
-const sizeText = (l) => (l.width ? `${formatInches(l.width)}" × ${formatInches(l.length)}"` : '');
-const address = (c) => {
-  const a = c?.address;
-  if (!a) return c?.shipTo || '';
-  return [a.street, a.apt, [a.city, a.state, a.zip].filter(Boolean).join(' '), a.country].filter(Boolean).join(', ');
-};
-
-export default function OrdersSection() {
+export default function OrdersSection({ sub, go }) {
   const [orders, setOrders] = useState(null);
+  const [latest, setLatest] = useState({});          // order id -> its newest saved version (total, customer), for the list
   const [error, setError] = useState('');
-  const [sel, setSel] = useState('');
   const [filter, setFilter] = useState('all');
   const [q, setQ] = useState('');
 
   const reload = useCallback(async () => {
-    let { data, error: err } = await supabase.from('sent_orders').select(COLUMNS_NEW).order('created_at', { ascending: false }).limit(LIMIT);
-    if (err && /qty_overrides|remote_overrides/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS).order('created_at', { ascending: false }).limit(LIMIT));       // migration 20 not run yet
-    if (err && /remote_overrides/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS_OLD).order('created_at', { ascending: false }).limit(LIMIT));     // migration 19 not run yet
+    let { data, error: err } = await supabase.from('sent_orders').select(COLUMNS).order('created_at', { ascending: false }).limit(LIMIT);
+    if (err && /current_version/.test(err.message || '')) ({ data, error: err } = await supabase.from('sent_orders').select(COLUMNS_OLD).order('created_at', { ascending: false }).limit(LIMIT));
     if (err) { setError(/sent_orders/.test(err.message || '') ? 'The orders table is not set up yet (run migration 14 in Supabase).' : explain(err)); return; }
     setOrders(data); setError('');
+    const edited = data.filter((o) => o.current_version > 1).map((o) => o.id);
+    if (edited.length) {
+      const { data: vs } = await supabase.from('order_versions').select('order_id,version,total,by_email_count,customer,lines').in('order_id', edited);
+      const m = {};
+      for (const v of vs || []) if (!m[v.order_id] || m[v.order_id].version < v.version) m[v.order_id] = v;
+      setLatest(m);
+    } else setLatest({});
   }, []);
   useEffect(() => { reload(); }, [reload]);
 
+  const view = (o) => latest[o.id] || o;
   const counts = useMemo(() => {
     const c = { all: orders?.length || 0 };
     for (const s of STATUSES) c[s.id] = (orders || []).filter((o) => o.status === s.id).length;
@@ -55,23 +47,25 @@ export default function OrdersSection() {
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (orders || []).filter((o) => (filter === 'all' || o.status === filter)
-      && (!needle || `${o.customer?.name || ''} ${o.customer?.email || ''}`.toLowerCase().includes(needle)));
-  }, [orders, filter, q]);
+      && (!needle || `${view(o).customer?.name || ''} ${view(o).customer?.email || ''} ${o.customer?.name || ''}`.toLowerCase().includes(needle)));
+  }, [orders, latest, filter, q]);     // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error && !orders) return <div className="adm-card"><h1>Orders</h1><p className="adm-error" role="alert">{error}</p><button className="adm-btn" onClick={reload}>Try again</button></div>;
   if (!orders) return <p className="adm-muted" aria-busy="true">Loading orders…</p>;
 
-  const current = sel && orders.find((o) => o.id === sel);
+  const current = sub && orders.find((o) => o.id === sub);
+  if (sub && !current) return <div className="adm-card"><h1>Order not found</h1><p className="adm-muted">It may have been deleted, or it is older than the newest {LIMIT}.</p><button className="adm-btn" onClick={() => go('orders')}>← All orders</button></div>;
   if (current) {
-    return <OrderDetail key={current.id} order={current} onBack={() => setSel('')} onSaved={(row) => setOrders((list) => list.map((o) => (o.id === row.id ? { ...o, ...row } : o)))} />;
+    return <OrderDetail key={current.id} order={current} onBack={() => go('orders')}
+      onChanged={(row) => { setOrders((list) => list.map((o) => (o.id === row.id ? { ...o, ...row } : o))); if (row.current_version) reload(); }} />;
   }
 
   return (
     <div>
-      <div className="adm-head"><h1>Orders</h1><span className="adm-muted">Every order sent from the site, newest first. Estimates are what the customer was shown; the final price is agreed by email.</span></div>
+      <div className="adm-head"><div><h1>Orders</h1><p className="adm-muted adm-sub">Every order sent from the site, newest first. Totals are the estimates; edited orders show their current version.</p></div></div>
       {error && <p className="adm-error" role="alert">{error}</p>}
       <div className="adm-bar adm-order-bar">
-        <div className="adm-tabs" role="group" aria-label="Filter by status">
+        <div className="adm-tabs adm-pills" role="group" aria-label="Filter by status">
           <button className={filter === 'all' ? 'is-current' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All ({counts.all})</button>
           {STATUSES.map((s) => <button key={s.id} className={filter === s.id ? 'is-current' : ''} aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}>{s.label} ({counts[s.id]})</button>)}
         </div>
@@ -79,119 +73,200 @@ export default function OrdersSection() {
           <input type="search" placeholder="Search name or email" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </div>
       {orders.length >= LIMIT && <p className="adm-muted adm-small">Showing the newest {LIMIT} orders.</p>}
-      {!shown.length ? <p className="adm-muted">{orders.length ? 'No orders match.' : 'No orders yet. Orders sent from the site appear here.'}</p> : (
-        <table className="adm-table"><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Estimated total</th><th>Status</th></tr></thead><tbody>
-          {shown.map((o) => (
-            <tr key={o.id}>
-              <td data-label="Date">{whenShort(o.created_at)}</td>
-              <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => setSel(o.id)}>{o.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{o.customer?.email}</div></td>
-              <td data-label="Items">{itemCount(o)} {itemCount(o) === 1 ? 'blind' : 'blinds'}</td>
-              <td data-label="Estimated total">{totalText(o)}</td>
-              <td data-label="Status"><span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span></td>
-            </tr>
-          ))}
+      {!shown.length ? <div className="adm-empty">{orders.length ? 'No orders match.' : 'No orders yet. Orders sent from the site appear here.'}</div> : (
+        <table className="adm-table adm-table-hover"><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Estimated total</th><th>Status</th></tr></thead><tbody>
+          {shown.map((o) => {
+            const v = view(o);
+            return (
+              <tr key={o.id} onClick={(e) => { if (!e.target.closest('button,a')) go('orders', o.id); }}>
+                <td data-label="Date">{whenShort(o.created_at)}</td>
+                <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => go('orders', o.id)}>{v.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{v.customer?.email}</div></td>
+                <td data-label="Items">{itemCount(v.lines)} {itemCount(v.lines) === 1 ? 'blind' : 'blinds'}</td>
+                <td data-label="Estimated total">{totalText(v.total, v.by_email_count)}{o.current_version > 1 && <span className="adm-tag" title="Edited by us after it was sent">Edited · v{o.current_version}</span>}</td>
+                <td data-label="Status"><span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span></td>
+              </tr>
+            );
+          })}
         </tbody></table>
       )}
     </div>
   );
 }
 
-function OrderDetail({ order, onBack, onSaved }) {
+function OrderDetail({ order, onBack, onChanged }) {
+  const [versions, setVersions] = useState(null);
+  const [ready, setReady] = useState(true);              // false until migration 35 has been run
+  const [pick, setPick] = useState(null);                // the version number on screen
+  const [editing, setEditing] = useState(false);
+  const [loadErr, setLoadErr] = useState('');
+  const [sheetBusy, setSheetBusy] = useState(false); const [sheetErr, setSheetErr] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const r = await loadVersions(order);
+      setVersions(r.versions); setReady(r.ready); setPick((p) => p ?? r.versions.at(-1).version);
+    } catch (e) { setLoadErr(explain(e)); }
+  }, [order]);
+  useEffect(() => { load(); }, [load]);
+
+  if (loadErr) return <div><button className="adm-btn adm-btn-sm" onClick={onBack}>← All orders</button><p className="adm-error" role="alert">{loadErr}</p></div>;
+  if (!versions) return <p className="adm-muted" aria-busy="true">Loading order…</p>;
+
+  const latestV = versions.at(-1);
+  const v = versions.find((x) => x.version === pick) || latestV;
+  const prev = versions[versions.indexOf(v) - 1];
+  const diff = prev ? diffVersions(prev, v) : null;
+  const c = v.customer || {};
+
+  if (editing) {
+    return (
+      <div>
+        <button className="adm-btn adm-btn-sm" onClick={() => setEditing(false)}>← Back to the order</button>
+        <div className="adm-head adm-order-head"><div><h1>Edit order</h1><p className="adm-muted adm-sub">{c.name} · sent {when(order.created_at)} · editing from Version {latestV.version}</p></div></div>
+        <OrderEditor order={order} base={latestV} onCancel={() => setEditing(false)}
+          onSaved={async (row) => { setEditing(false); setPick(row.version); await load(); onChanged({ id: order.id, current_version: row.version }); }} />
+      </div>
+    );
+  }
+
+  const download = async () => {
+    setSheetBusy(true); setSheetErr('');
+    try { await downloadSheet(order, v); } catch (e) { setSheetErr(explain(e)); }
+    setSheetBusy(false);
+  };
+
+  return (
+    <div>
+      <button className="adm-btn adm-btn-sm" onClick={onBack}>← All orders</button>
+      <div className="adm-head adm-order-head">
+        <div>
+          <h1>{c.name || '(no name)'} <span className={`adm-badge adm-status-${order.status}`}>{statusLabel(order.status)}</span></h1>
+          <p className="adm-muted adm-sub">Sent {when(order.created_at)}{versions.length > 1 ? ` · ${versions.length} versions` : ''}</p>
+        </div>
+        <div className="adm-head-actions">
+          <button className="adm-btn" onClick={download} disabled={sheetBusy}>{sheetBusy ? 'Preparing…' : `Order sheet (v${v.version})`}</button>
+          <button className="adm-btn adm-btn-primary" onClick={() => setEditing(true)} disabled={!ready} title={ready ? '' : 'Run migration 35 in Supabase first'}>Edit order</button>
+        </div>
+      </div>
+      {sheetErr && <p className="adm-error" role="alert">{sheetErr}</p>}
+      {!ready && <p className="adm-muted adm-small">Editing orders needs migration 35 in Supabase.</p>}
+
+      {versions.length > 1 && (
+        <div className="adm-versions" role="group" aria-label="Versions">
+          {versions.map((x) => (
+            <button key={x.version} className={`adm-version${x.version === v.version ? ' is-current' : ''}`} aria-pressed={x.version === v.version} onClick={() => setPick(x.version)}>
+              <strong>Version {x.version}{x.original ? ' · Original' : ''}{x === latestV ? ' · Current' : ''}</strong>
+              <span>{whenShort(x.created_at)}{x.created_by ? ` · ${x.created_by}` : ''}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {v !== latestV && <p className="adm-callout adm-card">You are looking at Version {v.version}{v.original ? ', the order as the customer sent it' : ''}. The current version is {latestV.version}.</p>}
+      {diff && (
+        <div className="adm-card adm-changes">
+          <h2 className="adm-h2">What changed in Version {v.version}</h2>
+          <p className="adm-pre">{v.reason}</p>
+          <ul className="adm-small">
+            {diff.customer.map((t) => <li key={t}>{t}</li>)}
+            {diff.notes && <li>Customer’s notes changed</li>}
+            {[...diff.lines.values()].filter((d) => d.added).length > 0 && <li>{[...diff.lines.values()].filter((d) => d.added).length} item(s) added</li>}
+            {diff.removed.map((l, i) => <li key={i}>Removed: {l.internalDescription || l.description || l.productName} ({sizeText(l)}, qty {qtyOf(l)})</li>)}
+            {[...diff.lines.values()].some((d) => d.changes) && <li>Changed items are marked below</li>}
+          </ul>
+        </div>
+      )}
+
+      <div className="adm-detail-grid">
+        <div className="adm-detail-main">
+          <ItemsCard v={v} diff={diff} />
+        </div>
+        <div className="adm-detail-side">
+          <StatusCard order={order} onSaved={onChanged} />
+          <div className="adm-card">
+            <h2 className="adm-h2">Customer</h2>
+            <dl className="adm-kv">
+              <dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
+              {c.phone && <><dt>Phone</dt><dd><a href={`tel:${c.phone}`}>{c.phone}</a></dd></>}
+              <dt>Ship to</dt><dd>{address(c) || '—'}</dd>
+              <dt>Confirmation</dt><dd>{order.customer_copy ? 'Sent to the customer' : 'Not sent'}</dd>
+              {v.notes && <><dt>Their notes</dt><dd className="adm-pre">{v.notes}</dd></>}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ItemsCard({ v, diff }) {
+  const lines = v.lines || [];
+  const over16 = lines.some((l) => l.remote?.over16);
+  const anyRemote = lines.some((l) => l.remote);
+  const cost = v.cost_total;
+  const margin = v.total > 0 && cost > 0 && !v.by_email_count ? v.total - cost : null;
+  return (
+    <div className="adm-card">
+      <h2 className="adm-h2">Items ({itemCount(lines)})</h2>
+      {over16 && <p className="adm-error" role="alert">Over 16 motorized shades in one room: the 16 channel remote is not enough.</p>}
+      <table className="adm-table adm-items"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th>Room</th>{anyRemote && <th>Remote</th>}<th>Price</th><th>Our cost</th></tr></thead><tbody>
+        {lines.map((l, i) => {
+          const d = diff?.lines.get(uidOf(l, i));
+          const unit = unitPrice(l), q = qtyOf(l);
+          return (
+            <tr key={uidOf(l, i)} className={d ? 'is-changed' : ''}>
+              <td data-label="Item"><div>
+                {l.internalDescription || l.description || l.productName}
+                {l.mechName && <div className="adm-small">Control: {l.mechName}</div>}
+                {l.mountId && <div className="adm-small adm-muted">{l.mountId} mount</div>}
+                {l.adminNote && <div className="adm-small adm-note">Note: {l.adminNote}</div>}
+                {d?.added && <div className="adm-small adm-delta">Added in this version</div>}
+                {d?.changes && <div className="adm-small adm-delta">Changed: {d.changes.join('; ')}</div>}
+              </div></td>
+              <td data-label="Size">{sizeText(l) || '—'}</td>
+              <td data-label="Qty">{q}</td>
+              <td data-label="Room">{[l.roomLabel, l.windowLabel].filter(Boolean).join(' · ') || '—'}</td>
+              {anyRemote && <td data-label="Remote">{l.remote ? <div>{remoteText(l)}<div className="adm-small adm-muted">{l.remote.count} motorized in this room</div></div> : '—'}</td>}
+              <td data-label="Price"><div>{unit != null ? (q > 1 ? <>{money(unit)} each<div className="adm-small adm-muted">{money(unit * q)}</div></> : money(unit)) : 'Price by email'}{l.price?.manual && <span className="adm-tag">manual</span>}</div></td>
+              <td data-label="Our cost"><div>{l.cost?.unit != null ? money(l.cost.unit, 2) : <span className="adm-muted">—</span>}{l.cost?.manual && <span className="adm-tag">manual</span>}</div></td>
+            </tr>
+          );
+        })}
+      </tbody></table>
+      <div className="adm-totals">
+        <div><span>Estimated total</span><strong>{totalText(v.total, v.by_email_count)}</strong></div>
+        <div><span>Our cost</span><strong>{cost > 0 ? money(cost, 2) : '—'}</strong></div>
+        {margin != null && <div><span>Margin (estimate)</span><strong>{money(margin, 2)} · {Math.round((margin / v.total) * 100)}%</strong></div>}
+      </div>
+      {cost == null && <p className="adm-muted adm-small">Orders sent before Dec 8 2026 did not save our cost. Edit the order to work it out.</p>}
+    </div>
+  );
+}
+
+function StatusCard({ order, onSaved }) {
   const [status, setStatus] = useState(order.status);
   const [note, setNote] = useState(order.admin_note || '');
   const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
-  const c = order.customer || {};
-  const [overrides, setOverrides] = useState(order.remote_overrides || {});
-  const [qtyOv, setQtyOv] = useState(order.qty_overrides || {});
-  const canQty = order.qty_overrides !== undefined;                                            // false until migration 20 has been run
-  const setQty = async (i, n) => {
-    const next = { ...qtyOv }; if (n > 1 || n === 0) next[i] = n; else delete next[i];
-    setErr(''); setMsg('');
-    try { await updateRow('sent_orders', order.id, { qty_overrides: next }); setQtyOv(next); setMsg('Quantity saved.'); } catch (e) { setErr(explain(e)); }
-  };
-  const canOverride = order.remote_overrides !== undefined;                                    // false until migration 19 has been run
-  const over16 = (order.lines || []).some((l) => l.remote?.over16);
-  const setRemote = async (i, type) => {
-    const next = { ...overrides }; if (type) next[i] = type; else delete next[i];
-    setErr(''); setMsg('');
-    try { await updateRow('sent_orders', order.id, { remote_overrides: next }); setOverrides(next); setMsg('Remote saved.'); } catch (e) { setErr(explain(e)); }
-  };
   const dirty = status !== order.status || note.trim() !== (order.admin_note || '');
-
   const save = async () => {
     setBusy(true); setErr(''); setMsg('');
     try {
       const row = await updateRow('sent_orders', order.id, { status, admin_note: note.trim() || null });
       onSaved({ id: row.id, status: row.status, admin_note: row.admin_note, updated_at: row.updated_at });
       setNote(row.admin_note || ''); setMsg('Saved.');
-    } catch (e) { setErr(explain(e)); } finally { setBusy(false); }
+    } catch (e) { setErr(/status_check/.test(e?.message || '') ? 'The Cancelled status needs migration 35 in Supabase.' : explain(e)); } finally { setBusy(false); }
   };
-
   return (
-    <div>
-      <button className="adm-btn adm-btn-sm" onClick={onBack}>← All orders</button>
-      <div className="adm-head adm-order-head"><h1>{c.name || '(no name)'}</h1><span className="adm-muted">Sent {when(order.created_at)}</span></div>
-      <div className="adm-card">
-        <h2 className="adm-h2">Status and notes</h2>
-        <label className="adm-field"><span>Status</span>
-          <select value={status} onChange={(e) => { setStatus(e.target.value); setMsg(''); }}>
-            {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select></label>
-        <label className="adm-field"><span>Our notes (only admins see these)</span>
-          <textarea rows={4} maxLength={5000} value={note} onChange={(e) => { setNote(e.target.value); setMsg(''); }} /></label>
-        {err && <p className="adm-error" role="alert">{err}</p>}
-        {msg && <p className="adm-notice" role="status">{msg}</p>}
-        <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
-      </div>
-      <div className="adm-card">
-        <h2 className="adm-h2">Customer</h2>
-        <dl className="adm-kv">
-          <dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
-          {c.phone && <><dt>Phone</dt><dd><a href={`tel:${c.phone}`}>{c.phone}</a></dd></>}
-          <dt>Ship to</dt><dd>{address(c) || '—'}</dd>
-          <dt>Confirmation email</dt><dd>{order.customer_copy ? 'Sent to the customer' : 'Not sent'}</dd>
-          {order.notes && <><dt>Customer’s notes</dt><dd className="adm-pre">{order.notes}</dd></>}
-        </dl>
-      </div>
-      <div className="adm-card">
-        <h2 className="adm-h2">Items ({itemCount(order)})</h2>
-        {over16 && <p className="adm-error" role="alert">Over 16 motorized shades in one room: the 16 channel remote is not enough.</p>}
-        {!canOverride && (order.lines || []).some((l) => l.remote) && <p className="adm-muted adm-small">To change a remote, run migration 19 in Supabase.</p>}
-        <table className="adm-table"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th>Room</th><th>Remote</th><th>Estimate</th></tr></thead><tbody>
-          {(order.lines || []).map((l, i) => {
-            const unit = l.price?.kind === 'price' ? l.price.unit : null;
-            const sentQty = Number(l.qty) || 1;
-            const qty = qtyOv[i] != null ? qtyOv[i] : sentQty;
-            return (
-              <tr key={i}>
-                <td data-label="Item">{l.internalDescription || l.description || l.productName}{l.mechName && <div className="adm-small">Control: {l.mechName}</div>}{l.mountId && <div className="adm-small adm-muted">{l.mountId} mount</div>}</td>
-                <td data-label="Size">{sizeText(l) || '—'}</td>
-                <td data-label="Qty">{l.accessory && canQty ? (
-                  <><input aria-label={`Quantity of ${l.productName || 'item'}`} type="number" min="0" max="99" value={qty} style={{ width: 64 }} onChange={(e) => setQtyOv((o) => ({ ...o, [i]: Math.max(0, Math.min(99, parseInt(e.target.value, 10) || 0)) }))} />
-                    {qty !== (order.qty_overrides?.[i] ?? sentQty) && <button className="adm-btn adm-btn-sm" aria-label="Save quantity" onClick={() => setQty(i, qty)}>Save</button>}
-                    {qty !== sentQty && <div className="adm-small adm-muted">changed; was {sentQty}</div>}</>
-                ) : qty}</td>
-                <td data-label="Room">{[l.roomLabel, l.windowLabel].filter(Boolean).join(' · ') || '—'}</td>
-                <td data-label="Remote">{l.remote ? (
-                  <>
-                    <div>{REMOTE_NAME[overrides[i]] || l.remote.name}{overrides[i] && <span className="adm-small adm-muted"> (changed; was {l.remote.name})</span>}</div>
-                    <div className="adm-small adm-muted">{l.remote.count} motorized shade{l.remote.count === 1 ? '' : 's'} in this room</div>
-                    {canOverride && <select aria-label={`Remote for item ${i + 1}`} value={overrides[i] || ''} onChange={(e) => setRemote(i, e.target.value)}>
-                      <option value="">Automatic ({l.remote.name})</option>
-                      {REMOTE_TYPES.map((t) => <option key={t} value={t}>{REMOTE_NAME[t]}</option>)}
-                    </select>}
-                  </>
-                ) : '—'}</td>
-                <td data-label="Estimate">{unit != null ? (qty > 1 ? `${money(unit)} each · ${money(unit * qty)}` : money(unit)) : 'Price by email'}</td>
-              </tr>
-            );
-          })}
-        </tbody></table>
-        <p className="adm-order-total"><strong>Estimated total: {totalText(order)}</strong></p>
-        {(order.lines || []).some((l, i) => qtyOv[i] != null && qtyOv[i] !== (Number(l.qty) || 1)) && (
-          <p className="adm-small">With the changed quantities: <strong>{money((order.total || 0) + (order.lines || []).reduce((n, l, i) => (qtyOv[i] != null && l.price?.kind === 'price' ? n + l.price.unit * (qtyOv[i] - (Number(l.qty) || 1)) : n), 0))}</strong></p>
-        )}
-      </div>
+    <div className="adm-card">
+      <h2 className="adm-h2">Status and notes</h2>
+      <label className="adm-field"><span>Status</span>
+        <select value={status} onChange={(e) => { setStatus(e.target.value); setMsg(''); }}>
+          {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+        </select></label>
+      <label className="adm-field"><span>Our notes (only admins see these)</span>
+        <textarea rows={4} maxLength={5000} value={note} onChange={(e) => { setNote(e.target.value); setMsg(''); }} /></label>
+      {err && <p className="adm-error" role="alert">{err}</p>}
+      {msg && <p className="adm-notice" role="status">{msg}</p>}
+      <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
     </div>
   );
 }
