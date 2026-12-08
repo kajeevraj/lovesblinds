@@ -4,6 +4,7 @@ import { SITE } from './data/site.js';
 import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
+import HeroShades from './components/HeroShades.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
@@ -162,22 +163,9 @@ const MEASURE = [
 export function HomePage({ navigate }) {
   return (
     <div className="page-fade home s2">
-      <section className="s2-hero">
-        <SitePhoto name="hero-living" alt="Living room with three windows dressed in matching light-filtering roller shades" sizes="100vw" eager className="s2-hero-img" />
-        <div className="s2-hero-over">
-          <div className="s2-wrap">
-            <div className="s2-hero-card">
-              <p className="s2-eyebrow">Custom made to measure</p>
-              <h1>Six ways to dress a window.</h1>
-              <p className="s2-hero-text">Pick a style, choose your color and size, and see your price as you build. Send us your order and we confirm the details within 48 hours.</p>
-              <div className="s2-btn-row">
-                <a className="s2-btn s2-btn-brass" href="#products" onClick={(e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Start shopping</a>
-                <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroShades
+        onStart={(e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+        onMeasure={linkTo(navigate, "/measure")} />
 
       <section id="how" className="s2-how" aria-label="How it works">
         <ol className="s2-wrap s2-how-grid">
