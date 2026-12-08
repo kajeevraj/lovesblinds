@@ -4,6 +4,7 @@ import { SITE } from './data/site.js';
 import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
+import PriceHero from './components/PriceHero.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
@@ -180,20 +181,19 @@ export function HomePage({ navigate }) {
         <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span>
       </div>
 
-      <section className="s2-hero">
-        <SitePhoto name="hero-living" alt="Living room with three windows dressed in matching light-filtering roller shades" sizes="100vw" eager className="s2-hero-img" />
-        <div className="s2-hero-over">
-          <div className="s2-wrap">
-            <div className="s2-hero-card">
-              <p className="s2-eyebrow">Custom made to measure</p>
-              <h1>Custom shades, cut to your exact window.</h1>
-              <p className="s2-hero-text">Pick a style, choose a color, enter your size. See your price before you send a thing.</p>
-              <div className="s2-btn-row">
-                <a className="s2-btn s2-btn-brass" href="#products" onClick={toProducts}>Build my shade</a>
-                <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-              </div>
+      <section className="s2-hero2">
+        <SitePhoto name="hero-living" alt="" sizes="100vw" eager className="s2-hero2-bg" />
+        <div className="s2-wrap s2-hero2-grid">
+          <div className="s2-hero2-copy">
+            <p className="s2-eyebrow">Custom made to measure</p>
+            <h1>Custom shades, cut to your exact window.</h1>
+            <p className="s2-hero-text">Pick a style, type your size and see your price right now. No call, no waiting.</p>
+            <div className="s2-btn-row">
+              <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
+              <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
             </div>
           </div>
+          <PriceHero navigate={navigate} />
         </div>
       </section>
 
