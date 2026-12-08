@@ -30,8 +30,8 @@ globalThis.fetch = realFetch;
 
 // emails, sheet and totals (no database: the server uses the prices the lines carry)
 const lines = [
-  { ...zig, price: { kind: 'price', unit: 244, checked: true } },
-  { ...hub, price: { kind: 'price', unit: 35, checked: true } },
+  { ...zig, price: { kind: 'price', unit: 244, checked: true }, cost: { unit: 163, checked: true } },
+  { ...hub, price: { kind: 'price', unit: 35, checked: true }, cost: { unit: 35, checked: true } },
 ];
 const totals = { total: 244 * 2 + 35, byEmail: 0 };
 const internal = internalEmailHtml({ name: 'Ada', email: 'a@b.co' }, lines, '', totals), customer = customerEmailHtml({ name: 'Ada', email: 'a@b.co' }, lines, '', totals);
@@ -41,4 +41,13 @@ const buf = await (await import('../../api/_orderSheet.js')).orderWorkbookBuffer
 const book = XLSX.read(buf); const rows = XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]], { header: 1, defval: '' });
 const hubRow = rows.find((r) => r.some((c) => /Zigbee hub/.test(String(c))));
 check('the order sheet has a row for the Zigbee hub: quantity 1, $35 each, $35 in the total column', !!hubRow && hubRow.includes(1) && hubRow.includes(35), JSON.stringify(hubRow));
+const shadeRow = rows.find((r) => /^Roller/.test(String(r[1] || '')));
+check('the order sheet is our cost, not the customer price: $163 each, not $244', !!shadeRow && shadeRow.includes(163) && !shadeRow.includes(244), JSON.stringify(shadeRow));
+const noCostBook = XLSX.read(await (await import('../../api/_orderSheet.js')).orderWorkbookBuffer({ name: 'Ada', email: 'a@b.co' }, [{ ...lines[0], cost: { unit: null, checked: false } }], '', totals));
+const ncRows = XLSX.utils.sheet_to_json(noCostBook.Sheets[noCostBook.SheetNames[0]], { header: 1, defval: '' });
+check('a line with no cost says "Check supplier price" (never falls back to the customer price) and the notes count it', ncRows.some((r) => r.includes('Check supplier price')) && !ncRows.some((r) => r.includes(244)) && ncRows.some((r) => /Plus 1 item with no cost here/.test(String(r[1] || ''))));
+globalThis.fetch = async () => ({ ok: true, json: async () => ({ price: 35 }) });
+const hubCost = await (await import('../../api/quote.js')).costLine({ ...hub }, env);
+globalThis.fetch = realFetch;
+check('the hub cost is its flat amount (no markup on it)', hubCost.unit === 35);
 console.log(bad ? `\n${bad} FAILED` : '\nall passed'); process.exit(bad ? 1 : 0);

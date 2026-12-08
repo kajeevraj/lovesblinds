@@ -60,13 +60,21 @@ check('internal email: the style name with its letter', /ZDS\d/.test(intl) && /S
 check('internal email: the price group (supplier collection) for the Roller window', groups.some((g) => intl.includes(g)));
 check('internal email says the browser figure differed from the recalculated one', /customer's browser showed \$1/.test(intl));
 check('names and rooms are escaped in the emails', !/<b>Lovelace/.test(cust + intl) && /&lt;room&gt;/.test(cust));
-check('the spreadsheet gets the unit price, the total for the quantity, and the estimated subtotal', await (async () => {
+// the order sheet goes to the supplier: our cost (before the markup), never the customer's price. The cost functions answer the service role only.
+const svcRpc = async (fn, body, k = SVC) => { const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H(k), body: JSON.stringify(body) }); return { ok: r.ok, body: await r.json() }; };
+const rollerCost = (await svcRpc('order_cost_for_swatch', { p_line: 'roller', p_swatch_id: roller.id, p_options: { control: 'chain', mode: 'single', wrap_cassette: 'none' }, p_width: 40, p_height: 64 })).body.cost;
+const dreamCost = (await svcRpc('order_cost_for_swatch', { p_line: 'dream-curtains', p_swatch_id: dream.id, p_options: { control: 'manual' }, p_width: 60, p_height: 84 })).body.cost;
+check('cost is below the customer price (the markup is not in it)', rollerCost > 0 && rollerCost < wantRoller.price && dreamCost > 0 && dreamCost < wantDream.price, `roller cost $${rollerCost} vs price $${wantRoller.price}`);
+check('the server works out our cost for each line (null where there is no price)', lines[0].cost.unit === rollerCost && lines[2].cost.unit === dreamCost && lines[1].cost.unit === null);
+check('customers cannot read cost: the public key is refused', !(await svcRpc('order_cost_for_swatch', { p_line: 'roller', p_swatch_id: roller.id, p_options: { control: 'chain', mode: 'single' }, p_width: 40, p_height: 64 }, ANON)).ok);
+check('the spreadsheet gets our cost per unit, the cost total for the quantity, and the cost subtotal', await (async () => {
   const { rows } = await sheetOf(customer, lines, '', totals);
   const r = rows.find((x) => String(x[1] || '').startsWith('Roller'));
   const sub = rows.find((x) => x[8] === 'Subtotal');
   const notes = rows.find((x) => /^Notes:/.test(String(x[1] || '')));
-  return r && r[8] === wantRoller.price && r[9] === wantRoller.price * 3 && sub && sub[9] === total && notes && /Plus 1 item priced by email/.test(notes[1]);
+  return r && r[8] === rollerCost && r[9] === rollerCost * 3 && sub && Math.abs(sub[9] - (rollerCost * 3 + dreamCost)) < 0.005 && notes && /Plus 1 item with no cost here/.test(notes[1]);
 })());
+check('internal email shows our cost next to the customer price; the customer email does not', intl.includes(`our cost: $${rollerCost.toLocaleString('en-US')} each`) && !/our cost/.test(cust));
 const demo = await sheetOf(customer, lines, 'Ring first', totals);
 const R = demo.rows;
 const head = R.findIndex((x) => x[1] === 'Description');
