@@ -31,6 +31,8 @@ await handleAdminOrder({ method: 'POST', headers: {}, body: { action: 'price', l
   isAdmin: async () => true, checkSizes: async () => null, withCatalog: async (l) => ({ lines: l }), withEstimates: async (l) => ({ lines: l.map((x) => ({ ...x, price: { kind: 'price', unit: 210 }, cost: { unit: 105 } })) }),
 });
 check('an admin gets the priced lines and totals (manual price kept)', ok.code === 200 && ok.body.totals.total === 540 && ok.body.totals.costTotal === 315, JSON.stringify(ok.body?.totals));
+const fill = res(); await handleAdminOrder({ method: 'POST', headers: {}, body: { action: 'cost', lines: [line({ cost: undefined, price: { kind: 'price', unit: 170 } }), line({ uid: 'o1', cost: { unit: 50 } })] } }, fill, { isAdmin: async () => true, costLine: async () => ({ unit: 100, checked: true }) });
+check('fill-in costs: only lines with no cost get one, prices stay, the markup is recorded, totals follow', fill.code === 200 && fill.body.filled === 1 && fill.body.lines[0].cost.unit === 100 && fill.body.lines[0].cost.backfilled && fill.body.lines[0].price.unit === 170 && fill.body.lines[0].markup === 1.7 && fill.body.lines[1].cost.unit === 50 && fill.body.totals.costTotal === 150, JSON.stringify(fill.body?.totals));
 const sheet = res(); await handleAdminOrder({ method: 'POST', headers: {}, body: { action: 'sheet', customer: { name: 'A', email: 'a@example.com' }, lines: [line()], notes: '' } }, sheet, { isAdmin: async () => true });
 check('the order sheet comes back as an .xlsx (base64, zip header)', sheet.code === 200 && Buffer.from(sheet.body.base64, 'base64').subarray(0, 2).toString() === 'PK');
 

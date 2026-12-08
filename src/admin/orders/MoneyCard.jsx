@@ -4,6 +4,7 @@ import { updateRow } from '../lib/db.js';
 import { orderMoney } from '../financials/calc.js';
 import { lineDetails } from '../../lib/lineDetails.js';
 import { money, qtyOf } from './format.js';
+import { fillCosts, saveVersion } from './api.js';
 
 // The money side of one order: what the customer pays, what we pay, and what is left (profit, margin, markup), item by item,
 // plus the boxes to record the agreed price, shipping and payments (migration 36). Empty boxes mean "use the estimate / the price-list cost".
@@ -21,6 +22,7 @@ export default function MoneyCard({ order, current, onSaved }) {
   const has = order.final_price !== undefined;                     // false until migration 36 has been run
   const init = () => Object.fromEntries([...MONEY_FIELDS.map(([k]) => [k, order[k] == null ? '' : String(order[k])]), ['paid_at', order.paid_at ? order.paid_at.slice(0, 10) : ''], ['payment_note', order.payment_note || '']]);
   const [f, setF] = useState(init);
+  const [filling, setFilling] = useState(false);
   const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   if (!has) return <div className="adm-card"><h2 className="adm-h2">Money</h2><p className="adm-muted adm-small">Recording the agreed price, shipping and payments needs migration 36 in Supabase.</p></div>;
 
@@ -48,6 +50,17 @@ export default function MoneyCard({ order, current, onSaved }) {
     try { const row = await updateRow('sent_orders', order.id, patch); onSaved({ id: row.id, ...patch }); setMsg('Saved.'); } catch (e) { setErr(explain(e)); }
     setBusy(false);
   };
+  const needCost = (current.lines || []).filter((l) => l.price?.kind === 'price' && l.cost?.unit == null && l.productName !== 'Zigbee hub').length;
+  const fill = async () => {
+    setErr(''); setMsg(''); setFilling(true);
+    try {
+      const r = await fillCosts(current.lines);
+      if (!r.filled) { setErr('The price lists have no cost for these items (custom size or price on request). You can type our cost in Edit order.'); setFilling(false); return; }
+      const row = await saveVersion(order.id, { customer: current.customer, lines: r.lines, notes: current.notes, totals: r.totals, reason: 'Added our supplier cost from the price lists (customer prices unchanged)' });
+      onSaved({ id: order.id, current_version: row.version });
+    } catch (e) { setErr(explain(e)); }
+    setFilling(false);
+  };
   const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.value })); setMsg(''); };
   const lines = current.lines || [];
 
@@ -60,6 +73,13 @@ export default function MoneyCard({ order, current, onSaved }) {
         <div><span>Markup</span><strong>{markupPct != null ? pct(markupPct) : '—'}</strong><small>{m.markup != null ? `price = ${m.markup.toFixed(2)} × cost` : 'price over cost'}</small></div>
         <div><span>Still owed</span><strong>{money(m.outstanding, 2)}</strong><small>{m.paid > 0 ? `${money(m.paid, 2)} paid` : 'nothing paid yet'}</small></div>
       </div>
+
+      {needCost > 0 && (
+        <div className="adm-callout adm-card">
+          <p><strong>{needCost} item{needCost === 1 ? ' has' : 's have'} no supplier cost saved.</strong> This order was sent before costs were recorded. Fill them in from the current price lists: the customer's prices stay exactly as they were, and this adds a new version.</p>
+          <button className="adm-btn adm-btn-primary" disabled={filling} onClick={fill}>{filling ? 'Working it out…' : 'Fill in our costs'}</button>
+        </div>
+      )}
 
       <div className="adm-ledger">
         <table className="adm-table adm-ledger-table"><tbody>
@@ -82,7 +102,7 @@ export default function MoneyCard({ order, current, onSaved }) {
       {lines.length > 0 && (
         <>
           <h3 className="adm-h3">Item by item (price list)</h3>
-          <table className="adm-table adm-table-flat"><thead><tr><th>Item</th><th>Customer price</th><th>Our cost</th><th>Profit</th><th>Margin</th></tr></thead><tbody>
+          <table className="adm-table adm-table-flat"><thead><tr><th>Item</th><th>Customer price</th><th>Our cost</th><th>Profit</th><th>Margin</th><th>Markup</th></tr></thead><tbody>
             {lines.map((l, i) => {
               const q = qtyOf(l);
               const price = l.price?.kind === 'price' ? l.price.unit * q : null;
@@ -95,6 +115,7 @@ export default function MoneyCard({ order, current, onSaved }) {
                   <td data-label="Our cost">{cost != null ? money(cost, 2) : '—'}</td>
                   <td data-label="Profit">{profit != null ? money(profit, 2) : '—'}</td>
                   <td data-label="Margin">{profit != null && price > 0 ? pct(profit / price) : '—'}</td>
+                  <td data-label="Markup">{price != null && cost > 0 ? `${(price / cost).toFixed(2)}×` : '—'}</td>
                 </tr>
               );
             })}
