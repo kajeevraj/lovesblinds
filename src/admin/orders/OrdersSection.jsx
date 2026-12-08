@@ -43,7 +43,9 @@ export default function OrdersSection({ sub, go }) {
   const [trash, setTrash] = useState([]);              // deleted orders (migration 39)
   const [latest, setLatest] = useState({});          // order id -> its newest saved version (total, customer), for the list
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('all');
+  const statusSub = sub && sub.startsWith('status:') ? sub.slice(7) : null;       // /admin?s=orders&id=status:new opens the list on that status
+  const [filter, setFilter] = useState(statusSub && STATUSES.some((x) => x.id === statusSub) ? statusSub : 'all');
+  useEffect(() => { if (statusSub && STATUSES.some((x) => x.id === statusSub)) setFilter(statusSub); }, [statusSub]);
   const [q, setQ] = useState('');
   const [note, setNote] = useState('');
 
@@ -79,8 +81,8 @@ export default function OrdersSection({ sub, go }) {
   if (error && !orders) return <div className="adm-card"><h1>Orders</h1><p className="adm-error" role="alert">{error}</p><button className="adm-btn" onClick={reload}>Try again</button></div>;
   if (!orders) return <p className="adm-muted" aria-busy="true">Loading orders…</p>;
 
-  const current = sub && (orders.find((o) => o.id === sub) || trash.find((o) => o.id === sub));
-  if (sub && !current) return <div className="adm-card"><h1>Order not found</h1><p className="adm-muted">It may have been deleted, or it is older than the newest {LIMIT}.</p><button className="adm-btn" onClick={() => go('orders')}>← All orders</button></div>;
+  const current = sub && !statusSub && (orders.find((o) => o.id === sub) || trash.find((o) => o.id === sub));
+  if (sub && !statusSub && !current) return <div className="adm-card"><h1>Order not found</h1><p className="adm-muted">It may have been deleted, or it is older than the newest {LIMIT}.</p><button className="adm-btn" onClick={() => go('orders')}>← All orders</button></div>;
   if (current) {
     return <OrderDetail key={current.id} order={current} onBack={() => go('orders')}
       onTrashed={() => { setNote('Order deleted. You can restore it from the Deleted tab.'); reload(); go('orders'); }}
@@ -130,6 +132,8 @@ function OrderDetail({ order, onBack, onChanged, onTrashed, onRestored, onPurged
   const [ready, setReady] = useState(true);              // false until migration 35 has been run
   const [pick, setPick] = useState(null);                // the version number on screen
   const [editing, setEditing] = useState(false);
+  const [editDirty, setEditDirty] = useState(false);
+  const leaveEditor = () => { if (editDirty && !window.confirm('Leave without saving? The changes you made to this order will be lost.')) return; setEditDirty(false); setEditing(false); };
   const [loadErr, setLoadErr] = useState('');
   const [sheetBusy, setSheetBusy] = useState(false); const [sheetErr, setSheetErr] = useState('');
   const [delBusy, setDelBusy] = useState(false);
@@ -154,10 +158,10 @@ function OrderDetail({ order, onBack, onChanged, onTrashed, onRestored, onPurged
   if (editing) {
     return (
       <div>
-        <button className="adm-btn adm-btn-sm" onClick={() => setEditing(false)}>← Back to the order</button>
+        <button className="adm-btn adm-btn-sm" onClick={leaveEditor}>← Back to the order</button>
         <div className="adm-head adm-order-head"><div><h1>Edit order</h1><p className="adm-muted adm-sub">{c.name} · sent {when(order.created_at)} · editing from Version {latestV.version}</p></div></div>
-        <OrderEditor order={order} base={latestV} onCancel={() => setEditing(false)}
-          onSaved={async (row) => { setEditing(false); setPick(row.version); await load(); onChanged({ id: order.id, current_version: row.version }); }} />
+        <OrderEditor order={order} base={latestV} onCancel={leaveEditor} onDirty={setEditDirty}
+          onSaved={async (row) => { setEditDirty(false); setEditing(false); setPick(row.version); await load(); onChanged({ id: order.id, current_version: row.version }); }} />
       </div>
     );
   }

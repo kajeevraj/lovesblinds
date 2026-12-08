@@ -14,7 +14,7 @@ import { lineDetails } from '../../lib/lineDetails.js';
 const ADDRESS_FIELDS = [['street', 'Street'], ['apt', 'Apt / suite'], ['city', 'City'], ['state', 'State'], ['zip', 'ZIP / postcode'], ['country', 'Country']];
 const blankMoney = (v) => (v == null ? '' : String(v));
 
-export default function OrderEditor({ order, base, onCancel, onSaved }) {
+export default function OrderEditor({ order, base, onCancel, onSaved, onDirty }) {
   const [customer, setCustomer] = useState(() => structuredClone(base.customer || {}));
   const [notes, setNotes] = useState(base.notes || '');
   const [lines, setLines] = useState(() => base.lines.map((l, i) => ({ ...structuredClone(l), uid: uidOf(l, i), _w: formatInches(l.width), _h: formatInches(l.length), _price: blankMoney(l.priceOverride), _cost: blankMoney(l.costOverride) })));
@@ -22,9 +22,10 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
   const [preview, setPreview] = useState(null);           // the server's answer for the lines as they are now
   const [busy, setBusy] = useState(''); const [err, setErr] = useState('');
 
-  const setLine = (uid, patch) => { setLines((ls) => ls.map((l) => (l.uid === uid ? { ...l, ...patch } : l))); setPreview(null); };
-  const setCust = (patch) => setCustomer((c) => ({ ...c, ...patch }));
-  const setAddr = (patch) => setCustomer((c) => ({ ...c, address: { ...(c.address || {}), ...patch } }));
+  const touch = () => onDirty?.(true);
+  const setLine = (uid, patch) => { touch(); setLines((ls) => ls.map((l) => (l.uid === uid ? { ...l, ...patch } : l))); setPreview(null); };
+  const setCust = (patch) => { touch(); setCustomer((c) => ({ ...c, ...patch })); };
+  const setAddr = (patch) => { touch(); setCustomer((c) => ({ ...c, address: { ...(c.address || {}), ...patch } })); };
 
   // the lines as the server gets them (sizes from the boxes, manual amounts as numbers)
   const outgoing = () => {
@@ -84,7 +85,7 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
         ) : (
           <label className="adm-field"><span>Ship to</span><input value={customer.shipTo || ''} maxLength={300} onChange={(e) => setCust({ shipTo: e.target.value })} /></label>
         )}
-        <label className="adm-field"><span>Customer’s notes</span><textarea rows={3} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
+        <label className="adm-field"><span>Customer’s notes</span><textarea rows={3} maxLength={2000} value={notes} onChange={(e) => { touch(); setNotes(e.target.value); }} /></label>
       </div>
 
       <div className="adm-card">
@@ -97,7 +98,7 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
               <li key={l.uid} className="adm-edit-line">
                 <div className="adm-edit-line-head">
                   <div><strong>{i + 1}. {lineDetails(l).title}</strong><div className="adm-small adm-muted">{[l.roomLabel, l.windowLabel].filter(Boolean).join(' · ') || 'No room named'}</div></div>
-                  <button className="adm-btn adm-btn-sm adm-btn-danger-quiet" onClick={() => { setLines((ls) => ls.filter((x) => x.uid !== l.uid)); setPreview(null); }} aria-label={`Remove item ${i + 1}`}>Remove item</button>
+                  <button className="adm-btn adm-btn-sm adm-btn-danger-quiet" onClick={() => { touch(); setLines((ls) => ls.filter((x) => x.uid !== l.uid)); setPreview(null); }} aria-label={`Remove item ${i + 1}`}>Remove item</button>
                 </div>
                 <h3 className="adm-h3">Size and place</h3>
                 <div className="adm-grid4">
@@ -164,7 +165,7 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
           </div>
         )}
         {preview?.warnings?.map((w) => <p key={w} className="adm-error" role="alert">{w}</p>)}
-        <label className="adm-field"><span>What changed and why (saved with the version)</span><input value={reason} maxLength={1000} placeholder="e.g. Customer asked to change the living room color to Linen" onChange={(e) => setReason(e.target.value)} /></label>
+        <label className="adm-field"><span>What changed and why (saved with the version)</span><input value={reason} maxLength={1000} placeholder="e.g. Customer asked to change the living room color to Linen" onChange={(e) => { touch(); setReason(e.target.value); }} /></label>
         {err && <p className="adm-error" role="alert">{err}</p>}
         <div className="adm-bar">
           <button className="adm-btn" disabled={!!busy} onClick={check}>{busy === 'price' ? 'Checking…' : 'Check prices'}</button>

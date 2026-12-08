@@ -34,7 +34,7 @@ export default function DashboardSection({ go }) {
     <div>
       <div className="adm-head"><div><h1>Dashboard</h1><p className="adm-muted adm-sub">What needs you now, at a glance.</p></div></div>
       <div className="adm-stats">
-        <button className="adm-stat is-attention" onClick={() => go('orders')}><span>New orders to review</span><strong>{count('new')}</strong><small>Waiting for you to confirm</small></button>
+        <button className="adm-stat is-attention" onClick={() => go('orders', 'status:new')}><span>New orders to review</span><strong>{count('new')}</strong><small>Waiting for you to confirm</small></button>
         <div className="adm-stat"><span>Orders in the last 7 days</span><strong>{within(7).length}</strong><small>{within(30).length} in the last 30 days</small></div>
         <button className="adm-stat" onClick={() => go('financials')}><span>Revenue this month</span><strong>{month ? money(month.revenue + month.shipping) : '…'}</strong><small>{month ? `${month.orders} confirmed order${month.orders === 1 ? '' : 's'}` : 'Loading'}</small></button>
         <button className="adm-stat" onClick={() => go('financials')}><span>Profit this month</span><strong>{month ? money(month.profit) : '…'}</strong><small>{month ? `${pct(month.margin)} margin · ${owed > 0 ? `${money(owed)} still owed` : 'nothing owed'}` : 'Loading'}</small></button>
@@ -64,7 +64,7 @@ export default function DashboardSection({ go }) {
             <h2 className="adm-h2">Orders by status</h2>
             <ul className="adm-statuslist">
               {STATUSES.map((s) => (
-                <li key={s.id}><span className={`adm-badge adm-status-${s.id}`}>{s.label}</span><strong>{count(s.id)}</strong></li>
+                <li key={s.id}><button className="adm-statusrow" onClick={() => go('orders', `status:${s.id}`)} aria-label={`${s.label} orders: ${count(s.id)}`}><span className={`adm-badge adm-status-${s.id}`}>{s.label}</span><strong>{count(s.id)}</strong></button></li>
               ))}
             </ul>
           </div>

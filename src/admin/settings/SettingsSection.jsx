@@ -47,7 +47,7 @@ export default function SettingsSection() {
 
   return (
     <div>
-      <h1>Settings</h1>
+      <div className="adm-head"><div><h1>Settings</h1><p className="adm-muted adm-sub">Choices that change how the site and the emails read.</p></div></div>
       <div className="adm-card">
         <h2>Color names shown to customers</h2>
         <p className="adm-muted">Changes only the name. The color families, the order and the codes stay as they are. The picker, the cart, the order email and saved orders all follow this choice (the order email always includes the supplier code).</p>
