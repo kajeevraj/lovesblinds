@@ -7,6 +7,9 @@ import SettingsSection from './settings/SettingsSection.jsx';
 import DashboardSection from './dashboard/DashboardSection.jsx';
 import FinancialsSection from './financials/FinancialsSection.jsx';
 import PromosSection from './promos/PromosSection.jsx';
+import CustomersSection from './customers/CustomersSection.jsx';
+import SuppliersSection from './suppliers/SuppliersSection.jsx';
+import ActivitySection from './activity/ActivitySection.jsx';
 
 // The admin frame: a grouped sidebar, and the section on screen kept in the address (/admin?s=orders&id=...), so a refresh or the
 // browser's back button keeps your place and an order can be linked to.
@@ -16,7 +19,7 @@ const GROUPS = [
     { id: 'orders', label: 'Orders', icon: 'orders' },
     { id: 'financials', label: 'Financials', icon: 'financials' },
     { id: 'promos', label: 'Promo codes', icon: 'promos' },
-    { id: 'customers', label: 'Customers', icon: 'customers', soon: true },
+    { id: 'customers', label: 'Customers', icon: 'customers' },
   ] },
   { label: 'Catalog', items: [
     { id: 'colors', label: 'Colors', icon: 'colors' },
@@ -24,7 +27,8 @@ const GROUPS = [
     { id: 'pricing', label: 'Pricing', icon: 'pricing' },
   ] },
   { label: 'Setup', items: [
-    { id: 'suppliers', label: 'Suppliers', icon: 'suppliers', soon: true },
+    { id: 'suppliers', label: 'Suppliers', icon: 'suppliers' },
+    { id: 'activity', label: 'Activity', icon: 'activity' },
     { id: 'settings', label: 'Settings', icon: 'settings' },
   ] },
 ];
@@ -63,6 +67,9 @@ export default function Shell({ user, signOut }) {
     case 'orders': body = <OrdersSection sub={sub} go={go} />; break;
     case 'financials': body = <FinancialsSection go={go} />; break;
     case 'promos': body = <PromosSection go={go} />; break;
+    case 'customers': body = <CustomersSection sub={sub} go={go} />; break;
+    case 'suppliers': body = <SuppliersSection />; break;
+    case 'activity': body = <ActivitySection go={go} />; break;
     case 'colors': body = <ColorsSection />; break;
     case 'products': body = <ProductsSection />; break;
     case 'pricing': body = <PricingSection />; break;
@@ -120,6 +127,7 @@ const PATHS = {
   products: 'M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z',
   pricing: 'M12 3v18M16.5 7.5C16 6 14.5 5 12 5c-2.5 0-4.5 1.2-4.5 3.2 0 4.6 9 2.4 9 7 0 2-2 3.3-4.5 3.3-2.7 0-4.3-1.2-4.8-3',
   suppliers: 'M3 7h13l-3-3M21 17H8l3 3',
+  activity: 'M3 12h4l3-8 4 16 3-8h4',
   settings: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
 };
 function NavIcon({ name }) {

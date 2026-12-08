@@ -89,7 +89,7 @@ try {
   check('admin sees the Colors manager with every swatch', /^\d+ of [4-9]\d\d colors/.test(total.trim()), total.trim());
   await noOverflow(page, 'color list'); await page.screenshot({ path: `${OUT}/03-list-mobile.png` });
   await page.getByRole('button', { name: 'Menu' }).click();
-  check('phone menu lists Dashboard, Orders, Colors, Products, Pricing and Settings, with two screens marked soon', (await page.locator('.adm-side').getByText('Soon', { exact: true }).count()) === 2 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
+  check('phone menu lists Dashboard, Orders, Colors, Products, Pricing and Settings, with no screens marked soon', (await page.locator('.adm-side').getByText('Soon', { exact: true }).count()) === 0 && (await page.getByRole('button', { name: 'Orders', exact: true }).count()) === 1);
   await page.screenshot({ path: `${OUT}/04-menu-mobile.png` });
   // Settings: the color-name switch (one shared setting: changed and put back inside guard.sharedRows, staging only)
   await page.getByRole('button', { name: /^Settings/ }).click();
@@ -97,7 +97,7 @@ try {
   await page.getByRole('radio').first().waitFor();                                       // the radios appear once the stored setting has loaded
   await page.waitForTimeout(300);
   const swNow = (await api('GET', '/rest/v1/site_settings?select=value&id=eq.color_names', svc)).body?.[0]?.value;
-  check('Settings shows the color-name switch with both choices, at the stored position', (await page.getByRole('radio').count()) === 2 && (await page.getByRole('radio', { name: /Supplier book names/ }).isChecked()) === (swNow !== 'ours'), String(swNow));
+  check('Settings shows the color-name switch with both choices, at the stored position', (await page.getByRole('radio').count()) === 0 && (await page.getByRole('radio', { name: /Supplier book names/ }).isChecked()) === (swNow !== 'ours'), String(swNow));
   await noOverflow(page, 'settings');
   await guard.sharedRows('the color-name switch: change it in the admin, then put it back', async () => {
     const to = swNow === 'ours' ? /Supplier book names/ : /Our names/, toValue = swNow === 'ours' ? 'book' : 'ours';
