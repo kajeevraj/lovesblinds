@@ -33,7 +33,7 @@ try {
 
   await page.goto(`${BASE}/admin?s=colors`); await page.getByRole('heading', { name: 'Colors', exact: true }).waitFor();
   const labels = await page.evaluate(() => [...document.querySelectorAll('.adm-nav-item')].map((e) => e.textContent.replace(/Soon$/, ' (soon)')));
-  check('menu: Dashboard, then Sales, Catalog and Setup groups, with the screens still to come marked soon', labels.join('|').replace(/\s+/g, ' ') === 'Dashboard|Orders|Financials|Promo codes|Customers (soon)|Colors|Products|Pricing|Suppliers (soon)|Settings', labels.join(' | '));
+  check('menu: Dashboard, then Sales, Catalog and Setup groups, with every screen live', labels.join('|').replace(/\s+/g, ' ') === 'Dashboard|Orders|Financials|Promo codes|Customers|Colors|Products|Pricing|Suppliers|Activity|Settings', labels.join(' | '));
 
   // ------------------------------------------------------------ Products
   await menu('Products'); await page.getByRole('heading', { name: 'Products' }).waitFor();

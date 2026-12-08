@@ -330,3 +330,8 @@ button.adm-stat:hover { border-color: var(--charcoal); }
 .adm-promo-ended, .adm-promo-used_up, .adm-promo-off { background: #f1eeee; color: #7a5c5a; }
 .adm-label-legend { font-weight: 600; font-size: 13px; padding: 0; margin-bottom: 4px; }
 .adm-push-right { margin-left: auto; }
+
+/* Customers search and Activity filters */
+.adm-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.adm-toolbar input[type="search"] { flex: 1 1 260px; max-width: 420px; }
+@media (max-width: 700px) { .adm-history.adm-activity li { grid-template-columns: 1fr; gap: 2px; } }
