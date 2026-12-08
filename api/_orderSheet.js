@@ -1,7 +1,8 @@
 // The internal order spreadsheet, laid out like our IABAT order template: a blue title band, our address, "Customer" and
 // "Ship to Address", then Description / Color / Quantity / Width / Length / Drive System / Location / Price per unit / Total
 // (15 rows or more), the Subtotal, Shipping, Total before Tax, Tax and Total block, and a Notes box. Sizes are fractions
-// ("43 1/2"), never decimals. (Files starting with an underscore are not served as endpoints.)
+// ("43 1/2"), never decimals.
+// It is the sheet we send the supplier, so Price per unit is our cost (line.cost, before the markup), never the customer's price. (Files starting with an underscore are not served as endpoints.)
 import ExcelJS from 'exceljs';
 import { summarize, DREAM_STYLE_NAMES } from '../src/lib/selectionText.js';
 import { formatInches } from '../src/lib/inches.js';
@@ -13,7 +14,7 @@ const BUSINESS_ADDRESS = '512 Glenwyck Court Fuquay Varina, NC 27526';
 const BUSINESS_EMAIL = 'loveblindswindows@gmail.com';
 const BUSINESS_PHONE = 'Phone number: 262-434-0949';
 const MIN_ROWS = 15;
-const EMAIL_PRICE = 'Price by email';
+const NO_COST = 'Check supplier price';     // the database has no cost for this line (price by email, custom size) or the lookup failed
 const ACCOUNTING = '_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)';
 const BLUE = 'FF4F95DC', GREEN = 'FFB6D7A8', PEACH = 'FCE5CD'.replace(/^/, 'FF');
 const MOUNT = { inside: 'Inside mount', outside: 'Outside mount' };
@@ -88,16 +89,18 @@ export async function buildOrderWorkbook(customer, lines, notes, totals = null) 
   // item rows: at least 15, as in the template
   const n = Math.max(MIN_ROWS, lines.length);
   const first = HEAD + 1, last = HEAD + n;
-  let subtotal = 0;
+  let subtotal = 0, missing = 0;
   for (let i = 0; i < n; i++) {
     const r = first + i;
     const l = lines[i];
-    const unit = l && l.price?.kind === 'price' ? l.price.unit : null;
+    // our cost (supplier price before the markup): this sheet goes to the supplier, so the customer's price never goes in it
+    const unit = l && Number(l.cost?.unit) > 0 ? Number(l.cost.unit) : null;
+    if (l && unit == null) missing += 1;
     const qty = l ? Math.max(1, Number(l.qty) || 1) : null;
     const total = unit != null ? unit * qty : 0;
     subtotal += total;
     const cells = l
-      ? [descriptionCell(l), colorCell(l), qty, sizeCell(l.width), sizeCell(l.length), [l.mechName, l.remote ? `remote: ${l.remote.name}` : ''].filter(Boolean).join(', '), locationCell(l), unit != null ? unit : (l.price ? EMAIL_PRICE : 0)]
+      ? [descriptionCell(l), colorCell(l), qty, sizeCell(l.width), sizeCell(l.length), [l.mechName, l.remote ? `remote: ${l.remote.name}` : ''].filter(Boolean).join(', '), locationCell(l), unit != null ? unit : NO_COST]
       : ['', '', null, '', '', '', '', 0];
     cells.forEach((v, k) => { ws.getCell(r, k + 2).value = v === '' || v === null ? null : v; });
     ws.getCell(r, 10).value = { formula: `D${r}*I${r}`, result: total };
@@ -130,10 +133,10 @@ export async function buildOrderWorkbook(customer, lines, notes, totals = null) 
     }
     b.numFmt = ACCOUNTING;
   }
-  const byEmail = totals && totals.byEmail > 0 ? `Plus ${totals.byEmail} item${totals.byEmail === 1 ? '' : 's'} priced by email` : '';
+  const noCost = missing > 0 ? `Plus ${missing} item${missing === 1 ? '' : 's'} with no cost here: check the supplier price` : '';
   ws.mergeCells(`B${shipRow}:H${grand}`);
   const nc = ws.getCell(`B${shipRow}`);
-  nc.value = `Notes: ${[byEmail, notes].filter(Boolean).join('\n')}`;
+  nc.value = `Notes: ${[noCost, notes].filter(Boolean).join('\n')}`;
   nc.font = font();
   nc.alignment = { vertical: 'top', horizontal: 'left', wrapText: true };
   nc.border = { top: black, bottom: black, left: black, right: black };

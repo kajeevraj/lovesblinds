@@ -92,9 +92,44 @@ export async function estimateLine(line, env = process.env) {
   } finally { clearTimeout(timer); }
 }
 
-// Returns the lines with `.price = { kind, unit, checked }` and the totals.
+// Our cost for one window (supplier cost, before the markup) for the order sheet, which is what we send the supplier.
+// Server only: the cost functions answer the service role key and nobody else. { unit, checked }; unit is null when the
+// database has no cost for it (price by email, a custom size) or the lookup failed.
+export async function runCost(req, base, key, fetchFn = fetch, signal) {
+  const call = async (fn, body) => {
+    const res = await fetchFn(`${base}/rest/v1/rpc/${fn}`, { method: 'POST', signal, headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(`${fn} failed (${res.status})`);
+    return res.json();
+  };
+  if (req.kind === 'curtain') {
+    return call('order_cost_curtain', { p_swatch: req.swatchId, p_options: req.options, p_width: req.width, p_height: req.height, p_hardware: req.hardware ? req.hardware.options : null, p_hardware_width: req.hardware ? req.hardware.width : null });
+  }
+  return call('order_cost_for_swatch', { p_line: req.line, p_swatch_id: req.swatchId, p_options: req.options, p_width: req.width, p_height: req.height });
+}
+
+export async function costLine(line, env = process.env) {
+  if (isHubLine(line)) { const h = await hubUnitPrice(env); return { unit: h.unit, checked: h.checked }; }   // the hub is a flat amount with no markup
+  const url = env.SUPABASE_URL, key = env.SUPABASE_SERVICE_ROLE_KEY;
+  const req = priceRequestFromItem({ id: line.category }, { selection: line.selection, mech: line.mechId, width: line.width, length: line.length });
+  if (!req || !url || !key) return { unit: null, checked: false };
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), LOOKUP_TIMEOUT_MS);
+  try {
+    const r = await runCost(req, url, key, fetch, ctl.signal);
+    return { unit: r && Number(r.cost) > 0 ? Number(r.cost) : null, checked: true };
+  } catch (err) {
+    console.error('[api/quote] cost lookup failed, the order sheet shows no cost for this line:', err?.message || err);
+    return { unit: null, checked: false };
+  } finally { clearTimeout(timer); }
+}
+
+// Returns the lines with `.price = { kind, unit, checked }` (what the customer pays), `.cost = { unit, checked }` (what we pay
+// the supplier, for the order sheet) and the customer totals.
 export async function withEstimates(lines, env = process.env) {
-  const priced = await Promise.all(lines.map(async (l) => ({ ...l, price: await estimateLine(l, env) })));
+  const priced = await Promise.all(lines.map(async (l) => {
+    const [price, cost] = await Promise.all([estimateLine(l, env), costLine(l, env)]);
+    return { ...l, price, cost };
+  }));
   let total = 0, byEmail = 0;
   for (const l of priced) {
     if (l.price.kind === 'price') total += l.price.unit * Math.max(1, Number(l.qty) || 1);
@@ -112,8 +147,9 @@ export function priceText(l) {
 export const totalText = (t) => (t.total > 0 ? money(t.total) : EMAIL_PRICE);
 
 // ── xlsx ─────────────────────────────────────────────────────────────────────
-// The order sheet follows our IABAT template (api/_orderSheet.js). The estimate and the customer's room and window are what the
-// customer saw; the supplier price group, color name and code come from the catalog lookup above.
+// The order sheet follows our IABAT template (api/_orderSheet.js). It is what we send the supplier, so its prices are our cost
+// (line.cost), never the customer's marked-up price. The room and window are what the customer saw; the supplier price group,
+// color name and code come from the catalog lookup above.
 export { buildOrderWorkbook as buildWorkbook, orderWorkbookBuffer } from './_orderSheet.js';
 
 // ── HTML snippets ─────────────────────────────────────────────────────────────
@@ -136,6 +172,7 @@ export function lineListHtml(lines, internal = false) {
       (l.remote ? `, remote: ${esc(l.remote.name)}` : '') +
       ([l.roomLabel, l.windowLabel].filter(Boolean).length ? `, room: ${esc([l.roomLabel, l.windowLabel].filter(Boolean).join(' - '))}` : '') +
       (l.price ? `: <strong>${esc(priceText(l))}</strong>${esc(unchecked)}${esc(differs)}` : '') +
+      (internal && l.cost ? ` (our cost: ${l.cost.unit != null ? esc(money(l.cost.unit)) + ' each' : 'check supplier price'})` : '') +
       `</li>`;
   }).join('');
 }
