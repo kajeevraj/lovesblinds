@@ -297,3 +297,8 @@ Price group of a new roller / zebra / Shangri-La / cellular color = the group of
 
 ## Dec 2026 supplier color update: live (2026-12-04)
 Applied to live after migration 29. Live holds 862 swatches, 534 visible in the public catalog. Manifest and undo command: see the latest entry in `docs/ai-handoff-log.md`. Remaining: 2 suites with one failing check each, 2 suites waiting on a live image-cache fill, and the open items listed there.
+
+## Admin site (Dec 2026)
+
+Sections live under `src/admin/` and are addressable as `/admin?s=<section>&id=<id>`: Dashboard, Orders (edit versions, money, Deleted tab with restore), Financials, Promo codes, Customers, Suppliers, Activity, Colors, Products, Pricing, Settings.
+Related migrations: 35 (order versions), 36 (financials), 37 (promo codes), 38 (suppliers and activity log triggers), 39 (soft-deleted orders). Run them in the Supabase SQL editor, staging first.
