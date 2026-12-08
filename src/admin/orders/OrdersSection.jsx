@@ -6,16 +6,24 @@ import { loadVersions, downloadSheet, selectOrders } from './api.js';
 import OrderEditor from './OrderEditor.jsx';
 import ItemsCard from './ItemsCard.jsx';
 import MoneyCard from './MoneyCard.jsx';
+import StatusPicker from './StatusPicker.jsx';
 import {
   STATUSES, statusLabel, when, whenShort, itemCount, totalText, sizeText, qtyOf, address, diffVersions,
 } from './format.js';
 
 export { STATUSES };
 
-// Deleting an order removes it and every saved version for good (the database lets only admins do it).
-async function removeOrder(order) {
+// Deleting an order moves it to Orders > Deleted (migration 39): nothing is erased, and it can be restored.
+async function trashOrder(order) {
   const who = order.customer?.name || 'this customer';
-  if (!window.confirm(`Delete the order from ${who}?\n\nThe order and all of its saved versions are removed for good. This cannot be undone. (If you only want it out of the way, set its status to Cancelled instead.)`)) return false;
+  if (!window.confirm(`Delete the order from ${who}?\n\nIt moves to the Deleted list, where you can restore it any time.`)) return null;
+  try { return await updateRow('sent_orders', order.id, { deleted_at: new Date().toISOString() }); }
+  catch (e) { throw new Error(/deleted_at/.test(e?.message || '') ? 'Deleting needs migration 39 in Supabase (it adds the Deleted list).' : explain(e)); }
+}
+async function restoreOrder(order) { return updateRow('sent_orders', order.id, { deleted_at: null }); }
+async function purgeOrder(order) {
+  const who = order.customer?.name || 'this customer';
+  if (!window.confirm(`Delete the order from ${who} FOR GOOD?\n\nThe order and all of its saved versions are erased and cannot be brought back.`)) return false;
   await deleteRow('sent_orders', order.id);
   return true;
 }
@@ -25,12 +33,14 @@ const net = (total, o) => (total > 0 ? Math.max(0, total - (Number(o.discount) |
 // an admin's edit is saved as a new version (order_versions, migration 35) and the newest version is the current one.
 const LIMIT = 200;
 const COLUMNS = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides,current_version';
+const DELETED_COLUMNS = 'deleted_at,deleted_by';      // migration 39
 const PROMO_COLUMNS = 'promo_code,discount';      // migration 37
 const MONEY_COLUMNS = 'final_price,shipping_charged,shipping_cost,tax,supplier_cost,paid_amount,paid_at,payment_note';      // migration 36
 const COLUMNS_OLD = 'id,created_at,updated_at,customer,lines,notes,total,by_email_count,customer_copy,status,admin_note,remote_overrides,qty_overrides';   // before migration 35
 
 export default function OrdersSection({ sub, go }) {
   const [orders, setOrders] = useState(null);
+  const [trash, setTrash] = useState([]);              // deleted orders (migration 39)
   const [latest, setLatest] = useState({});          // order id -> its newest saved version (total, customer), for the list
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
@@ -39,9 +49,11 @@ export default function OrdersSection({ sub, go }) {
 
   const reload = useCallback(async () => {
     let data;
-    try { ({ data } = await selectOrders([`${COLUMNS},${MONEY_COLUMNS},${PROMO_COLUMNS}`, `${COLUMNS},${MONEY_COLUMNS}`, COLUMNS, COLUMNS_OLD], LIMIT)); }
+    const tiers = [`${COLUMNS},${MONEY_COLUMNS},${PROMO_COLUMNS},${DELETED_COLUMNS}`, `${COLUMNS},${MONEY_COLUMNS},${PROMO_COLUMNS}`, `${COLUMNS},${MONEY_COLUMNS}`, COLUMNS, COLUMNS_OLD];
+    try { ({ data } = await selectOrders(tiers, LIMIT)); }
     catch (err) { setError(/sent_orders/.test(err.message || '') ? 'The orders table is not set up yet (run migration 14 in Supabase).' : explain(err)); return; }
     setOrders(data); setError('');
+    selectOrders(tiers, LIMIT, undefined, { deleted: true }).then((r) => setTrash(r.data || []), () => setTrash([]));
     const edited = data.filter((o) => o.current_version > 1).map((o) => o.id);
     if (edited.length) {
       const { data: vs } = await supabase.from('order_versions').select('order_id,version,total,by_email_count,customer,lines').in('order_id', edited);
@@ -54,24 +66,26 @@ export default function OrdersSection({ sub, go }) {
 
   const view = (o) => latest[o.id] || o;
   const counts = useMemo(() => {
-    const c = { all: orders?.length || 0 };
+    const c = { all: orders?.length || 0, deleted: trash.length };
     for (const s of STATUSES) c[s.id] = (orders || []).filter((o) => o.status === s.id).length;
     return c;
-  }, [orders]);
+  }, [orders, trash]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return (orders || []).filter((o) => (filter === 'all' || o.status === filter)
+    return (filter === 'deleted' ? trash : (orders || [])).filter((o) => (filter === 'deleted' || filter === 'all' || o.status === filter)
       && (!needle || `${view(o).customer?.name || ''} ${view(o).customer?.email || ''} ${o.customer?.name || ''}`.toLowerCase().includes(needle)));
-  }, [orders, latest, filter, q]);     // eslint-disable-line react-hooks/exhaustive-deps
+  }, [orders, trash, latest, filter, q]);     // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error && !orders) return <div className="adm-card"><h1>Orders</h1><p className="adm-error" role="alert">{error}</p><button className="adm-btn" onClick={reload}>Try again</button></div>;
   if (!orders) return <p className="adm-muted" aria-busy="true">Loading orders…</p>;
 
-  const current = sub && orders.find((o) => o.id === sub);
+  const current = sub && (orders.find((o) => o.id === sub) || trash.find((o) => o.id === sub));
   if (sub && !current) return <div className="adm-card"><h1>Order not found</h1><p className="adm-muted">It may have been deleted, or it is older than the newest {LIMIT}.</p><button className="adm-btn" onClick={() => go('orders')}>← All orders</button></div>;
   if (current) {
     return <OrderDetail key={current.id} order={current} onBack={() => go('orders')}
-      onDeleted={(id) => { setOrders((list) => list.filter((o) => o.id !== id)); setNote('Order deleted.'); go('orders'); }}
+      onTrashed={() => { setNote('Order deleted. You can restore it from the Deleted tab.'); reload(); go('orders'); }}
+      onRestored={() => { setNote('Order restored.'); setFilter('all'); reload(); go('orders'); }}
+      onPurged={(id) => { setTrash((list) => list.filter((o) => o.id !== id)); setNote('Order deleted for good.'); setFilter('deleted'); go('orders'); }}
       onChanged={(row) => { setOrders((list) => list.map((o) => (o.id === row.id ? { ...o, ...row } : o))); if (row.current_version) reload(); }} />;
   }
 
@@ -84,13 +98,14 @@ export default function OrdersSection({ sub, go }) {
         <div className="adm-tabs adm-pills" role="group" aria-label="Filter by status">
           <button className={filter === 'all' ? 'is-current' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All ({counts.all})</button>
           {STATUSES.map((s) => <button key={s.id} className={filter === s.id ? 'is-current' : ''} aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}>{s.label} ({counts[s.id]})</button>)}
+          <button className={`adm-pill-quiet${filter === 'deleted' ? ' is-current' : ''}`} aria-pressed={filter === 'deleted'} onClick={() => setFilter('deleted')}>Deleted ({counts.deleted})</button>
         </div>
         <label className="adm-field adm-order-search"><span className="adm-sr">Search by name or email</span>
           <input type="search" placeholder="Search name or email" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </div>
       {orders.length >= LIMIT && <p className="adm-muted adm-small">Showing the newest {LIMIT} orders.</p>}
-      {!shown.length ? <div className="adm-empty">{orders.length ? 'No orders match.' : 'No orders yet. Orders sent from the site appear here.'}</div> : (
-        <table className="adm-table adm-table-hover"><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Estimated total</th><th>Status</th></tr></thead><tbody>
+      {!shown.length ? <div className="adm-empty">{filter === 'deleted' ? 'No deleted orders. When you delete an order it waits here, and you can restore it.' : orders.length ? 'No orders match.' : 'No orders yet. Orders sent from the site appear here.'}</div> : (
+        <table className="adm-table adm-table-hover"><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Estimated total</th><th>{filter === 'deleted' ? 'Deleted' : 'Status'}</th></tr></thead><tbody>
           {shown.map((o) => {
             const v = view(o);
             return (
@@ -99,7 +114,7 @@ export default function OrdersSection({ sub, go }) {
                 <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => go('orders', o.id)}>{v.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{v.customer?.email}</div></td>
                 <td data-label="Items">{itemCount(v.lines)} {itemCount(v.lines) === 1 ? 'blind' : 'blinds'}</td>
                 <td data-label="Estimated total">{totalText(net(v.total, o), v.by_email_count)}{o.promo_code && o.discount > 0 && <span className="adm-tag" title={`Promo code ${o.promo_code}`}>{o.promo_code}</span>}{o.current_version > 1 && <span className="adm-tag" title="Edited by us after it was sent">Edited · v{o.current_version}</span>}</td>
-                <td data-label="Status"><span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span></td>
+                <td data-label={filter === 'deleted' ? 'Deleted' : 'Status'}>{filter === 'deleted' ? <>{whenShort(o.deleted_at)}<div className="adm-small adm-muted">{o.deleted_by || ''}</div></> : <span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span>}</td>
               </tr>
             );
           })}
@@ -109,7 +124,8 @@ export default function OrdersSection({ sub, go }) {
   );
 }
 
-function OrderDetail({ order, onBack, onChanged, onDeleted }) {
+function OrderDetail({ order, onBack, onChanged, onTrashed, onRestored, onPurged }) {
+  const trashed = !!order.deleted_at;
   const [versions, setVersions] = useState(null);
   const [ready, setReady] = useState(true);              // false until migration 35 has been run
   const [pick, setPick] = useState(null);                // the version number on screen
@@ -154,7 +170,17 @@ function OrderDetail({ order, onBack, onChanged, onDeleted }) {
 
   const del = async () => {
     setDelBusy(true); setSheetErr('');
-    try { if (await removeOrder(order)) { onDeleted(order.id); return; } } catch (e) { setSheetErr(explain(e)); }
+    try { if (await trashOrder(order)) { onTrashed(); return; } } catch (e) { setSheetErr(e.message); }
+    setDelBusy(false);
+  };
+  const restore = async () => {
+    setDelBusy(true); setSheetErr('');
+    try { await restoreOrder(order); onRestored(); return; } catch (e) { setSheetErr(explain(e)); }
+    setDelBusy(false);
+  };
+  const purge = async () => {
+    setDelBusy(true); setSheetErr('');
+    try { if (await purgeOrder(order)) { onPurged(order.id); return; } } catch (e) { setSheetErr(explain(e)); }
     setDelBusy(false);
   };
 
@@ -168,11 +194,17 @@ function OrderDetail({ order, onBack, onChanged, onDeleted }) {
         </div>
         <div className="adm-head-actions">
           <button className="adm-btn" onClick={download} disabled={sheetBusy}>{sheetBusy ? 'Preparing…' : `Order sheet (v${v.version})`}</button>
-          <button className="adm-btn adm-btn-primary" onClick={() => setEditing(true)} disabled={!ready} title={ready ? '' : 'Run migration 35 in Supabase first'}>Edit order</button>
-          <button className="adm-btn adm-btn-danger-quiet" onClick={del} disabled={delBusy}>{delBusy ? 'Deleting…' : 'Delete'}</button>
+          {trashed ? <>
+            <button className="adm-btn adm-btn-primary" onClick={restore} disabled={delBusy}>{delBusy ? 'Working…' : 'Restore order'}</button>
+            <button className="adm-btn adm-btn-danger-quiet" onClick={purge} disabled={delBusy}>Delete for good</button>
+          </> : <>
+            <button className="adm-btn adm-btn-primary" onClick={() => setEditing(true)} disabled={!ready} title={ready ? '' : 'Run migration 35 in Supabase first'}>Edit order</button>
+            <button className="adm-btn adm-btn-danger-quiet" onClick={del} disabled={delBusy}>{delBusy ? 'Deleting…' : 'Delete'}</button>
+          </>}
         </div>
       </div>
       {sheetErr && <p className="adm-error" role="alert">{sheetErr}</p>}
+      {trashed && <p className="adm-callout adm-card">This order was deleted on {when(order.deleted_at)}{order.deleted_by ? ` by ${order.deleted_by}` : ''}. It is kept as it was. Restore it to work on it again.</p>}
       {!ready && <p className="adm-muted adm-small">Editing orders needs migration 35 in Supabase.</p>}
 
       {versions.length > 1 && (
@@ -239,10 +271,7 @@ function StatusCard({ order, onSaved }) {
   return (
     <div className="adm-card">
       <h2 className="adm-h2">Status and notes</h2>
-      <label className="adm-field"><span>Status</span>
-        <select value={status} onChange={(e) => { setStatus(e.target.value); setMsg(''); }}>
-          {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-        </select></label>
+      <StatusPicker value={status} onChange={(v) => { setStatus(v); setMsg(''); }} />
       <label className="adm-field"><span>Our notes (only admins see these)</span>
         <textarea rows={4} maxLength={5000} value={note} onChange={(e) => { setNote(e.target.value); setMsg(''); }} /></label>
       {err && <p className="adm-error" role="alert">{err}</p>}
