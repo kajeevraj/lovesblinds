@@ -35,8 +35,8 @@ const lines = [
 ];
 const totals = { total: 244 * 2 + 35, byEmail: 0 };
 const internal = internalEmailHtml({ name: 'Ada', email: 'a@b.co' }, lines, '', totals), customer = customerEmailHtml({ name: 'Ada', email: 'a@b.co' }, lines, '', totals);
-check('both emails list the Zigbee hub as its own line at $35, and the total includes it', /Zigbee hub[^<]*<\/li>|Zigbee hub[^<]*: <strong>\$35/.test(internal) && /Zigbee hub[^<]*: <strong>\$35/.test(customer) && /\$523/.test(internal) && /\$523/.test(customer), internal.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 400));
-check('the hub line says "quantity 1", nothing about blinds or sizes', /Zigbee hub[^<]*, quantity 1/.test(customer) && !/Zigbee hub[^<]*blind/.test(customer) && !/Zigbee hub[^<]*\d+"W/.test(customer));
+check('both emails list the Zigbee hub as its own line at $35, and the total includes it', /Zigbee hub[\s\S]*?\$35/.test(internal) && /Zigbee hub[\s\S]*?\$35/.test(customer) && /\$523/.test(internal) && /\$523/.test(customer), internal.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 400));
+check('the hub line says "quantity 1", nothing about blinds or sizes', /Quantity<\/td><td[^>]*>1</.test(customer.slice(customer.indexOf('Zigbee hub'))) && !/Blinds<\/td>/.test(customer.slice(customer.indexOf('Zigbee hub'))) && !/\d+"W/.test(customer.slice(customer.indexOf('Zigbee hub'))));
 const buf = await (await import('../../api/_orderSheet.js')).orderWorkbookBuffer({ name: 'Ada', email: 'a@b.co', address: { street: '1 St', city: 'X', state: 'NC', zip: '1', country: 'United States' } }, lines, '', totals);
 const book = XLSX.read(buf); const rows = XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]], { header: 1, defval: '' });
 const hubRow = rows.find((r) => r.some((c) => /Zigbee hub/.test(String(c))));

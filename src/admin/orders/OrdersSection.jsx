@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { explain } from '../lib/errors.js';
-import { updateRow } from '../lib/db.js';
+import { updateRow, deleteRow } from '../lib/db.js';
 import { loadVersions, downloadSheet, selectOrders } from './api.js';
 import OrderEditor from './OrderEditor.jsx';
-import { orderMoney } from '../financials/calc.js';
+import ItemsCard from './ItemsCard.jsx';
+import MoneyCard from './MoneyCard.jsx';
 import {
-  STATUSES, statusLabel, money, when, whenShort, itemCount, totalText, sizeText, remoteText, unitPrice, qtyOf, address, uidOf, diffVersions,
+  STATUSES, statusLabel, when, whenShort, itemCount, totalText, sizeText, qtyOf, address, diffVersions,
 } from './format.js';
 
 export { STATUSES };
+
+// Deleting an order removes it and every saved version for good (the database lets only admins do it).
+async function removeOrder(order) {
+  const who = order.customer?.name || 'this customer';
+  if (!window.confirm(`Delete the order from ${who}?\n\nThe order and all of its saved versions are removed for good. This cannot be undone. (If you only want it out of the way, set its status to Cancelled instead.)`)) return false;
+  await deleteRow('sent_orders', order.id);
+  return true;
+}
 const net = (total, o) => (total > 0 ? Math.max(0, total - (Number(o.discount) || 0)) : total);
 
 // Orders the site accepted (table sent_orders, migration 14). The order as the customer sent it never changes (Version 1);
@@ -26,6 +35,7 @@ export default function OrdersSection({ sub, go }) {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
   const [q, setQ] = useState('');
+  const [note, setNote] = useState('');
 
   const reload = useCallback(async () => {
     let data;
@@ -61,6 +71,7 @@ export default function OrdersSection({ sub, go }) {
   if (sub && !current) return <div className="adm-card"><h1>Order not found</h1><p className="adm-muted">It may have been deleted, or it is older than the newest {LIMIT}.</p><button className="adm-btn" onClick={() => go('orders')}>← All orders</button></div>;
   if (current) {
     return <OrderDetail key={current.id} order={current} onBack={() => go('orders')}
+      onDeleted={(id) => { setOrders((list) => list.filter((o) => o.id !== id)); setNote('Order deleted.'); go('orders'); }}
       onChanged={(row) => { setOrders((list) => list.map((o) => (o.id === row.id ? { ...o, ...row } : o))); if (row.current_version) reload(); }} />;
   }
 
@@ -68,6 +79,7 @@ export default function OrdersSection({ sub, go }) {
     <div>
       <div className="adm-head"><div><h1>Orders</h1><p className="adm-muted adm-sub">Every order sent from the site, newest first. Totals are the estimates; edited orders show their current version.</p></div></div>
       {error && <p className="adm-error" role="alert">{error}</p>}
+      {note && <p className="adm-notice" role="status">{note}</p>}
       <div className="adm-bar adm-order-bar">
         <div className="adm-tabs adm-pills" role="group" aria-label="Filter by status">
           <button className={filter === 'all' ? 'is-current' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All ({counts.all})</button>
@@ -97,13 +109,14 @@ export default function OrdersSection({ sub, go }) {
   );
 }
 
-function OrderDetail({ order, onBack, onChanged }) {
+function OrderDetail({ order, onBack, onChanged, onDeleted }) {
   const [versions, setVersions] = useState(null);
   const [ready, setReady] = useState(true);              // false until migration 35 has been run
   const [pick, setPick] = useState(null);                // the version number on screen
   const [editing, setEditing] = useState(false);
   const [loadErr, setLoadErr] = useState('');
   const [sheetBusy, setSheetBusy] = useState(false); const [sheetErr, setSheetErr] = useState('');
+  const [delBusy, setDelBusy] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -139,6 +152,12 @@ function OrderDetail({ order, onBack, onChanged }) {
     setSheetBusy(false);
   };
 
+  const del = async () => {
+    setDelBusy(true); setSheetErr('');
+    try { if (await removeOrder(order)) { onDeleted(order.id); return; } } catch (e) { setSheetErr(explain(e)); }
+    setDelBusy(false);
+  };
+
   return (
     <div>
       <button className="adm-btn adm-btn-sm" onClick={onBack}>← All orders</button>
@@ -150,6 +169,7 @@ function OrderDetail({ order, onBack, onChanged }) {
         <div className="adm-head-actions">
           <button className="adm-btn" onClick={download} disabled={sheetBusy}>{sheetBusy ? 'Preparing…' : `Order sheet (v${v.version})`}</button>
           <button className="adm-btn adm-btn-primary" onClick={() => setEditing(true)} disabled={!ready} title={ready ? '' : 'Run migration 35 in Supabase first'}>Edit order</button>
+          <button className="adm-btn adm-btn-danger-quiet" onClick={del} disabled={delBusy}>{delBusy ? 'Deleting…' : 'Delete'}</button>
         </div>
       </div>
       {sheetErr && <p className="adm-error" role="alert">{sheetErr}</p>}
@@ -183,10 +203,10 @@ function OrderDetail({ order, onBack, onChanged }) {
       <div className="adm-detail-grid">
         <div className="adm-detail-main">
           <ItemsCard v={v} diff={diff} promo={order.promo_code && order.discount > 0 ? { code: order.promo_code, discount: Math.min(order.discount, v.total || 0) } : null} />
+          <MoneyCard order={order} current={latestV} onSaved={onChanged} />
         </div>
         <div className="adm-detail-side">
           <StatusCard order={order} onSaved={onChanged} />
-          <MoneyCard order={order} current={latestV} onSaved={onChanged} />
           <div className="adm-card">
             <h2 className="adm-h2">Customer</h2>
             <dl className="adm-kv">
@@ -199,52 +219,6 @@ function OrderDetail({ order, onBack, onChanged }) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function ItemsCard({ v, diff, promo }) {
-  const lines = v.lines || [];
-  const over16 = lines.some((l) => l.remote?.over16);
-  const anyRemote = lines.some((l) => l.remote);
-  const cost = v.cost_total;
-  const net = (v.total || 0) - (promo?.discount || 0);
-  const margin = net > 0 && cost > 0 && !v.by_email_count ? net - cost : null;
-  return (
-    <div className="adm-card">
-      <h2 className="adm-h2">Items ({itemCount(lines)})</h2>
-      {over16 && <p className="adm-error" role="alert">Over 16 motorized shades in one room: the 16 channel remote is not enough.</p>}
-      <table className="adm-table adm-items"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th>Room</th>{anyRemote && <th>Remote</th>}<th>Price</th><th>Our cost</th></tr></thead><tbody>
-        {lines.map((l, i) => {
-          const d = diff?.lines.get(uidOf(l, i));
-          const unit = unitPrice(l), q = qtyOf(l);
-          return (
-            <tr key={uidOf(l, i)} className={d ? 'is-changed' : ''}>
-              <td data-label="Item"><div>
-                {l.internalDescription || l.description || l.productName}
-                {l.mechName && <div className="adm-small">Control: {l.mechName}</div>}
-                {l.mountId && <div className="adm-small adm-muted">{l.mountId} mount</div>}
-                {l.adminNote && <div className="adm-small adm-note">Note: {l.adminNote}</div>}
-                {d?.added && <div className="adm-small adm-delta">Added in this version</div>}
-                {d?.changes && <div className="adm-small adm-delta">Changed: {d.changes.join('; ')}</div>}
-              </div></td>
-              <td data-label="Size">{sizeText(l) || '—'}</td>
-              <td data-label="Qty">{q}</td>
-              <td data-label="Room">{[l.roomLabel, l.windowLabel].filter(Boolean).join(' · ') || '—'}</td>
-              {anyRemote && <td data-label="Remote">{l.remote ? <div>{remoteText(l)}<div className="adm-small adm-muted">{l.remote.count} motorized in this room</div></div> : '—'}</td>}
-              <td data-label="Price"><div>{unit != null ? (q > 1 ? <>{money(unit)} each<div className="adm-small adm-muted">{money(unit * q)}</div></> : money(unit)) : 'Price by email'}{l.price?.manual && <span className="adm-tag">manual</span>}</div></td>
-              <td data-label="Our cost"><div>{l.cost?.unit != null ? money(l.cost.unit, 2) : <span className="adm-muted">—</span>}{l.cost?.manual && <span className="adm-tag">manual</span>}</div></td>
-            </tr>
-          );
-        })}
-      </tbody></table>
-      <div className="adm-totals">
-        {promo && <div><span>Promo code {promo.code}</span><strong>−{money(promo.discount)}</strong></div>}
-        <div><span>Estimated total</span><strong>{totalText(net, v.by_email_count)}</strong></div>
-        <div><span>Our cost</span><strong>{cost > 0 ? money(cost, 2) : '—'}</strong></div>
-        {margin != null && <div><span>Margin (estimate)</span><strong>{money(margin, 2)} · {Math.round((margin / net) * 100)}%</strong></div>}
-      </div>
-      {cost == null && <p className="adm-muted adm-small">Orders sent before Dec 8 2026 did not save our cost. Edit the order to work it out.</p>}
     </div>
   );
 }
@@ -274,62 +248,6 @@ function StatusCard({ order, onSaved }) {
       {err && <p className="adm-error" role="alert">{err}</p>}
       {msg && <p className="adm-notice" role="status">{msg}</p>}
       <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
-    </div>
-  );
-}
-
-// What was agreed and paid (migration 36). Empty boxes mean "use the estimate / the price-list cost".
-const MONEY_FIELDS = [
-  ['final_price', 'Agreed price (products)', 'The price you and the customer agreed, after any discount. Empty = the estimate.'],
-  ['shipping_charged', 'Shipping charged', ''],
-  ['tax', 'Tax collected', ''],
-  ['supplier_cost', 'Supplier invoice', 'What the supplier actually charged. Empty = our price-list cost.'],
-  ['shipping_cost', 'Shipping we paid', ''],
-  ['paid_amount', 'Paid so far', ''],
-];
-function MoneyCard({ order, current, onSaved }) {
-  const has = order.final_price !== undefined;                     // false until migration 36 has been run
-  const init = () => Object.fromEntries([...MONEY_FIELDS.map(([k]) => [k, order[k] == null ? '' : String(order[k])]), ['paid_at', order.paid_at ? order.paid_at.slice(0, 10) : ''], ['payment_note', order.payment_note || '']]);
-  const [f, setF] = useState(init);
-  const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
-  if (!has) return <div className="adm-card"><h2 className="adm-h2">Money</h2><p className="adm-muted adm-small">Recording the agreed price, shipping and payments needs migration 36 in Supabase.</p></div>;
-  const draft = { ...order, ...Object.fromEntries(MONEY_FIELDS.map(([k]) => [k, f[k] === '' ? null : Number(f[k])])) };
-  const m = orderMoney(draft, current);
-  const dirty = JSON.stringify(f) !== JSON.stringify(init());
-  const save = async () => {
-    setErr(''); setMsg('');
-    const patch = {};
-    for (const [k, label] of MONEY_FIELDS) {
-      const v = f[k].trim() === '' ? null : Number(f[k].replace(/[$,]/g, ''));
-      if (v != null && !(v >= 0)) { setErr(`${label} is not an amount.`); return; }
-      patch[k] = v;
-    }
-    patch.paid_at = f.paid_at ? new Date(`${f.paid_at}T12:00:00`).toISOString() : null;
-    patch.payment_note = f.payment_note.trim() || null;
-    setBusy(true);
-    try { const row = await updateRow('sent_orders', order.id, patch); onSaved({ id: row.id, ...patch }); setMsg('Saved.'); } catch (e) { setErr(explain(e)); }
-    setBusy(false);
-  };
-  const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.value })); setMsg(''); };
-  return (
-    <div className="adm-card">
-      <h2 className="adm-h2">Money</h2>
-      <div className="adm-money">
-        <div><span>Revenue</span><strong>{money(m.revenue + m.shipping, 2)}</strong>{!m.isFinal && <small>estimate</small>}</div>
-        <div><span>Profit</span><strong>{m.profit != null ? money(m.profit, 2) : '—'}</strong>{m.margin != null && <small>{Math.round(m.margin * 100)}% margin</small>}</div>
-        <div><span>Still owed</span><strong>{money(m.outstanding, 2)}</strong></div>
-      </div>
-      <div className="adm-grid2">
-        {MONEY_FIELDS.map(([k, label, help]) => (
-          <label key={k} className="adm-field"><span>{label}</span><input inputMode="decimal" placeholder={k === 'final_price' ? String(Math.max(0, (current.total ?? 0) - (order.discount || 0)) || '') : k === 'supplier_cost' && current.cost_total ? String(current.cost_total) : ''} value={f[k]} onChange={set(k)} title={help} /></label>
-        ))}
-        <label className="adm-field"><span>Paid on</span><input type="date" value={f.paid_at} onChange={set('paid_at')} /></label>
-        <label className="adm-field"><span>Payment note</span><input maxLength={1000} placeholder="e.g. Zelle, deposit 50%" value={f.payment_note} onChange={set('payment_note')} /></label>
-      </div>
-      {m.discount > 0 && <p className="adm-small adm-muted">Discount from the estimate: {money(m.discount, 2)}</p>}
-      {err && <p className="adm-error" role="alert">{err}</p>}
-      {msg && <p className="adm-notice" role="status">{msg}</p>}
-      <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save money details'}</button>
     </div>
   );
 }

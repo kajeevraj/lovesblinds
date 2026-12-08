@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { summarize, describeItem, describeInternal, displayNameOf, DREAM_STYLE_NAMES } from '../src/lib/selectionText.js';
+import { lineDetails } from '../src/lib/lineDetails.js';
 import { priceRequestFromItem, runEstimate } from '../src/lib/priceRequest.js';
 import { pricingOptions } from '../src/lib/drive.js';
 import { assignRemotes } from '../src/lib/remote.js';
@@ -162,19 +163,26 @@ const sizeText = (l) => (l.width ? `${esc(formatInches(l.width))}"W × ${esc(for
 // Customer email: description (display name + code). Internal email: internalDescription (supplier data too).
 // Each item ends with its estimate for one window and the total for all of them.
 export function lineListHtml(lines, internal = false) {
-  return lines.map(l => {
+  const cell = 'padding:3px 0;vertical-align:top;font-size:14px;line-height:1.4';
+  const row = (label, value, note) => `<tr><td style="${cell};color:#7a7367;width:130px;padding-right:10px">${esc(label)}</td><td style="${cell};color:#2c2c2a">${value}${note ? `<div style="font-size:12px;color:#7a7367">${esc(note)}</div>` : ''}</td></tr>`;
+  return lines.map((l, i) => {
     const q = Math.max(1, Number(l.qty) || 1);
+    const hub = isHubLine(l);
+    const d = lineDetails(l, { internal });
     const unchecked = internal && l.price && !l.price.checked && l.price.kind === 'price' ? ' (estimate as shown in the browser; could not be re-checked)' : '';
     const differs = internal && l.price?.checked && l.price.browserUnit && l.price.kind === 'price' && l.price.browserUnit !== l.price.unit ? ` (customer's browser showed ${esc(money(l.price.browserUnit))})` : '';
-    return `<li>${esc(internal ? (l.internalDescription || l.description) : l.description)}` +
-      (isHubLine(l) ? `, quantity ${esc(q)}` : `, ${esc(q)} blind${q === 1 ? '' : 's'}`) +
-      (l.width ? `, ${sizeText(l)}` : '') +
-      (l.mechName ? `, ${esc(l.mechName)}` : '') +
-      (l.remote ? `, remote: ${esc(l.remote.name)}` : '') +
-      ([l.roomLabel, l.windowLabel].filter(Boolean).length ? `, room: ${esc([l.roomLabel, l.windowLabel].filter(Boolean).join(' - '))}` : '') +
-      (l.price ? `: <strong>${esc(priceText(l))}</strong>${esc(unchecked)}${esc(differs)}` : '') +
-      (internal && l.cost ? ` (our cost: ${l.cost.unit != null ? esc(money(l.cost.unit)) + ' each' : 'check supplier price'})` : '') +
-      `</li>`;
+    const where = [l.roomLabel, l.windowLabel].filter(Boolean).join(' - ');
+    const facts = [
+      row(hub ? 'Quantity' : 'Blinds', esc(q)),
+      l.width ? row('Size', `${sizeText(l)}`) : '',
+      where ? row('Room', esc(where)) : '',
+      l.remote ? row('Remote', esc(l.remote.name)) : '',
+    ].join('');
+    const opts = d.rows.map((r) => row(r.label, esc(r.value), r.note)).join('');
+    const money2 = l.price ? row('Estimate', `<strong>${esc(priceText(l))}</strong>${esc(unchecked)}${esc(differs)}`) : '';
+    const cost = internal && l.cost ? row('Our cost', l.cost.unit != null ? `${esc(money(l.cost.unit))} each` : 'check supplier price') : '';
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2ddd3;border-radius:6px;margin:0 0 12px;border-collapse:separate"><tr><td style="padding:9px 14px;background:#f6f3ec;border-radius:6px 6px 0 0;font-family:Georgia,serif;font-size:15px;color:#2c2c2a"><strong>${i + 1}. ${esc(d.title)}</strong></td></tr>` +
+      `<tr><td style="padding:8px 14px 10px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">${facts}${opts ? `<tr><td colspan="2" style="padding:4px 0"><div style="border-top:1px solid #eee9df"></div></td></tr>${opts}` : ''}<tr><td colspan="2" style="padding:4px 0"><div style="border-top:1px solid #eee9df"></div></td></tr>${money2}${cost}</table></td></tr></table>`;
   }).join('');
 }
 
@@ -210,7 +218,7 @@ export function internalEmailHtml(customer, lines, notes, totals) {
         </p>
         ${lines.some((l) => l.remote?.over16) ? '<p style="color:#b3261e"><strong>Flag: over 16 motorized shades in one room (the 16 channel remote is not enough).</strong></p>' : ''}
         <h3 style="font-family:Georgia,serif;color:#2c2c2a">Items (${lines.length})</h3>
-        <ul>${lineListHtml(lines, true)}</ul>
+        ${lineListHtml(lines, true)}
         ${totalsHtml(totals, false, true)}
         ${notes ? `<p><strong>Notes:</strong> ${esc(notes)}</p>` : ''}
         <p style="color:#666;font-size:13px">Full order sheet attached as Excel. Estimates are what the customer was shown, worked out again on our server.</p>
@@ -224,7 +232,7 @@ export function customerEmailHtml(customer, lines, notes, totals) {
           <strong>${esc(customer.email)}</strong> within 48 hours.</p>
           ${addressHtml(customer) ? `<p><strong>Shipping to:</strong><br>${addressHtml(customer)}</p>` : ''}
           <h3 style="font-family:Georgia,serif;color:#2c2c2a">What you requested</h3>
-          <ul>${lineListHtml(lines)}</ul>
+          ${lineListHtml(lines)}
           ${totalsHtml(totals, true)}
           ${notes ? `<p><strong>Notes:</strong> ${esc(notes)}</p>` : ''}
           <p>Questions in the meantime? Call us at ${BUSINESS_PHONE} or reply to this email.</p>
