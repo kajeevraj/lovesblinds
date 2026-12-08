@@ -8,6 +8,7 @@ import { addressLine } from '../src/data/countries.js';
 import { checkSize, limitLineFor } from '../src/lib/limits.js';
 import { formatInches } from '../src/lib/inches.js';
 import { orderWorkbookBuffer } from './_orderSheet.js';
+import { normalizeCode, evaluatePromo, redeemPromo, reasonText } from './_promo.js';
 import { LIMITS, SPAM_TRAP, clientIp, digest, tooLarge, friendly, rateLimit, validateOrder, oneLine } from './_guard.js';
 
 const BUSINESS_NAME    = "Loves Blinds and Window Treatments";
@@ -185,9 +186,13 @@ function addressHtml(customer) {
   return [a.street, a.apt, cityLine, a.country].filter(Boolean).map(esc).join('<br>');
 }
 
-function totalsHtml(totals, withNote) {
+function totalsHtml(totals, withNote, internal = false) {
   if (!totals) return '';
-  return `<p style="margin:12px 0 0"><strong>Estimated total: ${esc(totalText(totals))}</strong>` +
+  const off = Number(totals.discount) > 0 && totals.total > 0 ? Math.min(Number(totals.discount), totals.total) : 0;
+  const promo = off > 0
+    ? `<p style="margin:12px 0 0">Subtotal: ${esc(money(totals.total))}<br>Promo code <strong>${esc(totals.promoCode)}</strong>: −${esc(money(off))}</p>`
+    : (internal && totals.promoCode ? `<p style="margin:12px 0 0">Promo code <strong>${esc(totals.promoCode)}</strong> was entered but did not apply.</p>` : '');
+  return promo + `<p style="margin:${off > 0 ? 4 : 12}px 0 0"><strong>Estimated total: ${esc(totalText({ ...totals, total: totals.total - off }))}</strong>` +
     (totals.total > 0 && totals.byEmail > 0 ? `<br>Plus ${totals.byEmail} item${totals.byEmail === 1 ? '' : 's'} priced by email` : '') +
     `</p>` + (withNote ? `<p style="color:#4a423a">${esc(ESTIMATE_NOTE)}</p>` : '');
 }
@@ -206,7 +211,7 @@ export function internalEmailHtml(customer, lines, notes, totals) {
         ${lines.some((l) => l.remote?.over16) ? '<p style="color:#b3261e"><strong>Flag: over 16 motorized shades in one room (the 16 channel remote is not enough).</strong></p>' : ''}
         <h3 style="font-family:Georgia,serif;color:#2c2c2a">Items (${lines.length})</h3>
         <ul>${lineListHtml(lines, true)}</ul>
-        ${totalsHtml(totals, false)}
+        ${totalsHtml(totals, false, true)}
         ${notes ? `<p><strong>Notes:</strong> ${esc(notes)}</p>` : ''}
         <p style="color:#666;font-size:13px">Full order sheet attached as Excel. Estimates are what the customer was shown, worked out again on our server.</p>
       `;
@@ -370,11 +375,17 @@ export async function checkSizes(lines, env = process.env, fetchFn = fetch) {
 export async function storeSentOrder({ customer, lines, notes, totals, customerCopy }, env = process.env, fetchFn = fetch) {
   const url = env.SUPABASE_URL, key = env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('storage not configured');
-  const res = await fetchFn(`${url}/rest/v1/sent_orders`, {
-    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ customer, lines, notes: notes || null, total: totals.total > 0 ? totals.total : null, by_email_count: totals.byEmail || 0, customer_copy: !!customerCopy }),
+  const row = { customer, lines, notes: notes || null, total: totals.total > 0 ? totals.total : null, by_email_count: totals.byEmail || 0, customer_copy: !!customerCopy };
+  const post = (body) => fetchFn(`${url}/rest/v1/sent_orders`, {
+    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(body),
   });
+  let res;
+  if (totals.promoCode && totals.discount > 0) {
+    res = await post({ ...row, promo_code: totals.promoCode, discount: totals.discount });
+    if (!res.ok && res.status >= 400 && res.status < 500) res = await post(row);          // migration 37 not run yet: keep the order without the promo columns
+  } else res = await post(row);
   if (!res.ok) throw new Error(`storing the order failed (${res.status})`);
+  try { const j = await res.json(); return Array.isArray(j) ? j[0]?.id || null : null; } catch { return null; }
 }
 
 // deps: { env, fetch, resend (an object with emails.send), rateLimit } so the tests can run this without sending anything.
@@ -408,6 +419,14 @@ export async function handleQuote(req, res, deps = {}) {
     const { lines: estimated, total, byEmail } = await withEstimates(catalogLines, env);
     const lines = assignRemotes(estimated);                                                   // the remote and its channels, decided here from the order itself
     const totals = { total, byEmail };
+    // a promo code: worked out again here from our own estimates (what the browser showed is only a preview)
+    let promo = null, promoError = null;
+    const promoCode = normalizeCode(req.body?.promoCode);
+    if (promoCode) {
+      const r = await (deps.evaluatePromo || evaluatePromo)(promoCode, customer.email, lines, env, fetchFn);
+      if (r.ok && r.discount > 0) { promo = r; totals.promoCode = r.code; totals.discount = Math.min(r.discount, total); }
+      else { promoError = reasonText(r, promoCode); totals.promoCode = promoCode; totals.discount = 0; }
+    }
     console.log(`[api/quote] ${lines.length} line(s), supplier data from ${source}, estimates ${lines.map(l => l.price.checked ? 'checked' : 'unchecked').join('/')}`);
     const xlsxBuffer = await orderWorkbookBuffer(customer, lines, notes || '', totals);
 
@@ -440,13 +459,14 @@ export async function handleQuote(req, res, deps = {}) {
       if (sentCopy?.error) { console.error('[api/quote] customer copy failed:', sentCopy.error.message); customerCopy = false; }     // we have the order; only the copy is missing
     }
 
-    let stored = false;
+    let stored = false, orderId = null;
     for (let attempt = 1; attempt <= 2 && !stored; attempt++) {
-      try { await storeSentOrder({ customer, lines, notes, totals, customerCopy }, env, fetchFn); stored = true; }
+      try { orderId = await storeSentOrder({ customer, lines, notes, totals, customerCopy }, env, fetchFn); stored = true; }
       catch (err) { console.error(`[api/quote] order not stored (try ${attempt}; it was emailed to us):`, err?.message || err); }
     }
+    if (promo && stored) await redeemPromo({ ...promo, discount: totals.discount }, orderId, customer.email, env, fetchFn);
 
-    return res.status(200).json({ ok: true, customerCopy, stored });
+    return res.status(200).json({ ok: true, customerCopy, stored, promo: promo ? { code: promo.code, discount: totals.discount } : null, promoError });
   } catch (err) {
     console.error('[api/quote]', err);
     return res.status(500).json({ error: friendly('We could not send your order just now.') });

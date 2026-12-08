@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabase.js';
 import { explain } from '../lib/errors.js';
 import { STATUSES, statusLabel, money, whenShort, totalText, itemCount } from '../orders/format.js';
+import { selectOrders } from '../orders/api.js';
 import { loadMoney } from '../financials/FinancialsSection.jsx';
 import { summarize, rangeFor, inRange } from '../financials/calc.js';
 
@@ -15,8 +15,8 @@ export default function DashboardSection({ go }) {
   useEffect(() => { loadMoney().then((r) => setFin(r.list), () => setFin([])); }, []);
   useEffect(() => {
     let live = true;
-    supabase.from('sent_orders').select('id,created_at,customer,lines,total,by_email_count,status').order('created_at', { ascending: false }).limit(500)
-      .then(({ data, error }) => { if (!live) return; if (error) setErr(explain(error)); else setOrders(data); });
+    const cols = 'id,created_at,customer,lines,total,by_email_count,status';
+    selectOrders([`${cols},discount`, cols], 500).then(({ data }) => { if (live) setOrders(data); }, (error) => { if (live) setErr(explain(error)); });
     return () => { live = false; };
   }, []);
 
@@ -51,7 +51,7 @@ export default function DashboardSection({ go }) {
                     <td data-label="Date">{whenShort(o.created_at)}</td>
                     <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={(e) => { e.stopPropagation(); go('orders', o.id); }}>{o.customer?.name || '(no name)'}</button></td>
                     <td data-label="Items">{itemCount(o.lines)}</td>
-                    <td data-label="Estimate">{totalText(o.total, o.by_email_count)}</td>
+                    <td data-label="Estimate">{totalText(o.total > 0 ? Math.max(0, o.total - (Number(o.discount) || 0)) : o.total, o.by_email_count)}</td>
                     <td data-label="Status"><span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span></td>
                   </tr>
                 ))}
