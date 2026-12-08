@@ -2,10 +2,12 @@
 //   { action: 'price', lines }                       reads each color from the catalog again (so a changed color gets its name and code), works every line's customer price and our supplier cost out again, with the same
 //                                                    database functions and rules as a new order (api/quote.js), then applies the admin's
 //                                                    manual overrides. Answers { lines, totals, warnings }.
+//   { action: 'cost', lines }                        fills in the supplier cost of lines that have none (orders sent before costs were saved), from today's price lists.
+//                                                    Customer prices are NOT touched. Answers { lines, totals, filled, missing }.
 //   { action: 'sheet', customer, lines, notes }      the supplier order sheet (.xlsx, our cost) for a version of the order, as base64.
 // The caller must send its Supabase session (Authorization: Bearer <access token>) and be an admin (is_admin()). Nothing is saved
 // here: the admin page saves the version itself (table order_versions, migration 35), where the database checks the admin again.
-import { withEstimates, withCatalog, checkSizes } from './quote.js';
+import { withEstimates, withCatalog, checkSizes, costLine, markupOf } from './quote.js';
 import { orderWorkbookBuffer } from './_orderSheet.js';
 import { assignRemotes, REMOTE_NAME } from '../src/lib/remote.js';
 import { tooLarge, LIMITS } from './_guard.js';
@@ -77,6 +79,19 @@ export async function handleAdminOrder(req, res, deps = {}) {
       const { lines: priced } = await (deps.withEstimates || withEstimates)(named, env);
       const { lines, totals } = applyOverrides(assignRemotes(priced));
       return res.status(200).json({ lines, totals, warnings: sizeProblem ? [sizeProblem.replace(/ Please change the size and send again\.$/, '')] : [] });
+    }
+    if (body.action === 'cost') {
+      let filled = 0, missing = 0;
+      const out = await Promise.all(checked.lines.map(async (l) => {
+        if (l.cost?.unit != null) return l;
+        const c = await (deps.costLine || costLine)(l, env);
+        if (c.unit == null) { if (l.price?.kind === 'price') missing += 1; return l; }
+        filled += 1;
+        const cost = { ...c, backfilled: true };
+        return { ...l, cost, ...markupOf(l.price, cost, l) };
+      }));
+      const { lines, totals } = applyOverrides(out);
+      return res.status(200).json({ lines, totals, filled, missing });
     }
     if (body.action === 'sheet') {
       const lines = checked.lines;

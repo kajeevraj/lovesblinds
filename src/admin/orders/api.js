@@ -36,6 +36,8 @@ async function callApi(body) {
 // { lines, totals: { total, costTotal, byEmail }, warnings }
 export const priceLines = (lines) => callApi({ action: 'price', lines });
 
+export const fillCosts = (lines) => callApi({ action: 'cost', lines });
+
 export async function downloadSheet(order, version) {
   const j = await callApi({ action: 'sheet', customer: version.customer, lines: version.lines, notes: version.notes });
   const bytes = Uint8Array.from(atob(j.base64), (c) => c.charCodeAt(0));

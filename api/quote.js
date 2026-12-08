@@ -127,10 +127,17 @@ export async function costLine(line, env = process.env) {
 
 // Returns the lines with `.price = { kind, unit, checked }` (what the customer pays), `.cost = { unit, checked }` (what we pay
 // the supplier, for the order sheet) and the customer totals.
+// The markup this order was priced at (customer price over our cost), saved on the line so later changes to the markup never
+// rewrite what an old order earned. The hub is a flat selling price, so it has none.
+export function markupOf(price, cost, line) {
+  if (isHubLine(line) || price?.kind !== 'price' || !(price.unit > 0) || !(cost?.unit > 0)) return {};
+  return { markup: Math.round((price.unit / cost.unit) * 1000) / 1000 };
+}
+
 export async function withEstimates(lines, env = process.env) {
   const priced = await Promise.all(lines.map(async (l) => {
     const [price, cost] = await Promise.all([estimateLine(l, env), costLine(l, env)]);
-    return { ...l, price, cost };
+    return { ...l, price, cost, ...markupOf(price, cost, l) };
   }));
   let total = 0, byEmail = 0;
   for (const l of priced) {
