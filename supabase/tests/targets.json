@@ -24,7 +24,8 @@
   "admin_order_edit_tests",
   "financials_tests",
   "promo_tests",
-  "phase4_tests"
+  "phase4_tests",
+  "order_ui_tests"
  ],
  "readOnly": [
   "api_catalog_tests",

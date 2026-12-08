@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { explain } from '../lib/errors.js';
+import { updateRow } from '../lib/db.js';
+import { orderMoney } from '../financials/calc.js';
+import { lineDetails } from '../../lib/lineDetails.js';
+import { money, qtyOf } from './format.js';
+
+// The money side of one order: what the customer pays, what we pay, and what is left (profit, margin, markup), item by item,
+// plus the boxes to record the agreed price, shipping and payments (migration 36). Empty boxes mean "use the estimate / the price-list cost".
+export const MONEY_FIELDS = [
+  ['final_price', 'Agreed price (products)', 'The price you and the customer agreed, after any discount. Empty = the estimate.'],
+  ['shipping_charged', 'Shipping charged', 'Shipping we charge the customer.'],
+  ['tax', 'Tax collected', 'Sales tax collected. It is passed on, so it is not income.'],
+  ['supplier_cost', 'Supplier invoice', 'What the supplier actually charged. Empty = our price-list cost.'],
+  ['shipping_cost', 'Shipping we paid', 'What shipping cost us.'],
+  ['paid_amount', 'Paid so far', 'What the customer has paid.'],
+];
+const pct = (x) => (x == null ? '—' : `${(x * 100).toFixed(x * 100 < 10 ? 1 : 0)}%`);
+
+export default function MoneyCard({ order, current, onSaved }) {
+  const has = order.final_price !== undefined;                     // false until migration 36 has been run
+  const init = () => Object.fromEntries([...MONEY_FIELDS.map(([k]) => [k, order[k] == null ? '' : String(order[k])]), ['paid_at', order.paid_at ? order.paid_at.slice(0, 10) : ''], ['payment_note', order.payment_note || '']]);
+  const [f, setF] = useState(init);
+  const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  if (!has) return <div className="adm-card"><h2 className="adm-h2">Money</h2><p className="adm-muted adm-small">Recording the agreed price, shipping and payments needs migration 36 in Supabase.</p></div>;
+
+  const num = (k) => (f[k].trim() === '' ? null : Number(f[k].replace(/[$,]/g, '')));
+  const draft = { ...order, ...Object.fromEntries(MONEY_FIELDS.map(([k]) => [k, num(k)])) };
+  const m = orderMoney(draft, current);
+  const dirty = JSON.stringify(f) !== JSON.stringify(init());
+  const gross = Number(current.total) || 0;
+  const adjust = m.isFinal ? m.revenue - m.estimate : 0;
+  const income = m.revenue + m.shipping;
+  const markupPct = m.markup != null ? (m.markup - 1) : null;
+  const costTotal = m.costKnown ? m.cost + m.shipCost : null;
+
+  const save = async () => {
+    setErr(''); setMsg('');
+    const patch = {};
+    for (const [k, label] of MONEY_FIELDS) {
+      const v = num(k);
+      if (v != null && !(v >= 0)) { setErr(`${label} is not an amount.`); return; }
+      patch[k] = v;
+    }
+    patch.paid_at = f.paid_at ? new Date(`${f.paid_at}T12:00:00`).toISOString() : null;
+    patch.payment_note = f.payment_note.trim() || null;
+    setBusy(true);
+    try { const row = await updateRow('sent_orders', order.id, patch); onSaved({ id: row.id, ...patch }); setMsg('Saved.'); } catch (e) { setErr(explain(e)); }
+    setBusy(false);
+  };
+  const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.value })); setMsg(''); };
+  const lines = current.lines || [];
+
+  return (
+    <div className="adm-card">
+      <h2 className="adm-h2">Money</h2>
+      <div className="adm-money adm-money-4">
+        <div><span>Profit</span><strong>{m.profit != null ? money(m.profit, 2) : '—'}</strong><small>{m.costKnown ? (m.isFinal ? 'on the agreed price' : 'on the estimate') : 'cost not known'}</small></div>
+        <div><span>Margin</span><strong>{pct(m.margin)}</strong><small>profit ÷ what they pay</small></div>
+        <div><span>Markup</span><strong>{markupPct != null ? pct(markupPct) : '—'}</strong><small>{m.markup != null ? `price = ${m.markup.toFixed(2)} × cost` : 'price over cost'}</small></div>
+        <div><span>Still owed</span><strong>{money(m.outstanding, 2)}</strong><small>{m.paid > 0 ? `${money(m.paid, 2)} paid` : 'nothing paid yet'}</small></div>
+      </div>
+
+      <div className="adm-ledger">
+        <table className="adm-table adm-ledger-table"><tbody>
+          <tr className="adm-ledger-head"><th colSpan={2}>What the customer pays</th></tr>
+          <tr><td>Estimate for the products</td><td>{gross > 0 ? money(gross, 2) : 'by email'}</td></tr>
+          {m.promo > 0 && <tr><td>Promo code {m.promoCode}</td><td>−{money(m.promo, 2)}</td></tr>}
+          {adjust !== 0 && <tr><td>Agreed price difference</td><td>{adjust < 0 ? '−' : '+'}{money(Math.abs(adjust), 2)}</td></tr>}
+          <tr><td>Products ({m.isFinal ? 'agreed' : 'estimate'})</td><td>{money(m.revenue, 2)}</td></tr>
+          {m.shipping > 0 && <tr><td>Shipping charged</td><td>{money(m.shipping, 2)}</td></tr>}
+          <tr className="adm-ledger-sum"><td>Total we earn</td><td>{money(income, 2)}</td></tr>
+          {m.tax > 0 && <tr><td className="adm-muted">Tax collected (passed on, not income)</td><td className="adm-muted">{money(m.tax, 2)}</td></tr>}
+          <tr className="adm-ledger-head"><th colSpan={2}>What we pay</th></tr>
+          <tr><td>Supplier cost ({order.supplier_cost != null || f.supplier_cost.trim() ? 'invoice' : 'price list'})</td><td>{m.costKnown ? money(m.cost, 2) : 'not known'}</td></tr>
+          {m.shipCost > 0 && <tr><td>Shipping we paid</td><td>{money(m.shipCost, 2)}</td></tr>}
+          <tr className="adm-ledger-sum"><td>Total cost</td><td>{costTotal != null ? money(costTotal, 2) : 'not known'}</td></tr>
+          <tr className="adm-ledger-result"><td>Profit</td><td>{m.profit != null ? money(m.profit, 2) : '—'}</td></tr>
+        </tbody></table>
+      </div>
+
+      {lines.length > 0 && (
+        <>
+          <h3 className="adm-h3">Item by item (price list)</h3>
+          <table className="adm-table adm-table-flat"><thead><tr><th>Item</th><th>Customer price</th><th>Our cost</th><th>Profit</th><th>Margin</th></tr></thead><tbody>
+            {lines.map((l, i) => {
+              const q = qtyOf(l);
+              const price = l.price?.kind === 'price' ? l.price.unit * q : null;
+              const cost = l.cost?.unit != null ? l.cost.unit * q : null;
+              const profit = price != null && cost != null ? price - cost : null;
+              return (
+                <tr key={l.uid || i}>
+                  <td data-label="Item">{i + 1}. {lineDetails(l).title}<div className="adm-small adm-muted">{q} × {l.productName === 'Zigbee hub' ? 'hub' : 'blind'}{l.roomLabel ? ` · ${l.roomLabel}` : ''}</div></td>
+                  <td data-label="Customer price">{price != null ? money(price, 2) : 'by email'}</td>
+                  <td data-label="Our cost">{cost != null ? money(cost, 2) : '—'}</td>
+                  <td data-label="Profit">{profit != null ? money(profit, 2) : '—'}</td>
+                  <td data-label="Margin">{profit != null && price > 0 ? pct(profit / price) : '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody></table>
+        </>
+      )}
+
+      <h3 className="adm-h3">Record what was agreed and paid</h3>
+      <div className="adm-grid3">
+        {MONEY_FIELDS.map(([k, label, help]) => (
+          <label key={k} className="adm-field"><span>{label}</span><input inputMode="decimal" placeholder={k === 'final_price' ? String(Math.max(0, gross - (order.discount || 0)) || '') : k === 'supplier_cost' && current.cost_total ? String(current.cost_total) : ''} value={f[k]} onChange={set(k)} title={help} /><small className="adm-muted">{help}</small></label>
+        ))}
+        <label className="adm-field"><span>Paid on</span><input type="date" value={f.paid_at} onChange={set('paid_at')} /></label>
+        <label className="adm-field adm-span2"><span>Payment note</span><input maxLength={1000} placeholder="e.g. Zelle, deposit 50%" value={f.payment_note} onChange={set('payment_note')} /></label>
+      </div>
+      {err && <p className="adm-error" role="alert">{err}</p>}
+      {msg && <p className="adm-notice" role="status">{msg}</p>}
+      <button className="adm-btn adm-btn-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save money details'}</button>
+    </div>
+  );
+}

@@ -26,7 +26,7 @@ export default function PricingSection() {
   const open = data.flags.filter((f) => !f.resolved && f.kind !== 'info').length;
   return (
     <div>
-      <div className="adm-head"><h1>Pricing</h1><span className="adm-muted">Supplier costs, markups and customer prices. Admins only; customers never see costs.</span></div>
+      <div className="adm-head"><div><h1>Pricing</h1><p className="adm-muted adm-sub">Supplier costs, markups and customer prices. Admins only; customers never see costs.</p></div></div>
       <div className="adm-tabs" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'is-current' : ''} onClick={() => setTab(id)}>

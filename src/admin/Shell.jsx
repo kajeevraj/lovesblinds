@@ -59,6 +59,7 @@ export default function Shell({ user, signOut }) {
   }, []);
   const { section, sub } = loc;
   const current = ALL.find((m) => m.id === section);
+  useEffect(() => { document.title = `${current?.label || 'Admin'} · Admin · Love’s Blinds`; }, [current]);
 
   let body;
   switch (section) {
@@ -84,7 +85,7 @@ export default function Shell({ user, signOut }) {
   return (
     <div className="adm adm-shell">
       <header className="adm-topbar">
-        <button className="adm-btn adm-menu-btn" aria-expanded={open} aria-controls="adm-nav" onClick={() => setOpen((o) => !o)}>Menu</button>
+        <button className="adm-btn adm-menu-btn" aria-expanded={open} aria-controls="adm-nav" onClick={() => setOpen((o) => !o)}>{open ? 'Close' : 'Menu'}</button>
         <strong className="adm-brand-sm">Admin</strong>
         <button className="adm-btn adm-btn-quiet" onClick={() => signOut()}>Sign out</button>
       </header>

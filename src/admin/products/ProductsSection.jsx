@@ -20,7 +20,7 @@ export default function ProductsSection() {
   const toggle = async (l) => { try { await patch('product_lines', { id: l.id }, { active: !l.active }); setMsg(`${l.name} is now ${l.active ? 'hidden' : 'visible'}. Customers see no change yet: the site still reads these options from its code.`); reload(); } catch (e) { setError(explain(e)); } };
   return (
     <div>
-      <div className="adm-head"><h1>Products</h1><span className="adm-muted">Product lines, their options and size rules. Edits are stored now; the live site does not read them yet.</span></div>
+      <div className="adm-head"><div><h1>Products</h1><p className="adm-muted adm-sub">Product lines, their options and size rules. Edits are stored now; the live site does not read them yet.</p></div></div>
       {msg && <p className="adm-notice" role="status">{msg}</p>}{error && <p className="adm-error" role="alert">{error}</p>}
       <table className="adm-table"><thead><tr><th>Line</th><th>Short description</th><th>Status</th><th>Price</th><th>Options</th><th /></tr></thead><tbody>
         {data.productLines.map((l, i) => (

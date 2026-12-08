@@ -66,10 +66,16 @@ export function colorsForLine(line) {
 
 // Reads sent_orders with the richest column list the database has: each entry of `tiers` is tried in turn and an answer that complains
 // about a missing column (a migration that has not been run yet) moves on to the next. Returns { data, tier }.
-export async function selectOrders(tiers, limit = 200, tweak = (q) => q) {
+export async function selectOrders(tiers, limit = 200, tweak = (q) => q, { deleted = false } = {}) {
   let last = null;
   for (const [i, cols] of tiers.entries()) {
-    const { data, error } = await tweak(supabase.from('sent_orders').select(cols).order('created_at', { ascending: false }).limit(limit));
+    // a deleted order (migration 39) is left out of every list but Orders > Deleted; before migration 39 nothing is deleted
+    const filter = (q) => (deleted ? q.not('deleted_at', 'is', null) : q.is('deleted_at', null));
+    let { data, error } = await tweak(filter(supabase.from('sent_orders').select(cols).order(deleted ? 'deleted_at' : 'created_at', { ascending: false }).limit(limit)));
+    if (error && /deleted_at/.test(error.message || '')) {
+      if (deleted) return { data: [], tier: i, notReady: true };
+      ({ data, error } = await tweak(supabase.from('sent_orders').select(cols).order('created_at', { ascending: false }).limit(limit)));
+    }
     if (!error) return { data, tier: i };
     last = error;
     if (!/column|schema cache|does not exist|current_version|final_price|promo_code|discount/i.test(error.message || '')) break;

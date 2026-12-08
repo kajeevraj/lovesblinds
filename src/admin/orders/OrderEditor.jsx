@@ -5,6 +5,8 @@ import { MAX_QTY } from '../../lib/limits.js';
 import { explain } from '../lib/errors.js';
 import { priceLines, saveVersion, colorsForLine } from './api.js';
 import { money, qtyOf, totalText, uidOf, colorText } from './format.js';
+import { optionFields, changeOption } from './options.js';
+import { lineDetails } from '../../lib/lineDetails.js';
 
 // Edits a copy of the current version and saves it as a new version. Nothing here changes the version it started from.
 // Each save works every price and cost out again on the server (api/admin-order.js), with the admin's manual price or cost
@@ -12,7 +14,7 @@ import { money, qtyOf, totalText, uidOf, colorText } from './format.js';
 const ADDRESS_FIELDS = [['street', 'Street'], ['apt', 'Apt / suite'], ['city', 'City'], ['state', 'State'], ['zip', 'ZIP / postcode'], ['country', 'Country']];
 const blankMoney = (v) => (v == null ? '' : String(v));
 
-export default function OrderEditor({ order, base, onCancel, onSaved }) {
+export default function OrderEditor({ order, base, onCancel, onSaved, onDirty }) {
   const [customer, setCustomer] = useState(() => structuredClone(base.customer || {}));
   const [notes, setNotes] = useState(base.notes || '');
   const [lines, setLines] = useState(() => base.lines.map((l, i) => ({ ...structuredClone(l), uid: uidOf(l, i), _w: formatInches(l.width), _h: formatInches(l.length), _price: blankMoney(l.priceOverride), _cost: blankMoney(l.costOverride) })));
@@ -20,9 +22,10 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
   const [preview, setPreview] = useState(null);           // the server's answer for the lines as they are now
   const [busy, setBusy] = useState(''); const [err, setErr] = useState('');
 
-  const setLine = (uid, patch) => { setLines((ls) => ls.map((l) => (l.uid === uid ? { ...l, ...patch } : l))); setPreview(null); };
-  const setCust = (patch) => setCustomer((c) => ({ ...c, ...patch }));
-  const setAddr = (patch) => setCustomer((c) => ({ ...c, address: { ...(c.address || {}), ...patch } }));
+  const touch = () => onDirty?.(true);
+  const setLine = (uid, patch) => { touch(); setLines((ls) => ls.map((l) => (l.uid === uid ? { ...l, ...patch } : l))); setPreview(null); };
+  const setCust = (patch) => { touch(); setCustomer((c) => ({ ...c, ...patch })); };
+  const setAddr = (patch) => { touch(); setCustomer((c) => ({ ...c, address: { ...(c.address || {}), ...patch } })); };
 
   // the lines as the server gets them (sizes from the boxes, manual amounts as numbers)
   const outgoing = () => {
@@ -82,21 +85,22 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
         ) : (
           <label className="adm-field"><span>Ship to</span><input value={customer.shipTo || ''} maxLength={300} onChange={(e) => setCust({ shipTo: e.target.value })} /></label>
         )}
-        <label className="adm-field"><span>Customer’s notes</span><textarea rows={3} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
+        <label className="adm-field"><span>Customer’s notes</span><textarea rows={3} maxLength={2000} value={notes} onChange={(e) => { touch(); setNotes(e.target.value); }} /></label>
       </div>
 
       <div className="adm-card">
         <h2 className="adm-h2">Items</h2>
-        <p className="adm-muted adm-small">Change a size, quantity, color, room or remote, or remove an item. Prices and costs are worked out again when you check or save. Type a manual price or cost only to override the price list (for example an agreed discount).</p>
+        <p className="adm-muted adm-small">Change anything about an item: size, colors, control, mount and the small options. Prices and costs are worked out again when you press “Check prices” or save. Type a manual price or cost only to override the price list.</p>
         <ol className="adm-edit-lines">
           {lines.map((l, i) => {
             const p = shown?.find((x) => x.uid === l.uid);
             return (
               <li key={l.uid} className="adm-edit-line">
                 <div className="adm-edit-line-head">
-                  <div><strong>{i + 1}. {l.productName || 'Item'}</strong><div className="adm-small adm-muted">{p?.internalDescription || l.internalDescription || l.description}</div></div>
-                  <button className="adm-btn adm-btn-sm" onClick={() => { setLines((ls) => ls.filter((x) => x.uid !== l.uid)); setPreview(null); }} aria-label={`Remove item ${i + 1}`}>Remove</button>
+                  <div><strong>{i + 1}. {lineDetails(l).title}</strong><div className="adm-small adm-muted">{[l.roomLabel, l.windowLabel].filter(Boolean).join(' · ') || 'No room named'}</div></div>
+                  <button className="adm-btn adm-btn-sm adm-btn-danger-quiet" onClick={() => { touch(); setLines((ls) => ls.filter((x) => x.uid !== l.uid)); setPreview(null); }} aria-label={`Remove item ${i + 1}`}>Remove item</button>
                 </div>
+                <h3 className="adm-h3">Size and place</h3>
                 <div className="adm-grid4">
                   {l.width != null || l.length != null ? <>
                     <label className="adm-field"><span>Width (in)</span><input value={l._w} onChange={(e) => setLine(l.uid, { _w: e.target.value })} aria-label={`Width of item ${i + 1}`} /></label>
@@ -112,16 +116,33 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
                         {REMOTE_TYPES.map((t) => <option key={t} value={t}>{REMOTE_NAME[t]}</option>)}
                       </select></label>
                   )}
+                </div>
+                {(l.selection?.picks || []).length > 0 && <>
+                  <h3 className="adm-h3">Colors</h3>
+                  {l.selection.picks.map((pk, k) => (
+                    <ColorPick key={k} line={l} pick={pk} onPick={(sw) => {
+                      const picks = l.selection.picks.map((x, j) => (j === k ? { ...x, swatchId: sw.id, code: sw.supplier_code, displayName: sw.display_name } : x));
+                      setLine(l.uid, { selection: { ...l.selection, picks } });
+                    }} />
+                  ))}
+                </>}
+                {optionFields(l).length > 0 && <>
+                  <h3 className="adm-h3">Options</h3>
+                  <div className="adm-grid4">
+                    {optionFields(l).map((f) => (
+                      <label key={f.key} className="adm-field"><span>{f.label}</span>
+                        <select value={f.value} onChange={(e) => setLine(l.uid, changeOption(l, f.key, e.target.value))} aria-label={`${f.label} of item ${i + 1}`}>
+                          {f.options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                        </select></label>
+                    ))}
+                  </div>
+                </>}
+                <h3 className="adm-h3">Price</h3>
+                <div className="adm-grid4">
                   <label className="adm-field"><span>Manual price each ($)</span><input inputMode="decimal" placeholder="price list" value={l._price} onChange={(e) => setLine(l.uid, { _price: e.target.value })} /></label>
                   <label className="adm-field"><span>Manual cost each ($)</span><input inputMode="decimal" placeholder="price list" value={l._cost} onChange={(e) => setLine(l.uid, { _cost: e.target.value })} /></label>
+                  <label className="adm-field adm-span2"><span>Note on this item (admins only)</span><input value={l.adminNote || ''} maxLength={500} onChange={(e) => setLine(l.uid, { adminNote: e.target.value })} /></label>
                 </div>
-                {(l.selection?.picks || []).map((pk, k) => (
-                  <ColorPick key={k} line={l} pick={pk} onPick={(sw) => {
-                    const picks = l.selection.picks.map((x, j) => (j === k ? { ...x, swatchId: sw.id, code: sw.supplier_code, displayName: sw.display_name } : x));
-                    setLine(l.uid, { selection: { ...l.selection, picks } });
-                  }} />
-                ))}
-                <label className="adm-field"><span>Note on this item (admins only)</span><input value={l.adminNote || ''} maxLength={500} onChange={(e) => setLine(l.uid, { adminNote: e.target.value })} /></label>
                 {p && (
                   <p className="adm-edit-price">
                     Customer price: <strong>{p.price?.kind === 'price' ? `${money(p.price.unit)} each` : 'by email'}</strong>{p.price?.manual && <span className="adm-tag">manual</span>}
@@ -144,7 +165,7 @@ export default function OrderEditor({ order, base, onCancel, onSaved }) {
           </div>
         )}
         {preview?.warnings?.map((w) => <p key={w} className="adm-error" role="alert">{w}</p>)}
-        <label className="adm-field"><span>What changed and why (saved with the version)</span><input value={reason} maxLength={1000} placeholder="e.g. Customer asked to change the living room color to Linen" onChange={(e) => setReason(e.target.value)} /></label>
+        <label className="adm-field"><span>What changed and why (saved with the version)</span><input value={reason} maxLength={1000} placeholder="e.g. Customer asked to change the living room color to Linen" onChange={(e) => { touch(); setReason(e.target.value); }} /></label>
         {err && <p className="adm-error" role="alert">{err}</p>}
         <div className="adm-bar">
           <button className="adm-btn" disabled={!!busy} onClick={check}>{busy === 'price' ? 'Checking…' : 'Check prices'}</button>
@@ -169,7 +190,7 @@ function ColorPick({ line, pick, onPick }) {
     const n = q.trim().toLowerCase();
     return (colors || []).filter((c) => !n || `${c.display_name} ${c.supplier_code}`.toLowerCase().includes(n)).slice(0, 40);
   }, [colors, q]);
-  const role = pick.role ? `${pick.role} color` : 'Color';
+  const role = pick.role || 'Color';
   return (
     <div className="adm-colorpick">
       <span className="adm-small"><strong>{role}:</strong> {pick.displayName || '—'} <span className="adm-muted">({pick.code || colorText(line)})</span></span>
