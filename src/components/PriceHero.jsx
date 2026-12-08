@@ -4,6 +4,8 @@ import { swatchesFor } from '../data/swatchData.js';
 import { defaultMovement } from '../lib/drive.js';
 import { useLineCatalog } from '../lib/useCatalog.js';
 import { priceRequest, usePriceState } from '../lib/estimate.js';
+import { buildSelection } from '../lib/lineSelection.js';
+import { saveDraft } from '../lib/drafts.js';
 
 // The homepage hero: choose a shade, type a size, and watch a shade resize and the real price appear. The price comes from the same
 // database function the product pages use (usePriceState), so what the visitor sees here is what the order page will show.
@@ -76,7 +78,19 @@ export default function PriceHero({ navigate }) {
   const ratio = Math.min(1.5, Math.max(0.45, (w > 0 && h > 0 ? w / h : 0.6)));
   const fabric = sw ? { backgroundImage: sw.tile || sw.thumb ? `url(${sw.tile || sw.thumb})` : undefined, backgroundColor: sw.previewColor || '#D9CDB8' } : { backgroundColor: '#D9CDB8' };
   const animKey = `${styleId}-${sw ? sw.id : 'x'}-${Math.round(ratio * 20)}`;
-  const go = (e) => { e.preventDefault(); navigate(`/products/${line?.slug || styleId}`); };
+  // hand the choices to the product page as its saved draft, so it opens with this style, color and size already in and the price showing
+  const go = (e) => {
+    e.preventDefault();
+    try {
+      const ch = sw && line ? choiceFor(styleId, sw) : null;
+      const mech = defaultMovement(styleId);
+      if (ch && w > 0 && h > 0) {
+        const { selection } = buildSelection(line, { ...ch, mech, extras: {} });
+        saveDraft(line.id, null, { selection, mech, mount: line.mounts[0], w: String(width), h: String(height), roomLabel: '', windowLabel: '', qty: '1', ui: styleId === 'roller' ? { frontFamily: sw.family, backFamily: 'solar' } : {} });
+      }
+    } catch { /* the page still opens, just empty */ }
+    navigate(`/products/${line?.slug || styleId}`);
+  };
 
   let note = null;
   if (!req) note = status === 'error' ? 'Pick a style to see its price.' : 'Enter a width and height to see your price.';

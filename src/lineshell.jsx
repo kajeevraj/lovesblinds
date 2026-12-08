@@ -250,6 +250,7 @@ export default function LineShell({
   if (!summary.length) summary.push(line.name);
 
   let k = 0;
+  const fineSummary = [!hideMount && mountObj?.name, !hideControl && mechName(line.id, mech, mechObj?.name, selection), room].filter(Boolean).join(' · ');
   const mountOptions = line.mounts.map((id) => ({ id, label: MOUNTS.find((m) => m.id === id).name, desc: MOUNT_INFO[id].desc, picture: MOUNT_PICTURES[id] }));
   return (
     <CatalogStatusContext.Provider value={catalog}>
@@ -292,24 +293,29 @@ export default function LineShell({
               </div>
               {header}
 
-              {leadSteps.map((st) => (
-                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-              ))}
-
               <Step n={++k} title="Size" hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
                 <SizeFields size={size} onChange={setSize} />
                 {tooSmall && <p className="s2-size-msg is-error" role="alert">{chk.tooSmall.map((t) => <span key={t.dim}>{t.text} </span>)}Please enter a larger size.</p>}
                 {chk.typo && <p className="s2-size-msg is-warn" role="status">{TYPO_TEXT}</p>}
               </Step>
 
+              {leadSteps.map((st) => (
+                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
+              ))}
+
+              {(typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps).map((st) => (
+                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
+              ))}
+
+              <MoreOptions title="Fine-tune" summary={fineSummary} open={!!edit}>
               {!hideMount && (
-                <Step n={++k} title="Mount">
+                <Step title="Mount">
                   <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
                 </Step>
               )}
 
               {!hideControl && (
-                <Step n={++k} title={controlTitle}>
+                <Step title={controlTitle}>
                   <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                     options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
                       id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
@@ -323,7 +329,7 @@ export default function LineShell({
               )}
               {usesDrive(line.id) && drive.movement === 'motorized' && (
                 <>
-                  <Step n={++k} title={line.id === 'cellular' ? 'Motor' : 'Power'}>
+                  <Step title={line.id === 'cellular' ? 'Motor' : 'Power'}>
                     {line.id === 'cellular' && (
                       <div className="s2-note-box"><div className="s2-note-title">{cellularMotorName(c.type)}</div><p>The motor matches the style you picked. It runs on a rechargeable battery, and the remote is included.</p></div>
                     )}
@@ -337,7 +343,7 @@ export default function LineShell({
                     )}
                   </Step>
                   {motorControlsFor(line.id, { double }).length > 1 && (
-                    <Step n={++k} title="How you control it">
+                    <Step title="How you control it">
                       <Cards label="Motor control" min={220} stack value={drive.control} onChange={(id) => setMech(formatMech(line.id, { ...drive, control: id }))}
                         options={motorControlsFor(line.id, { double }).filter((id) => opts.isOn('motor-control', id)).map((id) => ({ id, label: MOTOR_CONTROL_NAME[id], desc: MOTOR_CONTROL_COPY[id].replace('{hub}', `$${hubPrice}`) }))} />
                     </Step>
@@ -345,7 +351,7 @@ export default function LineShell({
                 </>
               )}
               {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
-                <Step n={++k} title={drive.movement === 'chain' ? 'Chain side' : 'Motor side'}
+                <Step title={drive.movement === 'chain' ? 'Chain side' : 'Motor side'}
                   hint={drive.movement === 'two-in-one' ? SIDE_NOTE_TWO_IN_ONE : drive.movement === 'motorized' ? (drive.power === 'wired' ? SIDE_NOTE_WIRED : SIDE_NOTE_BATTERY) : null}>
                   <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
                     options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
@@ -363,9 +369,11 @@ export default function LineShell({
                 </div>
               )}
 
-              {(typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps).map((st) => (
-                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-              ))}
+              <Step title="Which room is this for?">
+                <RoomFields choice={roomF.choice} custom={roomF.custom} windowLabel={roomF.windowLabel} onChange={setRoomF} />
+              </Step>
+
+              </MoreOptions>
 
               {Object.keys(chosen).some((key) => key !== 'bottomWrap') && (
                 <MoreOptions summary={extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ')}>
@@ -398,10 +406,6 @@ export default function LineShell({
                   )}
                 </MoreOptions>
               )}
-
-              <Step n={++k} title="Which room is this for?">
-                <RoomFields choice={roomF.choice} custom={roomF.custom} windowLabel={roomF.windowLabel} onChange={setRoomF} />
-              </Step>
 
               <EstimateCard view={view} qty={n} summary={summary} footer={footer}
                 checks={[...checks, { label: 'Width and height', done: sized }]}

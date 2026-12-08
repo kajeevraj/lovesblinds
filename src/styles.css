@@ -1774,3 +1774,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
   .s2-hero2-copy .s2-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .ph-fabric { animation: none; } .ph-window { transition: none; } }
+
+/* product page: the optional choices live in one collapsed "Fine-tune" block */
+.s2-step-sub { padding-top: 8px; }
+.s2-step-sub .s2-step-title { font-size: 17px; }
