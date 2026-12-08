@@ -392,3 +392,15 @@ button.adm-stat:hover { border-color: var(--charcoal); }
 .adm-table .adm-name .adm-link:hover { text-decoration: underline; color: var(--sage-dark); }
 .adm-table-hover tbody tr { cursor: pointer; }
 .adm-table-hover tbody tr:hover td { background: #faf8f3; }
+.adm-pills button.adm-pill-quiet { border-style: dashed; color: var(--ink-60); }
+.adm-pills button.adm-pill-quiet.is-current { background: var(--charcoal); color: #fff; border-style: solid; }
+
+/* status dropdown made of the colored tags */
+.adm-statuspicker { position: relative; }
+.adm-statuspicker-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 12px; border: 1px solid var(--ink-40); border-radius: 6px; background: #fff; cursor: pointer; color: var(--charcoal); }
+.adm-statuspicker-btn:hover { border-color: var(--charcoal); }
+.adm-statuspicker-btn .adm-badge { font-size: 13px; padding: 4px 12px; }
+.adm-statuspicker-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--hairline); border-radius: 8px; box-shadow: 0 8px 24px rgba(44, 40, 34, .16); }
+.adm-statuspicker-list li { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; cursor: pointer; min-height: 40px; }
+.adm-statuspicker-list li.is-active { background: var(--pale-sand); }
+.adm-statuspicker-list .adm-badge { font-size: 13px; padding: 4px 12px; }

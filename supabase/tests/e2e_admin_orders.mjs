@@ -55,7 +55,7 @@ try {
     const noteText = `Called, sizes confirmed ${label}`; await page.locator('textarea').fill(noteText); await save.click(); await page.getByText('Saved.').waitFor();
     const stored = (await api('GET', `/rest/v1/sent_orders?select=admin_note,status&customer->>name=eq.${tag}-Ada`, H(SVC))).body[0];
     check(`[${label}] a note is saved to the database`, stored.admin_note === noteText && stored.status === 'new');
-    await page.locator('select').selectOption('confirmed'); await save.click(); await page.getByText('Saved.').waitFor();
+    await page.locator('.adm-statuspicker-btn').click(); await page.getByRole('option', { name: 'Confirmed' }).click(); await save.click(); await page.getByText('Saved.').waitFor();
     check(`[${label}] changing the status sends only the status and the note`, patched && patched.status === 'confirmed' && Object.keys(patched).sort().join() === 'admin_note,status', JSON.stringify(patched));
     check(`[${label}] the five statuses are New, Confirmed, Ordered, Shipped, Cancelled`, (await page.locator('select option').allInnerTexts()).join('|') === 'New|Confirmed|Ordered|Shipped|Cancelled');
     check(`[${label}] the detail has an Edit order button and an order sheet download`, (await page.getByRole('button', { name: 'Edit order' }).count()) === 1 && (await page.getByRole('button', { name: /^Order sheet/ }).count()) === 1);
