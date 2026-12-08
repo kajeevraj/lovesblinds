@@ -177,7 +177,7 @@ export function HomePage({ navigate }) {
   return (
     <div className="page-fade home s2">
       <div className="s2-bar" role="note">
-        <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span><span>Love It Guarantee</span>
+        <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span>
       </div>
 
       <section className="s2-hero">
