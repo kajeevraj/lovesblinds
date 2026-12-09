@@ -12,10 +12,10 @@ import { MAX_QTY, clampQty } from '../lib/limits.js';
 // ---- Steps -------------------------------------------------------------------------------------------------------
 
 export function Step({ n, title, hint, children }) {
-  const id = `s2-step-${n}`;
+  const id = `s2-step-${n ?? title}`;
   return (
-    <section className="s2-step" aria-labelledby={id}>
-      <h2 id={id} className="s2-step-title"><span className="s2-step-num">{n}</span>{title}</h2>
+    <section className={`s2-step${n == null ? ' s2-step-sub' : ''}`} aria-labelledby={id}>
+      <h2 id={id} className="s2-step-title">{n != null && <span className="s2-step-num">{n}</span>}{title}</h2>
       {hint && <p className="s2-step-hint">{hint}</p>}
       {children}
     </section>
@@ -61,10 +61,10 @@ export function ColorDots({ label, options, value, onChange }) {
 }
 
 // "More options": the small choices with sensible defaults, folded away until asked for. `summary` says what is chosen now.
-export function MoreOptions({ summary, children }) {
+export function MoreOptions({ summary, title = 'More options', open = false, children }) {
   return (
-    <details className="s2-more">
-      <summary><span className="s2-more-title">More options</span><span className="s2-more-sum">{summary}</span></summary>
+    <details className="s2-more" open={open || undefined}>
+      <summary><span className="s2-more-title">{title}</span><span className="s2-more-sum">{summary}</span></summary>
       <div className="s2-more-body">{children}</div>
     </details>
   );

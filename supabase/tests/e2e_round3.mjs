@@ -193,9 +193,9 @@ try {
     check('Day & night: "Day: ..." and "Night: ..." on their own lines', lines.some((l) => /^Day: /.test(l)) && lines.some((l) => /^Night: /.test(l)), lines.join(' | '));
     // measuring guide, contact, home
     await page.goto(`${BASE}/measure`); check('measuring guide closing line: "Enter them as you build each blind."', /Enter them as you build each blind\./.test(await page.locator('main').innerText()) && !/Send them along/.test(await page.locator('main').innerText()));
-    await page.goto(`${BASE}/`); await page.locator('.s2-hero-card').waitFor();
-    await page.locator('.s2-hero-card').getByRole('link', { name: 'Start shopping' }).click(); await sleep(900);
-    check('home: "Start shopping" scrolls to the six style tiles and stays on the home page', new URL(page.url()).pathname === '/' && await page.evaluate(() => { const r = document.querySelector('#products').getBoundingClientRect(); return r.top >= -5 && r.top < 200; }));
+    await page.goto(`${BASE}/`); await page.locator('.s2-hero2').waitFor();
+    await page.locator('.s2-final').getByRole('link', { name: 'Build my shade' }).click(); await sleep(900);
+    check('home: "Build my shade" scrolls to the six style tiles and stays on the home page', new URL(page.url()).pathname === '/' && await page.evaluate(() => { const r = document.querySelector('#products').getBoundingClientRect(); return r.top >= -5 && r.top < 200; }));
     await page.route('**/api/contact', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, emailed: true }) }));
     await page.goto(`${BASE}/contact`); await page.locator('#c-name').fill('Alex'); await page.locator('#c-email').fill('a@b.co'); await page.locator('textarea').first().fill('Hello'); await page.getByRole('button', { name: /send message/i }).click(); await page.locator('.success-banner').waitFor(); await sleep(500);
     check('contact: after sending, the confirmation is on screen', await page.evaluate(() => { const r = document.querySelector('.success-banner').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
