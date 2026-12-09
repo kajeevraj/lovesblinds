@@ -6,6 +6,7 @@ import { useLineCatalog } from '../lib/useCatalog.js';
 import { priceRequest, usePriceState } from '../lib/estimate.js';
 import { buildSelection } from '../lib/lineSelection.js';
 import { saveDraft } from '../lib/drafts.js';
+import { resolveLook, lookOfSwatch } from '../room/textureBrowser.js';
 
 // The homepage hero: choose a shade, type a size, and watch a shade resize and the real price appear. The price comes from the same
 // database function the product pages use (usePriceState), so what the visitor sees here is what the order page will show.
@@ -67,6 +68,23 @@ export default function PriceHero({ navigate }) {
   useEffect(() => { setPickIdx(0); }, [styleId]);
   const sw = colors[pickIdx] || colors[0] || null;
 
+  // what each fabric looks like: the same drawing the color pickers and the 3D preview use (a seamless 256 px tile at the fabric's own color),
+  // never the supplier's close-up photo stretched over the window
+  const [tiles, setTiles] = useState({});
+  useEffect(() => {
+    let dead = false;
+    for (const c of colors) {
+      if (tiles[c.id]) continue;
+      resolveLook(lookOfSwatch(c), { small: true }).then((r) => {
+        if (dead) return;
+        const url = r.canvas.toDataURL('image/png');
+        setTiles((t) => (t[c.id] ? t : { ...t, [c.id]: { url, hex: r.hex } }));
+      }).catch(() => {});
+    }
+    return () => { dead = true; };
+  }, [colors]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tileOf = (c) => (c ? tiles[c.id] : null);
+
   const line = getLine(styleId);
   const w = parseFloat(width), h = parseFloat(height);
   const req = sw && line && w > 0 && h > 0 ? priceRequest(line, choiceFor(styleId, sw), defaultMovement(styleId), w, h) : null;
@@ -76,7 +94,8 @@ export default function PriceHero({ navigate }) {
 
   // the picture: a window with the same proportions as the size typed in, and the real fabric lowering over it
   const ratio = Math.min(1.5, Math.max(0.45, (w > 0 && h > 0 ? w / h : 0.6)));
-  const fabric = sw ? { backgroundImage: sw.tile || sw.thumb ? `url(${sw.tile || sw.thumb})` : undefined, backgroundColor: sw.previewColor || '#D9CDB8' } : { backgroundColor: '#D9CDB8' };
+  const tl = tileOf(sw);
+  const fabric = { backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 84px' : '96px 96px' };
   const animKey = `${styleId}-${sw ? sw.id : 'x'}-${Math.round(ratio * 20)}`;
   // hand the choices to the product page as its saved draft, so it opens with this style, color and size already in and the price showing
   const go = (e) => {
@@ -109,7 +128,7 @@ export default function PriceHero({ navigate }) {
         <div className="ph-view" aria-hidden="true">
           <div className="ph-window" style={{ '--r': ratio }}>
             <div className="ph-glass" />
-            <div className="ph-shade"><div key={animKey} className="ph-fabric" style={fabric} /></div>
+            <div className="ph-shade"><div key={animKey} className={`ph-fabric ph-k-${styleId}`} style={fabric} /></div>
             <div className="ph-bar" />
           </div>
           <div className="ph-dims"><span>{w > 0 ? `${width} in wide` : ''}</span><span>{h > 0 ? `${height} in high` : ''}</span></div>
@@ -122,7 +141,7 @@ export default function PriceHero({ navigate }) {
           <div className="ph-colors" aria-label="Color">
             {colors.map((c, i) => (
               <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
-                style={{ backgroundColor: c.previewColor || '#D9CDB8', backgroundImage: c.tile || c.thumb ? `url(${c.tile || c.thumb})` : undefined }} />
+                style={{ backgroundColor: tileOf(c)?.hex || c.previewColor || '#D9CDB8', backgroundImage: tileOf(c) ? `url(${tileOf(c).url})` : undefined }} />
             ))}
           </div>
           <div className="ph-price" aria-live="polite">
