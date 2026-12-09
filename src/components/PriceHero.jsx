@@ -90,12 +90,14 @@ function useTiles(colors) {
   return tiles;
 }
 
+const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")`;
 const mixWhite = (hex, t) => { const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#d9cdb8'; const c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return `rgb(${c.map((v) => Math.round(v + (255 - v) * t)).join(',')})`; };
 // zebra = alternating solid and sheer bands drawn flat (a tile squashed into a band looked blotchy); the rest wear the fabric tile
 const fabricStyle = (styleId, tl, sw) => {
   const hex = tl?.hex || sw?.previewColor || '#D9CDB8';
   if (styleId === 'zebra') return { backgroundColor: hex, backgroundImage: `repeating-linear-gradient(180deg, ${hex} 0, ${hex} 14px, ${mixWhite(hex, 0.7)} 14px, ${mixWhite(hex, 0.7)} 28px)` };
-  return { backgroundColor: hex, backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'roman' ? '5px 5px' : '7px 7px' };
+  // the fabric's own color plus a very fine generated grain (no photo tile, so no visible repeating pattern)
+  return { backgroundColor: hex, backgroundImage: GRAIN, backgroundSize: '160px 160px' };
 };
 
 // one style: a small window wearing the style, its name and its price for the size typed above
