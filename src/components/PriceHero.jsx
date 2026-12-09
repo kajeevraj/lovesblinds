@@ -108,11 +108,18 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
   const shown = useCount(price);
   useEffect(() => { if (selected) onSelectedData({ colors, tiles, sw, price, loading, result, req, line }); });
   const tl = sw ? tiles[sw.id] : null;
+  const st = fabricStyle(style.id, tl, sw), sk = `${sw ? sw.id : 'x'}-${tl ? 't' : 'n'}`;
+  // crossfade: keep the previous color underneath while the new one fades in over it
+  const [layers, setLayers] = useState([{ k: sk, st }]);
+  useEffect(() => {
+    setLayers((ls) => (ls[ls.length - 1].k === sk ? ls.map((l, i) => (i === ls.length - 1 ? { k: sk, st } : l)) : [...ls.slice(-1), { k: sk, st }]));
+  }, [sk, tl && tl.url]);
+  useEffect(() => { if (layers.length < 2) return; const t = setTimeout(() => setLayers((ls) => ls.slice(-1)), 500); return () => clearTimeout(t); }, [layers]);
   return (
     <button type="button" className={`ph-card${selected ? ' on' : ''}`} onClick={onSelect} aria-pressed={selected}>
       <span className="ph-mini" aria-hidden="true">
         <span className="ph-glass" />
-        <span className="ph-shade"><span className={`ph-fabric ph-k-${style.id}`} style={fabricStyle(style.id, tl, sw)} /></span>
+        <span className="ph-shade">{layers.map((l, i) => <span key={l.k} className={`ph-fabric ph-k-${style.id}${i === layers.length - 1 && layers.length > 1 ? ' ph-fade' : ''}`} style={l.st} />)}</span>
         <span className="ph-bar" />
       </span>
       <span className="ph-card-name">{style.label}</span>
