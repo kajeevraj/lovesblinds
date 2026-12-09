@@ -54,6 +54,9 @@ export function weaveTexture(spec, env, { mirrorV = true } = {}) {
   t.anisotropy = env.maxAniso || 1;
   t.repeat.set(1 / spec.tile[0], 1 / spec.tile[1]);
   t.userData.spec = spec;
+  // until the real picture arrives the texture is one white pixel: a texture with no picture samples as BLACK, which made the whole shade flash black
+  // (the flat color is multiplied by the texture); with white the cloth shows its flat color, then the weave replaces it
+  try { const ph = document.createElement('canvas'); ph.width = ph.height = 1; const x = ph.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); t.image = ph; t.needsUpdate = true; } catch { /* no DOM: the picture arrives as before */ }
   whenFabric(spec, (img, r) => {
     t.image = img;
     if (r) { t.userData.period = r.period || null; t.userData.mode = r.mode; t.userData.generated = r.source === 'generated'; }
