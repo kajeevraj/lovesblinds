@@ -92,7 +92,7 @@ const mixWhite = (hex, t) => { const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#d
 const fabricStyle = (styleId, tl, sw) => {
   const hex = tl?.hex || sw?.previewColor || '#D9CDB8';
   if (styleId === 'zebra') return { backgroundColor: hex, backgroundImage: `repeating-linear-gradient(180deg, ${hex} 0, ${hex} 14px, ${mixWhite(hex, 0.7)} 14px, ${mixWhite(hex, 0.7)} 28px)` };
-  return { backgroundColor: hex, backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: '14px 14px' };
+  return { backgroundColor: hex, backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'roman' ? '8px 8px' : '14px 14px' };
 };
 
 // one style: a small window wearing the style, its name and its price for the size typed above
@@ -112,7 +112,7 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
     <button type="button" className={`ph-card${selected ? ' on' : ''}`} onClick={onSelect} aria-pressed={selected}>
       <span className="ph-mini" aria-hidden="true">
         <span className="ph-glass" />
-        <span className="ph-shade"><span key={`${style.id}-${sw ? sw.id : 'x'}`} className={`ph-fabric ph-k-${style.id}`} style={fabricStyle(style.id, tl, sw)} /></span>
+        <span className="ph-shade"><span className={`ph-fabric ph-k-${style.id}`} style={fabricStyle(style.id, tl, sw)} /></span>
         <span className="ph-bar" />
       </span>
       <span className="ph-card-name">{style.label}</span>
