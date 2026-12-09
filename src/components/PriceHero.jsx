@@ -7,6 +7,7 @@ import { priceRequest, usePriceState } from '../lib/estimate.js';
 import { buildSelection } from '../lib/lineSelection.js';
 import { saveDraft } from '../lib/drafts.js';
 import { resolveLook, lookOfSwatch } from '../room/textureBrowser.js';
+import { makePick } from './SwatchPicker.jsx';
 
 // The homepage hero: choose a shade, type a size, and watch a shade resize and the real price appear. The price comes from the same
 // database function the product pages use (usePriceState), so what the visitor sees here is what the order page will show.
@@ -39,8 +40,10 @@ function useCount(target) {
   return v;
 }
 
-const choiceFor = (id, sw) => {
-  if (!sw) return null;
+// the product pages hold a color as a pick ({ swatchId, fabricId, code ... }), not as the catalog swatch itself
+const choiceFor = (id, swatch) => {
+  if (!swatch) return null;
+  const sw = makePick(swatch, null);
   switch (id) {
     case 'roller': return { mode: 'single', front: sw };
     case 'roman': return { pick: sw, lining: 'light-filtering', romanStyle: 'flat' };
