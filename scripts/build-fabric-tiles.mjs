@@ -159,12 +159,20 @@ function zebra(img, family) {
     const r = flattestRect(img, 0.22), cloth = wovenTile(img.rgb, img.w, img.h, r);
     const W = TILE, ratio = 0.58, P = 100, sH = Math.round(P * ratio), o = new Uint8ClampedArray(W * P * 3);
     const want = hexRgb(zebraColors(img.rgb, img.w, img.h, family).hex), have = meanRgb(cloth);
+    // most of these zebras have a white or pale sheer, but some have a DARK one (Taupe Gray: a pale solid with a charcoal mesh): when the photo holds a clear
+    // share of cloth much darker than the solid, that is the sheer, and its color is taken from those pixels (still drawn see-through on the card)
+    const wl = 0.3 * want[0] + 0.59 * want[1] + 0.11 * want[2], dark = [0, 0, 0]; let nd = 0, nAll = 0;
+    for (let i = 0; i < img.rgb.length; i += 12) { nAll++; const l = lumAt(img.rgb, i); if (l < wl - 50) { nd++; for (let c = 0; c < 3; c++) dark[c] += img.rgb[i + c]; } }
+    let darkSheer = nd > nAll * 0.04 && wl > 120 ? dark.map((v) => v / nd) : null;
+    if (darkSheer && 0.3 * darkSheer[0] + 0.59 * darkSheer[1] + 0.11 * darkSheer[2] > wl - 75) darkSheer = null;      // only shadow on a white cloth
+    // a dark solid (Black White): its sheer is the lighter cloth of the photo (a mid grey), not white
+    if (wl < 120) { const li = [0, 0, 0]; let nl = 0; for (let i = 0; i < img.rgb.length; i += 12) { const l = lumAt(img.rgb, i); if (l > wl + 40 && l < 235) { nl++; for (let c = 0; c < 3; c++) li[c] += img.rgb[i + c]; } } if (nl > nAll * 0.05) darkSheer = li.map((v) => v / nl); }
     // the cloth is drawn at about a third of the tile's width per band pair height, so its weave reads at the photo's fine scale
     for (let y = 0; y < P; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) {
       const v = cloth[(((y * 2) % TILE) * TILE + ((x * 2) % TILE)) * 3 + c] - have[c] + want[c];
-      o[(y * W + x) * 3 + c] = y < sH ? v : v + (255 - v) * 0.8;
+      o[(y * W + x) * 3 + c] = y < sH ? v : darkSheer ? v - want[c] + darkSheer[c] : v + (255 - v) * 0.8;
     }
-    return zebraOut(o, W, P, sH, 'no bands in photo: flattest cloth, sheer made from it');
+    return zebraOut(o, W, P, sH, darkSheer ? `no bands in photo: dark sheer ${hexOfRgb(darkSheer)} from the photo` : 'no bands in photo: flattest cloth, sheer made from it');
   }
   const tallest = (rs) => rs.slice().sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0];
   const [s0, s1] = tallest(b.solidRows), [h0, h1] = tallest(b.sheerRows);
