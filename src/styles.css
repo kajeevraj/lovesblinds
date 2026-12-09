@@ -1788,7 +1788,39 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .ph-k-roman::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.26) 0, rgba(255,255,255,.1) 7px, rgba(0,0,0,0) 15px, rgba(0,0,0,.16) 27px, rgba(0,0,0,.42) 33px, rgba(0,0,0,.08) 34px, rgba(0,0,0,0) 36px); background-size: 100% 36px; }
 .ph-k-cellular::after { background: none; }
 .ph-k-shangri-la::after { background: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%, rgba(0,0,0,.05)); }
-.ph-k-zebra::after { background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(255,255,255,.08) 50%, rgba(0,0,0,.06)); }
+.ph-k-zebra::after { background: linear-gradient(90deg, rgba(0,0,0,.04), rgba(255,255,255,.04) 50%, rgba(0,0,0,.04)); }
+
+/* the fabric tiles (src/lib/fabricTileStyle.js) and how each style moves. A card plays its style's motion when it is chosen or hovered:
+   roller rolls up, roman and cellular lift with the cloth gathering on the bottom rail, shangri-la vanes turn shut and open, a zebra's front layer slides
+   over its back layer (its solid bands cover the back's sheer bands, closing it) */
+@property --lift { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --o { syntax: '<number>'; inherits: true; initial-value: 0.72; }
+@property --zt { syntax: '<number>'; inherits: true; initial-value: 0; }
+.ph-fabric { --lift: 0; background-image: var(--fab); background-size: var(--fw) var(--fh); bottom: calc(var(--lift) * 100%); }
+.ph-k-roller { background-position: left bottom; }
+.ph-k-zebra { background-image: var(--front, none), var(--fab); background-size: var(--fw) var(--fh); background-position: 0 calc(var(--zt) * var(--zs, 0px)), 0 0; }
+.ph-k-shangri-la {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.06) 0, rgba(0,0,0,.07) calc(var(--o) * 100% - 1px), rgba(0,0,0,.17) calc(var(--o) * 100%), rgba(0,0,0,.17) calc(var(--o) * 100% + 4%), rgba(255,255,255,.2) calc(var(--o) * 100% + 4%), rgba(255,255,255,.2) 100%),
+    linear-gradient(180deg, rgba(var(--vn, 0,0,0), calc(var(--vk, 0) * .85)) 0, rgba(var(--vn, 0,0,0), var(--vk, 0)) calc(var(--o) * 100%), rgba(var(--vn, 0,0,0), 0) calc(var(--o) * 100%)),
+    var(--face, var(--fab));
+  background-size: 100% var(--fh), 100% var(--fh), var(--fw) var(--fh);
+}
+.ph-k-shangri-la[style*="--face"]::after { background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,0) 42%, rgba(0,0,0,.04)); }
+.ph-hem { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(#DCD5C9, #A79D8E); box-shadow: 0 1px 2px rgba(0,0,0,.25); z-index: 2; }
+.ph-stack { position: absolute; left: 0; right: 0; bottom: 3px; height: calc(var(--lift) * 40px); background-color: inherit; background-image: var(--fab); background-repeat: repeat; background-position: left bottom; z-index: 1; }
+.ph-k-cellular .ph-stack { background-size: var(--fw) calc(var(--fh) * .22); box-shadow: inset 0 1px 2px rgba(0,0,0,.18); }
+.ph-k-roman .ph-stack { height: calc(var(--lift) * 56px); background-size: var(--fw) var(--fh); }
+.ph-k-roman .ph-stack::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.04) 4px, rgba(0,0,0,.1) 8px, rgba(0,0,0,.38) 11px, rgba(0,0,0,0) 12px); background-position: left bottom; }
+.ph-k-roller .ph-stack, .ph-k-zebra .ph-stack, .ph-k-shangri-la .ph-stack { display: none; }
+@keyframes ph-lift { 0% { --lift: 0; } 42%, 58% { --lift: .42; } 100% { --lift: 0; } }
+@keyframes ph-vanes { 0% { --o: .72; } 38%, 62% { --o: 1; } 100% { --o: .72; } }
+@keyframes ph-slide { 0% { --zt: 0; } 38%, 62% { --zt: 1; } 100% { --zt: 0; } }
+.ph-play.ph-k-roller, .ph-play.ph-k-roman, .ph-play.ph-k-cellular { animation: ph-lift 2.8s cubic-bezier(.45,.05,.4,1) both; }
+.ph-play.ph-k-shangri-la { animation: ph-vanes 2.6s ease-in-out both; }
+.ph-play.ph-k-zebra { animation: ph-slide 2.6s ease-in-out both; }
+.ph-play.ph-fade { animation-name: ph-fadein; }
+@media (prefers-reduced-motion: reduce) { .ph-play { animation: none !important; } }
 
 /* hero v3: every style at once, side by side, priced for the typed size */
 .s2-hero2-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }

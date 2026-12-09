@@ -1,5 +1,6 @@
 import { fabricArtStyle, paramsOfSwatch } from '../lib/fabricArt.js';
 import FABRIC_TILES from '../data/fabricTiles.json';
+import { tileStyle } from '../lib/fabricTileStyle.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLine } from '../data/lines.js';
 import { swatchesFor } from '../data/swatchData.js';
@@ -97,12 +98,12 @@ function useTiles(colors) {
 const fabricStyle = (styleId, tl, sw, zi) => {
   // the color's own fabric, cut from its supplier photo (scripts/build-fabric-tiles.mjs): its real color and texture
   const t = sw && FABRIC_TILES[sw.id];
-  if (t) return { backgroundColor: t.c, backgroundImage: `url(${t.f})`, backgroundSize: `${t.w}px ${t.h}px` };
+  if (t) return tileStyle(t);
   return fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', { ...(sw ? paramsOfSwatch(sw.id) : null), t: (sw && (typeOfSwatch(lookOfSwatch(sw)))) || undefined, sheerHex: zi?.sheerHex });
 };
 
 // one style: a small window wearing the style, its name and its price for the size typed above
-function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
+function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData, playDelay = 0 }) {
   const colors = useStyleColors(style);
   const tiles = useTiles(colors);
   const sw = colors[pickIdx] || colors[0] || null;
@@ -123,11 +124,20 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
     setLayers((ls) => (ls[ls.length - 1].k === sk ? ls.map((l, i) => (i === ls.length - 1 ? { k: sk, st } : l)) : [...ls.slice(-1), { k: sk, st }]));
   }, [sk, tl && tl.url]);
   useEffect(() => { if (layers.length < 2) return; const t = setTimeout(() => setLayers((ls) => ls.slice(-1)), 500); return () => clearTimeout(t); }, [layers]);
+  // the style's own motion (styles.css .ph-play): once when the cards first show (one after another), and again when a card is hovered or chosen
+  const [play, setPlay] = useState(0);
+  const start = () => setPlay((p) => (p > 0 ? p : 1));
+  useEffect(() => { const t = setTimeout(start, 700 + playDelay); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (selected) start(); }, [selected]);
+  const moving = play > 0 && layers.length < 2;
   return (
-    <button type="button" className={`ph-card${selected ? ' on' : ''}`} onClick={onSelect} aria-pressed={selected}>
+    <button type="button" className={`ph-card${selected ? ' on' : ''}`} onClick={onSelect} onMouseEnter={start} aria-pressed={selected}>
       <span className="ph-mini" aria-hidden="true">
         <span className="ph-glass" />
-        <span className="ph-shade">{layers.map((l, i) => <span key={l.k} className={`ph-fabric ph-k-${style.id}${i === layers.length - 1 && layers.length > 1 ? ' ph-fade' : ''}`} style={l.st} />)}</span>
+        <span className="ph-shade">{layers.map((l, i) => (
+          <span key={l.k} className={`ph-fabric ph-k-${style.id}${i === layers.length - 1 && layers.length > 1 ? ' ph-fade' : ''}${moving ? ' ph-play' : ''}`} style={l.st} onAnimationEnd={(e) => { if (e.animationName !== 'ph-fadein') setPlay(0); }}>
+            <span className="ph-stack" /><span className="ph-hem" />
+          </span>))}</span>
         <span className="ph-bar" />
       </span>
       <span className="ph-card-name">{style.label}</span>
@@ -179,8 +189,8 @@ export default function PriceHero({ navigate }) {
         <p className="ph-lead">Your size, priced in every style. Tap one to choose it.</p>
       </div>
       <div className="ph-cards" role="group" aria-label="Shade style">
-        {STYLES.map((st) => (
-          <StyleCard key={st.id} style={st} selected={st.id === styleId} onSelect={() => setStyleId(st.id)} width={width} height={height} pickIdx={picks[st.id] || 0} onSelectedData={st.id === styleId ? setSelIfChanged(setSel) : noop} />
+        {STYLES.map((st, i) => (
+          <StyleCard key={st.id} playDelay={i * 450} style={st} selected={st.id === styleId} onSelect={() => setStyleId(st.id)} width={width} height={height} pickIdx={picks[st.id] || 0} onSelectedData={st.id === styleId ? setSelIfChanged(setSel) : noop} />
         ))}
       </div>
       <div className="ph-pick">
