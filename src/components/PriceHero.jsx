@@ -85,7 +85,7 @@ function useTiles(colors) {
   return tiles;
 }
 
-const fabricStyle = (styleId, tl, sw) => ({ backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 84px' : '96px 96px' });
+const fabricStyle = (styleId, tl, sw) => ({ backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 40px' : '22px 22px' });
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
