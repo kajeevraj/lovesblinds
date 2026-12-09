@@ -211,8 +211,23 @@ function zebra(img, family) {
   // each band's rows: lighting evened left to right, and every row brought to the band's own average brightness band-wide trend removed (no light/dark
   // blotches), keeping the fine streaks of the yarn
   const band = (y0, y1, H) => evenRows(evenColumns(rectResample(img.rgb, img.w, img.h, { x: x0, y: y0, w: cw, h: y1 - y0 }, W, H), W, H), W, H);
-  const o = new Uint8ClampedArray(W * P * 3); o.set(band(a0, a1, sH), 0); o.set(band(c0, c1, hH), W * sH * 3);
+  let solidT = band(a0, a1, sH);
+  // a heavily flecked solid (Black White): at card size the flecks repeat as blotches, so they are drawn out along each row into the fine horizontal
+  // streaks the cloth reads as from a step back
+  if (b.byTexture) solidT = streaks(solidT, W, sH);
+  const o = new Uint8ClampedArray(W * P * 3); o.set(solidT, 0); o.set(band(c0, c1, hH), W * sH * 3);
   return zebraOut(seamlessX(o, W, P), W, P, sH, `bands ${Math.round(ratio * 100)}% solid${b.byTexture ? ' (told apart by texture)' : ''}`);
+}
+function streaks(img, W, H) {
+  const o = new Uint8ClampedArray(img.length), R = 40;
+  for (let y = 0; y < H; y++) for (let c = 0; c < 3; c++) {
+    let t = 0; for (let k = -R; k <= R; k++) t += img[(y * W + ((k + W) % W)) * 3 + c];
+    for (let x = 0; x < W; x++) {
+      const avg = t / (2 * R + 1); o[(y * W + x) * 3 + c] = 0.85 * avg + 0.15 * img[(y * W + x) * 3 + c];
+      t += img[(y * W + ((x + R + 1) % W)) * 3 + c] - img[(y * W + ((x - R + W) % W)) * 3 + c];
+    }
+  }
+  return o;
 }
 // keeps each row's fine difference from its neighbours (the streaks) but removes slow changes down the band (a band lit unevenly top to bottom)
 function evenRows(img, W, H) {
