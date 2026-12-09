@@ -60,8 +60,10 @@ function useStyleColors(style) {
     const all = swatchesFor(style.catalog).filter((s) => s.thumb || s.previewColor);
     const want = style.id === 'roller' ? all.filter((s) => s.family === 'solar' || s.family === 'blackout') : all;
     const list = want.length ? want : all;
+    const rank = ['White','Cream/Ivory','Beige/Tan','Gray','Blue','Green','Brown','Charcoal/Black'];
+    const ord = (s) => { const i = rank.indexOf(s.colorFamily); return i < 0 ? 99 : i; };
     const seen = new Set(), out = [];
-    for (const s of list) { const k = s.colorFamily || s.id; if (seen.has(k)) continue; seen.add(k); out.push(s); if (out.length >= 7) break; }
+    for (const s of list.slice().sort((a, b) => ord(a) - ord(b))) { const k = s.colorFamily || s.id; if (seen.has(k)) continue; seen.add(k); out.push(s); if (out.length >= 7) break; }
     return out;
   }, [status, style]);
 }
@@ -85,7 +87,7 @@ function useTiles(colors) {
   return tiles;
 }
 
-const fabricStyle = (styleId, tl, sw) => ({ backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 40px' : '22px 22px' });
+const fabricStyle = (styleId, tl, sw) => ({ backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 40px' : '14px 14px' });
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
