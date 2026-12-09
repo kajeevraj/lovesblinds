@@ -7,7 +7,7 @@ import { useLineCatalog } from '../lib/useCatalog.js';
 import { priceRequest, usePriceState } from '../lib/estimate.js';
 import { buildSelection } from '../lib/lineSelection.js';
 import { saveDraft } from '../lib/drafts.js';
-import { resolveLook, lookOfSwatch } from '../room/textureBrowser.js';
+import { resolveLook, lookOfSwatch, typeOfSwatch } from '../room/textureBrowser.js';
 import { makePick } from './SwatchPicker.jsx';
 
 // The homepage hero: choose a shade, type a size, and watch a shade resize and the real price appear. The price comes from the same
@@ -92,7 +92,8 @@ function useTiles(colors) {
 }
 
 // each style wears its own generated cloth, drawn from the fabric's color (src/lib/fabricArt.js)
-const fabricStyle = (styleId, tl, sw) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8');
+// ... and by the kind of cloth that color is (linen, slub, mesh, tweed, twill, smooth...), the measured type already stored per swatch
+const fabricStyle = (styleId, tl, sw) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', sw ? typeOfSwatch(lookOfSwatch(sw)) : 'linen');
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {

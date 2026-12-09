@@ -1785,9 +1785,9 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 /* the hero shade takes the look of its style: folds, honeycomb pleats, vanes */
 .ph-fabric::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .ph-k-roller::after { background: linear-gradient(90deg, rgba(0,0,0,.08), rgba(255,255,255,.1) 45%, rgba(0,0,0,.06)); }
-.ph-k-roman::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.16) 0, rgba(255,255,255,0) 6px, rgba(0,0,0,0) 30px, rgba(0,0,0,.26) 42px, rgba(0,0,0,.05) 44px); }
+.ph-k-roman::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.26) 0, rgba(255,255,255,.1) 7px, rgba(0,0,0,0) 15px, rgba(0,0,0,.16) 27px, rgba(0,0,0,.42) 33px, rgba(0,0,0,.08) 34px, rgba(0,0,0,0) 36px); background-size: 100% 36px; }
 .ph-k-cellular::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,0) 3px, rgba(0,0,0,0) 12px, rgba(0,0,0,.24) 15px, rgba(0,0,0,.04) 16px); }
-.ph-k-shangri-la::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.3) 0, rgba(255,255,255,0) 4px, rgba(0,0,0,0) 20px, rgba(0,0,0,.28) 26px, rgba(0,0,0,.05) 28px); }
+.ph-k-shangri-la::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.34) 0, rgba(255,255,255,.08) 6px, rgba(0,0,0,0) 14px, rgba(0,0,0,.12) 22px, rgba(0,0,0,.26) 28px, rgba(0,0,0,.04) 29px), linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,0) 40%, rgba(0,0,0,.05)); }
 .ph-k-zebra::after { background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(255,255,255,.08) 50%, rgba(0,0,0,.06)); }
 
 /* hero v3: every style at once, side by side, priced for the typed size */
