@@ -21,6 +21,9 @@ const STYLES = [
 const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 
 // counts up (or down) to a number so a new price is noticed
+// the last real price, kept on screen while the next one loads (no flashing dots)
+function useHeld(v) { const r = useRef(null); if (v != null) r.current = v; return v != null ? v : r.current; }
+
 function useCount(target) {
   const [v, setV] = useState(target);
   const from = useRef(target);
@@ -105,7 +108,7 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
   const req = sw && line && w > 0 && h > 0 ? priceRequest(line, choiceFor(style.id, sw), defaultMovement(style.id), w, h) : null;
   const { loading, result } = usePriceState(req);
   const price = result && result.price != null ? Number(result.price) : null;
-  const shown = useCount(price);
+  const held = useHeld(price), shown = useCount(held);
   useEffect(() => { if (selected) onSelectedData({ colors, tiles, sw, price, loading, result, req, line }); });
   const tl = sw ? tiles[sw.id] : null;
   const st = fabricStyle(style.id, tl, sw), sk = `${sw ? sw.id : 'x'}-${tl ? 't' : 'n'}`;
@@ -123,7 +126,7 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
         <span className="ph-bar" />
       </span>
       <span className="ph-card-name">{style.label}</span>
-      <span className="ph-card-price">{price != null && !loading ? money(shown ?? price) : loading ? '…' : result && (result.custom_size || result.price_on_request) ? 'By quote' : ' '}</span>
+      <span className={`ph-card-price${loading ? ' ph-wait' : ''}`}>{held != null && (loading || price != null) ? money(shown ?? held) : result && (result.custom_size || result.price_on_request) ? 'By quote' : ' '}</span>
     </button>
   );
 }
@@ -136,7 +139,7 @@ export default function PriceHero({ navigate }) {
   const [sel, setSel] = useState({ colors: [], tiles: {}, sw: null, price: null, loading: false, result: null, req: null, line: null });
   useEffect(() => { setPickIdx(0); }, [styleId]);
   const { colors, tiles, sw, price, loading, result, req, line } = sel;
-  const shown = useCount(price);
+  const held = useHeld(price), shown = useCount(held);
   const w = parseFloat(width), h = parseFloat(height);
 
   // hand the choices to the product page as its saved draft, so it opens with this style, color and size already in and the price showing
@@ -182,10 +185,10 @@ export default function PriceHero({ navigate }) {
           ))}
         </div>
         <div className="ph-price" aria-live="polite">
-          {price != null && !loading ? (<><span className="ph-amt">{money(shown ?? price)}</span><span className="ph-per">{styleName}{sw?.displayName ? `, ${sw.displayName}` : ''}, {width} × {height} in</span></>)
-            : loading ? <span className="ph-amt ph-dim">…</span> : <span className="ph-note">{note}</span>}
+          {held != null && (loading || price != null) ? (<><span className={`ph-amt${loading ? ' ph-wait' : ''}`}>{money(shown ?? held)}</span><span className="ph-per">{styleName}{sw?.displayName ? `, ${sw.displayName}` : ''}, {width} × {height} in</span></>)
+            : <span className="ph-note">{note}</span>}
         </div>
-        {price != null && !loading && <p className="ph-fine">Free shipping, ships in 2-3 weeks. Final price confirmed in writing within 48 hours.</p>}
+        {held != null && (loading || price != null) && <p className="ph-fine">Free shipping, ships in 2-3 weeks. Final price confirmed in writing within 48 hours.</p>}
         <a className="s2-btn s2-btn-brass ph-go" href={`/products/${line?.slug || styleId}`} onClick={go}>Build this shade</a>
       </div>
     </div>

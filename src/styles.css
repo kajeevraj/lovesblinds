@@ -1841,3 +1841,6 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-light-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1000px) { .s2-light-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .s2-light-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.ph-card-price, .ph-amt { transition: opacity .4s ease; }
+.ph-wait { opacity: .45; }
