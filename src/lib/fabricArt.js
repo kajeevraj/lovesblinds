@@ -31,7 +31,8 @@ const mix = (c, t, to = 255) => c.map((v) => v + (to - v) * t);
 const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
 const lim = (x, a, b) => Math.max(a, Math.min(b, x));
 
-export function fabricArtStyle(styleId, hex, p = {}) {
+export function fabricArtStyle(styleId, hexIn, p = {}) {
+  const hex = /^#[0-9a-f]{6}$/i.test(p.x || '') ? p.x : hexIn;      // the color measured from the photo itself, else the one handed in
   const c = parse(hex), L = lum(c), dark = L < 90;
   const type = p.t || 'linen', k = lim((p.s ?? 10) / 10, 0.25, 2.2), coh = lim(p.c ?? 0.35, 0, 1), horiz = (p.h ?? 0.6) >= 0.5;
   // darker cloth shows its light threads more, pale cloth its dark ones
@@ -59,7 +60,7 @@ export function fabricArtStyle(styleId, hex, p = {}) {
   };
 
   if (styleId === 'zebra') {
-    const sheer = p.sheerHex && /^#[0-9a-f]{6}$/i.test(p.sheerHex) ? p.sheerHex : rgb(mix(c, 0.86)), solid = rgb(c), g = woven(1);
+    const sheer = /^#[0-9a-f]{6}$/i.test(p.y || '') ? p.y : p.sheerHex && /^#[0-9a-f]{6}$/i.test(p.sheerHex) ? p.sheerHex : rgb(mix(c, 0.86)), solid = rgb(c), g = woven(1);
     return {
       backgroundColor: solid,
       backgroundImage: [`repeating-linear-gradient(180deg, transparent 0 14px, ${sheer} 14px 28px)`, ...g.layers, `linear-gradient(${solid}, ${solid})`].join(', '),
@@ -67,14 +68,26 @@ export function fabricArtStyle(styleId, hex, p = {}) {
     };
   }
   if (styleId === 'cellular') {
-    return { backgroundColor: rgb(c), backgroundImage: noise({ fx: 1.1, fy: 1.1, seed: 4, rgb: '0 0 0', gain: 0.25, bias: -0.1, oct: 1 }), backgroundSize: '200px 200px' };
+    // the cells: a lit top face and a shaded underside, in the two colors the photo shows, with a fine crease between cells
+    const lit = c, shade = /^#[0-9a-f]{6}$/i.test(p.y || '') ? parse(p.y) : mix(c, 0.18, 0);
+    return {
+      backgroundColor: rgb(lit),
+      backgroundImage: [`repeating-linear-gradient(180deg, ${rgb(mix(lit, 0.05))} 0, ${rgb(lit)} 18%, ${rgb(mix(lit, 0.04, 0))} 40%, ${rgb(mix(shade, 0.02))} 52%, ${rgb(shade)} 82%, ${rgb(mix(shade, 0.22, 0))} 98%, ${rgb(mix(shade, 0.45, 0))} 100%)`].join(', '),
+      backgroundSize: '20px 20px',
+    };
   }
   if (styleId === 'shangri-la') {
-    // translucent cloth on vanes: the true color (a little lifted), with fine threads along the vane
+    // two cloths: the front SHEER veil (color x) lying over the VANE fabric (color y) that shows through it, the vanes open and tilted
+    const sheerC = c, vane = /^#[0-9a-f]{6}$/i.test(p.y || '') ? parse(p.y) : mix(c, 0.1, 0);
+    const veil = `rgba(${sheerC.map(clamp).join(',')},0.5)`;
     return {
-      backgroundColor: rgb(mix(c, 0.18)),
-      backgroundImage: [noise({ fx: 0.55, fy: 0.006, seed: 2, rgb: '0 0 0', gain: 0.45 * k, bias: -0.2 * k }), noise({ fx: 0.5, fy: 0.006, seed: 6, rgb: '1 1 1', gain: 0.45 * k, bias: -0.2 * k })].join(', '),
-      backgroundSize: `${A}, ${A}`,
+      backgroundColor: rgb(vane),
+      backgroundImage: [
+        ...(type === 'slub' || type === 'linen' ? [noise({ fx: 0.02, fy: 0.5, seed: 2, rgb: '0 0 0', gain: 0.3 * k, bias: -0.15 * k }), noise({ fx: 0.02, fy: 0.45, seed: 6, rgb: '1 1 1', gain: 0.35 * k, bias: -0.17 * k })] : [fine(0.5)]),
+        `linear-gradient(${veil}, ${veil})`,
+        `repeating-linear-gradient(180deg, ${rgb(mix(vane, 0.22))} 0, ${rgb(mix(vane, 0.1))} 20%, ${rgb(vane)} 50%, ${rgb(mix(vane, 0.2, 0))} 88%, ${rgb(mix(vane, 0.4, 0))} 100%)`,
+      ].join(', '),
+      backgroundSize: `${type === 'slub' || type === 'linen' ? `${A}, ${A}` : F}, auto, 30px 30px`,
     };
   }
   const g = woven(styleId === 'roman' ? 0.8 : 1);

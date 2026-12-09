@@ -181,7 +181,7 @@ export default function PriceHero({ navigate }) {
         <div className="ph-colors" aria-label={`${styleName} color`}>
           {colors.map((c, i) => (
             <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
-              style={{ backgroundColor: tiles[c.id]?.hex || c.previewColor || '#D9CDB8', backgroundImage: tiles[c.id] ? `url(${tiles[c.id].url})` : undefined }} />
+              style={{ backgroundColor: paramsOfSwatch(c.id)?.x || tiles[c.id]?.hex || c.previewColor || '#D9CDB8' }} />
           ))}
           {totalColors > colors.length && <a className="ph-more" href={`/products/${line?.slug || styleId}`} onClick={go}>+{totalColors - colors.length} more</a>}
         </div>
