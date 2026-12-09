@@ -1,3 +1,4 @@
+import { fabricArtStyle } from '../lib/fabricArt.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLine } from '../data/lines.js';
 import { swatchesFor } from '../data/swatchData.js';
@@ -90,18 +91,8 @@ function useTiles(colors) {
   return tiles;
 }
 
-const SLUB = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='h'><feTurbulence type='fractalNoise' baseFrequency='0.015 0.55' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.4 -0.1'/></filter><rect width='220' height='220' filter='url(%23h)'/></svg>")`;
-const SLUBV = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='0.5 0.02' numOctaves='2' seed='8' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 -0.08'/></filter><rect width='220' height='220' filter='url(%23v)'/></svg>")`;
-// a natural woven look: fine warp and weft threads, uneven slubs in both directions, all generated (no photo tile, nothing that repeats visibly)
-const GRAIN = `repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, rgba(255,255,255,.04) 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, rgba(255,255,255,.035) 1px 3px), ${SLUB}, ${SLUBV}`;
-const mixWhite = (hex, t) => { const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#d9cdb8'; const c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return `rgb(${c.map((v) => Math.round(v + (255 - v) * t)).join(',')})`; };
-// zebra = alternating solid and sheer bands drawn flat (a tile squashed into a band looked blotchy); the rest wear the fabric tile
-const fabricStyle = (styleId, tl, sw) => {
-  const hex = tl?.hex || sw?.previewColor || '#D9CDB8';
-  if (styleId === 'zebra') return { backgroundColor: hex, backgroundImage: `repeating-linear-gradient(180deg, ${hex} 0, ${hex} 14px, ${mixWhite(hex, 0.7)} 14px, ${mixWhite(hex, 0.7)} 28px)` };
-  // the fabric's own color plus a very fine generated grain (no photo tile, so no visible repeating pattern)
-  return { backgroundColor: hex, backgroundImage: GRAIN, backgroundSize: 'auto, auto, 220px 220px, 220px 220px' };
-};
+// each style wears its own generated cloth, drawn from the fabric's color (src/lib/fabricArt.js)
+const fabricStyle = (styleId, tl, sw) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8');
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
