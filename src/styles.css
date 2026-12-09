@@ -1834,3 +1834,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-hero2-photo img, .s2-hero2-photo picture { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 960px) { .s2-hero2-top { grid-template-columns: 1fr; gap: 20px; } .s2-hero2-photo { aspect-ratio: 16 / 10; } }
 @media (min-width: 961px) { .s2-hero2-photo { aspect-ratio: 16 / 9; } }
+/* four light cards: four across, then two by two, then one column */
+.s2-light-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1000px) { .s2-light-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .s2-light-grid { grid-template-columns: minmax(0, 1fr); } }

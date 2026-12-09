@@ -163,9 +163,10 @@ const FAQ = [
   ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
 const LIGHT = [
-  { photo: "shangri-la", slug: "shangri-la", title: "Soft, glowing light", text: "Shangri-La, Zebra and sheer curtains" },
+  { photo: "room-office", slug: "zebra", title: "Soft, glowing light", text: "Zebra and Shangri-La shades for a home office" },
+  { photo: "room-kitchen", slug: "roman", title: "Warm and tailored", text: "Roman shades for kitchens and dining rooms" },
+  { photo: "room-bedroom", slug: "roller", title: "Room darkening", text: "Blackout roller shades for bedrooms, nurseries and home theaters" },
   { photo: "screen-view", slug: "roller", title: "Less glare, keep the view", text: "Solar and screen view roller shades" },
-  { photo: "blackout", slug: "roller", title: "Room darkening", text: "Good for bedrooms, nurseries and home theaters." },
 ];
 const MEASURE = [
   ["Choose inside or outside mount", "Inside sits within the window frame. Outside covers the frame from the wall."],
