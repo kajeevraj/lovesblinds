@@ -1785,7 +1785,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 /* the hero shade takes the look of its style: folds, honeycomb pleats, vanes */
 .ph-fabric::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .ph-k-roller::after { background: linear-gradient(90deg, rgba(0,0,0,.08), rgba(255,255,255,.1) 45%, rgba(0,0,0,.06)); }
-.ph-k-roman::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.26) 0, rgba(255,255,255,.1) 7px, rgba(0,0,0,0) 15px, rgba(0,0,0,.16) 27px, rgba(0,0,0,.42) 33px, rgba(0,0,0,.08) 34px, rgba(0,0,0,0) 36px); background-size: 100% 36px; }
+.ph-k-roman::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.08) 4px, rgba(0,0,0,0) 9px, rgba(0,0,0,.13) 16px, rgba(0,0,0,.34) 20px, rgba(0,0,0,.07) 21px, rgba(0,0,0,0) 22px); background-size: 100% 22px; }
 .ph-k-cellular::after { background: none; }
 .ph-k-shangri-la::after { background: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%, rgba(0,0,0,.05)); }
 .ph-k-zebra::after { background: linear-gradient(90deg, rgba(0,0,0,.04), rgba(255,255,255,.04) 50%, rgba(0,0,0,.04)); }
@@ -1811,7 +1811,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .ph-stack { position: absolute; left: 0; right: 0; bottom: 3px; height: calc(var(--lift) * 40px); background-color: inherit; background-image: var(--fab); background-repeat: repeat; background-position: left bottom; z-index: 1; }
 .ph-k-cellular .ph-stack { background-size: var(--fw) calc(var(--fh) * .22); box-shadow: inset 0 1px 2px rgba(0,0,0,.18); }
 .ph-k-roman .ph-stack { height: calc(var(--lift) * 56px); background-size: var(--fw) var(--fh); }
-.ph-k-roman .ph-stack::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.04) 4px, rgba(0,0,0,.1) 8px, rgba(0,0,0,.38) 11px, rgba(0,0,0,0) 12px); background-position: left bottom; }
+.ph-k-roman .ph-stack::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.04) 4px, rgba(0,0,0,.1) 5px, rgba(0,0,0,.34) 7px, rgba(0,0,0,0) 8px); background-position: left bottom; }
 .ph-k-roller .ph-stack, .ph-k-zebra .ph-stack, .ph-k-shangri-la .ph-stack { display: none; }
 @keyframes ph-lift { 0% { --lift: 0; } 42%, 58% { --lift: .42; } 100% { --lift: 0; } }
 @keyframes ph-vanes { 0% { --o: .72; } 38%, 62% { --o: 1; } 100% { --o: .72; } }

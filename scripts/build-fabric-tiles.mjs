@@ -101,7 +101,7 @@ function lineAngle(rgb, w, h, x0, y0, x1, y1) {
 const rowProfile = (rgb, w, x0, x1, y0, y1) => { const p = []; for (let y = y0; y < y1; y++) { let t = 0; for (let x = x0; x < x1; x++) t += lumAt(rgb, (y * w + x) * 3); p.push(t / (x1 - x0)); } return p; };
 
 // ---- per style --------------------------------------------------------------------------------------------------------------------------------
-const CARD_TILE_W = 44;          // a woven tile is drawn this wide on a card (CSS px): fine enough to read as cloth, large enough that the repeat does not show
+const CARD_TILE_W = 18;          // a woven tile on a card (CSS px): about real scale, so the cloth reads as a fine, even texture (the magnifier shows it up close)
 
 // take out only the slow lighting (a wide blur), so the cloth keeps its own slubs, heathering and mottling at full strength
 function flattenWide(rgb, size, wrap) {
@@ -120,7 +120,7 @@ function wovenTile(rgb, w, h, rect) {
   const M = TILE + TILE_BAND, raw = cropResample(rgb, w, h, rect, M);
   let t = flattenWide(makeTileable(flattenWide(raw, M, false), TILE), TILE, true);
   // the cut and blends lose a little of the weave's bite: put the photo's own detail strength back (never more than 1.6x)
-  const want = detailSd(cropResample(rgb, w, h, rect, TILE), TILE), have = detailSd(t, TILE), g = Math.max(1, Math.min(1.6, want / Math.max(0.5, have)));
+  const want = detailSd(cropResample(rgb, w, h, rect, TILE), TILE), have = detailSd(t, TILE), g = Math.max(1, Math.min(1.3, want / Math.max(0.5, have)));
   if (g > 1.02) { const m = meanRgb(t), o = new Uint8ClampedArray(t.length); for (let i = 0; i < t.length; i++) o[i] = m[i % 3] + (t[i] - m[i % 3]) * g; t = o; }
   return t;
 }
@@ -144,7 +144,7 @@ function woven(img) {
 
 // a Zebra is one loop of cloth: a FRONT layer and a BACK layer, each solid and sheer bands. The card draws the back layer (the opaque tile) and, over it, the
 // front layer (the same tile with its sheer rows see-through), and slides the front one to open and close the shade. ZH is a band pair's height on a card.
-const ZH = 20, SHEER_ALPHA = 0.35;
+const ZH = 13, SHEER_ALPHA = 0.35;
 function zebraOut(o, W, P, sH, note) {
   const alpha = new Uint8ClampedArray(W * P * 4);
   for (let y = 0; y < P; y++) for (let x = 0; x < W; x++) { const i = y * W + x; for (let c = 0; c < 3; c++) alpha[i * 4 + c] = o[i * 3 + c]; alpha[i * 4 + 3] = y < sH ? 255 : Math.round(255 * SHEER_ALPHA); }
@@ -198,7 +198,7 @@ function cellular(img) {
   const cw = x1 - x0, W = TILE, H = Math.max(32, Math.round((W * (n * p)) / cw));
   let t = rectResample(img.rgb, img.w, img.h, { x: x0, y: y0 + start, w: cw, h: n * p }, W, H);
   t = seamlessX(evenColumns(t, W, H), W, H);
-  const hCss = 2 * 15, wCss = Math.round((W / H) * hCss);          // a cell about 15 px tall on a card
+  const hCss = 2 * 7, wCss = Math.round((W / H) * hCss);          // a cell about 15 px tall on a card
   return { tile: t, W, H, w: wCss, h: hCss, note: `cell ${p.toFixed(1)} px in photo` };
 }
 
@@ -220,7 +220,7 @@ function destripe(img, W, H) {
   }
   return o;
 }
-const SL_P = 22;                 // one vane (and the gap under it) on a card, CSS px
+const SL_P = 13;                 // one vane (and the gap under it) on a card, CSS px
 function shangri(img) {
   // The photo shows the shade open, from an angle: the FRONT SHEER lying over the VANE fabric, and at the bottom the cut ends of the vanes (the vane cloth
   // itself, seen edge on). The face's own color and threads are cut from the photo (turned so its threads run level) with the moire taken out; the vanes
@@ -265,16 +265,17 @@ for (const r of report) {
   const t = line === 'zebra' ? zebra(img, r.colorFamily) : line === 'cellular' ? cellular(img) : line === 'shangri-la' ? shangri(img) : woven(img);
   const code = r.id.split(':').slice(1).join('_'), dst = `public/images/fabric/${line}/${code}.webp`;
   mkdirSync(dirname(dst), { recursive: true });
-  await sharp(Buffer.from(t.tile), { raw: { width: t.W, height: t.H, channels: 3 } }).webp({ quality: 88 }).toFile(dst);
+  const px2 = (v) => Math.max(4, Math.round(v * 2));
+  await sharp(Buffer.from(t.tile), { raw: { width: t.W, height: t.H, channels: 3 } }).resize(px2(t.w), px2(t.h), { fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 92 }).toFile(dst);
   out[r.id] = { f: '/' + dst.replace(/^public\//, ''), w: t.w, h: t.h, c: hexOfRgb(meanRgb(t.tile)) };
   if (t.alpha) {          // zebra: the front layer, sheer rows see-through
     const da = dst.replace(/\.webp$/, '-front.webp');
-    await sharp(Buffer.from(t.alpha), { raw: { width: t.W, height: t.H, channels: 4 } }).webp({ quality: 88, alphaQuality: 100 }).toFile(da);
+    await sharp(Buffer.from(t.alpha), { raw: { width: t.W, height: t.H, channels: 4 } }).resize(px2(t.w), px2(t.h), { fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 88, alphaQuality: 100 }).toFile(da);
     Object.assign(out[r.id], { a: '/' + da.replace(/^public\//, ''), s: t.sheerPx });
   }
   if (t.face) {           // shangri-la: the face sheer alone, and the vane cloth's color and strength
     const df = dst.replace(/\.webp$/, '-face.webp');
-    await sharp(Buffer.from(t.face), { raw: { width: TILE, height: TILE, channels: 3 } }).webp({ quality: 88 }).toFile(df);
+    await sharp(Buffer.from(t.face), { raw: { width: TILE, height: TILE, channels: 3 } }).resize(px2(t.w), px2(t.h), { fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 88 }).toFile(df);
     Object.assign(out[r.id], { sf: '/' + df.replace(/^public\//, ''), v: t.vane.join(','), k: t.k });
   }
   rows.push({ id: r.id, name: r.name, photo: file, w: t.w, h: t.h, dst, note: t.note });
