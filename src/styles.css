@@ -1820,3 +1820,17 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-hero2-copy h1 { font-size: clamp(34px, 4.2vw, 52px); margin-bottom: 10px; }
 .s2-hero2-copy .s2-eyebrow { margin-bottom: 8px; }
 @media (min-width: 761px) { .s2-hero2-copy .s2-btn-row { display: none; } }
+/* hero photo: the generated living room shows through, the copy side stays readable */
+.s2-hero2-bg { opacity: 1; object-position: 30% center; }
+.s2-hero2::after { background: linear-gradient(90deg, rgba(247,242,234,.93) 0%, rgba(247,242,234,.78) 38%, rgba(247,242,234,.42) 100%); }
+@media (max-width: 960px) { .s2-hero2::after { background: rgba(247,242,234,.82); } }
+
+/* hero v4: copy on the left, the living-room photo on the right, the five-style card below */
+.s2-hero2-bg { display: none; }
+.s2-hero2::after { display: none; }
+.s2-hero2 { background: #F3ECE0; }
+.s2-hero2-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: center; }
+.s2-hero2-photo { margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(44,32,18,.55); aspect-ratio: 3 / 2; background: #E9E1D3; }
+.s2-hero2-photo img, .s2-hero2-photo picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 960px) { .s2-hero2-top { grid-template-columns: 1fr; gap: 20px; } .s2-hero2-photo { aspect-ratio: 16 / 10; } }
+@media (min-width: 961px) { .s2-hero2-photo { aspect-ratio: 16 / 9; } }

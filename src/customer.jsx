@@ -182,16 +182,18 @@ export function HomePage({ navigate }) {
       </div>
 
       <section className="s2-hero2">
-        <SitePhoto name="hero-living" alt="" sizes="100vw" eager className="s2-hero2-bg" />
         <div className="s2-wrap s2-hero2-grid">
-          <div className="s2-hero2-copy">
-            <p className="s2-eyebrow">Custom made to measure</p>
-            <h1>Custom shades, cut to your exact window.</h1>
-            <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
-            <div className="s2-btn-row">
-              <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-              <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
+          <div className="s2-hero2-top">
+            <div className="s2-hero2-copy">
+              <p className="s2-eyebrow">Custom made to measure</p>
+              <h1>Custom shades, cut to your exact window.</h1>
+              <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
+              <div className="s2-btn-row">
+                <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
+                <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
+              </div>
             </div>
+            <figure className="s2-hero2-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 46vw, 92vw" eager /></figure>
           </div>
           <PriceHero navigate={navigate} />
         </div>

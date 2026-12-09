@@ -62,6 +62,15 @@
    1248
   ]
  },
+ "room-bedroom": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
  "screen-view": {
   "width": 1248,
   "height": 832,
