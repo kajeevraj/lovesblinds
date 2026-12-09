@@ -95,14 +95,14 @@ const mixWhite = (hex, t) => { const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#d
 const fabricStyle = (styleId, tl, sw) => {
   const hex = tl?.hex || sw?.previewColor || '#D9CDB8';
   if (styleId === 'zebra') return { backgroundColor: hex, backgroundImage: `repeating-linear-gradient(180deg, ${hex} 0, ${hex} 14px, ${mixWhite(hex, 0.7)} 14px, ${mixWhite(hex, 0.7)} 28px)` };
-  return { backgroundColor: hex, backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'roman' ? '8px 8px' : '14px 14px' };
+  return { backgroundColor: hex, backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'roman' ? '5px 5px' : '7px 7px' };
 };
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
   const colors = useStyleColors(style);
   const tiles = useTiles(colors);
-  const sw = (selected ? colors[pickIdx] : null) || colors[0] || null;
+  const sw = colors[pickIdx] || colors[0] || null;
   const line = getLine(style.id);
   const w = parseFloat(width), h = parseFloat(height);
   const req = sw && line && w > 0 && h > 0 ? priceRequest(line, choiceFor(style.id, sw), defaultMovement(style.id), w, h) : null;
@@ -135,9 +135,9 @@ export default function PriceHero({ navigate }) {
   const [styleId, setStyleId] = useState('roller');
   const [width, setWidth] = useState('36');
   const [height, setHeight] = useState('60');
-  const [pickIdx, setPickIdx] = useState(0);
+  const [picks, setPicks] = useState({});                       // each style remembers its own color
+  const pickIdx = picks[styleId] || 0, setPickIdx = (i) => setPicks((o) => ({ ...o, [styleId]: i }));
   const [sel, setSel] = useState({ colors: [], tiles: {}, sw: null, price: null, loading: false, result: null, req: null, line: null });
-  useEffect(() => { setPickIdx(0); }, [styleId]);
   const { colors, tiles, sw, price, loading, result, req, line } = sel;
   const held = useHeld(price), shown = useCount(held);
   const w = parseFloat(width), h = parseFloat(height);
@@ -175,7 +175,7 @@ export default function PriceHero({ navigate }) {
       </div>
       <div className="ph-cards" role="group" aria-label="Shade style">
         {STYLES.map((st) => (
-          <StyleCard key={st.id} style={st} selected={st.id === styleId} onSelect={() => setStyleId(st.id)} width={width} height={height} pickIdx={pickIdx} onSelectedData={st.id === styleId ? setSelIfChanged(setSel) : noop} />
+          <StyleCard key={st.id} style={st} selected={st.id === styleId} onSelect={() => setStyleId(st.id)} width={width} height={height} pickIdx={picks[st.id] || 0} onSelectedData={st.id === styleId ? setSelIfChanged(setSel) : noop} />
         ))}
       </div>
       <div className="ph-pick">
