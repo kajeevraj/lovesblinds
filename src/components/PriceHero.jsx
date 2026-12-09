@@ -1,4 +1,4 @@
-import { fabricArtStyle } from '../lib/fabricArt.js';
+import { fabricArtStyle, paramsOfSwatch } from '../lib/fabricArt.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLine } from '../data/lines.js';
 import { swatchesFor } from '../data/swatchData.js';
@@ -7,7 +7,7 @@ import { useLineCatalog } from '../lib/useCatalog.js';
 import { priceRequest, usePriceState } from '../lib/estimate.js';
 import { buildSelection } from '../lib/lineSelection.js';
 import { saveDraft } from '../lib/drafts.js';
-import { resolveLook, lookOfSwatch, typeOfSwatch } from '../room/textureBrowser.js';
+import { resolveLook, lookOfSwatch, typeOfSwatch, zebraInfo } from '../room/textureBrowser.js';
 import { makePick } from './SwatchPicker.jsx';
 
 // The homepage hero: choose a shade, type a size, and watch a shade resize and the real price appear. The price comes from the same
@@ -92,8 +92,8 @@ function useTiles(colors) {
 }
 
 // each style wears its own generated cloth, drawn from the fabric's color (src/lib/fabricArt.js)
-// ... and by the kind of cloth that color is (linen, slub, mesh, tweed, twill, smooth...), the measured type already stored per swatch
-const fabricStyle = (styleId, tl, sw) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', sw ? typeOfSwatch(lookOfSwatch(sw)) : 'linen');
+// ... and by that color's own measurements (kind of cloth, contrast, direction), taken from its photo; a Zebra also takes the photo's own sheer-band color
+const fabricStyle = (styleId, tl, sw, zi) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', { ...(sw ? paramsOfSwatch(sw.id) : null), t: (sw && (typeOfSwatch(lookOfSwatch(sw)))) || undefined, sheerHex: zi?.sheerHex });
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
@@ -108,7 +108,9 @@ function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelect
   const held = useHeld(price), shown = useCount(held);
   useEffect(() => { if (selected) onSelectedData({ colors, tiles, sw, price, loading, result, req, line }); });
   const tl = sw ? tiles[sw.id] : null;
-  const st = fabricStyle(style.id, tl, sw), sk = `${sw ? sw.id : 'x'}-${tl ? 't' : 'n'}`;
+  const [zi, setZi] = useState(null);                         // a Zebra's own sheer-band color, read from its photo
+  useEffect(() => { let off = false; if (style.id !== 'zebra' || !sw) { setZi(null); return undefined; } zebraInfo(lookOfSwatch(sw)).then((z) => { if (!off) setZi(z ? { sheerHex: z.sheerHex } : null); }, () => {}); return () => { off = true; }; }, [style.id, sw && sw.id]);
+  const st = fabricStyle(style.id, tl, sw, zi), sk = `${sw ? sw.id : 'x'}-${tl ? 't' : 'n'}-${zi && zi.sheerHex || ''}`;
   // crossfade: keep the previous color underneath while the new one fades in over it
   const [layers, setLayers] = useState([{ k: sk, st }]);
   useEffect(() => {
