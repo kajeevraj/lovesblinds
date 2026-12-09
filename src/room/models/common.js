@@ -58,6 +58,7 @@ export function weaveTexture(spec, env, { mirrorV = true } = {}) {
   // (the flat color is multiplied by the texture); with white the cloth shows its flat color, then the weave replaces it
   try { const ph = document.createElement('canvas'); ph.width = ph.height = 1; const x = ph.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); t.image = ph; t.needsUpdate = true; } catch { /* no DOM: the picture arrives as before */ }
   whenFabric(spec, (img, r) => {
+    t.dispose();                    // free the one-pixel placeholder on the GPU (a texture's storage cannot grow), then upload the real picture
     t.image = img;
     if (r) { t.userData.period = r.period || null; t.userData.mode = r.mode; t.userData.generated = r.source === 'generated'; }
     // a zebra's solid-band picture is several stripe periods tall (each its own cloth): it repeats every `periods` periods down the shade, not every one
