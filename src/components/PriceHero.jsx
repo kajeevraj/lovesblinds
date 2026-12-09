@@ -1,4 +1,5 @@
 import { fabricArtStyle, paramsOfSwatch } from '../lib/fabricArt.js';
+import FABRIC_TILES from '../data/fabricTiles.json';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLine } from '../data/lines.js';
 import { swatchesFor } from '../data/swatchData.js';
@@ -93,7 +94,12 @@ function useTiles(colors) {
 
 // each style wears its own generated cloth, drawn from the fabric's color (src/lib/fabricArt.js)
 // ... and by that color's own measurements (kind of cloth, contrast, direction), taken from its photo; a Zebra also takes the photo's own sheer-band color
-const fabricStyle = (styleId, tl, sw, zi) => fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', { ...(sw ? paramsOfSwatch(sw.id) : null), t: (sw && (typeOfSwatch(lookOfSwatch(sw)))) || undefined, sheerHex: zi?.sheerHex });
+const fabricStyle = (styleId, tl, sw, zi) => {
+  // the color's own fabric, cut from its supplier photo (scripts/build-fabric-tiles.mjs): its real color and texture
+  const t = sw && FABRIC_TILES[sw.id];
+  if (t) return { backgroundColor: t.c, backgroundImage: `url(${t.f})`, backgroundSize: `${t.w}px ${t.h}px` };
+  return fabricArtStyle(styleId, tl?.hex || sw?.previewColor || '#D9CDB8', { ...(sw ? paramsOfSwatch(sw.id) : null), t: (sw && (typeOfSwatch(lookOfSwatch(sw)))) || undefined, sheerHex: zi?.sheerHex });
+};
 
 // one style: a small window wearing the style, its name and its price for the size typed above
 function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
@@ -181,7 +187,7 @@ export default function PriceHero({ navigate }) {
         <div className="ph-colors" aria-label={`${styleName} color`}>
           {colors.map((c, i) => (
             <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
-              style={{ backgroundColor: paramsOfSwatch(c.id)?.x || tiles[c.id]?.hex || c.previewColor || '#D9CDB8' }} />
+              style={{ backgroundColor: FABRIC_TILES[c.id]?.c || paramsOfSwatch(c.id)?.x || tiles[c.id]?.hex || c.previewColor || '#D9CDB8' }} />
           ))}
           {totalColors > colors.length && <a className="ph-more" href={`/products/${line?.slug || styleId}`} onClick={go}>+{totalColors - colors.length} more</a>}
         </div>
