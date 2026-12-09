@@ -190,7 +190,7 @@ export class CellularShade extends SoftShade {
     for (let i = 0; i < count; i++) {
       const layer = layers[i] || layers[0]; if (!layer) break;
       const o = layer.optics || {}, strips = new Strips(4);
-      const m = this._cloth(layer, { glow: o.glow ?? 0.7, grad: o.grad, pleat: o.pleat || [0.03, 0.085], bump: 0.6 }, i === 0 ? (look) => this._tint(look?.hex) : null);
+      const m = this._cloth(layer, { glow: o.glow ?? 0.7, grad: o.grad, pleat: o.pleat || [0.055, 0.17], bump: 0.6 }, i === 0 ? (look) => this._tint(look?.hex) : null);
       if (i === 0) this._tint(layer.fabric.color);
       this._mesh(strips.geo, m); this.strips.push(strips);
     }
