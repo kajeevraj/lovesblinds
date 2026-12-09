@@ -187,7 +187,7 @@ export function HomePage({ navigate }) {
           <div className="s2-hero2-copy">
             <p className="s2-eyebrow">Custom made to measure</p>
             <h1>Custom shades, cut to your exact window.</h1>
-            <p className="s2-hero-text">Pick a style, type your size and see your price right now. No call, no waiting.</p>
+            <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
             <div className="s2-btn-row">
               <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
               <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>

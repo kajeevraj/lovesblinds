@@ -49,14 +49,10 @@ const choiceFor = (id, sw) => {
   }
 };
 
-export default function PriceHero({ navigate }) {
-  const [styleId, setStyleId] = useState('roller');
-  const style = STYLES.find((s) => s.id === styleId);
+// the colors offered for a style (up to 7 different families; rollers only solar and blackout)
+function useStyleColors(style) {
   const { status } = useLineCatalog(style.catalog);
-  const [width, setWidth] = useState('36');
-  const [height, setHeight] = useState('60');
-  const [pickIdx, setPickIdx] = useState(0);
-  const colors = useMemo(() => {
+  return useMemo(() => {
     if (status !== 'ready') return [];
     const all = swatchesFor(style.catalog).filter((s) => s.thumb || s.previewColor);
     const want = style.id === 'roller' ? all.filter((s) => s.family === 'solar' || s.family === 'blackout') : all;
@@ -65,11 +61,11 @@ export default function PriceHero({ navigate }) {
     for (const s of list) { const k = s.colorFamily || s.id; if (seen.has(k)) continue; seen.add(k); out.push(s); if (out.length >= 7) break; }
     return out;
   }, [status, style]);
-  useEffect(() => { setPickIdx(0); }, [styleId]);
-  const sw = colors[pickIdx] || colors[0] || null;
+}
 
-  // what each fabric looks like: the same drawing the color pickers and the 3D preview use (a seamless 256 px tile at the fabric's own color),
-  // never the supplier's close-up photo stretched over the window
+// what each fabric looks like: the same drawing the color pickers and the 3D preview use (a seamless tile at the fabric's own color),
+// never the supplier's close-up photo stretched over the window
+function useTiles(colors) {
   const [tiles, setTiles] = useState({});
   useEffect(() => {
     let dead = false;
@@ -83,20 +79,48 @@ export default function PriceHero({ navigate }) {
     }
     return () => { dead = true; };
   }, [colors]); // eslint-disable-line react-hooks/exhaustive-deps
-  const tileOf = (c) => (c ? tiles[c.id] : null);
+  return tiles;
+}
 
-  const line = getLine(styleId);
+const fabricStyle = (styleId, tl, sw) => ({ backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 84px' : '96px 96px' });
+
+// one style: a small window wearing the style, its name and its price for the size typed above
+function StyleCard({ style, selected, onSelect, width, height, pickIdx, onSelectedData }) {
+  const colors = useStyleColors(style);
+  const tiles = useTiles(colors);
+  const sw = (selected ? colors[pickIdx] : null) || colors[0] || null;
+  const line = getLine(style.id);
   const w = parseFloat(width), h = parseFloat(height);
-  const req = sw && line && w > 0 && h > 0 ? priceRequest(line, choiceFor(styleId, sw), defaultMovement(styleId), w, h) : null;
+  const req = sw && line && w > 0 && h > 0 ? priceRequest(line, choiceFor(style.id, sw), defaultMovement(style.id), w, h) : null;
   const { loading, result } = usePriceState(req);
   const price = result && result.price != null ? Number(result.price) : null;
   const shown = useCount(price);
+  useEffect(() => { if (selected) onSelectedData({ colors, tiles, sw, price, loading, result, req, line }); });
+  const tl = sw ? tiles[sw.id] : null;
+  return (
+    <button type="button" className={`ph-card${selected ? ' on' : ''}`} onClick={onSelect} aria-pressed={selected}>
+      <span className="ph-mini" aria-hidden="true">
+        <span className="ph-glass" />
+        <span className="ph-shade"><span key={`${style.id}-${sw ? sw.id : 'x'}`} className={`ph-fabric ph-k-${style.id}`} style={fabricStyle(style.id, tl, sw)} /></span>
+        <span className="ph-bar" />
+      </span>
+      <span className="ph-card-name">{style.label}</span>
+      <span className="ph-card-price">{price != null && !loading ? money(shown ?? price) : loading ? '…' : result && (result.custom_size || result.price_on_request) ? 'By quote' : ' '}</span>
+    </button>
+  );
+}
 
-  // the picture: a window with the same proportions as the size typed in, and the real fabric lowering over it
-  const ratio = Math.min(1.5, Math.max(0.45, (w > 0 && h > 0 ? w / h : 0.6)));
-  const tl = tileOf(sw);
-  const fabric = { backgroundColor: tl?.hex || sw?.previewColor || '#D9CDB8', backgroundImage: tl ? `url(${tl.url})` : undefined, backgroundSize: styleId === 'zebra' ? '100% 84px' : '96px 96px' };
-  const animKey = `${styleId}-${sw ? sw.id : 'x'}-${Math.round(ratio * 20)}`;
+export default function PriceHero({ navigate }) {
+  const [styleId, setStyleId] = useState('roller');
+  const [width, setWidth] = useState('36');
+  const [height, setHeight] = useState('60');
+  const [pickIdx, setPickIdx] = useState(0);
+  const [sel, setSel] = useState({ colors: [], tiles: {}, sw: null, price: null, loading: false, result: null, req: null, line: null });
+  useEffect(() => { setPickIdx(0); }, [styleId]);
+  const { colors, tiles, sw, price, loading, result, req, line } = sel;
+  const shown = useCount(price);
+  const w = parseFloat(width), h = parseFloat(height);
+
   // hand the choices to the product page as its saved draft, so it opens with this style, color and size already in and the price showing
   const go = (e) => {
     e.preventDefault();
@@ -112,46 +136,46 @@ export default function PriceHero({ navigate }) {
   };
 
   let note = null;
-  if (!req) note = status === 'error' ? 'Pick a style to see its price.' : 'Enter a width and height to see your price.';
+  if (!req) note = 'Enter a width and height to see your price.';
   else if (result && result.custom_size) note = 'That size needs a custom quote. We reply with a written price within 48 hours.';
   else if (result && result.price_on_request) note = 'We quote this color by email within 48 hours. Try another color to see an instant price.';
   else if (result && result.error) note = 'Could not reach the price list. Try again in a moment.';
+  const styleName = STYLES.find((x) => x.id === styleId)?.label;
 
   return (
     <div className="ph" role="group" aria-label="Instant price">
-      <div className="ph-tabs" role="tablist" aria-label="Shade style">
-        {STYLES.map((s) => (
-          <button key={s.id} type="button" role="tab" aria-selected={s.id === styleId} className={s.id === styleId ? 'on' : ''} onClick={() => setStyleId(s.id)}>{s.label}</button>
+      <div className="ph-top">
+        <div className="ph-row">
+          <label className="ph-field"><span>Width (inches)</span><input inputMode="decimal" value={width} onChange={(e) => setWidth(e.target.value)} aria-label="Width in inches" /></label>
+          <label className="ph-field"><span>Height (inches)</span><input inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} aria-label="Height in inches" /></label>
+        </div>
+        <p className="ph-lead">Your size, priced in every style. Tap one to choose it.</p>
+      </div>
+      <div className="ph-cards" role="group" aria-label="Shade style">
+        {STYLES.map((st) => (
+          <StyleCard key={st.id} style={st} selected={st.id === styleId} onSelect={() => setStyleId(st.id)} width={width} height={height} pickIdx={pickIdx} onSelectedData={st.id === styleId ? setSelIfChanged(setSel) : noop} />
         ))}
       </div>
-      <div className="ph-body">
-        <div className="ph-view" aria-hidden="true">
-          <div className="ph-window" style={{ '--r': ratio }}>
-            <div className="ph-glass" />
-            <div className="ph-shade"><div key={animKey} className={`ph-fabric ph-k-${styleId}`} style={fabric} /></div>
-            <div className="ph-bar" />
-          </div>
-          <div className="ph-dims"><span>{w > 0 ? `${width} in wide` : ''}</span><span>{h > 0 ? `${height} in high` : ''}</span></div>
+      <div className="ph-pick">
+        <div className="ph-colors" aria-label={`${styleName} color`}>
+          {colors.map((c, i) => (
+            <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
+              style={{ backgroundColor: tiles[c.id]?.hex || c.previewColor || '#D9CDB8', backgroundImage: tiles[c.id] ? `url(${tiles[c.id].url})` : undefined }} />
+          ))}
         </div>
-        <div className="ph-form">
-          <div className="ph-row">
-            <label className="ph-field"><span>Width (inches)</span><input inputMode="decimal" value={width} onChange={(e) => setWidth(e.target.value)} aria-label="Width in inches" /></label>
-            <label className="ph-field"><span>Height (inches)</span><input inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} aria-label="Height in inches" /></label>
-          </div>
-          <div className="ph-colors" aria-label="Color">
-            {colors.map((c, i) => (
-              <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
-                style={{ backgroundColor: tileOf(c)?.hex || c.previewColor || '#D9CDB8', backgroundImage: tileOf(c) ? `url(${tileOf(c).url})` : undefined }} />
-            ))}
-          </div>
-          <div className="ph-price" aria-live="polite">
-            {price != null && !loading ? (<><span className="ph-amt">{money(shown ?? price)}</span><span className="ph-per">for this shade{sw?.displayName ? `, ${sw.displayName}` : ''}</span></>)
-              : loading ? <span className="ph-amt ph-dim">…</span> : <span className="ph-note">{note}</span>}
-          </div>
-          {price != null && !loading && <p className="ph-fine">Free shipping, ships in 2-3 weeks. Final price confirmed in writing within 48 hours.</p>}
-          <a className="s2-btn s2-btn-brass ph-go" href={`/products/${line?.slug || styleId}`} onClick={go}>Build this shade</a>
+        <div className="ph-price" aria-live="polite">
+          {price != null && !loading ? (<><span className="ph-amt">{money(shown ?? price)}</span><span className="ph-per">{styleName}{sw?.displayName ? `, ${sw.displayName}` : ''}, {width} × {height} in</span></>)
+            : loading ? <span className="ph-amt ph-dim">…</span> : <span className="ph-note">{note}</span>}
         </div>
+        {price != null && !loading && <p className="ph-fine">Free shipping, ships in 2-3 weeks. Final price confirmed in writing within 48 hours.</p>}
+        <a className="s2-btn s2-btn-brass ph-go" href={`/products/${line?.slug || styleId}`} onClick={go}>Build this shade</a>
       </div>
     </div>
   );
+}
+
+const noop = () => {};
+// the selected card reports its colors and price up; only a real change re-renders the hero
+function setSelIfChanged(setSel) {
+  return (d) => setSel((o) => (o.sw === d.sw && o.price === d.price && o.loading === d.loading && o.colors === d.colors && o.tiles === d.tiles && o.result === d.result && o.line === d.line && !!o.req === !!d.req ? o : d));
 }
