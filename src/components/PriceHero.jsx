@@ -162,6 +162,7 @@ export default function PriceHero({ navigate }) {
   else if (result && result.price_on_request) note = 'We quote this color by email within 48 hours. Try another color to see an instant price.';
   else if (result && result.error) note = 'Could not reach the price list. Try again in a moment.';
   const styleName = STYLES.find((x) => x.id === styleId)?.label;
+  const totalColors = useMemo(() => { const st = STYLES.find((x) => x.id === styleId); if (!st || !colors.length) return 0; return new Set(swatchesFor(st.catalog).filter((x) => x.thumb || x.previewColor).map((x) => x.colorFamily ? x.id : x.id)).size; }, [styleId, colors]);
 
   return (
     <div className="ph" role="group" aria-label="Instant price">
@@ -183,13 +184,15 @@ export default function PriceHero({ navigate }) {
             <button key={c.key || c.id} type="button" className={i === pickIdx ? 'on' : ''} onClick={() => setPickIdx(i)} aria-label={c.displayName || 'Color'} aria-pressed={i === pickIdx} title={c.displayName}
               style={{ backgroundColor: tiles[c.id]?.hex || c.previewColor || '#D9CDB8', backgroundImage: tiles[c.id] ? `url(${tiles[c.id].url})` : undefined }} />
           ))}
+          {totalColors > colors.length && <a className="ph-more" href={`/products/${line?.slug || styleId}`} onClick={go}>+{totalColors - colors.length} more</a>}
         </div>
+        {totalColors > colors.length && <p className="ph-hint">A small taste: {totalColors} {styleName} colors in all, plus control, mount, motor and more.</p>}
         <div className="ph-price" aria-live="polite">
           {held != null && (loading || price != null) ? (<><span className={`ph-amt${loading ? ' ph-wait' : ''}`}>{money(shown ?? held)}</span><span className="ph-per">{styleName}{sw?.displayName ? `, ${sw.displayName}` : ''}, {width} × {height} in</span></>)
             : <span className="ph-note">{note}</span>}
         </div>
         {held != null && (loading || price != null) && <p className="ph-fine">Free shipping, ships in 2-3 weeks. Final price confirmed in writing within 48 hours.</p>}
-        <a className="s2-btn s2-btn-brass ph-go" href={`/products/${line?.slug || styleId}`} onClick={go}>Build this shade</a>
+        <a className="s2-btn s2-btn-brass ph-go" href={`/products/${line?.slug || styleId}`} onClick={go}>{totalColors ? `Choose from all ${totalColors} colors` : 'Build this shade'}<span aria-hidden="true"> →</span></a>
       </div>
     </div>
   );

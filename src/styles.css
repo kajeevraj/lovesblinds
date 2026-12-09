@@ -1812,7 +1812,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .ph-pick .ph-colors { grid-column: 1; margin: 0 0 8px; }
 .ph-pick .ph-price { grid-column: 1; margin: 0; min-height: 0; }
 .ph-pick .ph-fine { grid-column: 1; }
-.ph-pick .ph-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+.ph-pick .ph-go { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
 @media (max-width: 760px) {
   .ph-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 8px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
   .ph-card { flex: 0 0 132px; scroll-snap-align: start; }
@@ -1844,3 +1844,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 
 .ph-card-price, .ph-amt { transition: opacity .4s ease; }
 .ph-wait { opacity: .45; }
+
+.ph-more { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px dashed var(--s2-line); border-radius: 999px; font: 600 12px "Montserrat", sans-serif; color: #6B5B3E; text-decoration: none; margin-left: 4px; }
+.ph-more:hover { border-color: #8A6B2F; color: #4A3A18; }
+.ph-hint { grid-column: 1; margin: 0 0 10px; font-size: 13px; color: #6B6055; }
