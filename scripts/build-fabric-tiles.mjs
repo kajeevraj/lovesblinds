@@ -151,8 +151,25 @@ function zebraOut(o, W, P, sH, note) {
   const hCss = ZH, wCss = Math.round((W / P) * hCss);
   return { tile: o, alpha, W, H: P, w: wCss, h: hCss, sheerPx: +(((P - sH) / P) * hCss).toFixed(2), note };
 }
+// bands told apart by TEXTURE instead of brightness: in an all-cloth photo with a grey sheer (Black White) the solid and the sheer are about as bright,
+// but the solid's rows are streaky and the sheer's are smooth. Returns { banded, solidRows, sheerRows } like bandsOf, or null.
+function bandsByTexture(img) {
+  const x0 = Math.floor(img.w * 0.1), x1 = Math.floor(img.w * 0.9), sd = [];
+  for (let y = 0; y < img.h; y++) { let t = 0, t2 = 0; for (let x = x0; x < x1; x++) { const l = lumAt(img.rgb, (y * img.w + x) * 3); t += l; t2 += l * l; } const n = x1 - x0; sd.push(Math.sqrt(Math.max(0, t2 / n - (t / n) ** 2))); }
+  const sm = sd.map((_, y) => { let t = 0, n = 0; for (let k = -3; k <= 3; k++) { const j = y + k; if (j >= 0 && j < img.h) { t += sd[j]; n++; } } return t / n; });
+  const sorted = sm.slice().sort((a, b) => a - b), lo = sorted[Math.floor(sm.length * 0.1)], hi = sorted[Math.floor(sm.length * 0.9)];
+  if (hi < lo * 1.6) return null;
+  const thr = (lo + hi) / 2, runs = []; let st = 0;
+  for (let y = 1; y <= img.h; y++) if (y === img.h || (sm[y] > thr) !== (sm[y - 1] > thr)) { runs.push([st, y, sm[st] > thr]); st = y; }
+  const big = runs.filter((r) => r[1] - r[0] > img.h * 0.08), solidRows = big.filter((r) => r[2]).map((r) => [r[0], r[1]]), sheerRows = big.filter((r) => !r[2]).map((r) => [r[0], r[1]]);
+  return solidRows.length && sheerRows.length ? { banded: true, solidRows, sheerRows } : null;
+}
 function zebra(img, family) {
-  const b = bandsOf(img.rgb, img.w, img.h, { family });
+  let b = bandsOf(img.rgb, img.w, img.h, { family });
+  if (!b.banded || !b.solidRows.length || !b.sheerRows.length) {
+    let maxRow = 0; for (let y = 0; y < img.h; y++) { let t = 0; for (let x = 0; x < img.w; x++) t += lumAt(img.rgb, (y * img.w + x) * 3); maxRow = Math.max(maxRow, t / img.w); }
+    if (maxRow < 190) { const bt = bandsByTexture(img); if (bt) b = { ...bt, byTexture: true }; }
+  }
   if (!b.banded || !b.solidRows.length || !b.sheerRows.length) {
     // a photo with no bands (a folded sheet): the solid cloth from the flattest piece of the photo (away from the folds' highlights); the sheer band is
     // the same cloth seen as voile (lifted toward white). The crop is moved onto the photo's measured cloth color, keeping its texture.
@@ -195,7 +212,7 @@ function zebra(img, family) {
   // blotches), keeping the fine streaks of the yarn
   const band = (y0, y1, H) => evenRows(evenColumns(rectResample(img.rgb, img.w, img.h, { x: x0, y: y0, w: cw, h: y1 - y0 }, W, H), W, H), W, H);
   const o = new Uint8ClampedArray(W * P * 3); o.set(band(a0, a1, sH), 0); o.set(band(c0, c1, hH), W * sH * 3);
-  return zebraOut(seamlessX(o, W, P), W, P, sH, `bands ${Math.round(ratio * 100)}% solid`);
+  return zebraOut(seamlessX(o, W, P), W, P, sH, `bands ${Math.round(ratio * 100)}% solid${b.byTexture ? ' (told apart by texture)' : ''}`);
 }
 // keeps each row's fine difference from its neighbours (the streaks) but removes slow changes down the band (a band lit unevenly top to bottom)
 function evenRows(img, W, H) {
