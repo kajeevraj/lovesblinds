@@ -129,6 +129,9 @@
 .adm textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--ink-40); border-radius: 6px; background: #fff; font: 16px var(--sans); color: var(--charcoal); }
 .adm-inline { display: flex; align-items: center; gap: 6px; }
 .adm-inline input { width: 110px; }
+.adm-mm { gap: 14px; flex-wrap: wrap; }
+.adm-mm label { display: inline-flex; align-items: center; gap: 6px; }
+.adm-mm input { width: 84px; }
 .adm-mt { margin-top: 6px; }
 .adm-subcard { background: var(--pale-sand); border-radius: 6px; padding: 12px 14px; margin: 12px 0; }
 .adm-head-sm { margin-bottom: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -419,3 +422,4 @@ button.adm-stat:hover { border-color: var(--charcoal); }
   .adm-main { padding: 20px 14px 56px; }
 }
 @media (max-width: 420px) { .adm-grid4, .adm-grid3, .adm-grid2 { grid-template-columns: 1fr; } .adm-span2 { grid-column: auto; } }
+.adm-badge-quiet { background: #F1ECE2; color: #5A4E3A; border: 1px solid #DED3BF; margin-left: 6px; font-weight: 600; }

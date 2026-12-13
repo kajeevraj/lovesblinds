@@ -17,6 +17,8 @@ import { SITE } from './data/site.js';
 import GoogleSignIn from './components/GoogleSignIn.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
 import { Footer } from './customer.jsx';
+import { forCustomerOn, forCustomerOff } from './lib/forCustomer.js';
+import { supabase } from './lib/supabase.js';
 
 function PriceCell({ it, p }) {
   const q = Math.max(1, it.qty || 1);
@@ -149,13 +151,18 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
   const quoteLines = items.map((it, i) => quoteLine(it, prices[i]));
   const off = promo && total > 0 ? Math.min(promo.discount, total) : 0;                     // the discount shown (the server works it out again when the order is sent)
 
+  // an admin entering an order for a customer: the details are the customer's, never the admin's own profile
+  const [forCustomer, setForCustomer] = useState(() => forCustomerOn(search));
+  useEffect(() => { setForCustomer(forCustomerOn(search)); }, [search]);
+  const [copyToCustomer, setCopyToCustomer] = useState(true);
   // start from the customer's saved profile (only fills fields they have not typed into)
   useEffect(() => {
+    if (forCustomer) return;
     const pr = profileOf(user);
     if (!pr) return;
     const a = pr.address;
     setForm((f) => ({ ...f, name: f.name || pr.name, email: f.email || pr.email, phone: f.phone || pr.phone, street: f.street || a.street, apt: f.apt || a.apt, city: f.city || a.city, state: f.state || a.state, zip: f.zip || a.zip, country: f.country === DEFAULT_COUNTRY ? a.country : f.country }));
-  }, [user]);
+  }, [user, forCustomer]);
   useEffect(() => { if (checkout) window.scrollTo({ top: 0, behavior: 'instant' }); }, [checkout]);
   useEffect(() => { if (sent) window.scrollTo({ top: 0, behavior: 'instant' }); }, [sent]);
   const fixCount = Object.values(errors).filter(Boolean).length;
@@ -182,14 +189,17 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
     const address = { street: form.street.trim(), apt: form.apt.trim(), city: form.city.trim(), state: form.state.trim(), zip: form.zip.trim(), country: form.country };
     setSending(true); setError(null);
     try {
+      let auth = {};
+      if (forCustomer && supabase) { const { data: ss } = await supabase.auth.getSession(); if (ss?.session?.access_token) auth = { Authorization: `Bearer ${ss.session.access_token}` }; }
       const res = await fetch('/api/quote', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...auth },
         body: JSON.stringify({
           customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), address, shipTo: addressLine(address) },
           lines: [...quoteLines, ...(cart.hub.on ? [hubLine(cart.hub.price)] : [])],
           notes: form.notes.trim(),
           promoCode: promo?.code || undefined,
           zx_kv_q7: form.zx_kv_q7,
+          ...(forCustomer ? { forCustomer: true, sendCustomerCopy: copyToCustomer } : {}),
         }),
       }).catch(() => null);
       if (!res) throw new Error(NETWORK_TEXT);                   // offline or the connection dropped: our own plain message
@@ -202,7 +212,8 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
       try { if (onOrderSent && activeOrderId) Promise.resolve(onOrderSent(activeOrderId, withPrices, { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), address, notes: form.notes.trim() }, { on: cart.hub.on, price: cart.hub.price })).catch((e) => console.error('[order] not saved to the account:', e)); onSubmitted?.(); }
       catch (e) { console.error('[order] not saved to the account:', e); }
       setPromo(null);
-      setSent({ copySent: !!data.customerCopy, total, byEmail, promo: data.promo || null, promoError: data.promoError || null, lines: [...items.map((it, i) => ({ id: it.id, title: detailsOf(it).title, room: roomText(it), qty: Math.max(1, it.qty || 1), p: prices[i], blinds: true })), ...(cart.hub.on ? [{ id: 'hub', title: 'Zigbee hub', room: '', qty: 1, p: { kind: 'price', price: cart.hub.price }, blinds: false }] : [])] });
+      if (forCustomer) { forCustomerOff(); setForCustomer(false); }
+      setSent({ forCustomer: !!data.enteredByAdmin, customerName: form.name.trim(),  copySent: !!data.customerCopy, total, byEmail, promo: data.promo || null, promoError: data.promoError || null, lines: [...items.map((it, i) => ({ id: it.id, title: detailsOf(it).title, room: roomText(it), qty: Math.max(1, it.qty || 1), p: prices[i], blinds: true })), ...(cart.hub.on ? [{ id: 'hub', title: 'Zigbee hub', room: '', qty: 1, p: { kind: 'price', price: cart.hub.price }, blinds: false }] : [])] });
     } catch (err) {
       setError(err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(err?.message || '') ? NETWORK_TEXT : (err.message || `Something went wrong. Please try again, or email us at ${SITE.email} or call ${SITE.phone}.`));
     } finally {
@@ -215,9 +226,9 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
       <div className="page-fade s2 s2-order">
         <section className="s2-wrap s2-sent">
           <div className="s2-sent-mark" aria-hidden="true">✓</div>
-          <h1 className="s2-order-title">Your order is on its way to us</h1>
-          <p className="s2-order-sub">We'll check every detail and email you your final price within 48 hours. Nothing is charged until you approve it.</p>
-          {sent.copySent && <p className="s2-order-sub">A copy of your order was sent to your email.</p>}
+          <h1 className="s2-order-title">{sent.forCustomer ? `Order saved for ${sent.customerName}` : 'Your order is on its way to us'}</h1>
+          <p className="s2-order-sub">{sent.forCustomer ? 'It is in Admin > Orders, marked "Entered by us".' : "We'll check every detail and email you your final price within 48 hours. Nothing is charged until you approve it."}</p>
+          {sent.copySent && <p className="s2-order-sub">{sent.forCustomer ? 'A copy was emailed to the customer.' : 'A copy of your order was sent to your email.'}</p>}
           <section className="s2-sent-list" aria-label="What you sent">
             <h2 className="s2-sent-list-title">What you sent</h2>
             <ul>
@@ -244,6 +255,12 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
   return (
     <div className="page-fade s2 s2-order">
       <section className="s2-wrap s2-order-wrap">
+        {forCustomer && (
+          <div className="s2-for-customer" role="status">
+            <strong>Entering an order for a customer.</strong> Add their shades from the product pages as usual, then check out with their details.
+            <button type="button" className="s2-linkbtn" onClick={() => { forCustomerOff(); setForCustomer(false); }}>Stop</button>
+          </div>
+        )}
         <h1 className="s2-order-title">{checkout ? 'Checkout' : 'Your cart'}</h1>
         <p className="s2-order-sub">{checkout ? 'Add your details and send. No payment is taken now.' : 'Check your blinds, then check out. No payment is taken now.'}</p>
         {!checkout && cart.notice && <div className="s2-saved" role="status" key={cart.notice.n}><span aria-hidden="true">✓</span> {cart.notice.msg}</div>}
@@ -306,8 +323,13 @@ export default function OrderPage({ navigate, activeOrderId, onOrderSent, onSubm
 
             {checkout && (
             <section className="s2-details" aria-labelledby="s2-details-title">
-              <h2 id="s2-details-title" className="s2-details-title">Your details</h2>
-              {cart.auth.supabaseEnabled && (user
+              <h2 id="s2-details-title" className="s2-details-title">{forCustomer ? "The customer's details" : 'Your details'}</h2>
+              {forCustomer ? (
+                <div className="s2-for-customer-box">
+                  <p>Fill in the <strong>customer's</strong> name, email and address. The order is saved under them and marked as entered by us.</p>
+                  <label className="s2-check"><input type="checkbox" checked={copyToCustomer} onChange={(e) => setCopyToCustomer(e.target.checked)} /> Email the customer a copy of this order</label>
+                </div>
+              ) : cart.auth.supabaseEnabled && (user
                 ? <p className="s2-details-who">Signed in as <strong>{user.email}</strong>. We filled in what we know. You can change anything.</p>
                 : <div className="s2-details-signin">
                     <p>Sign in with Google to fill in your name, email and saved details.</p>

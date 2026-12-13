@@ -222,6 +222,7 @@ export function internalEmailHtml(customer, lines, notes, totals) {
           ${addressHtml(customer) ? `<strong>Ship to:</strong><br>${addressHtml(customer)}<br>` : ''}
           ${customer.callTime    ? `<strong>Best time to call:</strong> ${esc(customer.callTime)}<br>` : ''}
           ${customer.measureMethod ? `<strong>Measurement:</strong> ${esc(customer.measureMethod)}` : ''}
+          ${customer.enteredBy ? `<br><strong>Entered by:</strong> ${esc(customer.enteredBy)} (an admin, for the customer)` : ''}
         </p>
         ${lines.some((l) => l.remote?.over16) ? '<p style="color:#b3261e"><strong>Flag: over 16 motorized shades in one room (the 16 channel remote is not enough).</strong></p>' : ''}
         <h3 style="font-family:Georgia,serif;color:#2c2c2a">Items (${lines.length})</h3>
@@ -403,6 +404,21 @@ export async function storeSentOrder({ customer, lines, notes, totals, customerC
   try { const j = await res.json(); return Array.isArray(j) ? j[0]?.id || null : null; } catch { return null; }
 }
 
+// The admin behind a request (Authorization: Bearer <Supabase access token>): their email when is_admin() says yes, else null.
+export async function adminOf(req, env = process.env, fetchFn = fetch) {
+  const token = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
+  const url = env.SUPABASE_URL, key = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
+  if (!token || !url || !key) return null;
+  try {
+    const h = { apikey: key, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+    const ok = await fetchFn(`${url}/rest/v1/rpc/is_admin`, { method: 'POST', headers: h, body: '{}' });
+    if (!ok.ok || (await ok.json()) !== true) return null;
+    const u = await fetchFn(`${url}/auth/v1/user`, { headers: h });
+    const j = u.ok ? await u.json() : null;
+    return (j && j.email) || 'admin';
+  } catch { return null; }
+}
+
 // deps: { env, fetch, resend (an object with emails.send), rateLimit } so the tests can run this without sending anything.
 export async function handleQuote(req, res, deps = {}) {
   const env = deps.env || process.env;
@@ -417,10 +433,15 @@ export async function handleQuote(req, res, deps = {}) {
   if (checked.error) return res.status(400).json({ error: checked.error });
   const { customer, notes } = checked;
   const sentLines = cleanHubLines(checked.lines);
+  // An order an admin entered for a customer (Admin > Orders > New order for a customer): the admin's session is checked here, the order
+  // is marked with who entered it, the per-email limit does not apply, and the admin chooses whether the customer gets a copy.
+  const admin = req.body?.forCustomer === true ? await (deps.adminOf || adminOf)(req, env, fetchFn) : null;
+  if (req.body?.forCustomer === true && !admin) return res.status(403).json({ error: 'Only an admin can enter an order for a customer. Sign in again in the admin site.' });
+  if (admin) customer.enteredBy = admin;
 
   if (!env.RESEND_API_KEY) return res.status(500).json({ error: friendly('Our email service is not set up right now.') });
 
-  const limited = await (deps.rateLimit || rateLimit)([
+  const limited = admin ? { limited: false } : await (deps.rateLimit || rateLimit)([
     { key: `order:ip:${digest(clientIp(req))}`, limit: LIMITS.orderPerIpHour, windowSeconds: 3600 },
     { key: `order:email:${digest(customer.email)}`, limit: LIMITS.orderPerEmailHour, windowSeconds: 3600 },
   ], env, fetchFn);
@@ -455,7 +476,7 @@ export async function handleQuote(req, res, deps = {}) {
       from: "Love's Blinds <quotes@lovesblinds.com>",
       to: INTERNAL_TO,
       replyTo: customer.email,
-      subject: oneLine(`New order | ${customer.name}`),
+      subject: oneLine(`New order${admin ? ' (entered by us)' : ''} | ${customer.name}`),
       html: internalEmailHtml(customer, lines, notes, totals),
       attachments: [{ filename, content: xlsxBuffer }],
     });
@@ -463,7 +484,7 @@ export async function handleQuote(req, res, deps = {}) {
     if (sentInternal?.error) throw new Error(sentInternal.error.message || 'email failed');
 
     // Customer confirmation: no xlsx, no supplier data, gated behind an env var
-    let customerCopy = env.SEND_CUSTOMER_CONFIRMATION === 'true';
+    let customerCopy = env.SEND_CUSTOMER_CONFIRMATION === 'true' && !(admin && req.body?.sendCustomerCopy === false);
     if (customerCopy) {
       const sentCopy = await resend.emails.send({
         from: "Love's Blinds <quotes@lovesblinds.com>",
@@ -481,7 +502,7 @@ export async function handleQuote(req, res, deps = {}) {
     }
     if (promo && stored) await redeemPromo({ ...promo, discount: totals.discount }, orderId, customer.email, env, fetchFn);
 
-    return res.status(200).json({ ok: true, customerCopy, stored, promo: promo ? { code: promo.code, discount: totals.discount } : null, promoError });
+    return res.status(200).json({ ok: true, customerCopy, stored, enteredByAdmin: !!admin, promo: promo ? { code: promo.code, discount: totals.discount } : null, promoError });
   } catch (err) {
     console.error('[api/quote]', err);
     return res.status(500).json({ error: friendly('We could not send your order just now.') });

@@ -93,7 +93,8 @@ export default function OrdersSection({ sub, go }) {
 
   return (
     <div>
-      <div className="adm-head"><div><h1>Orders</h1><p className="adm-muted adm-sub">Every order sent from the site, newest first. Totals are the estimates; edited orders show their current version.</p></div></div>
+      <div className="adm-head"><div><h1>Orders</h1><p className="adm-muted adm-sub">Every order sent from the site, newest first. Totals are the estimates; edited orders show their current version.</p></div>
+        <div className="adm-head-actions"><a className="adm-btn adm-btn-primary" href="/order?for=customer" target="_blank" rel="noopener" title="Opens the site in a new tab. Add the customer's shades from the product pages, then check out with their details.">New order for a customer</a></div></div>
       {error && <p className="adm-error" role="alert">{error}</p>}
       {note && <p className="adm-notice" role="status">{note}</p>}
       <div className="adm-bar adm-order-bar">
@@ -113,7 +114,7 @@ export default function OrdersSection({ sub, go }) {
             return (
               <tr key={o.id} onClick={(e) => { if (!e.target.closest('button,a')) go('orders', o.id); }}>
                 <td data-label="Date">{whenShort(o.created_at)}</td>
-                <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => go('orders', o.id)}>{v.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{v.customer?.email}</div></td>
+                <td data-label="Customer" className="adm-name"><button className="adm-link" onClick={() => go('orders', o.id)}>{v.customer?.name || '(no name)'}</button><div className="adm-small adm-muted">{v.customer?.email}</div>{o.customer?.enteredBy && <span className="adm-badge adm-badge-quiet" title={`Entered by ${o.customer.enteredBy}`}>Entered by us</span>}</td>
                 <td data-label="Items">{itemCount(v.lines)} {itemCount(v.lines) === 1 ? 'blind' : 'blinds'}</td>
                 <td data-label="Estimated total">{totalText(net(v.total, o), v.by_email_count)}{o.promo_code && o.discount > 0 && <span className="adm-tag" title={`Promo code ${o.promo_code}`}>{o.promo_code}</span>}{o.current_version > 1 && <span className="adm-tag" title="Edited by us after it was sent">Edited · v{o.current_version}</span>}</td>
                 <td data-label={filter === 'deleted' ? 'Deleted' : 'Status'}>{filter === 'deleted' ? <>{whenShort(o.deleted_at)}<div className="adm-small adm-muted">{o.deleted_by || ''}</div></> : <span className={`adm-badge adm-status-${o.status}`}>{statusLabel(o.status)}</span>}</td>
@@ -193,7 +194,7 @@ function OrderDetail({ order, onBack, onChanged, onTrashed, onRestored, onPurged
       <button className="adm-btn adm-btn-sm" onClick={onBack}>← All orders</button>
       <div className="adm-head adm-order-head">
         <div>
-          <h1>{c.name || '(no name)'} <span className={`adm-badge adm-status-${order.status}`}>{statusLabel(order.status)}</span></h1>
+          <h1>{c.name || '(no name)'} <span className={`adm-badge adm-status-${order.status}`}>{statusLabel(order.status)}</span>{order.customer?.enteredBy && <span className="adm-badge adm-badge-quiet" title={order.customer.enteredBy}>Entered by us</span>}</h1>
           <p className="adm-muted adm-sub">Sent {when(order.created_at)}{versions.length > 1 ? ` · ${versions.length} versions` : ''}</p>
         </div>
         <div className="adm-head-actions">

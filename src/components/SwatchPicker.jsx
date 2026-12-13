@@ -3,6 +3,7 @@ import { specRows, tileSrc, tileFallbacks } from '../data/swatchData.js';
 import { familyHex, isHex } from '../lib/swatchColor.js';
 import { TEX } from '../room/textureCore.js';
 import { resolveLook, lookOfSwatch } from '../room/textureBrowser.js';
+import FABRIC_TILES from '../data/fabricTiles.json';
 
 // ---------------------------------------------------------------------------
 // Swatch images: lazy, with a neutral tile showing the code when the file fails.
@@ -27,7 +28,14 @@ export function SwatchImg({ src, fallback, srcSet, sizes, alt, code, size, class
 // solid and sheer bands) in the same color (the admin's override, else the photo's body color placed inside its color family, src/lib/swatchColor.js).
 // The supplier photo itself is shown as is, under the grid, as "Close-up of the weave". Until the picture arrives the tile is the family's color; a
 // picture that cannot be read is shown as it is.
+// A color with a fabric tile cut from its own supplier photo (scripts/build-fabric-tiles.mjs, the same cloth the homepage cards wear) is drawn with that
+// tile, repeated at the card scale: its real color and texture. Colors added later in the admin, with no tile yet, use the generated look below.
 export function SwatchTile({ swatch, size = 96 }) {
+  const t = FABRIC_TILES[swatch.id];
+  if (t) return <span className="s2-sw-canvas s2-sw-tile" aria-hidden="true" data-color={t.c} data-ready="1" style={{ backgroundColor: t.c, backgroundImage: `url(${t.f})`, backgroundSize: `${t.w}px ${t.h}px` }} />;
+  return <SwatchTileDrawn swatch={swatch} size={size} />;
+}
+function SwatchTileDrawn({ swatch, size }) {
   const canvas = useRef(null);
   const [failed, setFailed] = useState(false);
   const family = swatch.colorFamily, override = isHex(swatch.previewColor) ? swatch.previewColor : null;
