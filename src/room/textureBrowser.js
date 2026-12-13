@@ -27,6 +27,7 @@ import { litTarget, typeOfLook } from './lightCalibration.js';
 import { patchOfPhoto, defaultSource, PHOTO_TYPES, isTextureType, zebraColors, vaneHex } from '../lib/textureType.js';
 import { measureFabric, drawFabric, periodOf, seedOf } from '../lib/textureGen.js';
 import STATIC_TYPES from '../data/textureTypes.json';
+import FABRIC_TILES from '../data/fabricTiles.json';
 
 const sizeOf = (s) => ({ W: s.naturalWidth || s.width, H: s.naturalHeight || s.height });
 const rgbOf = (ctx, w, h) => { const d = ctx.getImageData(0, 0, w, h).data, out = new Uint8ClampedArray(w * h * 3); for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { out[j] = d[i]; out[j + 1] = d[i + 1]; out[j + 2] = d[i + 2]; } return out; };
@@ -173,6 +174,7 @@ export const ZEBRA_PERIODS = 3;
 // Everything above in one call. `look.textureMode` is no longer read (it was the older Photo crop / Pattern choice).
 // `small: true` (the picker tiles) draws at 64 px and reads the thumbnail only.
 export async function resolveLook(look, { lit = false, small = false } = {}) {
+  if (lit && !small && FABRIC_TILES[look.id]) { try { return await tileLook(look, FABRIC_TILES[look.id]); } catch { /* the tile failed to load: the older recipe below */ } }
   const zebra = look.line === 'zebra', hex = await swatchHex(look), bands = zebraBands({ solidIn: look.solidIn, sheerIn: look.sheerIn });
   const ltype = typeOfLook(look), target = lit ? litHex(hex, ltype) : hex, ttype = typeOfSwatch(look), source = sourceOfSwatch(look), n = small ? SMALL_N : TEX;
   const strength = Number.isFinite(look.weaveStrength) ? look.weaveStrength : 1;
@@ -246,3 +248,48 @@ export const lookOfSwatch = (s) => ({
   textureType: s.textureType, textureSource: s.textureSource, weave: s.weave, weaveStrength: s.weaveStrength, solidIn: s.zebraSolidIn, sheerIn: s.zebraSheerIn, tile: s.tile, thumb: s.thumb, image: s.image, tex: s.tex,
 });
 
+
+// ---- the 3D shade from the color's fabric tile ---------------------------------------------------------------------------------------------------
+// The same tile every picker and the homepage show (scripts/build-fabric-tiles.mjs -> src/data/fabricTiles.json), so the 3D shade wears exactly the cloth the
+// customer picked. The tile is repeated across the 256 px texture at about its own resolution (it is stored at 2x its on-screen size), keeps its own grain,
+// and is aimed at the lit target of its color like every other 3D cloth. Cellular: the tile's cell shading is taken out (the 3D model draws its own pleats).
+// Shangri-La: the vanes wear the moire-free face tile in the vane cloth's color. Zebra: one stripe period, the tile's solid rows as the solid band and its
+// front layer's sheer rows as the sheer color.
+const tileImage = loadImage;
+const rgbaOf = (img) => { const { W, H } = sizeOf(img), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0); return { d: x.getImageData(0, 0, W, H).data, W, H }; };
+const hexOfRgb = (rgb) => `#${rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`;
+const meanOf = (rgb) => { const m = [0, 0, 0], n = rgb.length / 3; for (let i = 0; i < rgb.length; i += 3) for (let c = 0; c < 3; c++) m[c] += rgb[i + c] / n; return m; };
+// `src` (an image or canvas, w x h) repeated across a TEX x TEX square, a whole number of times each way
+function repeatTile(src, w, h) {
+  const kx = Math.max(1, Math.round(TEX / w)), ky = Math.max(1, Math.round(TEX / h)), c = document.createElement('canvas'); c.width = c.height = TEX;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  const tw = TEX / kx, th = TEX / ky;
+  for (let j = 0; j < ky; j++) for (let i = 0; i < kx; i++) x.drawImage(src, Math.round(i * tw), Math.round(j * th), Math.round((i + 1) * tw) - Math.round(i * tw), Math.round((j + 1) * th) - Math.round(j * th));
+  return rgbOf(x, TEX, TEX);
+}
+async function tileLook(look, t) {
+  const ltype = typeOfLook(look), line = look.line, bands = zebraBands({ solidIn: look.solidIn, sheerIn: look.sheerIn });
+  if (line === 'zebra' && t.a) {
+    const [back, front] = await Promise.all([tileImage(t.f), tileImage(t.a)]), b = rgbaOf(back), f = rgbaOf(front);
+    // rows of the period: solid where the front layer is opaque, sheer where it is see-through
+    const solidRows = [], sheer = [0, 0, 0]; let ns = 0;
+    for (let y = 0; y < f.H; y++) {
+      let a = 0; for (let x = 0; x < f.W; x++) a += f.d[(y * f.W + x) * 4 + 3] / f.W;
+      if (a > 245) solidRows.push(y);
+      else for (let x = 0; x < f.W; x++) { const i = (y * f.W + x) * 4; for (let c = 0; c < 3; c++) sheer[c] += f.d[i + c]; ns++; }
+    }
+    if (!solidRows.length) throw new Error('no solid rows');
+    const strip = document.createElement('canvas'); strip.width = b.W; strip.height = solidRows.length; const sx = strip.getContext('2d');
+    solidRows.forEach((y, k) => sx.drawImage(back, 0, y, b.W, 1, 0, k, b.W, 1));
+    const raw = repeatTile(strip, b.W, solidRows.length), hex = hexOfRgb(meanOf(raw));
+    const sd = weaveStats(raw).sd, solid = retargetWeave(raw, targetFor(hex, { lit: true, type: ltype }), sd);
+    const sheerHex = ns ? hexOfRgb(sheer.map((v) => v / ns)) : null, z = zebraPattern(hex, bands.split, TEX, { solidRgb: solid, sheerHexIn: sheerHex ? litHex(sheerHex, 'zebra') : null });
+    return { mode: 'pattern', source: 'generated', ttype: 'tile', hex, canvas: toCanvas(z.rgb, TEX, TEX), weave: 'zebra', bands, rows: z.rows, sheer: false, period: null, periods: 1, sheerHex, sd };
+  }
+  const shangri = line === 'shangri-la' && t.sf, img = await tileImage(shangri ? t.sf : t.f), { W, H } = sizeOf(img);
+  let raw = repeatTile(img, W, H);
+  if (line === 'cellular') raw = flattenRows(raw);
+  const hex = t.c, aim = shangri && t.v ? hexOfRgb(t.v.split(',').map(Number)) : hex, sd = weaveStats(raw).sd;
+  const out = retargetWeave(raw, targetFor(aim, { lit: true, type: ltype }), sd);
+  return { mode: 'photo', source: 'photo', ttype: 'tile', hex, canvas: toCanvas(out, TEX, TEX), weave: weaveOf(look), bands, rows: 0, period: null, periods: 1, photoSd: sd, sd };
+}
