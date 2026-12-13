@@ -4,6 +4,7 @@ import { SITE } from './data/site.js';
 import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
+import PriceHero from './components/PriceHero.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
@@ -107,7 +108,7 @@ const TILES = {
   zebra: { photo: "zebra-dining", alt: "Beige zebra shade in a dining room", name: "Zebra Shades", text: "Alternating sheer and solid stripes. Slide them to let light in or close for privacy." },
   "shangri-la": { photo: "shangri-la", alt: "Shangri-La shade with soft fabric vanes between two sheers", name: "Shangri-La Shades", text: "Soft fabric vanes floating between two sheers. Tilt for gentle, even light." },
   roman: { photo: "roman", alt: "Linen Roman shade half raised in a dining room", name: "Roman Shades", text: "Soft fabric folds that stack neatly when raised. Warm and tailored." },
-  cellular: { photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air to help keep rooms comfortable. Top-down options available." },
+  cellular: { photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air inside to insulate your home. Top-down options available." },
   drapery: { photo: "drapery", alt: "Floor-to-ceiling sheer curtains in a bedroom", name: "Drapery", text: "Custom curtains and Dream Curtains, the walk-through sheer for patio doors." },
 };
 const TILE_SIZES = "(min-width: 1100px) 400px, (min-width: 700px) 45vw, 92vw";
@@ -143,15 +144,29 @@ function LineupGrid({ lines, navigate, level = 3 }) {
 // ---- Home ------------------------------------------------------------------
 
 const STEPS = [
-  ["Pick a style", "Shades, sheers and curtains, made for your window."],
-  ["See your price", "Choose a color and enter your size. Your estimate updates as you go."],
-  ["Send your order", "We check every detail and confirm your final price within 48 hours."],
-  ["Delivered", "Made to your measurements and shipped in two to three weeks."],
+  ["Measure your window", "Width and height, with our guide. We do the math."],
+  ["Pick your shade", "Style, color and control. Your price updates as you go."],
+  ["Send your order", "We check every number and reply with a written quote within 48 hours."],
+  ["Hang it", "Made to your measurements and shipped free in two to three weeks."],
+];
+const FACTS = [
+  ["Free shipping on every order", "It is already in the price, so nothing is added at checkout."],
+  ["Written quote in 48 hours", "We check every size before anything is made."],
+  ["At your door in 2-3 weeks", "Cut to your measurements, then shipped."],
+  ["Love It Guarantee", "Followed our measuring guide and it still doesn't fit? We remake it free."],
+];
+const FAQ = [
+  ["What if I measure wrong?", "Follow our measuring guide and we remake it free if it still doesn't fit. That is the Love It Guarantee. We also double-check every size before anything is made."],
+  ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
+  ["Is shipping really free?", "Yes. Shipping is included in the price of every order, so the price you see is the price you pay."],
+  ["Do I need to add or subtract anything when I measure?", "No. You measure your window. We work out every deduction and overlap on our side."],
+  ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
 const LIGHT = [
-  { photo: "shangri-la", slug: "shangri-la", title: "Soft, glowing light", text: "Shangri-La, Zebra and sheer curtains" },
+  { photo: "room-office", slug: "zebra", title: "Soft, glowing light", text: "Zebra and Shangri-La shades for a home office" },
+  { photo: "room-kitchen", slug: "roman", title: "Warm and tailored", text: "Roman shades for kitchens and dining rooms" },
+  { photo: "room-bedroom", slug: "roller", title: "Room darkening", text: "Blackout roller shades for bedrooms, nurseries and home theaters" },
   { photo: "screen-view", slug: "roller", title: "Less glare, keep the view", text: "Solar and screen view roller shades" },
-  { photo: "blackout", slug: "roller", title: "Room darkening", text: "Good for bedrooms, nurseries and home theaters." },
 ];
 const MEASURE = [
   ["Choose inside or outside mount", "Inside sits within the window frame. Outside covers the frame from the wall."],
@@ -160,52 +175,44 @@ const MEASURE = [
 ];
 
 export function HomePage({ navigate }) {
+  const toProducts = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
     <div className="page-fade home s2">
-      <section className="s2-hero">
-        <SitePhoto name="hero-living" alt="Living room with three windows dressed in matching light-filtering roller shades" sizes="100vw" eager className="s2-hero-img" />
-        <div className="s2-hero-over">
-          <div className="s2-wrap">
-            <div className="s2-hero-card">
+      <div className="s2-bar" role="note">
+        <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span>
+      </div>
+
+      <section className="s2-hero2">
+        <div className="s2-wrap s2-hero2-grid">
+          <div className="s2-hero2-top">
+            <div className="s2-hero2-copy">
               <p className="s2-eyebrow">Custom made to measure</p>
-              <h1>Six ways to dress a window.</h1>
-              <p className="s2-hero-text">Pick a style, choose your color and size, and see your price as you build. Send us your order and we confirm the details within 48 hours.</p>
+              <h1>Custom shades, cut to your exact window.</h1>
+              <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
               <div className="s2-btn-row">
-                <a className="s2-btn s2-btn-brass" href="#products" onClick={(e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Start shopping</a>
                 <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
+                <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
               </div>
             </div>
+            <figure className="s2-hero2-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 46vw, 92vw" eager /></figure>
           </div>
+          <PriceHero navigate={navigate} />
         </div>
       </section>
 
-      <section id="how" className="s2-how" aria-label="How it works">
-        <ol className="s2-wrap s2-how-grid">
-          {STEPS.map(([t, d], n) => (
-            <li key={t} className="s2-how-step">
-              <span className="s2-how-num" aria-hidden="true">{n + 1}</span>
-              <div><div className="s2-how-title">{t}</div><div className="s2-how-text">{d}</div></div>
-            </li>
+      <section className="s2-facts" aria-label="Why order from us">
+        <ul className="s2-wrap s2-facts-grid">
+          {FACTS.map(([t, d]) => (
+            <li key={t} className="s2-fact"><div className="s2-fact-title">{t}</div><div className="s2-fact-text">{d}</div></li>
           ))}
-        </ol>
-      </section>
-
-      <section id="products" className="s2-wrap s2-products" aria-labelledby="lineup-title">
-        <div className="s2-sec-head">
-          <div>
-            <p className="s2-eyebrow">Our lineup</p>
-            <h2 id="lineup-title" className="s2-h2">Find your style</h2>
-          </div>
-          <p className="s2-sec-text">Every piece is cut to your exact size. Tap a style to choose colors and see your price.</p>
-        </div>
-        <LineupGrid lines={activeLines()} navigate={navigate} />
+        </ul>
       </section>
 
       <section className="s2-wrap s2-light" aria-labelledby="light-title">
         <div className="s2-sec-head">
           <div>
-            <p className="s2-eyebrow">Not sure where to start?</p>
-            <h2 id="light-title" className="s2-h2">Shop by how much light you want</h2>
+            <p className="s2-eyebrow">Start with how it should feel</p>
+            <h2 id="light-title" className="s2-h2">How much light do you want?</h2>
           </div>
         </div>
         <div className="s2-light-grid">
@@ -218,6 +225,31 @@ export function HomePage({ navigate }) {
               </div>
             </a>
           ))}
+        </div>
+      </section>
+
+      <section id="products" className="s2-wrap s2-products" aria-labelledby="lineup-title">
+        <div className="s2-sec-head">
+          <div>
+            <p className="s2-eyebrow">Our shades</p>
+            <h2 id="lineup-title" className="s2-h2">Choose your style</h2>
+          </div>
+          <p className="s2-sec-text">Pick one to see every fabric and watch your price update as you build.</p>
+        </div>
+        <LineupGrid lines={activeLines()} navigate={navigate} />
+      </section>
+
+      <section id="how" className="s2-how" aria-labelledby="how-title">
+        <div className="s2-wrap">
+          <h2 id="how-title" className="s2-h2 s2-how-head">You measure the window. We do the math.</h2>
+          <ol className="s2-how-grid">
+            {STEPS.map(([t, d], n) => (
+              <li key={t} className="s2-how-step">
+                <span className="s2-how-num" aria-hidden="true">{n + 1}</span>
+                <div><div className="s2-how-title">{t}</div><div className="s2-how-text">{d}</div></div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -237,6 +269,30 @@ export function HomePage({ navigate }) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="s2-wrap s2-promise" aria-labelledby="promise-title">
+        <p className="s2-eyebrow">Our promise</p>
+        <h2 id="promise-title" className="s2-h2">The Love It Guarantee</h2>
+        <p className="s2-promise-text">Followed our measuring guide and it still doesn't fit? We remake it free. You measure the window and we work out the rest, so a good measurement is all it takes.</p>
+        <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>See the measuring guide</a>
+      </section>
+
+      <section className="s2-wrap s2-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="s2-h2">Questions we hear most</h2>
+        <div className="s2-faq-list">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="s2-faq-item"><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </div>
+      </section>
+
+      <section className="s2-final" aria-label="Start your order">
+        <div className="s2-wrap">
+          <h2 className="s2-h2">Ready when you are.</h2>
+          <p>Pick a style and see your price in a minute.</p>
+          <a className="s2-btn s2-btn-brass" href="#products" onClick={toProducts}>Build my shade</a>
         </div>
       </section>
 
