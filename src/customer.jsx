@@ -190,7 +190,7 @@ export function HomePage({ navigate }) {
           <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
           <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
           <div className="s3-actions">
-            <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>See my price</a>
+            <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>Build my shade</a>
             <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
           <ul className="s3-ticks" aria-label="What every order includes">
