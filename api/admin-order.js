@@ -40,24 +40,29 @@ export function checkLines(lines) {
     if (l.length != null && !(h > 0 && h < 1000)) return { error: `Item ${i + 1}: the length is not valid.` };
     const po = num(l.priceOverride), co = num(l.costOverride);
     if (!okMoney(po) || !okMoney(co)) return { error: `Item ${i + 1}: a manual price or cost is not valid.` };
+    const mo = num(l.markupOverride);
+    if (mo !== null && !(Number.isFinite(mo) && mo >= 0 && mo <= 1000)) return { error: `Item ${i + 1}: the markup must be 0 to 1000 percent.` };
     if (l.remoteOverride && !REMOTE_NAME[l.remoteOverride]) return { error: `Item ${i + 1}: unknown remote.` };
-    out.push({ ...l, qty, width: l.width == null ? l.width : w, length: l.length == null ? l.length : h, priceOverride: po, costOverride: co });
+    out.push({ ...l, qty, width: l.width == null ? l.width : w, length: l.length == null ? l.length : h, priceOverride: po, costOverride: co, markupOverride: mo });
   }
   return { lines: out };
 }
 
-// After the lookups: the admin's manual price and cost win, and the remote override replaces the automatic remote. Pure, for the tests.
+// After the lookups: the admin's manual price and cost win; else a markup the admin set for this order (or item) prices the item from its cost
+// (price = cost x (1 + markup %), to the whole dollar); the remote override replaces the automatic remote. Pure, for the tests.
 export function applyOverrides(lines) {
   let total = 0, costTotal = 0, byEmail = 0;
   const out = lines.map((l) => {
     let { price, cost, remote } = l;
     if (l.priceOverride != null) price = { kind: 'price', unit: l.priceOverride, checked: true, manual: true, computedUnit: price?.kind === 'price' ? price.unit : null };
     if (l.costOverride != null) cost = { unit: l.costOverride, checked: true, manual: true, computedUnit: cost?.unit ?? null };
+    if (l.priceOverride == null && l.markupOverride != null && cost?.unit > 0) price = { kind: 'price', unit: Math.round(cost.unit * (1 + l.markupOverride / 100)), checked: true, byMarkup: l.markupOverride, computedUnit: price?.kind === 'price' ? price.unit : null };
     if (remote && l.remoteOverride) remote = { ...remote, type: l.remoteOverride, name: REMOTE_NAME[l.remoteOverride], auto: remote.name };
     const q = Math.max(1, Number(l.qty) || 1);
     if (price?.kind === 'price') total += price.unit * q; else byEmail += 1;
     if (cost?.unit != null) costTotal += cost.unit * q;
-    return { ...l, price, cost, ...(remote ? { remote } : {}) };
+    const { markup } = markupOf(price, cost, l);
+    return { ...l, price, cost, markup, ...(remote ? { remote } : {}) };
   });
   return { lines: out, totals: { total: Math.round(total * 100) / 100, costTotal: Math.round(costTotal * 100) / 100, byEmail } };
 }
