@@ -423,3 +423,7 @@ button.adm-stat:hover { border-color: var(--charcoal); }
 }
 @media (max-width: 420px) { .adm-grid4, .adm-grid3, .adm-grid2 { grid-template-columns: 1fr; } .adm-span2 { grid-column: auto; } }
 .adm-badge-quiet { background: #F1ECE2; color: #5A4E3A; border: 1px solid #DED3BF; margin-left: 6px; font-weight: 600; }
+/* the order's Margin and Markup tiles are typed into (Money tab) */
+.adm-money-edit { display: flex; align-items: baseline; gap: 2px; }
+.adm-money-edit input { width: 4.2em; font: inherit; border: 1px solid var(--line, #d8d2c6); border-radius: 6px; padding: 0 6px; background: #fff; }
+.adm-money-edit input:focus { outline: 2px solid var(--accent, #8a6d3b); outline-offset: 1px; }

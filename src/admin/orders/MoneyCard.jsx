@@ -23,6 +23,7 @@ export default function MoneyCard({ order, current, onSaved }) {
   const init = () => Object.fromEntries([...MONEY_FIELDS.map(([k]) => [k, order[k] == null ? '' : String(order[k])]), ['paid_at', order.paid_at ? order.paid_at.slice(0, 10) : ''], ['payment_note', order.payment_note || '']]);
   const [f, setF] = useState(init);
   const [filling, setFilling] = useState(false);
+  const [typing, setTyping] = useState(null);                       // { kind: 'margin' | 'markup', t }: what is being typed in one of those two boxes
   const [msg, setMsg] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   if (!has) return <div className="adm-card"><h2 className="adm-h2">Money</h2><p className="adm-muted adm-small">Recording the agreed price, shipping and payments needs migration 36 in Supabase.</p></div>;
 
@@ -62,6 +63,19 @@ export default function MoneyCard({ order, current, onSaved }) {
     setFilling(false);
   };
   const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.value })); setMsg(''); };
+  // Margin and markup are editable: typing either one works out the agreed price for the products (the "Agreed price" box below), and Save keeps it.
+  //   markup = agreed price / cost;  margin = profit / (agreed price + shipping charged), profit = agreed price + shipping charged - cost - shipping we paid
+  const setRate = (kind) => (e) => {
+    const t = e.target.value; setTyping({ kind, t }); setMsg('');
+    const v = Number(t) / 100;
+    if (t.trim() === '' || !Number.isFinite(v) || !m.costKnown || !(m.cost > 0)) return;
+    let price = null;
+    if (kind === 'markup' && v >= 0) price = m.cost * (1 + v);
+    if (kind === 'margin' && v >= 0 && v < 1) price = (m.cost + m.shipCost) / (1 - v) - m.shipping;
+    if (price != null && price >= 0) setF((x) => ({ ...x, final_price: String(Math.round(price * 100) / 100) }));
+  };
+  const rateShown = (kind, x) => (typing?.kind === kind ? typing.t : x == null ? '' : String(Math.round(x * 1000) / 10));
+  const canRate = m.costKnown && m.cost > 0;
   const lines = current.lines || [];
 
   return (
@@ -69,8 +83,8 @@ export default function MoneyCard({ order, current, onSaved }) {
       <h2 className="adm-h2">Money</h2>
       <div className="adm-money adm-money-4">
         <div><span>Profit</span><strong>{m.profit != null ? money(m.profit, 2) : '—'}</strong><small>{m.costKnown ? (m.isFinal ? 'on the agreed price' : 'on the estimate') : 'cost not known'}</small></div>
-        <div><span>Margin</span><strong>{pct(m.margin)}</strong><small>profit ÷ what they pay</small></div>
-        <div><span>Markup</span><strong>{markupPct != null ? pct(markupPct) : '—'}</strong><small>{m.markup != null ? `price = ${m.markup.toFixed(2)} × cost` : 'price over cost'}</small></div>
+        <div><span>Margin</span>{canRate ? <strong className="adm-money-edit"><input type="number" step="0.1" min="0" max="99.9" aria-label="Margin %" value={rateShown('margin', m.margin)} onChange={setRate('margin')} onBlur={() => setTyping(null)} />%</strong> : <strong>{pct(m.margin)}</strong>}<small>profit ÷ what they pay</small></div>
+        <div><span>Markup</span>{canRate ? <strong className="adm-money-edit"><input type="number" step="0.1" min="0" aria-label="Markup %" value={rateShown('markup', markupPct)} onChange={setRate('markup')} onBlur={() => setTyping(null)} />%</strong> : <strong>{markupPct != null ? pct(markupPct) : '—'}</strong>}<small>{m.markup != null ? `price = ${m.markup.toFixed(2)} × cost` : 'price over cost'}</small></div>
         <div><span>Still owed</span><strong>{money(m.outstanding, 2)}</strong><small>{m.paid > 0 ? `${money(m.paid, 2)} paid` : 'nothing paid yet'}</small></div>
       </div>
 
