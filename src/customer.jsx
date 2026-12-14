@@ -9,7 +9,7 @@ import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
 import GoogleSignIn from './components/GoogleSignIn.jsx';
-import { CartIcon } from './icons.jsx';
+import { CartIcon, MenuIcon, CheckIcon } from './icons.jsx';
 import { profileOf, saveProfile, EMPTY_ADDRESS } from './lib/profile.js';
 import { COUNTRIES } from './data/countries.js';
 import { sentEstimate } from './lib/orders.js';
@@ -36,26 +36,42 @@ function useWide(query) {
 
 export function Nav({ route, navigate, quoteCount, supabaseEnabled, user, signInWithGoogle, signOut, authLoading }) {
   const cart = useCart();
-  const goContact = (e) => { e.preventDefault(); navigate("contact"); };
-  // Google's own (personalized) button fits on desktop; on a phone the compact "Sign in" button keeps the bar on one line
+  // Google's own (personalized) button fits on desktop; on a phone "Sign in" moves into the menu so the bar stays one calm line
   const roomy = useWide('(min-width: 760px)');
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [route]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open]);
+  const go = (path) => (e) => { setOpen(false); linkTo(navigate, path)(e); };
+  const links = [["/products", "products", "Shop shades"], ["/measure", "measure", "How to measure"], ["/contact", "contact", "Contact"]];
   return (
-    <header className="s2-nav">
+    <header className={`s2-nav${open ? ' is-open' : ''}`}>
       <nav className="s2-nav-inner" aria-label="Main">
-        <a className="s2-wordmark" href="/" onClick={linkTo(navigate, "/")}>Love's Blinds</a>
-        <div className="s2-nav-links">
-          <a className={route === "products" ? "active" : ""} href="/products" onClick={linkTo(navigate, "/products")}>Products</a>
-          <a className={route === "measure" ? "active" : ""} href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-          <a className={route === "contact" ? "active" : ""} href="/contact" onClick={goContact}>Contact</a>
+        <a className="s2-wordmark" href="/" onClick={go("/")}>Love's Blinds</a>
+        <div className="s2-nav-links" id="site-menu">
+          {links.map(([href, r, label]) => (
+            <a key={href} className={route === r ? "active" : ""} aria-current={route === r ? "page" : undefined} href={href} onClick={go(href)}>{label}</a>
+          ))}
+          {!roomy && supabaseEnabled && !user && (
+            <button type="button" className="s2-nav-signin" onClick={() => { setOpen(false); signInWithGoogle(); }} disabled={authLoading}>Sign in</button>
+          )}
         </div>
         <div className="s2-nav-right">
-          <a className="s2-order-pill" href="/order" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); cart.setPanelOpen(true); }} aria-haspopup="dialog" aria-label={quoteCount > 0 ? `Cart, ${quoteCount} item${quoteCount === 1 ? '' : 's'}` : 'Cart'}>
-            <CartIcon size={18} />
-            Cart{quoteCount > 0 ? ` (${quoteCount})` : ""}
-          </a>
           {supabaseEnabled && (user
             ? <ProfileMenu user={user} authLoading={authLoading} signInWithGoogle={signInWithGoogle} signOut={signOut} navigate={navigate} />
-            : <GoogleSignIn gis={roomy} text="signin" label="Sign in" disabled={authLoading} onFallback={signInWithGoogle} />)}
+            : roomy && <GoogleSignIn gis={roomy} text="signin" label="Sign in" disabled={authLoading} onFallback={signInWithGoogle} />)}
+          <a className="s2-order-pill" href="/order" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); setOpen(false); cart.setPanelOpen(true); }} aria-haspopup="dialog" aria-label={quoteCount > 0 ? `Cart, ${quoteCount} item${quoteCount === 1 ? '' : 's'}` : 'Cart'}>
+            <CartIcon size={20} />
+            <span className="s2-order-pill-text">Cart</span>
+            {quoteCount > 0 && <span className="s2-order-count">{quoteCount}</span>}
+          </a>
+          <button type="button" className="s2-menu-btn" aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+            {open ? <XIcon size={22} /> : <MenuIcon size={22} />}
+          </button>
         </div>
       </nav>
     </header>
@@ -104,16 +120,16 @@ export function PhotoPH({ label, sub, aspect, className = "", style = {} }) {
 
 // Photo, name and one-line description for each line on the home page and the Products page (copy from the approved mockup).
 const TILES = {
-  roller: { photo: "blackout", alt: "Charcoal blackout roller shade in a bedroom", name: "Roller Shades", text: "Clean and simple. Choose solar, screen view or full blackout fabric." },
-  zebra: { photo: "zebra-dining", alt: "Beige zebra shade in a dining room", name: "Zebra Shades", text: "Alternating sheer and solid stripes. Slide them to let light in or close for privacy." },
-  "shangri-la": { photo: "shangri-la", alt: "Shangri-La shade with soft fabric vanes between two sheers", name: "Shangri-La Shades", text: "Soft fabric vanes floating between two sheers. Tilt for gentle, even light." },
-  roman: { photo: "roman", alt: "Linen Roman shade half raised in a dining room", name: "Roman Shades", text: "Soft fabric folds that stack neatly when raised. Warm and tailored." },
-  cellular: { photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air inside to insulate your home. Top-down options available." },
-  drapery: { photo: "drapery", alt: "Floor-to-ceiling sheer curtains in a bedroom", name: "Drapery", text: "Custom curtains and Dream Curtains, the walk-through sheer for patio doors." },
+  roller: { short: "Solar, screen view or blackout", photo: "blackout", alt: "Charcoal blackout roller shade in a bedroom", name: "Roller Shades", text: "Clean and simple. Choose solar, screen view or full blackout fabric." },
+  zebra: { short: "Sheer and solid stripes that slide", photo: "zebra-dining", alt: "Beige zebra shade in a dining room", name: "Zebra Shades", text: "Alternating sheer and solid stripes. Slide them to let light in or close for privacy." },
+  "shangri-la": { short: "Soft vanes between two sheers", photo: "shangri-la", alt: "Shangri-La shade with soft fabric vanes between two sheers", name: "Shangri-La Shades", text: "Soft fabric vanes floating between two sheers. Tilt for gentle, even light." },
+  roman: { short: "Soft folds, tailored lines", photo: "roman", alt: "Linen Roman shade half raised in a dining room", name: "Roman Shades", text: "Soft fabric folds that stack neatly when raised. Warm and tailored." },
+  cellular: { short: "Honeycomb cells that insulate", photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air inside to insulate your home. Top-down options available." },
+  drapery: { short: "Curtains and walk-through sheers", photo: "drapery", alt: "Floor-to-ceiling sheer curtains in a bedroom", name: "Drapery", text: "Custom curtains and Dream Curtains, the walk-through sheer for patio doors." },
 };
 const TILE_SIZES = "(min-width: 1100px) 400px, (min-width: 700px) 45vw, 92vw";
 
-function LineTile({ line, navigate, level = 3 }) {
+function LineTile({ line, navigate, level = 3, compact = false }) {
   const H = `h${level}`;
   const path = `/products/${line.slug}`;
   const t = TILES[line.slug];
@@ -126,17 +142,17 @@ function LineTile({ line, navigate, level = 3 }) {
       </div>
       <div className="s2-tile-body">
         <H className="s2-tile-name">{t?.name || line.name}</H>
-        <p className="s2-tile-text">{t?.text || line.blurb}</p>
-        <span className="s2-tile-cta">Build yours →</span>
+        <p className="s2-tile-text">{compact ? (t?.short || t?.text || line.blurb) : (t?.text || line.blurb)}</p>
+        {!compact && <span className="s2-tile-cta">Build yours →</span>}
       </div>
     </a>
   );
 }
 
-function LineupGrid({ lines, navigate, level = 3 }) {
+function LineupGrid({ lines, navigate, level = 3, compact = false }) {
   return (
-    <div className="s2-tiles">
-      {lines.map(l => <LineTile key={l.id} line={l} navigate={navigate} level={level} />)}
+    <div className={`s2-tiles${compact ? ' s3-tiles' : ''}`}>
+      {lines.map(l => <LineTile key={l.id} line={l} navigate={navigate} level={level} compact={compact} />)}
     </div>
   );
 }
@@ -147,14 +163,9 @@ const STEPS = [
   ["Measure your window", "Width and height, with our guide. We do the math."],
   ["Pick your shade", "Style, color and control. Your price updates as you go."],
   ["Send your order", "We check every number and reply with a written quote within 48 hours."],
-  ["Hang it", "Made to your measurements and shipped free in two to three weeks."],
+  ["Hang it", "Made to your size and shipped free in two to three weeks."],
 ];
-const FACTS = [
-  ["Free shipping on every order", "It is already in the price, so nothing is added at checkout."],
-  ["Written quote in 48 hours", "We check every size before anything is made."],
-  ["At your door in 2-3 weeks", "Cut to your measurements, then shipped."],
-  ["Love It Guarantee", "Followed our measuring guide and it still doesn't fit? We remake it free."],
-];
+const TICKS = ["Free shipping on every order", "Written quote in 48 hours", "At your door in 2-3 weeks"];
 const FAQ = [
   ["What if I measure wrong?", "Follow our measuring guide and we remake it free if it still doesn't fit. That is the Love It Guarantee. We also double-check every size before anything is made."],
   ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
@@ -168,131 +179,92 @@ const LIGHT = [
   { photo: "room-bedroom", slug: "roller", title: "Room darkening", text: "Blackout roller shades for bedrooms, nurseries and home theaters" },
   { photo: "screen-view", slug: "roller", title: "Less glare, keep the view", text: "Solar and screen view roller shades" },
 ];
-const MEASURE = [
-  ["Choose inside or outside mount", "Inside sits within the window frame. Outside covers the frame from the wall."],
-  ["Measure the width in three places", "Top, middle and bottom. For inside mount, use the smallest number."],
-  ["Measure the height in three places", "Left, center and right. For inside mount, use the largest number."],
-];
 
 export function HomePage({ navigate }) {
-  const toProducts = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const toPrice = (e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
-    <div className="page-fade home s2">
-      <div className="s2-bar" role="note">
-        <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span>
-      </div>
-
-      <section className="s2-hero2">
-        <div className="s2-wrap s2-hero2-grid">
-          <div className="s2-hero2-top">
-            <div className="s2-hero2-copy">
-              <p className="s2-eyebrow">Custom made to measure</p>
-              <h1>Custom shades, cut to your exact window.</h1>
-              <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
-              <div className="s2-btn-row">
-                <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-                <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
-              </div>
-            </div>
-            <figure className="s2-hero2-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 46vw, 92vw" eager /></figure>
+    <div className="page-fade home s2 s3">
+      <section className="s3-hero" aria-labelledby="hero-title">
+        <figure className="s3-hero-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 55vw, 100vw" eager /></figure>
+        <div className="s3-hero-copy">
+          <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
+          <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
+          <div className="s3-actions">
+            <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>See my price</a>
+            <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
+          <ul className="s3-ticks" aria-label="What every order includes">
+            {TICKS.map((t) => <li key={t}><CheckIcon size={16} />{t}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="price" className="s3-sec s3-price" aria-labelledby="price-title">
+        <div className="s2-wrap">
+          <h2 id="price-title" className="s3-h2">Your size, every style, priced.</h2>
           <PriceHero navigate={navigate} />
         </div>
       </section>
 
-      <section className="s2-facts" aria-label="Why order from us">
-        <ul className="s2-wrap s2-facts-grid">
-          {FACTS.map(([t, d]) => (
-            <li key={t} className="s2-fact"><div className="s2-fact-title">{t}</div><div className="s2-fact-text">{d}</div></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="s2-wrap s2-light" aria-labelledby="light-title">
-        <div className="s2-sec-head">
-          <div>
-            <p className="s2-eyebrow">Start with how it should feel</p>
-            <h2 id="light-title" className="s2-h2">How much light do you want?</h2>
-          </div>
-        </div>
-        <div className="s2-light-grid">
-          {LIGHT.map((c) => (
-            <a key={c.title} className="s2-light-card" href={`/products/${c.slug}`} onClick={linkTo(navigate, `/products/${c.slug}`)}>
-              <SitePhoto name={c.photo} alt="" sizes={TILE_SIZES} />
-              <div className="s2-light-label">
-                <div className="s2-light-title">{c.title}</div>
-                <div className="s2-light-text">{c.text}</div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section id="products" className="s2-wrap s2-products" aria-labelledby="lineup-title">
-        <div className="s2-sec-head">
-          <div>
-            <p className="s2-eyebrow">Our shades</p>
-            <h2 id="lineup-title" className="s2-h2">Choose your style</h2>
-          </div>
-          <p className="s2-sec-text">Pick one to see every fabric and watch your price update as you build.</p>
-        </div>
-        <LineupGrid lines={activeLines()} navigate={navigate} />
-      </section>
-
-      <section id="how" className="s2-how" aria-labelledby="how-title">
+      <section id="products" className="s3-sec" aria-labelledby="lineup-title">
         <div className="s2-wrap">
-          <h2 id="how-title" className="s2-h2 s2-how-head">You measure the window. We do the math.</h2>
-          <ol className="s2-how-grid">
+          <div className="s3-head">
+            <h2 id="lineup-title" className="s3-h2">Shop by style</h2>
+            <a className="s3-textlink s3-head-link" href="/products" onClick={linkTo(navigate, "/products")}>See all <ArrowRight size={16} /></a>
+          </div>
+          <LineupGrid lines={activeLines()} navigate={navigate} compact />
+        </div>
+      </section>
+
+      <section className="s3-sec s3-sec-tight" aria-labelledby="light-title">
+        <div className="s2-wrap">
+          <h2 id="light-title" className="s3-h2">Shop by the light you want</h2>
+          <div className="s3-rail" role="list">
+            {LIGHT.map((c) => (
+              <a key={c.title} role="listitem" className="s3-light" href={`/products/${c.slug}`} onClick={linkTo(navigate, `/products/${c.slug}`)}>
+                <SitePhoto name={c.photo} alt="" sizes="(min-width: 960px) 300px, 72vw" />
+                <span className="s3-light-text"><strong>{c.title}</strong><span>{c.text}</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="how" className="s3-dark" aria-labelledby="how-title">
+        <div className="s2-wrap s3-how">
+          <div className="s3-how-intro">
+            <h2 id="how-title" className="s3-h2">You measure the window. We do the math.</h2>
+            <p>Measuring takes about five minutes with a tape measure. We check every size before anything is made.</p>
+            <a className="s2-btn s2-btn-sand" href="/measure" onClick={linkTo(navigate, "/measure")}>Read the measuring guide</a>
+          </div>
+          <ol className="s3-steps">
             {STEPS.map(([t, d], n) => (
-              <li key={t} className="s2-how-step">
-                <span className="s2-how-num" aria-hidden="true">{n + 1}</span>
-                <div><div className="s2-how-title">{t}</div><div className="s2-how-text">{d}</div></div>
-              </li>
+              <li key={t}><span className="s3-step-num" aria-hidden="true">{n + 1}</span><div><strong>{t}</strong><span>{d}</span></div></li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section id="measure" className="s2-measure" aria-labelledby="measure-title">
-        <div className="s2-wrap s2-measure-grid">
-          <div className="s2-measure-intro">
-            <p className="s2-eyebrow s2-eyebrow-light">Measure at home</p>
-            <h2 id="measure-title" className="s2-h2">Measuring takes about five minutes.</h2>
-            <p className="s2-measure-text">All you need is a tape measure. Measure to the nearest 1/8 inch, and we double-check every size before anything is made.</p>
-            <a className="s2-btn s2-btn-sand" href="/measure" onClick={linkTo(navigate, "/measure")}>Read the full guide</a>
+          <div className="s3-guarantee">
+            <strong>The Love It Guarantee</strong>
+            <span>Followed our measuring guide and it still doesn't fit? We remake it free.</span>
           </div>
-          <ol className="s2-measure-steps">
-            {MEASURE.map(([t, d], n) => (
-              <li key={t} className="s2-measure-step">
-                <span className="s2-measure-num" aria-hidden="true">{n + 1}</span>
-                <div><div className="s2-measure-title">{t}</div><div className="s2-measure-body">{d}</div></div>
-              </li>
+        </div>
+      </section>
+
+      <section className="s3-sec" aria-labelledby="faq-title">
+        <div className="s2-wrap s3-faq">
+          <h2 id="faq-title" className="s3-h2">Questions we hear most</h2>
+          <div className="s2-faq-list">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="s2-faq-item"><summary>{q}</summary><p>{a}</p></details>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="s2-wrap s2-promise" aria-labelledby="promise-title">
-        <p className="s2-eyebrow">Our promise</p>
-        <h2 id="promise-title" className="s2-h2">The Love It Guarantee</h2>
-        <p className="s2-promise-text">Followed our measuring guide and it still doesn't fit? We remake it free. You measure the window and we work out the rest, so a good measurement is all it takes.</p>
-        <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>See the measuring guide</a>
-      </section>
-
-      <section className="s2-wrap s2-faq" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="s2-h2">Questions we hear most</h2>
-        <div className="s2-faq-list">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="s2-faq-item"><summary>{q}</summary><p>{a}</p></details>
-          ))}
-        </div>
-      </section>
-
-      <section className="s2-final" aria-label="Start your order">
+      <section className="s3-final" aria-label="Start your order">
         <div className="s2-wrap">
-          <h2 className="s2-h2">Ready when you are.</h2>
+          <h2 className="s3-h2">Ready when you are.</h2>
           <p>Pick a style and see your price in a minute.</p>
-          <a className="s2-btn s2-btn-brass" href="#products" onClick={toProducts}>Build my shade</a>
+          <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>Build my shade</a>
         </div>
       </section>
 
@@ -330,7 +302,7 @@ export function ProductsPage({ navigate, location, setLocation }) {
         </div>
       </section>
       <section className="s2-wrap s2-page-body">
-        <LineupGrid lines={lines} navigate={navigate} level={2} />
+        <LineupGrid lines={lines} navigate={navigate} level={2} compact />
       </section>
       <Footer navigate={navigate} />
     </div>
