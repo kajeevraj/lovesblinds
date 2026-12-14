@@ -2054,3 +2054,53 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
   .s2-line-photo { flex: 0 0 46%; top: 24px; }
   .s2-line-steps { flex: 1 1 0; max-width: 620px; }
 }
+
+/* ---- The product page's picture of your shade (src/room/ShadeImage.jsx): a still, photograph-style window. The cloth is the color's own photo tile at full
+   strength; the only light added is a faint shade at the edges. ---- */
+.pv-stage.si-stage { aspect-ratio: 4 / 5; max-height: 78vh; border-radius: 2px; background: #E6DFD3; opacity: 0; transition: opacity .35s ease; }
+.pv-stage.si-stage.in { opacity: 1; }
+.si-stage > * { position: absolute; }
+.si-wall { inset: 0; background: radial-gradient(120% 90% at 50% 20%, #EFE9DF 0, #E4DCCD 70%, #D9D0BF 100%); }
+.si-fallback { inset: 0; }
+.si-casing { box-sizing: border-box; border-style: solid; border-color: #F7F4EE; background: transparent; box-shadow: 0 1px 3px rgba(60,45,25,.25), inset 0 0 0 1px rgba(0,0,0,.07), inset 0 2px 4px rgba(0,0,0,.08); }
+.si-sill { background: linear-gradient(#FBF9F4, #E9E3D6); box-shadow: 0 3px 6px rgba(60,45,25,.22); border-radius: 1px; }
+.si-glass { background: #CFD9DC url(/images/scene/view.jpg) center / cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1), inset 0 6px 14px rgba(0,0,0,.12); }
+.si-glass::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.22), rgba(255,255,255,0) 45%); }
+.si-shade { filter: drop-shadow(0 4px 5px rgba(40,30,15,.22)); }
+.si-cloth { position: absolute; left: 0; right: 0; overflow: hidden; background-image: var(--fab); background-size: var(--fw) var(--fh); background-position: left top; background-repeat: repeat; --zt: 0; --o: .8; }
+.si-cloth::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.07), rgba(0,0,0,0) 9%, rgba(0,0,0,0) 91%, rgba(0,0,0,.07)); }
+.si-k-zebra { background-image: var(--front, none), var(--fab); background-size: var(--fw) var(--fh); background-position: 0 0, 0 0; }
+.si-k-shangri-la {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.06) 0, rgba(0,0,0,.07) calc(var(--o) * 100% - 1px), rgba(0,0,0,.17) calc(var(--o) * 100%), rgba(0,0,0,.17) calc(var(--o) * 100% + 4%), rgba(255,255,255,.2) calc(var(--o) * 100% + 4%), rgba(255,255,255,.2) 100%),
+    linear-gradient(180deg, rgba(var(--vn, 0,0,0), calc(var(--vk, 0) * .85)) 0, rgba(var(--vn, 0,0,0), var(--vk, 0)) calc(var(--o) * 100%), rgba(var(--vn, 0,0,0), 0) calc(var(--o) * 100%)),
+    var(--face, var(--fab));
+  background-size: 100% var(--fh), 100% var(--fh), var(--fw) var(--fh);
+}
+.si-k-cellular { box-shadow: inset 0 -1px 2px rgba(0,0,0,.2); }
+.si-k-roman::before { content: ''; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) calc(var(--k, 1) * 22px), rgba(0,0,0,.09) calc(var(--k, 1) * 26px), rgba(0,0,0,.28) calc(var(--k, 1) * 29px), rgba(0,0,0,0) calc(var(--k, 1) * 32px)); }
+.si-head { position: absolute; left: -1px; right: -1px; top: -1px; border-radius: 2px; box-shadow: 0 2px 3px rgba(0,0,0,.25); z-index: 3; }
+.si-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+.si-rail { position: absolute; left: 0; right: 0; z-index: 2; border-radius: 1px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.si-hem { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 2; background: linear-gradient(#DCD5C9, #A79D8E); }
+.si-motor { position: absolute; top: 0; bottom: 0; width: 7%; min-width: 10px; background: linear-gradient(90deg, #f4f2ee, #cfc9bd); border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.si-motor.left { left: 0; } .si-motor.right { right: 0; }
+.si-handle { position: absolute; left: 50%; transform: translateX(-50%); height: 12px; border-radius: 99px; z-index: 4; background: linear-gradient(#fff, #ddd7ca); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.si-chain { position: absolute; width: 4px; z-index: 4; background: repeating-linear-gradient(180deg, var(--chain, #bbb) 0 3px, rgba(0,0,0,.28) 3px 4px); border-radius: 2px; }
+.si-chain.cord { width: 2px; background: var(--chain, #bbb); }
+.si-chain.left { left: 3px; } .si-chain.right { right: 3px; }
+.si-panel { top: 0; background-size: var(--fw) var(--fh); background-repeat: repeat; box-shadow: 0 0 6px rgba(40,30,15,.2); }
+.si-panel::before { content: ''; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0, rgba(0,0,0,0) calc(var(--pp) * .22), rgba(255,255,255,.1) calc(var(--pp) * .5), rgba(0,0,0,0) calc(var(--pp) * .78), rgba(0,0,0,.2) var(--pp)); }
+.si-panel::after { background: linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,0) 7%); }
+.si-dream::before { opacity: .6; }
+.si-ripple::before { background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0, rgba(255,255,255,.12) calc(var(--pp) * .5), rgba(0,0,0,.14) var(--pp)); }
+.si-rod { position: absolute; left: -2%; right: -2%; top: 0; border-radius: 99px; z-index: 3; background: linear-gradient(#c9bfae, #7d725f); box-shadow: 0 2px 3px rgba(0,0,0,.28); }
+.si-rod.track { left: 0; right: 0; border-radius: 1px; background: linear-gradient(#f4f2ee, #cfc9bd); }
+.si-finial { position: absolute; top: -.25em; border-radius: 50%; z-index: 3; background: radial-gradient(circle at 35% 30%, #e9e0cf, #7d725f); box-shadow: 0 1px 2px rgba(0,0,0,.3); transform: translateY(-12%); }
+.si-finial.l { left: -5%; } .si-finial.r { right: -5%; }
+.si-dim { font: 600 11px/1 "Montserrat", sans-serif; color: #6f665a; z-index: 5; }
+.si-dim b { font-weight: 600; background: rgba(250,247,241,.85); padding: 2px 5px; border-radius: 3px; }
+.si-dim-w { display: flex; justify-content: center; border-top: 1px solid #a89c88; padding-top: 5px; }
+.si-dim-h { display: flex; align-items: center; border-left: 1px solid #a89c88; padding-left: 5px; width: 60px; }
+@media (max-width: 959px) { .has-preview .pv-stage.si-stage { aspect-ratio: auto; } }
+@media (min-width: 960px) { .has-preview .pv-stage.si-stage { aspect-ratio: auto; height: min(calc(100vh - 200px), 700px); min-height: 460px; } }

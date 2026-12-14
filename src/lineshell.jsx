@@ -1,7 +1,7 @@
 // The shared layout of every redesigned product page: sticky photo on the left, numbered steps on the right,
 // then size, mount, control, room, quantity, the estimate and the sticky price bar.
 // A line page supplies its own steps (fabric, color, style ...) and its price configuration; everything else is here.
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCompactStrip } from './lib/useCompactStrip.js';
 import SitePhoto from './components/SitePhoto.jsx';
 import { MOUNTS, getMechanism } from './data/lines.js';
@@ -33,7 +33,7 @@ import { checkSize, clampQty, TYPO_TEXT } from './lib/limits.js';
 import { Footer } from './customer.jsx';
 
 // The 3D preview (three.js) is its own chunk, fetched after the page is up; the style photo shows until it is ready (or for good without WebGL).
-const PreviewPane = lazy(() => import('./room/PreviewPane.jsx'));
+import ShadeImage from './room/ShadeImage.jsx';
 const usePhoneMedia = (q) => { const [m, setM] = useState(() => matchMedia(q).matches); useEffect(() => { const mq = matchMedia(q); const f = () => setM(mq.matches); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f); }, [q]); return m; };
 
 // Title, intro and photos of each line (names and photos from the approved mockup).
@@ -270,12 +270,10 @@ export default function LineShell({
               <Gallery photos={photos} photoNote={photoNote} chip={chip}
                 config={preview ? (
                   <div className="pv-wrap">
-                    <Suspense fallback={<div className="pv"><div className="pv-stage"><div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div></div></div>}>
-                      <PreviewPane kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
-                        mount={mount} mech={mech} cover={preview.cover} style={preview.style} lining={preview.lining} family={preview.family} phone={phone} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
-                        extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                        fallback={<div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div>} />
-                    </Suspense>
+                    <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
+                      mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
+                      extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
+                      fallback={<div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div>} />
                   </div>
                 ) : null} />
             </div>
