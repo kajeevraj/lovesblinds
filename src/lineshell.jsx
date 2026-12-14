@@ -267,15 +267,14 @@ export default function LineShell({
                   <button type="button" className="pv-collapse" aria-expanded={!dock.collapsed} onClick={() => setDock((d) => ({ ...d, collapsed: !d.collapsed }))}>{dock.collapsed ? 'Show preview' : 'Hide preview'}</button>
                 </div>
               )}
-              <Gallery photos={photos} photoNote={photoNote} chip={chip}
-                config={preview ? (
-                  <div className="pv-wrap">
-                    <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
-                      mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
-                      extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                      fallback={<div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div>} />
-                  </div>
-                ) : null} />
+              {preview ? (
+                <div className="pv-wrap">
+                  <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
+                    mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
+                    extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
+                    fallback={null} />
+                </div>
+              ) : <Gallery photos={photos} photoNote={photoNote} chip={chip} />}
             </div>
 
             <div className="s2-line-steps">
@@ -412,6 +411,15 @@ export default function LineShell({
               {tail}
             </div>
           </div>
+          {preview && photos?.length > 0 && (
+            <section className="s2-looks" aria-label="Style photos">
+              <h2 className="s2-looks-title">The style, in real rooms</h2>
+              <div className="s2-looks-row">
+                {photos.map((ph) => <figure key={ph.name}><div className="s2-photo-frame"><SitePhoto name={ph.name} alt={ph.alt} sizes="(min-width: 960px) 30vw, 80vw" /></div></figure>)}
+              </div>
+              <p className="s2-photo-note"><span aria-hidden="true">ⓘ</span> {photoNote || 'Photos show the style. Your color is shown in the picture above.'}</p>
+            </section>
+          )}
         </div>
         <PriceBar view={view} qty={n} pick={chip || null} mode={edit ? 'save' : (canAdd && !justAdded ? 'add' : 'checkout')} onAction={handleAdd} canAct={canAdd} />
         <Footer navigate={navigate} />

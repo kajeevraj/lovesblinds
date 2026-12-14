@@ -2104,3 +2104,11 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .si-dim-h { display: flex; align-items: center; border-left: 1px solid #a89c88; padding-left: 5px; width: 60px; }
 @media (max-width: 959px) { .has-preview .pv-stage.si-stage { aspect-ratio: auto; } }
 @media (min-width: 960px) { .has-preview .pv-stage.si-stage { aspect-ratio: auto; height: min(calc(100vh - 200px), 700px); min-height: 460px; } }
+
+/* style photos live in their own section below the builder, never inside the configurator */
+.s2-looks { margin: 56px 0 24px; }
+.s2-looks-title { margin: 0 0 16px; font: 600 12px/1.2 "Montserrat", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--s2-ink); }
+.s2-looks-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.s2-looks-row figure { margin: 0; flex: 0 0 min(78vw, 360px); scroll-snap-align: start; }
+.s2-looks-row .s2-photo-frame { aspect-ratio: 4 / 3; }
+@media (min-width: 960px) { .s2-looks-row figure { flex: 1 1 0; } }
