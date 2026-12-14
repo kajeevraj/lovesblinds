@@ -7,17 +7,21 @@ import { priceLines, saveVersion, colorsForLine } from './api.js';
 import { money, qtyOf, totalText, uidOf, colorText } from './format.js';
 import { optionFields, changeOption } from './options.js';
 import { lineDetails } from '../../lib/lineDetails.js';
+import { MarkupMarginInputs, marginOfMarkup } from '../pricing/Markups.jsx';
 
 // Edits a copy of the current version and saves it as a new version. Nothing here changes the version it started from.
 // Each save works every price and cost out again on the server (api/admin-order.js), with the admin's manual price or cost
 // kept where one was typed.
 const ADDRESS_FIELDS = [['street', 'Street'], ['apt', 'Apt / suite'], ['city', 'City'], ['state', 'State'], ['zip', 'ZIP / postcode'], ['country', 'Country']];
 const blankMoney = (v) => (v == null ? '' : String(v));
+const r1 = (v) => Math.round(v * 10) / 10;
 
 export default function OrderEditor({ order, base, onCancel, onSaved, onDirty }) {
   const [customer, setCustomer] = useState(() => structuredClone(base.customer || {}));
   const [notes, setNotes] = useState(base.notes || '');
-  const [lines, setLines] = useState(() => base.lines.map((l, i) => ({ ...structuredClone(l), uid: uidOf(l, i), _w: formatInches(l.width), _h: formatInches(l.length), _price: blankMoney(l.priceOverride), _cost: blankMoney(l.costOverride) })));
+  const [lines, setLines] = useState(() => base.lines.map((l, i) => ({ ...structuredClone(l), uid: uidOf(l, i), _w: formatInches(l.width), _h: formatInches(l.length), _price: blankMoney(l.priceOverride), _cost: blankMoney(l.costOverride), _mk: blankMoney(l.markupOverride) })));
+  // the markup for the whole order: shown when every item has the same one; setting it sets every item's
+  const [orderMk, setOrderMk] = useState(() => { const v = [...new Set(base.lines.map((l) => blankMoney(l.markupOverride)))]; return v.length === 1 ? v[0] : ''; });
   const [reason, setReason] = useState('');
   const [preview, setPreview] = useState(null);           // the server's answer for the lines as they are now
   const [busy, setBusy] = useState(''); const [err, setErr] = useState('');
@@ -31,14 +35,16 @@ export default function OrderEditor({ order, base, onCancel, onSaved, onDirty })
   const outgoing = () => {
     const bad = [];
     const out = lines.map((l, i) => {
-      const { _w, _h, _price, _cost, ...rest } = l;
+      const { _w, _h, _price, _cost, _mk, ...rest } = l;
       const w = l.width != null || _w ? parseInches(_w) : null, h = l.length != null || _h ? parseInches(_h) : null;
       if ((l.width != null || _w) && w == null) bad.push(`Item ${i + 1}: the width is not a size.`);
       if ((l.length != null || _h) && h == null) bad.push(`Item ${i + 1}: the length is not a size.`);
       const po = _price === '' ? null : Number(_price), co = _cost === '' ? null : Number(_cost);
       if (po != null && !(po >= 0)) bad.push(`Item ${i + 1}: the manual price is not a number.`);
       if (co != null && !(co >= 0)) bad.push(`Item ${i + 1}: the manual cost is not a number.`);
-      return { ...rest, width: w ?? rest.width, length: h ?? rest.length, priceOverride: po, costOverride: co };
+      const mo = _mk === '' || _mk == null ? null : Number(_mk);
+      if (mo != null && !(mo >= 0 && mo <= 1000)) bad.push(`Item ${i + 1}: the markup must be 0 to 1000 percent.`);
+      return { ...rest, width: w ?? rest.width, length: h ?? rest.length, priceOverride: po, costOverride: co, markupOverride: mo };
     });
     if (!out.length) bad.push('An order needs at least one item. To drop the whole order, set its status to Cancelled.');
     if (bad.length) throw new Error(bad.join(' '));
@@ -86,6 +92,15 @@ export default function OrderEditor({ order, base, onCancel, onSaved, onDirty })
           <label className="adm-field"><span>Ship to</span><input value={customer.shipTo || ''} maxLength={300} onChange={(e) => setCust({ shipTo: e.target.value })} /></label>
         )}
         <label className="adm-field"><span>Customer’s notes</span><textarea rows={3} maxLength={2000} value={notes} onChange={(e) => { touch(); setNotes(e.target.value); }} /></label>
+      </div>
+
+      <div className="adm-card">
+        <h2 className="adm-h2">Markup for this order</h2>
+        <p className="adm-muted adm-small">Change the markup or the profit margin and the other follows. Every item is then priced from its cost (price = cost × (1 + markup), to the whole dollar). Leave it empty to use the price list. An item with a manual price keeps that price, and you can still give one item its own markup below.</p>
+        <div className="adm-bar">
+          <MarkupMarginInputs markupPct={orderMk} label="this order" onMarkup={(v) => { touch(); setOrderMk(v); setLines((ls) => ls.map((l) => ({ ...l, _mk: v }))); setPreview(null); }} />
+          {orderMk !== '' && <button className="adm-btn adm-btn-sm adm-btn-quiet" onClick={() => { touch(); setOrderMk(''); setLines((ls) => ls.map((l) => ({ ...l, _mk: '' }))); setPreview(null); }}>Use the price list</button>}
+        </div>
       </div>
 
       <div className="adm-card">
@@ -141,13 +156,15 @@ export default function OrderEditor({ order, base, onCancel, onSaved, onDirty })
                 <div className="adm-grid4">
                   <label className="adm-field"><span>Manual price each ($)</span><input inputMode="decimal" placeholder="price list" value={l._price} onChange={(e) => setLine(l.uid, { _price: e.target.value })} /></label>
                   <label className="adm-field"><span>Manual cost each ($)</span><input inputMode="decimal" placeholder="price list" value={l._cost} onChange={(e) => setLine(l.uid, { _cost: e.target.value })} /></label>
+                  <div className="adm-field adm-span2"><span>Markup for this item</span><MarkupMarginInputs markupPct={l._mk ?? ''} label={`item ${i + 1}`} onMarkup={(v) => setLine(l.uid, { _mk: v })} /></div>
                   <label className="adm-field adm-span2"><span>Note on this item (admins only)</span><input value={l.adminNote || ''} maxLength={500} onChange={(e) => setLine(l.uid, { adminNote: e.target.value })} /></label>
                 </div>
                 {p && (
                   <p className="adm-edit-price">
-                    Customer price: <strong>{p.price?.kind === 'price' ? `${money(p.price.unit)} each` : 'by email'}</strong>{p.price?.manual && <span className="adm-tag">manual</span>}
+                    Customer price: <strong>{p.price?.kind === 'price' ? `${money(p.price.unit)} each` : 'by email'}</strong>{p.price?.manual && <span className="adm-tag">manual</span>}{p.price?.byMarkup != null && <span className="adm-tag">by markup</span>}
                     {' · '}Our cost: <strong>{p.cost?.unit != null ? `${money(p.cost.unit, 2)} each` : 'check supplier'}</strong>{p.cost?.manual && <span className="adm-tag">manual</span>}
                     {p.price?.kind === 'price' && qtyOf(p) > 1 && <> · Line total {money(p.price.unit * qtyOf(p))}</>}
+                    {p.price?.kind === 'price' && p.cost?.unit > 0 && <> · Markup {r1((p.price.unit / p.cost.unit - 1) * 100)}%, margin {r1(marginOfMarkup((p.price.unit / p.cost.unit - 1) * 100))}%</>}
                   </p>
                 )}
               </li>
@@ -161,6 +178,7 @@ export default function OrderEditor({ order, base, onCancel, onSaved, onDirty })
           <div className="adm-edit-summary">
             <div><span className="adm-muted adm-small">Customer total</span><strong>{totalText(preview.totals.total, preview.totals.byEmail)}</strong></div>
             <div><span className="adm-muted adm-small">Our cost</span><strong>{preview.totals.costTotal > 0 ? money(preview.totals.costTotal, 2) : '—'}</strong></div>
+            {preview.totals.costTotal > 0 && preview.totals.total > 0 && !preview.totals.byEmail && <div><span className="adm-muted adm-small">Profit</span><strong>{money(preview.totals.total - preview.totals.costTotal, 2)} ({r1(((preview.totals.total - preview.totals.costTotal) / preview.totals.total) * 100)}% margin)</strong></div>}
             <div><span className="adm-muted adm-small">Was</span><strong>{totalText(base.total, base.by_email_count)}</strong></div>
           </div>
         )}
