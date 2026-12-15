@@ -180,12 +180,42 @@ const LIGHT = [
   { photo: "screen-view", slug: "roller", title: "Less glare, keep the view", text: "Solar and screen view roller shades" },
 ];
 
+// The hero: the six styles as photo strips. The strip under the cursor opens smoothly (on a phone: the strip you tap); opening one again goes to its page.
+const HERO_PHOTO = { roller: "room-kitchen", zebra: "zebra-dining", "shangri-la": "shangri-la", roman: "roman", cellular: "cellular", drapery: "drapery" };
+const HERO_POS = { roller: "50% 50%", zebra: "62% 50%", "shangri-la": "40% 50%", roman: "52% 40%", cellular: "50% 50%", drapery: "55% 50%" };
+
+function HeroAccordion({ navigate }) {
+  const lines = activeLines().filter((l) => TILES[l.slug]);
+  const [on, setOn] = useState(Math.max(0, lines.findIndex((l) => l.slug === "zebra")));
+  return (
+    <div className="acc" role="list" aria-label="Our six styles">
+      {lines.map((l, i) => {
+        const t = TILES[l.slug], path = `/products/${l.slug}`, open = i === on;
+        return (
+          <a key={l.id} role="listitem" className={`acc-strip${open ? " on" : ""}`} href={path}
+            onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}
+            onClick={(e) => { if (!open) { e.preventDefault(); setOn(i); } else linkTo(navigate, path)(e); }}
+            aria-label={`${t.name}: ${t.short}`}>
+            <SitePhoto name={HERO_PHOTO[l.slug] || t.photo} alt="" sizes="(min-width: 960px) 60vw, 100vw" eager={i < 3} style={{ objectPosition: HERO_POS[l.slug] }} />
+            <span className="acc-shade" aria-hidden="true" />
+            <span className="acc-name" aria-hidden={open}>{t.name.replace(" Shades", "")}</span>
+            <span className="acc-body">
+              <strong>{t.name}</strong>
+              <span>{t.short}</span>
+              <em>Build yours <ArrowRight size={16} /></em>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 export function HomePage({ navigate }) {
   const toPrice = (e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
     <div className="page-fade home s2 s3">
-      <section className="s3-hero" aria-labelledby="hero-title">
-        <figure className="s3-hero-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 55vw, 100vw" eager /></figure>
+      <section className="s3-hero s3-hero-acc" aria-labelledby="hero-title">
         <div className="s3-hero-copy">
           <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
           <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
@@ -193,10 +223,11 @@ export function HomePage({ navigate }) {
             <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>Build my shade</a>
             <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
-          <ul className="s3-ticks" aria-label="What every order includes">
-            {TICKS.map((t) => <li key={t}><CheckIcon size={16} />{t}</li>)}
-          </ul>
         </div>
+        <HeroAccordion navigate={navigate} />
+        <ul className="s3-ticks s3-ticks-acc" aria-label="What every order includes">
+          {TICKS.map((t) => <li key={t}><CheckIcon size={16} />{t}</li>)}
+        </ul>
       </section>
 
       <section id="price" className="s3-sec s3-price" aria-labelledby="price-title">

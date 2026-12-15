@@ -2112,3 +2112,33 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-looks-row figure { margin: 0; flex: 0 0 min(78vw, 360px); scroll-snap-align: start; }
 .s2-looks-row .s2-photo-frame { aspect-ratio: 4 / 3; }
 @media (min-width: 960px) { .s2-looks-row figure { flex: 1 1 0; } }
+
+/* Image accordion hero */
+.s3-hero-acc { display: block; min-height: 0; }
+.s3-hero-acc .s3-hero-copy { padding: 28px var(--s3-side) 20px; max-width: 1280px; margin: 0 auto; }
+.acc { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--s3-side); height: min(86vh, 640px); }
+.acc-strip { position: relative; display: block; flex: 1 1 0; min-height: 0; overflow: hidden; border-radius: 10px; background: #E9E1D3; color: #fff; cursor: pointer; text-decoration: none; transition: flex-grow .6s cubic-bezier(.22,.8,.22,1); }
+.acc-strip.on { flex-grow: 7; }
+.acc-strip img, .acc-strip picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.22,.8,.22,1); }
+.acc-strip:not(.on) img { transform: scale(1.06); }
+.acc-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,16,12,.62), rgba(20,16,12,.05) 55%); transition: opacity .4s; }
+.acc-strip:not(.on) .acc-shade { background: rgba(20,16,12,.28); }
+.acc-name { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font: 600 12px/1 "Montserrat", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; transition: opacity .3s; }
+.acc-strip.on .acc-name { opacity: 0; }
+.acc-body { position: absolute; left: 20px; right: 20px; bottom: 18px; display: grid; gap: 6px; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .5s; pointer-events: none; }
+.acc-strip.on .acc-body { opacity: 1; transform: none; transition-delay: .2s; pointer-events: auto; }
+.acc-body strong { font: 500 clamp(24px, 6vw, 38px)/1.1 "Playfair Display", serif; }
+.acc-body span { font-size: 15px; max-width: 34ch; opacity: .92; }
+.acc-body em { font: 600 12px/1 "Montserrat", sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; gap: 8px; align-items: center; margin-top: 4px; }
+.acc-strip:focus-visible { outline: 3px solid var(--s2-brass); outline-offset: 2px; }
+.s3-ticks-acc { max-width: 1280px; margin: 0 auto; padding: 20px var(--s3-side) 8px; }
+@media (min-width: 960px) {
+  .s3-hero-acc .s3-hero-copy { padding: 48px 32px 28px; }
+  .acc { flex-direction: row; gap: 8px; height: min(70vh, 640px); max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+  .acc-strip { transition-property: flex-grow; }
+  .acc-strip.on { flex-grow: 6; }
+  .acc-name { left: 50%; top: auto; bottom: 22px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; }
+  .acc-body { left: 28px; right: 28px; bottom: 26px; min-width: 300px; }
+  .s3-ticks-acc { padding: 24px 32px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .acc-strip, .acc-strip img, .acc-body { transition: none; } }
