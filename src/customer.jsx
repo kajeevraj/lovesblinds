@@ -181,8 +181,8 @@ const LIGHT = [
 ];
 
 // The hero: the six styles as photo strips. The strip under the cursor opens smoothly (on a phone: the strip you tap); opening one again goes to its page.
-const HERO_PHOTO = { roller: "room-kitchen", zebra: "zebra-dining", "shangri-la": "shangri-la", roman: "roman", cellular: "cellular", drapery: "drapery" };
-const HERO_POS = { roller: "50% 50%", zebra: "62% 50%", "shangri-la": "40% 50%", roman: "52% 40%", cellular: "50% 50%", drapery: "55% 50%" };
+const HERO_PHOTO = { roller: "hero-roller", zebra: "hero-zebra", "shangri-la": "hero-shangrila", roman: "hero-roman", cellular: "hero-cellular", drapery: "hero-drapery" };
+const HERO_POS = { roller: "50% 50%", zebra: "45% 50%", "shangri-la": "50% 50%", roman: "45% 50%", cellular: "50% 50%", drapery: "40% 50%" };
 
 function HeroAccordion({ navigate }) {
   const lines = activeLines().filter((l) => TILES[l.slug]);
