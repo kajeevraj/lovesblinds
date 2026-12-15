@@ -65,6 +65,13 @@ export const ROMAN_STYLE_INFO = {
   hobble: { desc: "Layered folds that stay visible even when the shade is lowered.", img: "roman-styles/hobble" },
 };
 
+// Roman type (Tailored or Standard), shown as the first step on the Roman page.
+export const ROMAN_TYPE_INFO = {
+  tailored: { label: "Tailored Roman", desc: "Our full designer range. Pick any of five fold styles (Relax, Flat, Plain fold, Ribble, Hobble) and, where the fabric offers it, blackout or light-filtering lining. Up to 96 in wide and 118 in tall." },
+  standard: { label: "Standard Roman", desc: "A simpler classic: one clean flat fold, with the lining already part of the fabric (blackout or light filtering, set by the color you pick). Up to 94 in wide and 94.5 in tall." },
+};
+export const ROMAN_TYPE_NOTE = "Both are made to your size and work with the same controls. Tailored gives you more styles and fabrics; Standard keeps it simple. Your price updates as you choose.";
+
 export const LINING_INFO = {
   blackout: "Backed to block light.",
   "light-filtering": "Backed to soften daylight.",

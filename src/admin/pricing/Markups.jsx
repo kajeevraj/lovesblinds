@@ -22,8 +22,18 @@ export function MarkupMarginInputs({ markupPct, onMarkup, label }) {
   );
 }
 
+// The 'roman' row prices Standard Roman; Tailored Roman has its own row (migration 40). Shown with plain names.
+const LINE_LABEL = { roman: 'Roman (Standard)', 'roman-tailored': 'Roman (Tailored)' };
+const LINE_NOTE = {
+  roman: 'Standard Roman colors (BLH, SLH, YLH, XL codes): flat fold, X26 price groups.',
+  'roman-tailored': 'Tailored Roman colors (SP26 codes): five styles, priced by the supplier tier.',
+};
+
 export default function Markups({ data, catalog, reload }) {
   const [edit, setEdit] = useState({});
+  const rows = data.markupLines || data.lines;
+  const split = rows.some((l) => l.id === 'roman-tailored');           // until migration 40 runs, 'roman' is every Roman
+  const labelOf = (l) => (split && LINE_LABEL[l.id]) || l.name;
   const [msg, setMsg] = useState(''); const [err, setErr] = useState('');
   const [ovLine, setOvLine] = useState('roller'); const [ovFabric, setOvFabric] = useState(''); const [ovPct, setOvPct] = useState('');
   const nameOf = (id) => catalog.fabrics.find((f) => f.id === id);
@@ -32,7 +42,7 @@ export default function Markups({ data, catalog, reload }) {
   const saveLine = async (l) => {
     const v = Number(edit[l.id]); setErr(''); setMsg('');
     if (!Number.isFinite(v) || v < 0 || v > 1000) { setErr('Enter a markup between 0 and 1000 percent.'); return; }
-    try { await patch('pricing_lines', { id: l.id }, { markup: v / 100 }); setMsg(`${l.name}: markup is now ${r1(v)}%, profit margin ${r1(marginOfMarkup(v))}% (price = cost × ${(1 + v / 100).toFixed(2)}).`); setEdit((e) => { const n = { ...e }; delete n[l.id]; return n; }); reload(); } catch (e) { setErr(explain(e)); }
+    try { await patch('pricing_lines', { id: l.id }, { markup: v / 100 }); setMsg(`${labelOf(l)}: markup is now ${r1(v)}%, profit margin ${r1(marginOfMarkup(v))}% (price = cost × ${(1 + v / 100).toFixed(2)}).`); setEdit((e) => { const n = { ...e }; delete n[l.id]; return n; }); reload(); } catch (e) { setErr(explain(e)); }
   };
   const addOverride = async () => {
     const v = Number(ovPct); setErr(''); setMsg('');
@@ -46,11 +56,11 @@ export default function Markups({ data, catalog, reload }) {
         <h2>Markup per product line</h2>
         <p className="adm-muted">Customer price = round((cost + adders) × (1 + markup)), in whole dollars. Markup is profit over our cost; profit margin is profit over the customer price. Type either one and the other follows (70% markup = 41.2% margin).</p>
         <table className="adm-table"><thead><tr><th>Line</th><th>Markup and profit margin</th><th>Example: cost $100</th><th /></tr></thead><tbody>
-          {data.lines.map((l) => {
+          {rows.map((l) => {
             const val = edit[l.id] ?? String(Math.round(Number(l.markup) * 1000) / 10);
             return (
-              <tr key={l.id}><td data-label="Line">{l.name}</td>
-                <td data-label="Markup and profit margin"><MarkupMarginInputs label={l.name} markupPct={val} onMarkup={(v) => setEdit({ ...edit, [l.id]: v })} /></td>
+              <tr key={l.id}><td data-label="Line">{labelOf(l)}{split && LINE_NOTE[l.id] && <div className="adm-small adm-muted">{LINE_NOTE[l.id]}</div>}</td>
+                <td data-label="Markup and profit margin"><MarkupMarginInputs label={labelOf(l)} markupPct={val} onMarkup={(v) => setEdit({ ...edit, [l.id]: v })} /></td>
                 <td data-label="Example">{money(Math.round(100 * (1 + Number(val) / 100)), 0)} price, {money(Math.round(100 * (1 + Number(val) / 100)) - 100, 0)} profit</td>
                 <td className="adm-actions"><button className="adm-btn adm-btn-sm" disabled={edit[l.id] === undefined} onClick={() => saveLine(l)}>Save</button></td></tr>
             );

@@ -2,11 +2,12 @@
 // Each one supplies its own steps and price settings; layout, size, mount, control, room, quantity and the
 // estimate come from LineShell.
 import { useState } from 'react';
-import { getSwatch } from './data/swatchData.js';
+import { getSwatch, swatchesFor } from './data/swatchData.js';
 import { CELLULAR_TYPES, ROMAN_STYLES, LINING_LABELS, FAMILY_LABELS, romanStyleOptions } from './lib/selection.js';
-import { CELLULAR_TYPE_INFO, ROMAN_STYLE_INFO, LINING_INFO } from './data/optionInfo.js';
+import { CELLULAR_TYPE_INFO, ROMAN_STYLE_INFO, ROMAN_TYPE_INFO, ROMAN_TYPE_NOTE, LINING_INFO } from './data/optionInfo.js';
 import { Cards, ColorStep, TopCoverStep } from './components/s2.jsx';
 import { startFor } from './lib/drafts.js';
+import { useLineCatalog } from './lib/useCatalog.js';
 import { pickByRole } from './lib/lineSelection.js';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
@@ -38,38 +39,65 @@ export function ShangriLaPage({ line, navigate, edit = null }) {
   );
 }
 
+// Roman comes in two kinds: Tailored (SP fabrics, five styles, priced by supplier tier) and Standard (flat fold, lining in the
+// fabric). Each color says which it is (romanType, from the database); one without a type counts as Tailored.
+const romanTypeOf = (s) => (s?.romanType === 'standard' ? 'standard' : 'tailored');
+const ROMAN_ONLY = { tailored: (s) => romanTypeOf(s) === 'tailored', standard: (s) => romanTypeOf(s) === 'standard' };
+const ROMAN_TYPES = ['tailored', 'standard'];
+
 export function RomanPage({ line, navigate, edit = null }) {
   const [start] = useState(() => startFor(line.id, edit));
   const [pick, setPick] = useState(start?.selection?.picks?.[0] || null);
   const [style, setStyle] = useState(start?.selection?.style || null);
   const [lining, setLining] = useState(start?.selection?.lining || null);
+  const [typeChosen, setTypeChosen] = useState(null);
+  const catalog = useLineCatalog(line.id);                  // the same load LineShell starts; re-renders this page when it arrives
   const swatch = pick ? getSwatch(pick.swatchId, pick.fabricId) : null;
+  // the Tailored / Standard step shows once the catalog says which colors are Standard (before migration 40 it cannot)
+  const hasTypes = catalog.status === 'ready' && swatchesFor('roman').some((s) => s.romanType === 'standard');
+  const rtype = typeChosen || (swatch ? romanTypeOf(swatch) : 'tailored');
   const opts = romanStyleOptions(swatch);
   const linings = style ? opts.find((o) => o.id === style)?.linings || [] : [];
 
-  // a new color keeps the style and lining only when that fabric still offers them
+  // a new color keeps the style and lining only when that fabric still offers them; a fabric with one style gets it picked
   const onPick = (p) => {
     if (!p) { setPick(null); setStyle(null); setLining(null); return; }
     const o = romanStyleOptions(getSwatch(p.swatchId, p.fabricId));
-    const ok = o.find((x) => x.id === style)?.available;
-    const lins = o.find((x) => x.id === style)?.linings || [];
-    setPick(p); if (!ok) { setStyle(null); setLining(null); } else if (!lins.includes(lining)) setLining(null);
+    const avail = o.filter((x) => x.available);
+    const st = o.find((x) => x.id === style)?.available ? style : (avail.length === 1 ? avail[0].id : null);
+    const lins = o.find((x) => x.id === st)?.linings || [];
+    setPick(p); setStyle(st); setLining(lins.includes(lining) ? lining : (lins.length === 1 ? lins[0] : null));
   };
   const onStyle = (id) => {
     const lins = opts.find((o) => o.id === id)?.linings || [];
     setStyle(id); setLining(lins.includes(lining) ? lining : (lins.length === 1 ? lins[0] : null));
   };
+  // switching between Tailored and Standard clears a color of the other kind
+  const onType = (t) => {
+    setTypeChosen(t);
+    if (swatch && romanTypeOf(swatch) !== t) { setPick(null); setStyle(null); setLining(null); }
+  };
 
   const leadSteps = [
-    { title: 'Color', node: <ColorStep id="c-roman" lineKey="roman" value={pick} onChange={onPick} /> },
+    ...(hasTypes ? [{
+      title: 'Tailored or Standard',
+      node: (
+        <>
+          <Cards label="Tailored or Standard" min={240} value={rtype} onChange={onType}
+            options={ROMAN_TYPES.map((t) => ({ id: t, label: ROMAN_TYPE_INFO[t].label, desc: ROMAN_TYPE_INFO[t].desc }))} />
+          <p className="s2-step-hint s2-need">{ROMAN_TYPE_NOTE}</p>
+        </>
+      ),
+    }] : []),
+    { title: 'Color', node: <ColorStep key={hasTypes ? rtype : 'all'} id="c-roman" lineKey="roman" value={pick} onChange={onPick} only={hasTypes ? ROMAN_ONLY[rtype] : null} /> },
     {
-      title: 'Style', hint: pick ? null : 'Pick a color first. Some styles are not available in every fabric.',
+      title: 'Style', hint: pick ? (rtype === 'standard' && hasTypes ? 'Standard Roman comes as a flat fold.' : null) : 'Pick a color first. Some styles are not available in every fabric.',
       node: <Cards label="Style" min={200} value={style} onChange={onStyle}
         options={ROMAN_STYLES.map((s) => ({ ...s, desc: ROMAN_STYLE_INFO[s.id].desc, img: ROMAN_STYLE_INFO[s.id].img }))}
         disabledIds={pick ? opts.filter((o) => !o.available).map((o) => o.id) : ROMAN_STYLES.map((s) => s.id)} />,
     },
     {
-      title: 'Lining', hint: style ? null : 'Pick a style first.',
+      title: 'Lining', hint: style ? (rtype === 'standard' && hasTypes ? 'The lining is part of a Standard Roman fabric.' : null) : 'Pick a style first.',
       node: <Cards label="Lining" min={200} value={lining} onChange={setLining}
         options={(style ? linings : ['blackout', 'light-filtering']).map((l) => ({ id: l, label: LINING_LABELS[l], desc: LINING_INFO[l] }))}
         disabledIds={style ? [] : ['blackout', 'light-filtering']} />,
