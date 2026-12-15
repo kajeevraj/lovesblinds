@@ -1,5 +1,7 @@
 import { supabase } from '../../lib/supabase.js';
 
+export const MARKUP_ONLY_LINES = ['roman-tailored'];
+
 const must = ({ data, error }) => { if (error) throw error; return data; };
 const GRID_COLS = 'id,grid_key,line_id,systems,variant,lining,scope,special,multiplier,label,roll_widths,rows_are,row_axis,col_axis,source_file,source_sheet,source_title,origin_row,origin_col,anomalies,active';
 
@@ -20,7 +22,9 @@ export async function loadPricing() {
     supabase.from('drapery_tiers').select('*').order('tier').then((r) => (r.error ? null : r.data)),
     supabase.from('drapery_fabrics').select('*').order('code').limit(2000).then((r) => (r.error ? null : r.data)),
   ]);
-  return { lines, markups, flags, adders, grids, gridFabrics, productLines, groups, values, rules, hardware, dTiers, dFabrics };
+  // 'roman-tailored' only holds the Tailored Roman markup (migration 40): it has no grids, so only the Markups screen shows it
+  const markupLines = lines;
+  return { lines: lines.filter((l) => !MARKUP_ONLY_LINES.includes(l.id)), markupLines, markups, flags, adders, grids, gridFabrics, productLines, groups, values, rules, hardware, dTiers, dFabrics };
 }
 export const loadGridCost = async (id) => must(await supabase.from('price_grids').select('cost').eq('id', id).single()).cost;
 // Full grids (with cost) for one line, for the re-import comparison

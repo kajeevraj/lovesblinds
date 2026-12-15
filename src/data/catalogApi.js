@@ -40,6 +40,7 @@ export function mapRows(rows) {
         textureMode: s.texture_mode === 'photo' || s.texture_mode === 'pattern' ? s.texture_mode : undefined, textureType: isTextureType(s.texture_type) ? s.texture_type : undefined, textureSource: s.texture_source === 'generated' || s.texture_source === 'photo' ? s.texture_source : undefined, weave: nn(s.weave), weaveStrength: Number.isFinite(Number(s.weave_strength)) && s.weave_strength !== null ? Number(s.weave_strength) : undefined, ...zebraWidths(s, r), imageKind: s.image_kind,
         specs: compact({ width: nn(s.width), composition: nn(s.composition) }),
         romanStyles: s.roman_styles ?? undefined,
+        romanType: nn(s.roman_type),          // Roman only: 'tailored' or 'standard' (migration 40); missing before it runs
         styles: s.styles ? s.styles.map(st => ({ style: st.style, code: st.code, image: storageUrl(BASE, st.image_path), thumb: storageUrl(BASE, st.thumb_path) })) : undefined,
       });
     }

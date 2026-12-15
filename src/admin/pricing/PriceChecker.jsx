@@ -31,7 +31,7 @@ function Breakdown({ r, title, group, final }) {
         ))}
         {!(r.adders || []).length && <tr><th>Adders</th><td className="adm-muted">none apply</td></tr>}
         <tr><th>Cost before markup</th><td><strong>{money(r.subtotal, 4)}</strong></td></tr>
-        <tr><th>Markup</th><td>{pct(r.markup)} ({r.markup_source === 'collection' ? 'collection override' : 'line default'})</td></tr>
+        <tr><th>Markup</th><td>{pct(r.markup)} ({r.markup_source === 'collection' ? 'collection override' : r.markup_source === 'tailored' ? 'Tailored Roman markup' : 'line default'})</td></tr>
         <tr><th>Exact price</th><td>{money(r.price_exact, 4)}</td></tr>
         {final ? (<>
           <tr><th>Price before extra cost</th><td>{money(final.before, 0)} (the grid price after markup, whole dollars)</td></tr>

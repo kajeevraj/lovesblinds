@@ -187,10 +187,11 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
 
 // One color step on a product page: the picker above, the catalog's loading and error states, and the Classic / Slim choice for Dream Curtains.
 // `fabrics` are the price groups to list (the customer never sees them); `family` limits Roller/Cellular fabric types.
-export function ColorStep({ id, lineKey, family = null, role = null, value, onChange }) {
+// `only` (optional) keeps the swatches it returns true for; pass a function defined once (outside the component), it is a memo key.
+export function ColorStep({ id, lineKey, family = null, role = null, value, onChange, only = null }) {
   const catalog = useCatalogStatus();
   // read after the catalog has loaded (the status in the context changes when it arrives)
-  const entries = useMemo(() => (catalog.status === "ready" ? entriesFor(fabricsFor(lineKey), family) : []), [catalog.status, lineKey, family]);
+  const entries = useMemo(() => (catalog.status === "ready" ? entriesFor(fabricsFor(lineKey), family).filter((e) => !only || only(e.swatch)) : []), [catalog.status, lineKey, family, only]);
   const [pendingId, setPendingId] = useState(null);       // a Dream Curtains color waiting for its style (A or B)
   const activeId = pendingId ?? value?.swatchId ?? null;
   const picked = activeId ? entries.find((e) => e.swatch.id === activeId) : null;
