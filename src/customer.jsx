@@ -196,7 +196,7 @@ function HeroAccordion({ navigate }) {
             onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}
             onClick={(e) => { if (!open) { e.preventDefault(); setOn(i); } else linkTo(navigate, path)(e); }}
             aria-label={`${t.name}: ${t.short}`}>
-            <SitePhoto name={HERO_PHOTO[l.slug] || t.photo} alt="" sizes="(min-width: 960px) 60vw, 100vw" eager={i < 3} style={{ objectPosition: HERO_POS[l.slug] }} />
+            <SitePhoto name={HERO_PHOTO[l.slug] || t.photo} alt="" sizes="(min-width: 960px) 820px, 100vw" eager style={{ objectPosition: HERO_POS[l.slug] }} />
             <span className="acc-shade" aria-hidden="true" />
             <span className="acc-name" aria-hidden={open}>{t.name.replace(" Shades", "")}</span>
             <span className="acc-body">
@@ -225,10 +225,10 @@ export function HomePage({ navigate }) {
           </div>
         </div>
         <HeroAccordion navigate={navigate} />
-        <ul className="s3-ticks s3-ticks-acc" aria-label="What every order includes">
-          {TICKS.map((t) => <li key={t}><CheckIcon size={16} />{t}</li>)}
-        </ul>
       </section>
+      <ul className="s3-ticks s3-ticks-acc" aria-label="What every order includes">
+        {TICKS.map((t) => <li key={t}><CheckIcon size={16} />{t}</li>)}
+      </ul>
 
       <section id="price" className="s3-sec s3-price" aria-labelledby="price-title">
         <div className="s2-wrap">
