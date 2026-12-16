@@ -94,7 +94,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   //   Motorized (and 2 in 1): the remote in the corner of the picture runs the motor up or down until Stop or the end of its travel.
   // Every control also answers the arrow keys (Home and End go all the way).
   const rails = tdbu || dayNight;
-  const start = curtain ? [] : many ? [0.62, 0.9] : tdbu ? [0.2, 0.86] : dayNight ? [0.5, 0.88] : [0.88];
+  const start = curtain ? [] : many ? [0.62, 0.9] : tdbu ? [0.2, 0.86] : dayNight ? [0.5, 0.88] : kind === 'shangri-la' ? [1] : [0.88];   // Shangri-La starts down, vanes open
   const shapeKey = `${kind}|${many}|${tdbu}|${dayNight}|${!!curtain}`;
   const [posState, setPos] = useState({ key: shapeKey, p: start });
   const P = posState.key === shapeKey ? posState.p : start;                       // a new shape (double-stack, another cellular style) starts at its own default
@@ -151,12 +151,13 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const onDown = (i, sign = 1) => (e) => {
     if (!S) return;
     stopMotor(i);
-    drag.current = { i, sign, y0: e.clientY, p0: posRef.current[i] ?? 0 };
+    drag.current = { i, sign, y0: e.clientY, p0: posRef.current[i] ?? 0, tug: !!e.currentTarget.dataset.grab };
     e.currentTarget.setPointerCapture?.(e.pointerId); e.preventDefault();
     setPulling(e.currentTarget.dataset.strand || null);
   };
-  const onMove = (e) => { const d = drag.current; if (!d || !S) return; setAt(d.i, d.p0 + d.sign * (e.clientY - d.y0) / S.h); };
-  const onUp = (e) => { drag.current = null; setPulling(null); e.currentTarget.releasePointerCapture?.(e.pointerId); };
+  const [tug, setTug] = useState(0);                                            // how far the chain's grab handle is pulled from its rest (px); it springs back on release
+  const onMove = (e) => { const d = drag.current; if (!d || !S) return; const dy = e.clientY - d.y0; setAt(d.i, d.p0 + d.sign * dy / S.h); if (d.tug) setTug(clampN(dy, -40, 56)); };
+  const onUp = (e) => { drag.current = null; setPulling(null); setTug(0); e.currentTarget.releasePointerCapture?.(e.pointerId); };
   const onKey = (i) => (e) => {
     const cur = posRef.current[i] ?? 0, step = e.shiftKey ? 0.09 : 0.03;
     const v = { ArrowUp: cur - step, ArrowLeft: cur - step, ArrowDown: cur + step, ArrowRight: cur + step, PageUp: cur - 0.1, PageDown: cur + 0.1, Home: 0, End: 1 }[e.key];
@@ -173,6 +174,20 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const mid = dayNight && S ? S.h * P[0] : 0;                                   // day & night: the middle rail
   const clothBottom = S ? S.h * (rails ? P[1] : P[0]) : 0;
   const wrapped = (kind === 'roller' || kind === 'zebra') && cover !== 'none';
+  // Shangri-La: the vanes open only once the shade is all the way down, and turn shut again as soon as it starts to rise (as the real shade does)
+  const vanesOpen = kind === 'shangri-la' && (P[0] ?? 0) >= 0.985;
+  // How each cloth behaves as the shade rises (so it is never just cropped):
+  //   Roller, Zebra, Shangri-La: the cloth rolls up into the head, so its weave travels up with the bottom bar (pinned to the bar, not to the top) and a soft curl shows where it goes round the roll.
+  //   Cellular: the pleats squeeze together as the bottom rail rises.   Roman: the flat cloth lifts and the folds stack up at the bottom, under the flat part.
+  const pin = kind === 'zebra' ? '0 100%, 0 100%' : kind === 'shangri-la' ? 'left bottom, left bottom, left bottom' : 'left bottom';
+  const restDrop = 0.88 * (S?.h || 0);
+  const clothLook = (st, vis, rest, extra = {}) => {
+    let o = { ...st, backgroundPosition: pin, ...extra };
+    if (kind === 'cellular' && st['--fh'] && rest > 0) o = { ...o, '--fh': `${parseFloat(st['--fh']) * clampN(vis / rest, 0.15, 1)}px` };
+    if (kind === 'roman' && rest > 0) o = { ...o, '--stack': px(clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34) };
+    return o;
+  };
+  const curlOf = (vis, rest) => (kind === 'roller' || kind === 'zebra' || kind === 'shangri-la') && rest > 0 ? clampN((1 - vis / rest) * 22, 0, 16) : 0;
   const gripW = S ? clampN(S.w * 0.1, 26, 54) : 30;
   // which part the chain moves (the bottom one), and which parts get a handle: Zero gravity and 2 in 1 every part; a chain-pulled two-rail shade its top rail
   const chainPart = rails ? 1 : 0;
@@ -187,15 +202,16 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
     const chainPos = (P[chainPart] ?? 0) * travel;
     return (
       <div className={`si-shade si-s-${kind}`} style={{ left: px(S.x), top: px(S.y), width: px(S.w), height: px(S.h) }}>
-        {many && <div className={`si-cloth si-k-${kind}`} style={{ ...second.style, top: 0, height: px(S.h * P[1]) }}><i className="si-bar" style={{ background: barHex, height: px(barH) }} /></div>}
+        {many && <div className={`si-cloth si-k-${kind}`} style={{ ...clothLook(second.style, S.h * P[1], restDrop), top: 0, height: px(S.h * P[1]) }}>{curlOf(S.h * P[1], restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(S.h * P[1], restDrop)) }} />}<i className="si-bar" style={{ background: barHex, height: px(barH) }} /></div>}
         {dayNight ? (
           <>
-            <div className={`si-cloth si-k-${kind}`} style={{ ...first.style, top: 0, height: px(mid) }} />
-            <div className={`si-cloth si-k-${kind}`} style={{ ...second.style, top: px(mid), height: px(Math.max(0, clothBottom - mid)) }}><i className="si-bar" style={{ background: barHex, height: px(barH) }} /></div>
+            <div className={`si-cloth si-k-${kind}`} style={{ ...clothLook(first.style, mid, 0.5 * S.h), top: 0, height: px(mid) }} />
+            <div className={`si-cloth si-k-${kind}`} style={{ ...clothLook(second.style, clothBottom - mid, 0.38 * S.h), top: px(mid), height: px(Math.max(0, clothBottom - mid)) }}><i className="si-bar" style={{ background: barHex, height: px(barH) }} /></div>
             <i className="si-rail" style={{ top: px(mid - barH / 2), height: px(barH), background: barHex }} />
           </>
         ) : (
-          <div className={`si-cloth si-k-${kind}`} style={{ ...first.style, top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
+          <div className={`si-cloth si-k-${kind}${vanesOpen ? ' vanes-open' : ''}`} style={{ ...clothLook(first.style, frontBottom - top0, tdbu ? 0.66 * S.h : restDrop, kind === 'shangri-la' ? { '--o': vanesOpen ? 0.72 : 1 } : {}), top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
+            {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
             {!soft && <i className="si-bar" style={{ background: many && extras.bottomWrap !== 'none' ? undefined : barHex, height: px(barH) }} />}
             {soft && kind !== 'roman' && <i className="si-rail" style={{ bottom: 0, top: 'auto', height: px(barH), background: barHex }} />}
             {kind === 'roman' && <i className="si-hem" />}
@@ -217,6 +233,9 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             <i className="si-strand a" /><i className="si-strand b" />
             <span className="si-strand-hit" data-strand="raise" onPointerDown={onDown(chainPart, -1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
             <span className="si-strand-hit" data-strand="lower" onPointerDown={onDown(chainPart, 1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
+            {/* the grab handle at the bottom of the loop: pull it down to lower the shade, push it up to raise it */}
+            <span className={`si-chain-grip${tug ? ' tugging' : ''}`} data-grab="1" data-strand={tug > 0 ? 'lower' : tug < 0 ? 'raise' : undefined} aria-hidden="true" style={{ '--tug': px(tug) }}
+              onPointerDown={onDown(chainPart, 1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}><i /></span>
           </div>
         )}
       </div>
@@ -251,7 +270,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const note = (
     <p className="pv-note">
       {sample ? 'Showing a sample color. Pick yours to see it here. ' : ''}{!w || !h ? 'Showing a typical window. Enter your size to see yours to scale. ' : ''}
-      {curtain ? '' : <>{driveNote(drv, extras, many, false, HEAD_WORD[kind])}.{chained ? (extras.cordType === 'cord-loop' ? ' Pull the cord to raise or lower.' : ' Pull the chain to raise or lower.') : ''}{withRemote ? ' Use the remote in the picture to raise or lower.' : ''}</>}
+      {curtain ? '' : <>{driveNote(drv, extras, many, false, HEAD_WORD[kind])}.{chained ? (extras.cordType === 'cord-loop' ? ' Pull the cord to raise or lower.' : ' Pull the chain to raise or lower.') : ''}{withRemote ? ' Use the remote in the picture to raise or lower.' : ''}{kind === 'shangri-la' ? ' The vanes open when the shade reaches the bottom, and close before it rises.' : ''}</>}
     </p>
   );
   const tile = withRemote && (
