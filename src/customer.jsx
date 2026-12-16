@@ -196,7 +196,7 @@ const STEPS = [
 const TRUST = [
   ["Free shipping on every order", "Already in the price, so no surprise at checkout"],
   ["The Love It Guarantee", "Followed our guide and it doesn't fit? We remake it free"],
-  ["Measure yourself, or we come to you", "Five minutes with a tape, or book an in-person visit"],
+  ["Measure yourself, or we come to you", "In-person measuring in Milwaukee, Chicago and the NC Triangle"],
   ["Written quote in 48 hours", "Then made to your size and shipped in 2-3 weeks"],
 ];
 // two big room photos, each with one reason to buy (the full-width banners the big stores use)
@@ -209,7 +209,7 @@ const FAQ = [
   ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
   ["Is shipping really free?", "Yes. Shipping is included in the price of every order, so the price you see is the price you pay."],
   ["Do I need to add or subtract anything when I measure?", "No. You measure your window. We work out every deduction and overlap on our side."],
-  ["Can you measure for me?", "Yes. Book an in-person measure and we come to your home and take every measurement for you. Or measure yourself in about five minutes with our guide."],
+  ["Can you measure for me?", "Yes, in the Milwaukee area, the Chicago area and the North Carolina Triangle (Raleigh, Durham, Chapel Hill). Book an in-person measure and we come to your home and take every measurement. Anywhere else, measuring yourself takes about five minutes with our guide, and the Love It Guarantee covers you."],
   ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
 
@@ -304,7 +304,10 @@ export function HomePage({ navigate }) {
             </div>
             <div className="lb-way">
               <h3>We measure for you</h3>
-              <p>Rather not? Book an in-person visit and we come to your home and measure every window for you. Tell us your town and we reply within 1 business day.</p>
+              <p>Rather not? In these areas we come to your home and measure every window for you. Book a visit and we reply within 1 business day.</p>
+              <ul className="lb-areas" aria-label="Where we measure in person">
+                {SITE.visitAreas.map(([a, d]) => <li key={a}><strong>{a}</strong><span>{d}</span></li>)}
+              </ul>
               <a className="s2-btn s2-btn-outline" href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>Book a measuring visit</a>
             </div>
           </div>
@@ -747,7 +750,7 @@ export function ContactPage({ navigate, search = "" }) {
           <p className="s2-eyebrow">{asVisit ? "We measure for you" : "Contact"}</p>
           <h1 className="s2-page-title">{asVisit ? "Book an in-person measure." : "Drop us a line."}</h1>
           <p className="s2-page-lede">{asVisit
-            ? "Rather not measure yourself? Tell us where you are and which windows, and we will reply within 1 business day to set a time."
+            ? "We measure in person in the Milwaukee area, the Chicago area and the North Carolina Triangle. Tell us your town and which windows, and we reply within 1 business day to set a time. Somewhere else? Our measuring guide takes about five minutes."
             : "Have a project in mind or a question about a fabric? Send us a note."}</p>
         </div>
       </section>
