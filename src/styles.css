@@ -2237,3 +2237,46 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-areas li { display: flex; flex-direction: column; padding: 8px 14px; border: 1px solid var(--s2-line); border-radius: 12px; background: var(--s2-cream); }
 .lb-areas strong { font-size: 15px; color: var(--s2-ink); }
 .lb-areas span { font-size: 13px; color: var(--s2-muted); }
+
+/* ---- moving the pictured shade: handle, chain or cord loop, and the remote in the corner ---- */
+.si-grip { position: absolute; width: calc(var(--gw, 30px) + 16px); height: 34px; margin: -17px 0 0; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: grab; touch-action: none; z-index: 5; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.si-grip:active { cursor: grabbing; }
+.si-grip i { display: block; width: var(--gw, 30px); height: 12px; border-radius: 99px; background: linear-gradient(#fff, #ddd7ca); box-shadow: 0 1px 3px rgba(0,0,0,.35); position: relative; }
+.si-grip i::before { content: ''; position: absolute; left: 30%; right: 30%; top: 4px; height: 3px; border-top: 1px solid rgba(110,95,70,.45); border-bottom: 1px solid rgba(110,95,70,.45); }
+.si-grip:hover i { transform: scale(1.06); }
+.si-grip.behind i { opacity: .62; }
+.si-grip:focus-visible { outline: none; }
+.si-grip:focus-visible i { outline: 3px solid #2f7fe0; outline-offset: 2px; }
+.si-chain-loop { position: absolute; width: 44px; z-index: 5; touch-action: none; outline: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+.si-chain-loop.left { left: -16px; } .si-chain-loop.right { right: -16px; }
+.si-chain-loop:focus-visible { box-shadow: 0 0 0 2px #2f7fe0; border-radius: 10px; }
+.si-strand { position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: repeating-linear-gradient(180deg, var(--chain, #bbb) 0 3px, rgba(0,0,0,.3) 3px 4px); pointer-events: none; }
+.si-strand.a { left: 17px; background-position: 0 var(--run, 0); }
+.si-strand.b { left: 24px; background-position: 0 calc(-1 * var(--run, 0)); }
+.si-chain-loop.cord .si-strand { width: 2px; background: var(--chain, #bbb); }
+.si-chain-loop::after { content: ''; position: absolute; left: 17px; width: 10px; bottom: -4px; height: 8px; border: 3px solid var(--chain, #bbb); border-top: 0; border-radius: 0 0 8px 8px; box-sizing: border-box; pointer-events: none; }
+.si-chain-loop.cord::after { border-width: 2px; }
+.si-strand-hit { position: absolute; top: 0; bottom: 0; width: 22px; }
+.si-strand-hit[data-strand="raise"] { left: 0; } .si-strand-hit[data-strand="lower"] { right: 0; }
+.si-chain-loop.pulling-raise .si-strand.a, .si-chain-loop.pulling-lower .si-strand.b { filter: brightness(1.15) drop-shadow(0 0 2px rgba(255,200,90,.9)); }
+
+.rm-hand { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 14px; border: 1px solid #dcd6cb; border-radius: 24px; background: linear-gradient(160deg, #ffffff, #efece6); box-shadow: 0 8px 18px -8px rgba(40,30,15,.5), inset 0 1px 0 #fff; }
+.rm-led { display: block; width: 5px; height: 5px; border-radius: 50%; background: #cfc9bd; transition: background .12s ease; }
+.rm-hand.on .rm-led { background: #6fbf73; }
+.rm-cols { display: flex; gap: 4px; }
+.rm-col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.rm-col-label { font: 600 8.5px/1 "Montserrat", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #8a8072; }
+.rm-hkey { width: 36px; height: 36px; padding: 0; border: 1px solid #d8d2c6; border-radius: 50%; background: linear-gradient(#fdfcfa, #ecebe6); color: #55535a; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,.08); transition: background .12s ease; }
+.rm-hkey.stop { height: 24px; border-radius: 12px; }
+.rm-hkey svg { width: 14px; height: 14px; }
+.rm-hkey:hover { background: #f4f1ea; }
+.rm-hkey:focus-visible { outline: 2px solid #2f7fe0; outline-offset: 2px; }
+.rm-hkey.lit { background: #efe2c6; border-color: #cdb98a; }
+.pv-incl.pv-incl-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+@media (max-width: 959px) {
+  .rm-hand { right: 8px; padding: 10px 5px 12px; gap: 6px; }
+  .rm-hkey { width: 40px; height: 40px; }
+  .rm-hkey.stop { height: 28px; border-radius: 14px; }
+  .has-preview.compact .rm-hand, .has-preview.compact .si-grip, .has-preview.compact .si-chain-loop { visibility: hidden; }
+}
+.pv-incl-text .pv-incl-title { align-self: flex-start; }
