@@ -1,6 +1,6 @@
 // Shared building blocks of the redesigned product pages (Stage 2): numbered steps, choice cards, the color step,
 // the size step, mount pictures, the estimate card and the sticky price bar.
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { entriesFor, fabricsFor, tileSrc, tileFallbacks } from '../data/swatchData.js';
 import { ExplainerImg, hasExplainer } from './ExplainerImg.jsx';
 import { SwatchImg, SwatchTile, SwatchDialog, makePick, labelOf } from './SwatchPicker.jsx';
@@ -8,11 +8,12 @@ import { useCatalogStatus } from '../lib/useCatalog.js';
 import { DREAM_STYLE_INFO } from '../data/optionInfo.js';
 import { blinds } from '../lib/itemView.js';
 import { MAX_QTY, clampQty } from '../lib/limits.js';
+import { useSwatchPrices, TIER_NAMES, TIER_NOTES } from '../lib/swatchPrices.js';
 
 // ---- Steps -------------------------------------------------------------------------------------------------------
 
 export function Step({ n, title, hint, children }) {
-  const id = `s2-step-${n ?? title}`;
+  const id = `s2-step${useId().replace(/:/g, '')}`;      // (the builder's stages each number their steps from 1)
   return (
     <section className={`s2-step${n == null ? ' s2-step-sub' : ''}`} aria-labelledby={id}>
       <h2 id={id} className="s2-step-title">{n != null && <span className="s2-step-num">{String(n).padStart(2, '0')}</span>}<span className="s2-step-name">{title}</span></h2>
@@ -121,7 +122,7 @@ const MANY = 12;     // from this many colors on, the filter chips and the searc
 // The color picker itself: a grid of real fabric swatches (soft rounded squares), a larger preview of the picked one with its name and code,
 // a row of color-family filters and the search when a line has many colors. Used by the product pages (ColorStep) and the room visualizer's panel.
 // `entries` come from entriesFor(); `activeId` is the picked swatch id; `onChoose(entry)` is called when a swatch is picked.
-export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, codeText }) {
+export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, codeText, prices = {}, tiers = null }) {
   const [query, setQuery] = useState("");
   const [color, setColor] = useState(null);
   const [view, setView] = useState(null);
@@ -153,18 +154,36 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
       {results.length === 0 ? (
         <div className="s2-empty">No colors match. Try another name or code.</div>
       ) : (
-        <div className="s2-swgrid" role="group" aria-label="Colors">
-          {results.map((e) => {
-            const s = e.swatch;
-            const on = activeId === s.id;
-            return (
-              <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}`} title={`${labelOf(e)} (${codeOf(s, on)})`} onClick={() => onChoose(e)}>
-                <span className="s2-sw-img"><SwatchTile swatch={s} size={96} /></span>
-                <span className="s2-sw-name s2-sr">{labelOf(e)}</span><span className="s2-sw-code s2-sr">{codeOf(s, on)}</span>
-              </button>
-            );
-          })}
-        </div>
+        (tiers ? [0, 1, 2] : [null]).map((t) => {
+          const list = t == null ? results : results.filter((e) => (tiers[e.swatch.id] ?? 0) === t);
+          if (!list.length) return null;
+          const known = list.map((e) => prices[e.swatch.id]).filter((p) => p > 0);
+          const from = known.length ? Math.min(...known) : null;
+          return (
+            <div key={t ?? 'all'} className={t == null ? undefined : 's2-tier'}>
+              {t != null && (
+                <div className="s2-tier-head">
+                  <span className="s2-tier-name">{TIER_NAMES[t]}</span>
+                  <span className="s2-tier-note">{TIER_NOTES[t]}{from ? ` · from ${money(from)}` : ''}</span>
+                </div>
+              )}
+              <div className="s2-swgrid" role="group" aria-label={t == null ? 'Colors' : `${TIER_NAMES[t]} colors`}>
+                {list.map((e) => {
+                  const s = e.swatch;
+                  const on = activeId === s.id;
+                  const p = prices[s.id];
+                  return (
+                    <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}${p ? `, ${money(p)}` : ''}`} title={`${labelOf(e)} (${codeOf(s, on)})`} onClick={() => onChoose(e)}>
+                      <span className="s2-sw-img"><SwatchTile swatch={s} size={96} /></span>
+                      <span className="s2-sw-name s2-sr">{labelOf(e)}</span><span className="s2-sw-code s2-sr">{codeOf(s, on)}</span>
+                      {p > 0 && <span className="s2-sw-price" aria-hidden="true">{money(p)}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })
       )}
 
       <div className="s2-swprev" aria-live="polite">
@@ -191,6 +210,8 @@ export function ColorStep({ id, lineKey, family = null, role = null, value, onCh
   const catalog = useCatalogStatus();
   // read after the catalog has loaded (the status in the context changes when it arrives)
   const entries = useMemo(() => (catalog.status === "ready" ? entriesFor(fabricsFor(lineKey), family) : []), [catalog.status, lineKey, family]);
+  const ids = useMemo(() => entries.map((e) => e.swatch.id), [entries]);
+  const sp = useSwatchPrices(ids);
   const [pendingId, setPendingId] = useState(null);       // a Dream Curtains color waiting for its style (A or B)
   const activeId = pendingId ?? value?.swatchId ?? null;
   const picked = activeId ? entries.find((e) => e.swatch.id === activeId) : null;
@@ -216,7 +237,10 @@ export function ColorStep({ id, lineKey, family = null, role = null, value, onCh
   const chooseStyle = (st) => onChange(makePick(picked.swatch, role, styles.find((x) => x.style === st)));
   return (
     <>
-      <SwatchBrowser id={id} entries={entries} activeId={activeId} role={role} onChoose={choose} codeText={codeOf} />
+      {sp.enabled && Object.keys(sp.prices).length > 0 && (
+        <p className="s2-step-hint s2-price-basis">{sp.sized ? 'Prices are for your size.' : 'Prices are for a 36 × 60 in window until you enter your size.'}</p>
+      )}
+      <SwatchBrowser id={id} entries={entries} activeId={activeId} role={role} onChoose={choose} codeText={codeOf} prices={sp.enabled ? sp.prices : {}} tiers={sp.enabled ? sp.tiers : null} />
       <p className="s2-sr" aria-live="polite">{picked ? `${role ? `${role}: ` : "Selected: "}${labelOf(picked)} (${value?.code || (picked.swatch.styles?.length ? picked.swatch.styles.map((x) => x.code).join(" / ") : picked.swatch.code)})` : ""}</p>
       {picked && styles.length > 0 && (
         <div className="s2-color-style">
@@ -287,7 +311,15 @@ export function QtyStepper({ value, onChange, name }) {
 export function EstimateCard({ view, checks, summary, qty = 1, qtyField = null, footer = null }) {
   return (
     <section className="s2-estimate" aria-live="polite">
-      {view.kind === "price" && (
+      {view.kind === "price" && view.basis === "default" && (
+        <>
+          <div className="s2-eyebrow">From</div>
+          <div className="s2-estimate-price">{money(view.price)}</div>
+          <p className="s2-estimate-text">That's for a 36 × 60 in window. Enter your size to see your price.</p>
+          {summary && <div className="s2-estimate-summary">{summary.map((l, i) => <div key={i}>{l}</div>)}</div>}
+        </>
+      )}
+      {view.kind === "price" && view.basis !== "default" && (
         <>
           <div className="s2-eyebrow">Your estimate</div>
           <div className="s2-estimate-price">{money(view.price * qty)}</div>

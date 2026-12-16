@@ -1,7 +1,7 @@
 // The shared layout of every redesigned product page: sticky photo on the left, numbered steps on the right,
 // then size, mount, control, room, quantity, the estimate and the sticky price bar.
 // A line page supplies its own steps (fabric, color, style ...) and its price configuration; everything else is here.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCompactStrip } from './lib/useCompactStrip.js';
 import SitePhoto from './components/SitePhoto.jsx';
 import { MOUNTS, getMechanism } from './data/lines.js';
@@ -31,6 +31,7 @@ import { useContext } from 'react';
 import { useSizeLimits, limitLineFor } from './lib/sizeLimits.js';
 import { checkSize, clampQty, TYPO_TEXT } from './lib/limits.js';
 import { Footer } from './customer.jsx';
+import { DEFAULT_SIZE, SwatchPriceContext } from './lib/swatchPrices.js';
 
 // The 3D preview (three.js) is its own chunk, fetched after the page is up; the style photo shows until it is ready (or for good without WebGL).
 import ShadeImage from './room/ShadeImage.jsx';
@@ -66,6 +67,18 @@ export const PHOTOS = {
   curtains: [{ name: 'drapery', alt: 'Floor-to-ceiling sheer curtains in a bedroom' }],
   'dream-curtains': [{ name: 'dream-curtains', alt: 'Dream Curtains, soft vertical panels beside a patio door' }],
 };
+
+const STAGES = ['Design', 'Size & fit', 'Review'];
+
+// The button at the end of a stage, with a quiet line under it when something in that stage is still open (moving on is never blocked).
+function StageNext({ label, note, onClick }) {
+  return (
+    <div className="s2-stage-next">
+      <button type="button" className="s2-btn s2-btn-brass" onClick={onClick}>{label}</button>
+      {note && <p className="s2-add-hint">{note}</p>}
+    </div>
+  );
+}
 
 export default function LineShell({
   line, navigate, edit = null, start = null, ui = null, title, intro, photos, photoNote, chip,
@@ -106,12 +119,36 @@ export default function LineShell({
   const limits = useSizeLimits(limitLineFor(line.id, c.section), pricingOptions(line.id, mech, { double }).control);
   const chk = checkSize(limits, width, height);
   const tooSmall = chk.tooSmall.length > 0;
-  const req = tooSmall ? null : priceRequest(line, { ...c, extras }, mech, width, height);
+  // before a size is entered, the price is worked out for a 36 x 60 in window and shown as "from" (KAJ, Dec 16 2026); adding still needs the real size
+  const req = tooSmall ? null : priceRequest(line, { ...c, extras }, mech, sized ? width : DEFAULT_SIZE.w, sized ? height : DEFAULT_SIZE.h);
   const priced = priceView(req, usePriceState(req));
-  const view = tooSmall ? { kind: 'toosmall', text: chk.tooSmall.map((t) => t.text).join(' ') } : priced;
+  const view = tooSmall ? { kind: 'toosmall', text: chk.tooSmall.map((t) => t.text).join(' ') }
+    : sized ? priced : priced.kind === 'price' ? { ...priced, basis: 'default' } : { kind: 'waiting' };
+  // what every color step prices its swatches with: the same options as this blind, with each color in turn (a second color of a
+  // two-color blind changes the price in ways one list can't show, so those steps show no prices)
+  const fake = { swatchId: '__any__' };
+  const swatchReq = (c.mode === 'double-stack' || c.type === 'day-night' || line.id === 'drapery') ? null
+    : priceRequest(line, { ...c, extras, pick: fake, front: fake, lining: c.lining || 'light-filtering' }, mech, DEFAULT_SIZE.w, DEFAULT_SIZE.h);
+  const swatchCtx = useMemo(() => (swatchReq ? { line: swatchReq.line, options: swatchReq.options, width: sized ? parseFloat(width) : null, height: sized ? parseFloat(height) : null } : { off: true }),
+    [JSON.stringify(swatchReq?.options), swatchReq?.line, sized, width, height]); // eslint-disable-line react-hooks/exhaustive-deps
   const { selection, missing } = buildSelection(line, { ...c, mech, extras });
   const optionsReady = missing.length === 0;
   const canAdd = optionsReady && sized && !tooSmall && view.kind !== 'loading' && view.kind !== 'waiting';
+  // The builder runs in three stages, one on screen at a time: Design (fabric, color, style), Size & fit (size, mount, control) and Review.
+  // Editing from the cart opens on Review; "Add another like this" on Size & fit; "Finish choosing" on the first stage still missing something.
+  const [stage, setStageRaw] = useState(() => {
+    if (edit) return 2;
+    let mode = null;
+    try { mode = sessionStorage.getItem('lb_scroll'); } catch { /* ignore */ }
+    if (mode === 'size') return 1;
+    if (mode) return missing.length ? 0 : !sized ? 1 : 2;
+    return 0;
+  });
+  const stagesRef = useRef(null);
+  const setStage = (i) => {
+    setStageRaw(i);
+    requestAnimationFrame(() => stagesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));      // (lands under the phone's preview strip: see .s2-stages in styles.css)
+  };
   const needs = !optionsReady ? colorNeeds : tooSmall ? chk.tooSmall.map((t) => t.text).join(' ') : !sized ? 'Enter your size' : 'Calculating…';
 
   const chosen = usesDrive(line.id) ? extrasFor(line.id, parseMech(line.id, mech, { double }).movement, extras, { double }) : {};
@@ -241,19 +278,20 @@ export default function LineShell({
   const shortRole = (r) => String(r || '').replace(/\s*\(.*\)\s*$/, '').replace(/ shade$/i, '');
   const pickLines = nPicks > 1 ? selection.picks.map((pk, i) => `${shortRole(pk.role) || `Color ${i + 1}`}: ${sum.parts[i].replace(/^[^:]*: /, '')}`) : sum.parts.slice(0, nPicks);
   const optionLine = sum.parts.slice(nPicks).filter(Boolean).join(' · ');
-  const summary = [
-    ...pickLines,
-    optionLine,
-    `${formatInches(width)}" wide × ${formatInches(height)}" high${hideMount ? '' : ` · ${mountObj?.name}`}`,
-    mechName(line.id, mech, mechObj?.name, selection),
-  ].filter(Boolean);
-  if (!summary.length) summary.push(line.name);
 
   let k = 0;
-  const fineSummary = [!hideMount && mountObj?.name, !hideControl && mechName(line.id, mech, mechObj?.name, selection), room].filter(Boolean).join(' · ');
+  const stageDone = [optionsReady, sized && !tooSmall, false];
+  const extrasShown = Object.keys(chosen).some((key) => key !== 'bottomWrap');
+  const extrasSummary = extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ');
+  const designLines = [...pickLines, optionLine].filter(Boolean);
+  const fitLines = [
+    sized ? `${formatInches(width)}" wide × ${formatInches(height)}" high` : 'Size not entered yet',
+    [!hideMount && mountObj?.name, !hideControl && mechName(line.id, mech, mechObj?.name, selection)].filter(Boolean).join(' · '),
+  ].filter(Boolean);
   const mountOptions = line.mounts.map((id) => ({ id, label: MOUNTS.find((m) => m.id === id).name, desc: MOUNT_INFO[id].desc, picture: MOUNT_PICTURES[id] }));
   return (
     <CatalogStatusContext.Provider value={catalog}>
+    <SwatchPriceContext.Provider value={swatchCtx}>
       <div className="page-fade s2 s2-line">
         <div className="s2-wrap">
           <nav className="s2-crumbs" aria-label="Breadcrumb">
@@ -290,125 +328,154 @@ export default function LineShell({
               </div>
               {header}
 
-              <Step n={++k} title="Size" hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
-                <SizeFields size={size} onChange={setSize} />
-                {tooSmall && <p className="s2-size-msg is-error" role="alert">{chk.tooSmall.map((t) => <span key={t.dim}>{t.text} </span>)}Please enter a larger size.</p>}
-                {chk.typo && <p className="s2-size-msg is-warn" role="status">{TYPO_TEXT}</p>}
-              </Step>
+              <ol className="s2-stages" ref={stagesRef} aria-label="Build your blind">
+                {STAGES.map((name, i) => (
+                  <li key={name} className={`s2-stage-tab${stage === i ? ' on' : ''}${stageDone[i] ? ' done' : ''}`}>
+                    <button type="button" aria-current={stage === i ? 'step' : undefined} onClick={() => setStage(i)}>
+                      <span className="s2-stage-num" aria-hidden="true">{stageDone[i] && stage !== i ? '✓' : i + 1}</span>
+                      <span className="s2-stage-name">{name}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
 
-              {leadSteps.map((st) => (
-                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-              ))}
+              {/* 1. Design: fabric, color, style (from the line page). Prices under the swatches are for 36 x 60 until a size is entered. */}
+              <div className="s2-stage" hidden={stage !== 0}>
+                {leadSteps.map((st) => (
+                  <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
+                ))}
+                {(typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps).map((st) => (
+                  <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
+                ))}
+                <StageNext label="Next: Size & fit" note={!optionsReady ? `Still to choose: ${colorNeeds.replace(/^Pick (a |an )?/, '').toLowerCase()}` : null} onClick={() => setStage(1)} />
+              </div>
 
-              {(typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps).map((st) => (
-                <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-              ))}
-
-              <MoreOptions title="Fine-tune" summary={fineSummary} open={!!edit}>
-              {!hideMount && (
-                <Step title="Mount">
-                  <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
+              {/* 2. Size & fit: size, mount, how it moves, and the small finishing choices (folded away) */}
+              <div className="s2-stage" hidden={stage !== 1}>
+                <Step n={(k = 1)} title="Size" hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
+                  <SizeFields size={size} onChange={setSize} />
+                  {tooSmall && <p className="s2-size-msg is-error" role="alert">{chk.tooSmall.map((t) => <span key={t.dim}>{t.text} </span>)}Please enter a larger size.</p>}
+                  {chk.typo && <p className="s2-size-msg is-warn" role="status">{TYPO_TEXT}</p>}
                 </Step>
-              )}
 
-              {!hideControl && (
-                <Step title={controlTitle}>
-                  <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
-                    options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
-                      id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
-                      badge: [opts.best === (m.id || m) && 'Best value', opts.top === (m.id || m) && 'Top of the line'].filter(Boolean),
-                    }))} />
-                  {usesDrive(line.id) && drive.movement === 'chain' && CORD_LOOP_LINES.includes(line.id) && opts.isOn('control', 'chain') && (
-                    <Cards label="Chain or cord loop" min={200} value={chosen.cordType || 'chain'} onChange={(id) => setExtras((e) => ({ ...e, cordType: id }))}
-                      options={CORD_TYPES.filter((t) => opts.isOn('cord-type', t.id)).map((t) => ({ id: t.id, label: t.label, desc: t.desc }))} />
-                  )}
-                </Step>
-              )}
-              {usesDrive(line.id) && drive.movement === 'motorized' && (
-                <>
-                  <Step title={line.id === 'cellular' ? 'Motor' : 'Power'}>
-                    {line.id === 'cellular' && (
-                      <div className="s2-note-box"><div className="s2-note-title">{cellularMotorName(c.type)}</div><p>The motor matches the style you picked. It runs on a rechargeable battery, and the remote is included.</p></div>
-                    )}
-                    {powersFor(line.id).length > 1 && (
-                      <Cards label="Power" min={200} value={drive.power} onChange={(id) => setMech(formatMech(line.id, { ...drive, power: id }))}
-                        options={powersFor(line.id).filter((id) => opts.isOn('power', id)).map((id) => ({ id, label: POWER_NAME[id], desc: POWER_COPY[id] }))} />
-                    )}
-                    {drive.power === 'battery' && (
-                      <Cards label="Solar panel" min={200} value={drive.solar ? 'solar' : 'none'} onChange={(id) => setMech(formatMech(line.id, { ...drive, solar: id === 'solar' }))}
-                        options={[{ id: 'none', label: 'No solar panel', desc: 'Recharge the battery about every 6 months.' }, { id: 'solar', label: 'Add a solar panel', desc: SOLAR_COPY }]} />
+                {!hideMount && (
+                  <Step n={++k} title="Mount">
+                    <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
+                  </Step>
+                )}
+
+                {!hideControl && (
+                  <Step n={++k} title={controlTitle}>
+                    <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
+                      options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
+                        id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
+                        badge: [opts.best === (m.id || m) && 'Best value', opts.top === (m.id || m) && 'Top of the line'].filter(Boolean),
+                      }))} />
+                    {usesDrive(line.id) && drive.movement === 'chain' && CORD_LOOP_LINES.includes(line.id) && opts.isOn('control', 'chain') && (
+                      <Cards label="Chain or cord loop" min={200} value={chosen.cordType || 'chain'} onChange={(id) => setExtras((e) => ({ ...e, cordType: id }))}
+                        options={CORD_TYPES.filter((t) => opts.isOn('cord-type', t.id)).map((t) => ({ id: t.id, label: t.label, desc: t.desc }))} />
                     )}
                   </Step>
-                  {motorControlsFor(line.id, { double }).length > 1 && (
-                    <Step title="How you control it">
-                      <Cards label="Motor control" min={220} stack value={drive.control} onChange={(id) => setMech(formatMech(line.id, { ...drive, control: id }))}
-                        options={motorControlsFor(line.id, { double }).filter((id) => opts.isOn('motor-control', id)).map((id) => ({ id, label: MOTOR_CONTROL_NAME[id], desc: MOTOR_CONTROL_COPY[id].replace('{hub}', `$${hubPrice}`) }))} />
+                )}
+                {usesDrive(line.id) && drive.movement === 'motorized' && (
+                  <>
+                    <Step title={line.id === 'cellular' ? 'Motor' : 'Power'}>
+                      {line.id === 'cellular' && (
+                        <div className="s2-note-box"><div className="s2-note-title">{cellularMotorName(c.type)}</div><p>The motor matches the style you picked. It runs on a rechargeable battery, and the remote is included.</p></div>
+                      )}
+                      {powersFor(line.id).length > 1 && (
+                        <Cards label="Power" min={200} value={drive.power} onChange={(id) => setMech(formatMech(line.id, { ...drive, power: id }))}
+                          options={powersFor(line.id).filter((id) => opts.isOn('power', id)).map((id) => ({ id, label: POWER_NAME[id], desc: POWER_COPY[id] }))} />
+                      )}
+                      {drive.power === 'battery' && (
+                        <Cards label="Solar panel" min={200} value={drive.solar ? 'solar' : 'none'} onChange={(id) => setMech(formatMech(line.id, { ...drive, solar: id === 'solar' }))}
+                          options={[{ id: 'none', label: 'No solar panel', desc: 'Recharge the battery about every 6 months.' }, { id: 'solar', label: 'Add a solar panel', desc: SOLAR_COPY }]} />
+                      )}
                     </Step>
-                  )}
-                </>
-              )}
-              {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
-                <Step title={drive.movement === 'chain' ? 'Chain side' : 'Motor side'}
-                  hint={drive.movement === 'two-in-one' ? SIDE_NOTE_TWO_IN_ONE : drive.movement === 'motorized' ? (drive.power === 'wired' ? SIDE_NOTE_WIRED : SIDE_NOTE_BATTERY) : null}>
-                  <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
-                    options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
-                </Step>
-              )}
+                    {motorControlsFor(line.id, { double }).length > 1 && (
+                      <Step title="How you control it">
+                        <Cards label="Motor control" min={220} stack value={drive.control} onChange={(id) => setMech(formatMech(line.id, { ...drive, control: id }))}
+                          options={motorControlsFor(line.id, { double }).filter((id) => opts.isOn('motor-control', id)).map((id) => ({ id, label: MOTOR_CONTROL_NAME[id], desc: MOTOR_CONTROL_COPY[id].replace('{hub}', `$${hubPrice}`) }))} />
+                      </Step>
+                    )}
+                  </>
+                )}
+                {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
+                  <Step title={drive.movement === 'chain' ? 'Chain side' : 'Motor side'}
+                    hint={drive.movement === 'two-in-one' ? SIDE_NOTE_TWO_IN_ONE : drive.movement === 'motorized' ? (drive.power === 'wired' ? SIDE_NOTE_WIRED : SIDE_NOTE_BATTERY) : null}>
+                    <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
+                      options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
+                  </Step>
+                )}
 
-              {!preview && motorized && (
-                <div className="rm-card">
-                  <SimpleRemote type={remote.type} lit={remoteLit} onPress={flashRemote} />
-                  <div className="rm-card-text">
-                    <strong>Included: remote</strong>
-                    {usesDrive(line.id) && WORKS_NOTE[drive.control] && <p>{drive.control === 'zigbee' ? zigbeeNote(hubPrice) : WORKS_NOTE[drive.control]}</p>}
-                    {remote.count >= 2 && <p className="rm-share">{SHARE_NOTE}</p>}
+                {!preview && motorized && (
+                  <div className="rm-card">
+                    <SimpleRemote type={remote.type} lit={remoteLit} onPress={flashRemote} />
+                    <div className="rm-card-text">
+                      <strong>Included: remote</strong>
+                      {usesDrive(line.id) && WORKS_NOTE[drive.control] && <p>{drive.control === 'zigbee' ? zigbeeNote(hubPrice) : WORKS_NOTE[drive.control]}</p>}
+                      {remote.count >= 2 && <p className="rm-share">{SHARE_NOTE}</p>}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              <Step title="Which room is this for?">
-                <RoomFields choice={roomF.choice} custom={roomF.custom} windowLabel={roomF.windowLabel} onChange={setRoomF} />
-              </Step>
+                {extrasShown && (
+                  <MoreOptions title="Finishing details" summary={extrasSummary}>
+                    {chosen.chainColor && opts.isOn('chain-color', chosen.chainColor) && (
+                      <div className="s2-more-group"><h3>Chain color</h3>
+                        <ColorDots label="Chain color" value={chosen.chainColor} onChange={(id) => setExtras((e) => ({ ...e, chainColor: id }))} options={CHAIN_COLORS.filter((x) => opts.isOn('chain-color', x.id))} /></div>
+                    )}
+                    {chosen.cordColor && (
+                      <div className="s2-more-group"><h3>Cord loop color</h3>
+                        <ColorDots label="Cord loop color" value={chosen.cordColor} onChange={(id) => setExtras((e) => ({ ...e, cordColor: id }))} options={CORD_LOOP_COLORS.filter((x) => opts.isOn('cord-loop-color', x.id))} /></div>
+                    )}
+                    {chosen.barColor && (
+                      <div className="s2-more-group"><h3>Bottom bar color</h3>
+                        <ColorDots label="Bottom bar color" value={chosen.barColor} onChange={(id) => setExtras((e) => ({ ...e, barColor: id }))} options={BAR_COLORS.filter((x) => opts.isOn('bar-color', x.id))} /></div>
+                    )}
+                    {chosen.headColor && (
+                      <div className="s2-more-group"><h3>{HEAD_COLOR_LABEL[line.id]}</h3>
+                        <ColorDots label={HEAD_COLOR_LABEL[line.id]} value={chosen.headColor} onChange={(id) => setExtras((e) => ({ ...e, headColor: id }))} options={HEAD_COLORS.filter((x) => opts.isOn('head-color', x.id))} /></div>
+                    )}
+                    {chosen.rollDir && (
+                      <div className="s2-more-group"><h3>Roll direction</h3>
+                        <div className="s2-cards" role="group" aria-label="Roll direction" style={{ '--min': '200px' }}>
+                          {ROLL_DIRECTIONS.filter((x) => opts.isOn('roll-direction', x.id)).map((r) => (
+                            <button key={r.id} type="button" className={`s2-card with-pic${chosen.rollDir === r.id ? ' on' : ''}`} aria-pressed={chosen.rollDir === r.id} onClick={() => setExtras((e) => ({ ...e, rollDir: r.id }))}>
+                              <span className="s2-card-pic"><RollDiagram dir={r.id} /></span>
+                              <span className="s2-card-text"><span className="s2-card-name">{r.label}</span><span className="s2-card-desc">{r.desc}</span></span>
+                            </button>
+                          ))}
+                        </div></div>
+                    )}
+                  </MoreOptions>
+                )}
+                <StageNext label="Next: Review" note={!sized ? 'Enter your width and height to see your price.' : null} onClick={() => setStage(2)} />
+              </div>
 
-              </MoreOptions>
+              {/* 3. Review: everything chosen in one list (each part can be changed), the room, how many, and Add to cart */}
+              <div className="s2-stage" hidden={stage !== 2}>
+                <section className="s2-review" aria-label="Your blind">
+                  <div className="s2-review-row">
+                    <div className="s2-review-head"><span className="s2-review-label">Design</span><button type="button" className="s2-link" onClick={() => setStage(0)}>Change</button></div>
+                    {(designLines.length ? designLines : ['Not chosen yet']).map((l, i) => <div key={i} className="s2-review-line">{l}</div>)}
+                  </div>
+                  <div className="s2-review-row">
+                    <div className="s2-review-head"><span className="s2-review-label">Size &amp; fit</span><button type="button" className="s2-link" onClick={() => setStage(1)}>Change</button></div>
+                    {fitLines.map((l, i) => <div key={i} className="s2-review-line">{l}</div>)}
+                  </div>
+                </section>
 
-              {Object.keys(chosen).some((key) => key !== 'bottomWrap') && (
-                <MoreOptions summary={extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ')}>
-                  {chosen.chainColor && opts.isOn('chain-color', chosen.chainColor) && (
-                    <div className="s2-more-group"><h3>Chain color</h3>
-                      <ColorDots label="Chain color" value={chosen.chainColor} onChange={(id) => setExtras((e) => ({ ...e, chainColor: id }))} options={CHAIN_COLORS.filter((x) => opts.isOn('chain-color', x.id))} /></div>
-                  )}
-                  {chosen.cordColor && (
-                    <div className="s2-more-group"><h3>Cord loop color</h3>
-                      <ColorDots label="Cord loop color" value={chosen.cordColor} onChange={(id) => setExtras((e) => ({ ...e, cordColor: id }))} options={CORD_LOOP_COLORS.filter((x) => opts.isOn('cord-loop-color', x.id))} /></div>
-                  )}
-                  {chosen.barColor && (
-                    <div className="s2-more-group"><h3>Bottom bar color</h3>
-                      <ColorDots label="Bottom bar color" value={chosen.barColor} onChange={(id) => setExtras((e) => ({ ...e, barColor: id }))} options={BAR_COLORS.filter((x) => opts.isOn('bar-color', x.id))} /></div>
-                  )}
-                  {chosen.headColor && (
-                    <div className="s2-more-group"><h3>{HEAD_COLOR_LABEL[line.id]}</h3>
-                      <ColorDots label={HEAD_COLOR_LABEL[line.id]} value={chosen.headColor} onChange={(id) => setExtras((e) => ({ ...e, headColor: id }))} options={HEAD_COLORS.filter((x) => opts.isOn('head-color', x.id))} /></div>
-                  )}
-                  {chosen.rollDir && (
-                    <div className="s2-more-group"><h3>Roll direction</h3>
-                      <div className="s2-cards" role="group" aria-label="Roll direction" style={{ '--min': '200px' }}>
-                        {ROLL_DIRECTIONS.filter((x) => opts.isOn('roll-direction', x.id)).map((r) => (
-                          <button key={r.id} type="button" className={`s2-card with-pic${chosen.rollDir === r.id ? ' on' : ''}`} aria-pressed={chosen.rollDir === r.id} onClick={() => setExtras((e) => ({ ...e, rollDir: r.id }))}>
-                            <span className="s2-card-pic"><RollDiagram dir={r.id} /></span>
-                            <span className="s2-card-text"><span className="s2-card-name">{r.label}</span><span className="s2-card-desc">{r.desc}</span></span>
-                          </button>
-                        ))}
-                      </div></div>
-                  )}
-                </MoreOptions>
-              )}
+                <Step title="Which room is this for?">
+                  <RoomFields choice={roomF.choice} custom={roomF.custom} windowLabel={roomF.windowLabel} onChange={setRoomF} />
+                </Step>
 
-              <EstimateCard view={view} qty={n} summary={summary} footer={footer}
-                checks={[...checks, { label: 'Width and height', done: sized }]}
-                qtyField={<QtyField qty={qty} onChange={setQty} />} />
-              {edit && <a className="s2-link s2-cancel" href="/order" onClick={(e) => { e.preventDefault(); clearDraft(line.id, edit.id); navigate('quote'); }}>Cancel</a>}
-              {tail}
+                <EstimateCard view={view} qty={n} summary={null} footer={footer}
+                  checks={[...checks, { label: 'Width and height', done: sized }]}
+                  qtyField={<QtyField qty={qty} onChange={setQty} />} />
+                {edit && <a className="s2-link s2-cancel" href="/order" onClick={(e) => { e.preventDefault(); clearDraft(line.id, edit.id); navigate('quote'); }}>Cancel</a>}
+                {tail}
+              </div>
             </div>
           </div>
           {preview && photos?.length > 0 && (
@@ -421,9 +488,11 @@ export default function LineShell({
             </section>
           )}
         </div>
-        <PriceBar view={view} qty={n} pick={chip || null} mode={edit ? 'save' : (canAdd && !justAdded ? 'add' : 'checkout')} onAction={handleAdd} canAct={canAdd} />
+        <PriceBar view={view} qty={n} pick={chip || null} mode={edit ? 'save' : (canAdd && !justAdded ? 'add' : 'checkout')} onAction={handleAdd} canAct={canAdd}
+          next={!edit && stage < 2 ? { label: stage === 0 ? 'Next: Size' : 'Next: Review', onClick: () => setStage(stage + 1) } : null} />
         <Footer navigate={navigate} />
       </div>
+    </SwatchPriceContext.Provider>
     </CatalogStatusContext.Provider>
   );
 }
