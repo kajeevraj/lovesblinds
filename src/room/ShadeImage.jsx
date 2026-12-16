@@ -151,13 +151,12 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const onDown = (i, sign = 1) => (e) => {
     if (!S) return;
     stopMotor(i);
-    drag.current = { i, sign, y0: e.clientY, p0: posRef.current[i] ?? 0, tug: !!e.currentTarget.dataset.grab };
+    drag.current = { i, sign, y0: e.clientY, p0: posRef.current[i] ?? 0 };
     e.currentTarget.setPointerCapture?.(e.pointerId); e.preventDefault();
     setPulling(e.currentTarget.dataset.strand || null);
   };
-  const [tug, setTug] = useState(0);                                            // how far the chain's grab handle is pulled from its rest (px); it springs back on release
-  const onMove = (e) => { const d = drag.current; if (!d || !S) return; const dy = e.clientY - d.y0; setAt(d.i, d.p0 + d.sign * dy / S.h); if (d.tug) setTug(clampN(dy, -40, 56)); };
-  const onUp = (e) => { drag.current = null; setPulling(null); setTug(0); e.currentTarget.releasePointerCapture?.(e.pointerId); };
+  const onMove = (e) => { const d = drag.current; if (!d || !S) return; setAt(d.i, d.p0 + d.sign * (e.clientY - d.y0) / S.h); };
+  const onUp = (e) => { drag.current = null; setPulling(null); e.currentTarget.releasePointerCapture?.(e.pointerId); };
   const onKey = (i) => (e) => {
     const cur = posRef.current[i] ?? 0, step = e.shiftKey ? 0.09 : 0.03;
     const v = { ArrowUp: cur - step, ArrowLeft: cur - step, ArrowDown: cur + step, ArrowRight: cur + step, PageUp: cur - 0.1, PageDown: cur + 0.1, Home: 0, End: 1 }[e.key];
@@ -233,8 +232,8 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             <i className="si-strand a" /><i className="si-strand b" />
             <span className="si-strand-hit" data-strand="raise" onPointerDown={onDown(chainPart, -1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
             <span className="si-strand-hit" data-strand="lower" onPointerDown={onDown(chainPart, 1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
-            {/* the grab handle at the bottom of the loop: pull it down to lower the shade, push it up to raise it */}
-            <span className={`si-chain-grip${tug ? ' tugging' : ''}`} data-grab="1" data-strand={tug > 0 ? 'lower' : tug < 0 ? 'raise' : undefined} aria-hidden="true" style={{ '--tug': px(tug) }}
+            {/* the grab handle on the loop: pull it down to lower the shade, push it up to raise it; it stays wherever it is left, like the chain itself */}
+            <span className={`si-chain-grip${pulling ? ' tugging' : ''}`} data-grab="1" aria-hidden="true" style={{ '--tug': px(clampN(((P[chainPart] ?? 0) - 0.88) * S.h, -loopLen * 0.5, 44)) }}
               onPointerDown={onDown(chainPart, 1)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}><i /></span>
           </div>
         )}
