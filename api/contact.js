@@ -7,7 +7,7 @@ import { Resend } from 'resend';
 import { LIMITS, SPAM_TRAP, BUSINESS_EMAIL, BUSINESS_NAME, clientIp, digest, tooLarge, friendly, rateLimit, validEmail, oneLine } from './_guard.js';
 
 const INTERNAL_TO = BUSINESS_EMAIL;
-export const TOPICS = ['General question', 'Question about an order or estimate', 'Trade / wholesale'];
+export const TOPICS = ['General question', 'Book an in-person measure', 'Question about an order or estimate', 'Trade / wholesale'];
 const OLD_TOPICS = { 'Question about a quote': 'Question about an order or estimate' };     // a page opened before the rename
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
