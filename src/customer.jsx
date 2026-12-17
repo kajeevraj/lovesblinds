@@ -196,7 +196,7 @@ const STEPS = [
 const TRUST = [
   ["Free shipping on every order", "Already in the price, so no surprise at checkout"],
   ["The Love It Guarantee", "Followed our guide and it doesn't fit? We remake it free"],
-  ["Measure yourself, or we come to you", "In-person measuring in Milwaukee, Chicago and the NC Triangle"],
+  ["Self-measure or in-person", "In-person measuring in Milwaukee, Chicago and the NC Triangle"],
   ["Written quote in 48 hours", "Then made to your size and shipped in 2-3 weeks"],
 ];
 // two big room photos, each with one reason to buy (the full-width banners the big stores use)

@@ -213,3 +213,35 @@ export function SimpleRemote({ type = 'ch1', lit = null, onPress, className = ''
     </div>
   );
 }
+
+// ---- the hand remote: the same buttons, stacked up / stop / down on a small white remote that sits in the corner of the picture --------------------
+// One column of buttons for one motor; two columns side by side for a double-stack (front, back) or a two-motor cellular (top or middle rail, bottom rail).
+// Same button ids as <SimpleRemote> ("up", "front:down", "botStop" ...), so the same press handler works for both.
+export function HandRemote({ type = 'ch1', lit = null, onPress, className = '', shades = null, upperLabel = null }) {
+  const dual = !shades && type.startsWith('dual');
+  const upper = upperLabel || 'Top rail';
+  const short = (label) => label.replace(/ (shade|rail)$/i, '');
+  const cols = shades
+    ? shades.map((label, i) => { const who = i === 0 ? 'front' : 'back'; return { label, ids: ['up', 'stop', 'down'].map((id) => [`${who}:${id}`, id, `${NAMES[id]} (${label.toLowerCase()})`]) }; })
+    : dual
+      ? [[upper, ['topUp', 'topStop', 'topDown']], ['Bottom rail', ['botUp', 'botStop', 'botDown']]].map(([label, ids]) => ({ label, ids: ids.map((id) => [id, id.replace(/^(top|bot)/, '').toLowerCase(), upperLabel && /^top/.test(id) ? NAMES[id].replace('top rail', upper.toLowerCase()) : NAMES[id]]) }))
+      : [{ label: null, ids: ['up', 'stop', 'down'].map((id) => [id, id, NAMES[id]]) }];
+  const on = lit != null;
+  return (
+    <div className={`rm rm-hand${cols.length > 1 ? ' two' : ''}${on ? ' on' : ''} ${className}`} role="group" aria-label="Remote control" data-remote={type}>
+      <i className="rm-led" aria-hidden="true" />
+      <div className="rm-cols">
+        {cols.map((col) => (
+          <div className="rm-col" key={col.label || 'main'} role={col.label ? 'group' : undefined} aria-label={col.label || undefined}>
+            {col.label && <span className="rm-col-label" aria-hidden="true">{short(col.label)}</span>}
+            {col.ids.map(([id, what, name]) => (
+              <button key={id} type="button" className={`rm-hkey ${what}${lit === id ? ' lit' : ''}`} aria-label={name} data-btn={id.replace(':', '-')} onClick={() => onPress?.(id)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{glyphOf(what)}</svg>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
