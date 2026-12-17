@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { FAMILY_LABELS } from './lib/selection.js';
 import { startFor } from './lib/drafts.js';
+import { wantedFamily } from './lib/wantedFamily.js';
 import { pickByRole } from './lib/lineSelection.js';
 import { ROLLER_MODE_INFO, ROLLER_FAMILY_INFO, ROLLER_FAMILY_CARD, ROLLER_PRIVACY_NOTE } from './data/optionInfo.js';
-import { Cards, ColorStep, TopCoverStep } from './components/s2.jsx';
+import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { BOTTOM_WRAPS } from './lib/choices.js';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
@@ -28,8 +29,13 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const [start] = useState(() => startFor(line.id, edit));
   const sel = start?.selection;
   const shade = (pk, fam) => ({ family: pk?.family || fam || 'solar', pick: pk || null });
+  // a link can ask for a fabric type (?fabric=blackout from every "blackout" link on the site): it wins over an older unfinished shade
+  const asked = edit ? null : wantedFamily(FAMILY_ORDER);
   const [mode, setMode] = useState(sel?.mode || 'single');
-  const [front, setFront] = useState(shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily));
+  const [front, setFront] = useState(() => {
+    const st = shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily);
+    return asked && st.family !== asked ? { family: asked, pick: null } : st;
+  });
   const [back, setBack] = useState(shade(sel?.mode === 'double-stack' ? pickByRole(sel, 'Back') : null, start?.ui?.backFamily));
   const [wrap, setWrap] = useState(sel?.cover || 'wrapped');
   const [bottomWrap, setBottomWrap] = useState(sel?.extras?.bottomWrap || 'wrapped');
@@ -46,7 +52,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
 
   const leadSteps = [
     {
-      title: 'One shade or two',
+      title: 'One shade or two', done: true, summary: double ? 'Double-stack' : 'Single',
       node: (
         <>
           <Cards label="Single or double-stack" value={mode} onChange={(m) => { setMode(m); setFront((s) => ({ ...s, pick: null })); setBack((s) => ({ ...s, pick: null })); }}
@@ -57,17 +63,17 @@ export default function RollerPage({ line, navigate, edit = null }) {
     },
     ...(double
       ? [
-        { title: 'Front shade: fabric type and color', node: shadeBlock(front, setFront, 'Front shade') },
-        { title: 'Back shade: fabric type and color', node: shadeBlock(back, setBack, 'Back shade') },
+        { title: 'Front shade: fabric type and color', done: !!front.pick, summary: front.pick ? `${FAMILY_LABELS[front.family]} · ${front.pick.displayName}` : null, node: shadeBlock(front, setFront, 'Front shade') },
+        { title: 'Back shade: fabric type and color', done: !!back.pick, summary: back.pick ? `${FAMILY_LABELS[back.family]} · ${back.pick.displayName}` : null, node: shadeBlock(back, setBack, 'Back shade') },
       ]
-      : [{ title: 'Fabric type and color', hint: 'Pick a fabric type, then your color.', node: shadeBlock(front, setFront, null) }]),
+      : [{ title: 'Fabric type and color', done: !!front.pick, summary: front.pick ? `${FAMILY_LABELS[front.family]} · ${front.pick.displayName}` : null, hint: 'Pick a fabric type, then your color.', node: shadeBlock(front, setFront, null) }]),
   ];
 
   const tailSteps = [{
-    title: 'Top cover', hint: 'The cassette is the cover over the top of the shade.',
+    title: 'Top cover', finish: true, summary: coverName(wrap), hint: 'The cassette is the cover over the top of the shade.',
     node: <TopCoverStep value={wrap} onChange={setWrap} />,
   }, ...(double ? [{
-    title: 'Bottom rail', hint: 'The bar along the bottom of each shade.',
+    title: 'Bottom rail', finish: true, summary: BOTTOM_WRAPS.find((b) => b.id === bottomWrap)?.label, hint: 'The bar along the bottom of each shade.',
     node: <Cards label="Bottom rail" min={220} value={bottomWrap} onChange={setBottomWrap} options={BOTTOM_WRAPS.map((b) => ({ id: b.id, label: b.label, desc: b.desc }))} />,
   }] : [])];
 

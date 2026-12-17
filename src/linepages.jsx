@@ -5,8 +5,9 @@ import { useState } from 'react';
 import { getSwatch } from './data/swatchData.js';
 import { CELLULAR_TYPES, ROMAN_STYLES, LINING_LABELS, FAMILY_LABELS, romanStyleOptions } from './lib/selection.js';
 import { CELLULAR_TYPE_INFO, ROMAN_STYLE_INFO, LINING_INFO } from './data/optionInfo.js';
-import { Cards, ColorStep, TopCoverStep } from './components/s2.jsx';
+import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { startFor } from './lib/drafts.js';
+import { wantedFamily } from './lib/wantedFamily.js';
 import { pickByRole } from './lib/lineSelection.js';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
@@ -21,8 +22,8 @@ export function ZebraPage({ line, navigate, edit = null }) {
       photos={PHOTOS.zebra} photoNote={NOTE} chip={pick}
       preview={{ kind: 'zebra', picks: [pick], cover: wrap }}
       c={{ pick, wrap }} colorNeeds="Pick a color" checks={[{ label: 'Color', done: !!pick }]}
-      tailSteps={[{ title: 'Top cover', hint: 'The cassette is the cover over the top of the shade.', node: <TopCoverStep value={wrap} onChange={setWrap} /> }]}
-      leadSteps={[{ title: 'Color', node: <ColorStep id="c-zebra" lineKey="zebra" value={pick} onChange={setPick} /> }]} />
+      tailSteps={[{ title: 'Top cover', finish: true, summary: coverName(wrap), hint: 'The cassette is the cover over the top of the shade.', node: <TopCoverStep value={wrap} onChange={setWrap} /> }]}
+      leadSteps={[{ title: 'Color', done: !!pick, summary: pick?.displayName, node: <ColorStep id="c-zebra" lineKey="zebra" value={pick} onChange={setPick} /> }]} />
   );
 }
 
@@ -34,7 +35,7 @@ export function ShangriLaPage({ line, navigate, edit = null }) {
       photos={PHOTOS['shangri-la']} photoNote="Shangri-La shades are made as horizontal shades. Your color is shown in the swatch." chip={pick}
       preview={{ kind: 'shangri-la', picks: [pick] }}
       c={{ pick }} colorNeeds="Pick a color" checks={[{ label: 'Color', done: !!pick }]}
-      leadSteps={[{ title: 'Color', node: <ColorStep id="c-shangrila" lineKey="shangri-la" value={pick} onChange={setPick} /> }]} />
+      leadSteps={[{ title: 'Color', done: !!pick, summary: pick?.displayName, node: <ColorStep id="c-shangrila" lineKey="shangri-la" value={pick} onChange={setPick} /> }]} />
   );
 }
 
@@ -61,15 +62,15 @@ export function RomanPage({ line, navigate, edit = null }) {
   };
 
   const leadSteps = [
-    { title: 'Color', node: <ColorStep id="c-roman" lineKey="roman" value={pick} onChange={onPick} /> },
+    { title: 'Color', done: !!pick, summary: pick?.displayName, node: <ColorStep id="c-roman" lineKey="roman" value={pick} onChange={onPick} /> },
     {
-      title: 'Style', hint: pick ? null : 'Pick a color first. Some styles are not available in every fabric.',
+      title: 'Style', done: !!style, summary: ROMAN_STYLES.find((x) => x.id === style)?.label, hint: pick ? null : 'Pick a color first. Some styles are not available in every fabric.',
       node: <Cards label="Style" min={200} value={style} onChange={onStyle}
         options={ROMAN_STYLES.map((s) => ({ ...s, desc: ROMAN_STYLE_INFO[s.id].desc, img: ROMAN_STYLE_INFO[s.id].img }))}
         disabledIds={pick ? opts.filter((o) => !o.available).map((o) => o.id) : ROMAN_STYLES.map((s) => s.id)} />,
     },
     {
-      title: 'Lining', hint: style ? null : 'Pick a style first.',
+      title: 'Lining', done: !!lining, summary: LINING_LABELS[lining], hint: style ? null : 'Pick a style first.',
       node: <Cards label="Lining" min={200} value={lining} onChange={setLining}
         options={(style ? linings : ['blackout', 'light-filtering']).map((l) => ({ id: l, label: LINING_LABELS[l], desc: LINING_INFO[l] }))}
         disabledIds={style ? [] : ['blackout', 'light-filtering']} />,
@@ -90,8 +91,10 @@ export function CellularPage({ line, navigate, edit = null }) {
   const [start] = useState(() => startFor(line.id, edit));
   const sel = start?.selection;
   const [type, setType] = useState(sel?.type || 'standard');
-  const [family, setFamily] = useState((sel?.type !== 'day-night' && sel?.picks?.[0]?.family) || start?.ui?.family || 'light-filtering');
-  const [pick, setPick] = useState(sel && sel.type !== 'day-night' ? sel.picks?.[0] || null : null);
+  const asked = edit ? null : wantedFamily(['light-filtering', 'blackout']);        // ?fabric=blackout from a link
+  const savedFamily = (sel?.type !== 'day-night' && sel?.picks?.[0]?.family) || start?.ui?.family || 'light-filtering';
+  const [family, setFamily] = useState(asked || savedFamily);
+  const [pick, setPick] = useState(sel && sel.type !== 'day-night' && (!asked || asked === savedFamily) ? sel.picks?.[0] || null : null);
   const [day, setDay] = useState(sel?.type === 'day-night' ? pickByRole(sel, 'Day') : null);
   const [night, setNight] = useState(sel?.type === 'day-night' ? pickByRole(sel, 'Night') : null);
   const dn = type === 'day-night';
@@ -99,7 +102,7 @@ export function CellularPage({ line, navigate, edit = null }) {
 
   const leadSteps = [
     {
-      title: 'Product type',
+      title: 'Product type', done: true, summary: CELLULAR_TYPES.find((t) => t.id === type)?.label,
       node: (
         <>
           <Cards label="Product type" min={200} value={type} onChange={(t) => { setType(t); setPick(null); setDay(null); setNight(null); }}
@@ -110,11 +113,11 @@ export function CellularPage({ line, navigate, edit = null }) {
     },
     ...(dn
       ? [
-        { title: 'Day color (light-filtering)', node: <ColorStep key="day" id="c-day" lineKey="cellular" family="light-filtering" role="Day (light-filtering)" value={day} onChange={setDay} /> },
-        { title: 'Night color (blackout)', node: <ColorStep key="night" id="c-night" lineKey="cellular" family="blackout" role="Night (blackout)" value={night} onChange={setNight} /> },
+        { title: 'Day color (light-filtering)', done: !!day, summary: day?.displayName, node: <ColorStep key="day" id="c-day" lineKey="cellular" family="light-filtering" role="Day (light-filtering)" value={day} onChange={setDay} /> },
+        { title: 'Night color (blackout)', done: !!night, summary: night?.displayName, node: <ColorStep key="night" id="c-night" lineKey="cellular" family="blackout" role="Night (blackout)" value={night} onChange={setNight} /> },
       ]
       : [{
-        title: 'Light filtering or blackout, and color',
+        title: 'Light filtering or blackout, and color', done: !!pick, summary: pick ? `${FAMILY_LABELS[family]} · ${pick.displayName}` : null,
         node: (
           <>
             <Cards label="Light filtering or blackout" min={200} value={family} onChange={(f) => { setFamily(f); setPick(null); }}

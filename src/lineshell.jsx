@@ -1,7 +1,7 @@
 // The shared layout of every redesigned product page: sticky photo on the left, numbered steps on the right,
 // then size, mount, control, room, quantity, the estimate and the sticky price bar.
 // A line page supplies its own steps (fabric, color, style ...) and its price configuration; everything else is here.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useCompactStrip } from './lib/useCompactStrip.js';
 import SitePhoto from './components/SitePhoto.jsx';
 import { MOUNTS, getMechanism } from './data/lines.js';
@@ -91,6 +91,56 @@ export const PHOTOS = {
 };
 
 const STAGES = ['Design', 'Size & fit', 'Review'];
+
+// One step of a stage that folds to a single line (its name, what is chosen, ✓) when it is not the open one. Only one is open at a time.
+// The content stays mounted while folded, so nothing chosen or typed is lost.
+function FoldStep({ n, fold, title, hint, summary, done, open, onToggle, children }) {
+  const id = `s2-fold${useId().replace(/:/g, '')}`;
+  return (
+    <section className={`s2-step s2-fold${open ? ' open' : ''}${done ? ' done' : ''}`} data-fold={fold}>
+      <h2 className="s2-fold-head">
+        <button type="button" className="s2-fold-btn" aria-expanded={open} aria-controls={id} onClick={onToggle}>
+          <span className="s2-step-title">{n != null && <span className="s2-step-num">{String(n).padStart(2, '0')}</span>}<span className="s2-step-name">{title}</span></span>
+          {!open && summary && <span className="s2-fold-sum">{summary}</span>}
+          <span className={`s2-fold-mark${done && !open ? ' is-done' : ''}`} aria-hidden="true">{done && !open ? '✓' : open ? '−' : '+'}</span>
+        </button>
+      </h2>
+      <div id={id} className="s2-fold-body" hidden={!open}>
+        {hint && <p className="s2-step-hint">{hint}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+// Which step of a stage is open: at first the first one not done yet (or `initial`: null = all folded); tapping a step opens it (and folds the
+// open one). When the open step's choice changes and it is done, the next step opens by itself, unless the step says noAuto (typing a size, or
+// a step with several choices inside).
+function useFolds(items, initial = undefined) {
+  const [open, setOpen] = useState(() => (initial !== undefined ? initial : (items.find((i) => !i.done) || items[0])?.key ?? null));
+  const prev = useRef(null);
+  const sig = items.map((i) => `${i.key}=${i.summary ?? ''}|${i.done ? 1 : 0}`).join('~');
+  useEffect(() => {
+    const before = prev.current;
+    prev.current = Object.fromEntries(items.map((i) => [i.key, i.summary ?? null]));
+    if (!before) return undefined;
+    const idx = items.findIndex((i) => i.key === open);
+    const cur = items[idx];
+    if (!cur || cur.noAuto || !cur.done || before[cur.key] === undefined || before[cur.key] === (cur.summary ?? null)) return undefined;
+    const next = items[idx + 1]?.key ?? null;
+    const t = setTimeout(() => {
+      setOpen(next);
+      requestAnimationFrame(() => {
+        // the folded step got shorter, so bring the next one (or, after the last, the one just folded) back into view
+        const el = document.querySelector(`[data-fold="${CSS.escape(next ?? cur.key)}"]`);
+        const top = el ? el.getBoundingClientRect().top : 0;
+        if (el && (top < 80 || top > window.innerHeight * 0.6)) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }, 450);
+    return () => clearTimeout(t);
+  }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { open, toggle: (key) => setOpen((o) => (o === key ? null : key)) };
+}
 
 // The button at the end of a stage, with a quiet line under it when something in that stage is still open (moving on is never blocked).
 function StageNext({ label, note, onClick }) {
@@ -309,13 +359,33 @@ export default function LineShell({
   const optionLine = sum.parts.slice(nPicks).filter(Boolean).join(' · ');
 
   let k = 0;
+  const allTail = typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps;
+  const designSteps = [...leadSteps, ...allTail.filter((st) => !st.finish)];
+  const finishSteps = allTail.filter((st) => st.finish);
+  const hasSide = usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one');
+  const sideHint = drive.movement === 'two-in-one' ? SIDE_NOTE_TWO_IN_ONE : drive.movement === 'motorized' ? (drive.power === 'wired' ? SIDE_NOTE_WIRED : SIDE_NOTE_BATTERY) : null;
+  const controlName = mechName(line.id, mech, mechObj?.name, selection);
+  const controlTag = ctlTag(usesDrive(line.id) ? drive.movement : mech);
+  const controlSummary = [controlName, controlTag && controlTag !== 'Included' ? controlTag : null].filter(Boolean).join(' · ');
+  const designFolds = useFolds(designSteps.filter((st) => st.done !== undefined).map((st) => ({ key: st.title, done: st.done, summary: st.summary })));
+  const fitFolds = useFolds([
+    { key: 'Size', done: sized && !tooSmall, summary: null, noAuto: true },
+    ...(!hideMount ? [{ key: 'Mount', done: true, summary: mountObj?.name }] : []),
+    ...(!hideControl ? [{ key: controlTitle, done: true, summary: controlSummary, noAuto: true }] : []),
+  ], edit ? null : undefined);
   const stageDone = [optionsReady, sized && !tooSmall, false];
   const extrasShown = Object.keys(chosen).some((key) => key !== 'bottomWrap');
   const extrasSummary = extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ');
-  const designLines = [...pickLines, optionLine].filter(Boolean);
+  const finishShown = finishSteps.length > 0 || hasSide || extrasShown;
+  const sideSummary = `${drive.movement === 'chain' ? 'Chain' : 'Motor'}: ${SIDE_NAME[drive.side] || drive.side}`;
+  const finishSummary = [...finishSteps.map((st) => st.summary), hasSide ? sideSummary : null, extrasShown ? extrasSummary : null].filter(Boolean).join(' · ');
+  // the design in the words of its own steps ("Blackout · Linen", "Relax", ...); a page whose steps don't say (Drapery) uses the order summary
+  const stepSums = designSteps.map((st) => st.summary).filter(Boolean);
+  const designLines = designSteps.every((st) => st.done !== undefined) && stepSums.length ? stepSums : [...pickLines, optionLine].filter(Boolean);
   const fitLines = [
     sized ? `${formatInches(width)}" wide × ${formatInches(height)}" high` : 'Size not entered yet',
-    [!hideMount && mountObj?.name, !hideControl && mechName(line.id, mech, mechObj?.name, selection)].filter(Boolean).join(' · '),
+    [!hideMount && mountObj?.name, !hideControl && controlSummary].filter(Boolean).join(' · '),
+    finishShown && finishSummary ? `Finishing: ${finishSummary}` : null,
   ].filter(Boolean);
   const mountOptions = line.mounts.map((id) => ({ id, label: MOUNTS.find((m) => m.id === id).name, desc: MOUNT_INFO[id].desc, picture: MOUNT_PICTURES[id] }));
   return (
@@ -368,33 +438,32 @@ export default function LineShell({
                 ))}
               </ol>
 
-              {/* 1. Design: fabric, color, style (from the line page). Prices under the swatches are for 36 x 60 until a size is entered. */}
+              {/* 1. Design: fabric, color, style (from the line page), one step open at a time. Prices under the swatches are for 36 x 60 until a size is entered. */}
               <div className="s2-stage" hidden={stage !== 0}>
-                {leadSteps.map((st) => (
-                  <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-                ))}
-                {(typeof tailSteps === 'function' ? tailSteps({ mech, setMech, drive, width, height, setMount }) : tailSteps).map((st) => (
-                  <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-                ))}
+                {designSteps.map((st) => (st.done === undefined
+                  ? <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
+                  : <FoldStep key={st.title} n={++k} fold={st.title} title={st.title} hint={st.hint} summary={st.summary} done={st.done} open={designFolds.open === st.title} onToggle={() => designFolds.toggle(st.title)}>{st.node}</FoldStep>))}
                 <StageNext label="Next: Size & fit" note={!optionsReady ? `Still to choose: ${colorNeeds.replace(/^Pick (a |an )?/, '').toLowerCase()}` : null} onClick={() => setStage(1)} />
               </div>
 
-              {/* 2. Size & fit: size, mount, how it moves, and the small finishing choices (folded away) */}
+              {/* 2. Size & fit: size, mount, how it moves (with its motor choices and the "+$X" each adds), then the small finishing choices folded away */}
               <div className="s2-stage" hidden={stage !== 1}>
-                <Step n={(k = 1)} title="Size" hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
+                <FoldStep n={(k = 1)} fold="Size" title="Size" summary={sized ? `${formatInches(width)} × ${formatInches(height)} in` : null} done={sized && !tooSmall} open={fitFolds.open === 'Size'} onToggle={() => fitFolds.toggle('Size')}
+                  hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
                   <SizeFields size={size} onChange={setSize} />
                   {tooSmall && <p className="s2-size-msg is-error" role="alert">{chk.tooSmall.map((t) => <span key={t.dim}>{t.text} </span>)}Please enter a larger size.</p>}
                   {chk.typo && <p className="s2-size-msg is-warn" role="status">{TYPO_TEXT}</p>}
-                </Step>
+                  {!sized && <button type="button" className="s2-link s2-fold-skip" onClick={() => fitFolds.toggle(hideMount ? controlTitle : 'Mount')}>I'll add my size later</button>}
+                </FoldStep>
 
                 {!hideMount && (
-                  <Step n={++k} title="Mount">
+                  <FoldStep n={++k} fold="Mount" title="Mount" summary={mountObj?.name} done open={fitFolds.open === 'Mount'} onToggle={() => fitFolds.toggle('Mount')}>
                     <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
-                  </Step>
+                  </FoldStep>
                 )}
 
                 {!hideControl && (
-                  <Step n={++k} title={controlTitle}>
+                  <FoldStep n={++k} fold={controlTitle} title={controlTitle} summary={controlSummary} done open={fitFolds.open === controlTitle} onToggle={() => fitFolds.toggle(controlTitle)}>
                     <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                       options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
                         id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
@@ -404,11 +473,9 @@ export default function LineShell({
                       <Cards label="Chain or cord loop" min={200} value={chosen.cordType || 'chain'} onChange={(id) => setExtras((e) => ({ ...e, cordType: id }))}
                         options={CORD_TYPES.filter((t) => opts.isOn('cord-type', t.id)).map((t) => ({ id: t.id, label: t.label, desc: t.desc }))} />
                     )}
-                  </Step>
-                )}
                 {usesDrive(line.id) && drive.movement === 'motorized' && (
                   <>
-                    <Step title={line.id === 'cellular' ? 'Motor' : 'Power'}>
+                    <div className="s2-more-group"><h3>{line.id === 'cellular' ? 'Motor' : 'Power'}</h3>
                       {line.id === 'cellular' && (
                         <div className="s2-note-box"><div className="s2-note-title">{cellularMotorName(c.type)}</div><p>The motor matches the style you picked. It runs on a rechargeable battery, and the remote is included.</p></div>
                       )}
@@ -420,23 +487,15 @@ export default function LineShell({
                         <Cards label="Solar panel" min={200} value={drive.solar ? 'solar' : 'none'} onChange={(id) => setMech(formatMech(line.id, { ...drive, solar: id === 'solar' }))}
                           options={[{ id: 'none', label: 'No solar panel', desc: 'Recharge the battery about every 6 months.' }, { id: 'solar', label: 'Add a solar panel', desc: SOLAR_COPY }]} />
                       )}
-                    </Step>
+                    </div>
                     {motorControlsFor(line.id, { double }).length > 1 && (
-                      <Step title="How you control it">
+                      <div className="s2-more-group"><h3>How you control it</h3>
                         <Cards label="Motor control" min={220} stack value={drive.control} onChange={(id) => setMech(formatMech(line.id, { ...drive, control: id }))}
                           options={motorControlsFor(line.id, { double }).filter((id) => opts.isOn('motor-control', id)).map((id) => ({ id, label: MOTOR_CONTROL_NAME[id], desc: MOTOR_CONTROL_COPY[id].replace('{hub}', `$${hubPrice}`) }))} />
-                      </Step>
+                      </div>
                     )}
                   </>
                 )}
-                {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
-                  <Step title={drive.movement === 'chain' ? 'Chain side' : 'Motor side'}
-                    hint={drive.movement === 'two-in-one' ? SIDE_NOTE_TWO_IN_ONE : drive.movement === 'motorized' ? (drive.power === 'wired' ? SIDE_NOTE_WIRED : SIDE_NOTE_BATTERY) : null}>
-                    <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
-                      options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
-                  </Step>
-                )}
-
                 {!preview && motorized && (
                   <div className="rm-card">
                     <SimpleRemote type={remote.type} lit={remoteLit} onPress={flashRemote} />
@@ -448,8 +507,22 @@ export default function LineShell({
                   </div>
                 )}
 
-                {extrasShown && (
-                  <MoreOptions title="Finishing details" summary={extrasSummary}>
+                  </FoldStep>
+                )}
+
+                {finishShown && (
+                  <MoreOptions title="Finishing details" summary={finishSummary}>
+                    {finishSteps.map((st) => (
+                      <div key={st.title} className="s2-more-group"><h3>{st.title}</h3>{st.hint && <p className="s2-step-hint">{st.hint}</p>}{st.node}</div>
+                    ))}
+                {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
+                  <div className="s2-more-group"><h3>{drive.movement === 'chain' ? 'Chain side' : 'Motor side'}</h3>
+                    {sideHint && <p className="s2-step-hint">{sideHint}</p>}
+                    <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
+                      options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
+                  </div>
+                )}
+
                     {chosen.chainColor && opts.isOn('chain-color', chosen.chainColor) && (
                       <div className="s2-more-group"><h3>Chain color</h3>
                         <ColorDots label="Chain color" value={chosen.chainColor} onChange={(id) => setExtras((e) => ({ ...e, chainColor: id }))} options={CHAIN_COLORS.filter((x) => opts.isOn('chain-color', x.id))} /></div>
@@ -492,6 +565,10 @@ export default function LineShell({
                   <div className="s2-review-row">
                     <div className="s2-review-head"><span className="s2-review-label">Size &amp; fit</span><button type="button" className="s2-link" onClick={() => setStage(1)}>Change</button></div>
                     {fitLines.map((l, i) => <div key={i} className="s2-review-line">{l}</div>)}
+                  </div>
+                  <div className="s2-review-row">
+                    <div className="s2-review-head"><span className="s2-review-label">Shipping</span></div>
+                    <div className="s2-review-line">Free on every order. It's already in the price.</div>
                   </div>
                 </section>
 

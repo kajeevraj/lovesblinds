@@ -101,6 +101,7 @@ export const COVERS = [
   { id: "wrapped", label: "Fabric-wrapped cassette", desc: "A neat cover over the roll, wrapped in your fabric." },
   { id: "none", label: "No fabric wrap", desc: "The cassette stays plain instead of being wrapped in your fabric." },
 ];
+export const coverName = (id) => COVERS.find((c) => c.id === id)?.label || null;
 export function TopCoverStep({ value, onChange }) {
   return <Cards label="Top cover" min={220} value={value} onChange={onChange} options={COVERS} />;
 }
