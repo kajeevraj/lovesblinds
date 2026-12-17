@@ -31,7 +31,7 @@ export function blockOf(kind, swatch, { lining = null, open = false } = {}) {
   const own = swatch ? fabricBlock(swatch) : null;
   if (kind === 'roller') {
     if (fam === 'blackout') return 0.97;
-    const b = own ?? (fam === 'screen-view' ? 0.5 : 0.45);              // screen view and solar fabrics with no specs: typical 3-5% openness
+    const b = own ?? 0.3;                                          // screen view and solar fabrics with no specs: a typical 3% openness
     return fam === 'solar' || fam === 'screen-view' ? Math.min(b, 0.85) : b;   // a "blackout" solar listing is still a solar weave
   }
   if (kind === 'cellular') return fam === 'blackout' ? 0.95 : 0.5;
@@ -41,7 +41,7 @@ export function blockOf(kind, swatch, { lining = null, open = false } = {}) {
     const solid = own ?? 0.55;
     return open ? solid * 0.5 : solid >= 0.95 ? 0.92 : solid;
   }
-  if (kind === 'shangri-la') { const b = own ?? 0.45; return open ? b * 0.7 : b; }   // the vanes open at the bottom and let some light back in
+  if (kind === 'shangri-la') { const b = own ?? 0.3; return open ? b * 0.7 : b; }   // the vanes open at the bottom and let some light back in
   if (kind === 'curtains') return fam === 'blackout' ? 0.9 : own ?? 0.4;
   return own ?? 0.4;
 }
