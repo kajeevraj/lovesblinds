@@ -25,7 +25,7 @@ function FabricType({ value, onChange, label }) {
 }
 
 // ?type=blackout (from a homepage tile, banner or search) opens the page with that fabric type already chosen
-const wantedFamily = () => { const t = new URLSearchParams(window.location.search).get('type'); return ['solar', 'screen-view', 'blackout'].includes(t) ? t : null; };
+const wantedFamily = () => { const q = new URLSearchParams(window.location.search), t = q.get('fabric') || q.get('light') || q.get('type'); return ['solar', 'screen-view', 'blackout'].includes(t) ? t : null; };
 
 export default function RollerPage({ line, navigate, edit = null }) {
   const [start] = useState(() => startFor(line.id, edit));

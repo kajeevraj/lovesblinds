@@ -205,7 +205,7 @@ const TRUST = [
 ];
 // two big room photos, each with one reason to buy (the full-width banners the big stores use)
 const BANNERS = [
-  { photo: "room-bedroom", slug: "roller", to: "/products/roller?type=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
+  { photo: "room-bedroom", slug: "roller", to: "/products/roller?fabric=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
   { photo: "zebra-dining", slug: "zebra", kicker: "Zebra shades", title: "Privacy at dinner, daylight at lunch.", cta: "Shop zebra" },
 ];
 const FAQ = [
