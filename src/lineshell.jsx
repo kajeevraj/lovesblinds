@@ -435,7 +435,7 @@ export default function LineShell({
           </div>
           {preview && photos?.length > 0 && (
             <section className="s2-looks" aria-label="Style photos">
-              <h2 className="s2-looks-title">The style, in real rooms</h2>
+              <h2 className="s2-looks-title">See the style</h2>
               <div className="s2-looks-row">
                 {photos.map((ph) => <figure key={ph.name}><div className="s2-photo-frame"><SitePhoto name={ph.name} alt={ph.alt} sizes="(min-width: 960px) 30vw, 80vw" /></div></figure>)}
               </div>
