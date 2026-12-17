@@ -32,7 +32,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const sel = start?.selection;
   const shade = (pk, fam) => ({ family: pk?.family || fam || 'solar', pick: pk || null });
   const [mode, setMode] = useState(sel?.mode || 'single');
-  const [front, setFront] = useState(shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily || (edit ? null : wantedFamily())));
+  const [front, setFront] = useState(() => { const w = edit ? null : wantedFamily(); return w ? { family: w, pick: null } : shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily); });
   const [back, setBack] = useState(shade(sel?.mode === 'double-stack' ? pickByRole(sel, 'Back') : null, start?.ui?.backFamily));
   const [wrap, setWrap] = useState(sel?.cover || 'wrapped');
   const [bottomWrap, setBottomWrap] = useState(sel?.extras?.bottomWrap || 'wrapped');
