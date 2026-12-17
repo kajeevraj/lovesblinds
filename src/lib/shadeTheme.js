@@ -27,8 +27,15 @@ export function darknessOf(segs) {
     const t = segs.reduce((acc, s) => (m >= s.from && m <= s.to ? acc * (1 - s.block) : acc), 1);
     light += (b - a) * t;
   }
-  return Math.max(0, Math.min(1, 1 - light));
+  const raw = Math.max(0, Math.min(1, 1 - light));
+  // KAJ (Dec 17): the first quarter of the way down keeps the page fully light; past that it darkens smoothly (no kink at the quarter mark),
+  // reaching the fabric's full darkness when the window is covered. Applied to how much of the window is covered, for any mix of fabrics.
+  const cov = cuts.slice(1).reduce((acc, b, i) => { const a = cuts[i], m = (a + b) / 2; return acc + (segs.some((sg) => m >= sg.from && m <= sg.to && sg.block > 0) ? b - a : 0); }, 0);
+  return cov <= 0 ? 0 : raw * (coverCurve(cov) / cov);
 }
+
+// how much of the full darkening a window covered by `c` (0 to 1) gets: none up to a quarter, then easing in (slope 0 at the quarter) to all of it
+export const coverCurve = (c) => (c <= 0.25 ? 0 : Math.min(1, ((c - 0.25) / 0.75) ** 1.5));
 
 const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c) => `#${c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')}`;

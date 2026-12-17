@@ -239,7 +239,7 @@ export default function LineShell({
   const samples = useMemo(() => (preview?.families || []).map((f) => { const sw = f ? likeSwatch(preview.kind, f) : null; return sw ? makePick(sw, null) : null; }), [famSig, preview?.kind, catalog.status]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownPicks = preview ? preview.picks.map((pk, i) => pk || samples[i] || null) : null;
   const drapes = preview && (preview.kind === 'curtains' || preview.kind === 'dream');
-  const darkness = drapes ? darknessOf([{ from: 0, to: 0.4, block: blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null) }])   // curtains drawn open at the sides still take some light
+  const darkness = drapes ? 0.4 * (blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null))   // curtains drawn open at the sides still take some light
     : !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
     const pk = shownPicks?.[sg.i];
     const sw = pk ? getSwatch(pk.swatchId, pk.fabricId) : null;
