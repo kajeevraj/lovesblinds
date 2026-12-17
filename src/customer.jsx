@@ -124,6 +124,7 @@ export function Footer({ navigate, hideMessage = false }) {
           <div className="s2-footer-head">Questions?</div>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
+          <div className="s2-footer-hours">Support hours: {SITE.hours}</div>
           {!hideMessage && <a className="s2-footer-msg" href="/contact" onClick={linkTo(navigate, "/contact")}>Send us a message</a>}
         </div>
       </div>
@@ -788,6 +789,7 @@ export function ContactPage({ navigate, search = "" }) {
           <div className="contact-details">
             <h2 className="contact-details-title">Prefer to talk?</h2>
             <div className="contact-detail-row"><div className="label">Phone</div><div className="val"><a href={SITE.phoneHref}>{SITE.phone}</a></div></div>
+            <div className="contact-detail-row"><div className="label">Support hours</div><div className="val">{SITE.hours}</div></div>
             <div className="contact-detail-row"><div className="label">Email</div><div className="val"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></div>
           </div>
         </div>

@@ -2352,3 +2352,4 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-needs-row strong { display: block; margin-top: 10px; font-size: 16px; }
 .lb-needs-row span { display: block; font-size: 13px; color: var(--s2-muted); }
 @media (max-width: 900px) { .lb-needs-row { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; margin-inline: calc(var(--s3-side) * -1); padding-inline: var(--s3-side); scrollbar-width: none; } .lb-needs-row li { flex: 0 0 62%; scroll-snap-align: start; } }
+.s2-footer-hours { font-size: 14px; opacity: .8; margin-top: 2px; }
