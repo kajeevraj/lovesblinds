@@ -2410,9 +2410,9 @@ html.lb-night .s2-line-title, html.lb-night .s2-tier-name { text-shadow: 0 0 18p
 html.lb-night input, html.lb-night select, html.lb-night textarea { background: var(--s2-card); color: var(--s2-ink); border-color: var(--s2-line); }
 /* the room in the picture dims with the page: the wall, window trim and sill lose the daylight, the shade's room side dims a little less
    (it still shows its true color), and the uncovered glass keeps the daylight outside. Lamplight warms the wall as the room goes dark. */
-.si-wall, .si-casing, .si-sill { filter: brightness(calc(1 - var(--lb-dim, 0) * .78)) saturate(calc(1 + var(--lb-dim, 0) * .25)); }
-.si-shade > :not(.si-grip):not(.si-chain-loop) { filter: brightness(calc(1 - var(--lb-dim, 0) * .5)); }
-.pv-stage.si-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: calc(var(--lb-dim, 0) * .55); background: radial-gradient(70% 45% at 12% 100%, rgba(255,178,92,.32), transparent 70%), radial-gradient(60% 40% at 92% 96%, rgba(255,190,110,.22), transparent 70%); mix-blend-mode: screen; }
+.si-wall, .si-casing, .si-sill { filter: brightness(calc(1 - var(--lb-room, 0) * .78)) saturate(calc(1 + var(--lb-room, 0) * .25)); }
+.si-shade > :not(.si-grip):not(.si-chain-loop) { filter: brightness(calc(1 - var(--lb-room, 0) * .5)); }
+.pv-stage.si-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: calc(var(--lb-room, 0) * .55); background: radial-gradient(70% 45% at 12% 100%, rgba(255,178,92,.32), transparent 70%), radial-gradient(60% 40% at 92% 96%, rgba(255,190,110,.22), transparent 70%); mix-blend-mode: screen; }
 html.lb-night .si-dim { color: var(--s2-ink); }
 html.lb-dim :is(input, textarea)::placeholder { color: var(--s2-muted); opacity: 1; }
 /* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in */

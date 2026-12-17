@@ -239,13 +239,16 @@ export default function LineShell({
   const samples = useMemo(() => (preview?.families || []).map((f) => { const sw = f ? likeSwatch(preview.kind, f) : null; return sw ? makePick(sw, null) : null; }), [famSig, preview?.kind, catalog.status]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownPicks = preview ? preview.picks.map((pk, i) => pk || samples[i] || null) : null;
   const drapes = preview && (preview.kind === 'curtains' || preview.kind === 'dream');
-  const darkness = drapes ? 0.4 * (blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null))   // curtains drawn open at the sides still take some light
-    : !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
+  // the room in the picture dims for every fabric, by how much light it keeps out; the page itself only for blackout (KAJ, Dec 17)
+  const segs = drapes || !preview || !cover ? [] : cover.map((sg) => {
     const pk = shownPicks?.[sg.i];
     const sw = pk ? getSwatch(pk.swatchId, pk.fabricId) : null;
-    return { from: sg.from, to: sg.to, block: blockOf(preview.kind, sw || pk || null, { lining: preview.lining, open: sg.open }) };     // before a color is picked, the sample still dims the page like a typical fabric of this style
-  }));
-  useEffect(() => { setShadeDarkness(darkness); }, [darkness]);
+    return { from: sg.from, to: sg.to, block: blockOf(preview.kind, sw || pk || null, { lining: preview.lining, open: sg.open }) };
+  });
+  const roomDark = drapes ? 0.4 * blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null)   // curtains drawn open at the sides still take some light
+    : darknessOf(segs);
+  const darkness = darknessOf(segs.map((sg) => (sg.block >= 0.9 ? sg : { ...sg, block: 0 })));
+  useEffect(() => { setShadeDarkness(darkness, roomDark); }, [darkness, roomDark]);
   useEffect(() => () => setShadeDarkness(0), []);
   const [remoteLit, setRemoteLit] = useState(null);
   const flashRemote = (id) => { setRemoteLit(id); setTimeout(() => setRemoteLit((l) => (l === id ? null : l)), 320); };
@@ -583,7 +586,7 @@ export default function LineShell({
           </div>
           {preview && photos?.length > 0 && (
             <section className="s2-looks" aria-label="Style photos">
-              <h2 className="s2-looks-title">The style, in real rooms</h2>
+              <h2 className="s2-looks-title">The style at home</h2>
               <div className="s2-looks-row">
                 {photos.map((ph) => <figure key={ph.name}><div className="s2-photo-frame"><SitePhoto name={ph.name} alt={ph.alt} sizes="(min-width: 960px) 30vw, 80vw" /></div></figure>)}
               </div>

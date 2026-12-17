@@ -102,10 +102,12 @@ const SWAP = (() => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m
 // The page follows `target` darkness smoothly: darkness eases toward it (a fabric change or a page load fades over about a second, a drag is
 // followed closely), and when it crosses the swap point the text cross-fades from ink to lamplight over about a fifth of a second, with a little
 // slack either side so dragging the shade back and forth around that point doesn't flicker. The plain colors come back when the page closes.
-let cur = 0, goal = 0, ink = 0, raf = 0, last = 0;
+let cur = 0, goal = 0, ink = 0, room = 0, roomGoal = 0, raf = 0, last = 0;
 const KEYS = Object.keys(themeFor(0).vars);
 function paint() {
   const root = document.documentElement;
+  // the room in the builder picture follows every fabric (--lb-room); the page itself only darkens for blackout (KAJ, Dec 17)
+  if (room < 0.004) root.style.removeProperty('--lb-room'); else root.style.setProperty('--lb-room', room.toFixed(3));
   if (cur < 0.004 && ink < 0.004) { KEYS.forEach((k) => root.style.removeProperty(k)); root.classList.remove('lb-dim', 'lb-night'); return; }
   const t = themeFor(cur, ink);
   for (const [k, v] of Object.entries(t.vars)) root.style.setProperty(k, v);
@@ -122,15 +124,17 @@ export function advance(d, n, g, dt) {
   n += Math.sign(ig - n) * Math.min(Math.abs(ig - n), dt / 0.22);
   return [d, n, d === g && n === ig];
 }
-export function setShadeDarkness(target) {
+// `target`: how dark the page goes (blackout only); `roomTarget`: how dark the room in the picture goes (every fabric)
+export function setShadeDarkness(target, roomTarget = target) {
   if (typeof window === 'undefined') return;
-  goal = clamp01(target || 0);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur = goal; ink = inkGoalOf(cur, ink); paint(); return; }
+  goal = clamp01(target || 0); roomGoal = clamp01(roomTarget || 0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur = goal; room = roomGoal; ink = inkGoalOf(cur, ink); paint(); return; }
   if (raf) return;
   last = performance.now();
   const step = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    let done; [cur, ink, done] = advance(cur, ink, goal, dt);
+    let done, roomDone; [cur, ink, done] = advance(cur, ink, goal, dt); [room, , roomDone] = advance(room, 0, roomGoal, dt);
+    done = done && roomDone;
     paint();
     raf = done ? 0 : requestAnimationFrame(step);
   };
