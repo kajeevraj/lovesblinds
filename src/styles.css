@@ -2322,3 +2322,8 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s3-hero { height: auto; min-height: 0; }
 @media (min-width: 960px) { .s3-hero { min-height: min(72vh, 680px); } .s3-hero-photo { min-height: 520px; } }
 .s3-hero-photo picture, .s3-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lb-nav-cats-inner { position: relative; display: flex; justify-content: center; }
+.lb-nav-gap { display: none; }
+.lb-nav-helps { position: absolute; right: 16px; top: 0; bottom: 0; align-items: center; }
+@media (max-width: 1180px) { .lb-nav-helps { display: none; } }
+@media (max-width: 900px) { .lb-nav-cats-inner { display: block; } }
