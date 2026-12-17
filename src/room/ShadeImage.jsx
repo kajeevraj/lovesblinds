@@ -284,7 +284,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             </>
           );
         })() : (
-          <div className={`si-cloth si-k-${kind}${vanesOpen ? ' vanes-open' : ''}`} style={{ ...clothLook(first.style, frontBottom - top0, tdbu ? 0.66 * S.h : restDrop, kind === 'shangri-la' ? { '--o': vanesOpen ? 0.72 : 1 } : {}), top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
+          <div className={`si-cloth si-k-${kind}${vanesOpen ? ' vanes-open' : ''}`} style={{ ...clothLook(first.style, frontBottom - top0, tdbu ? 0.66 * S.h : restDrop, kind === 'shangri-la' ? { '--o': vanesOpen ? 0.72 : 1, '--gap': vanesOpen ? 0.5 : 0, '--barh': px(barH), ...(first.style['--fab'] ? {} : { '--fh': '30px' }) } : {}), top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
             {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
             {!soft && <i className="si-bar" style={{ background: many && extras.bottomWrap !== 'none' ? undefined : barHex, height: px(barH) }} />}
             {soft && kind !== 'roman' && <i className="si-rail" style={{ bottom: 0, top: 'auto', height: px(barH), background: barHex }} />}

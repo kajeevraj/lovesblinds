@@ -2425,3 +2425,12 @@ html.lb-dim :is(input, textarea)::placeholder { color: var(--s2-muted); opacity:
 .si-zl, .si-zb { background-image: none; }
 .si-zl::after, .si-zb::after { display: none; }
 .si-zb { z-index: 0; } .si-zl { z-index: 1; }
+/* Shangri-La: when the shade is all the way down the vanes turn open, and the gaps between them let the window show through the sheer in front. Closed, the vanes lie flat and cover it.
+   --gap (0 closed, .5 open) is the share of each vane's pitch that turns into a gap; it eases like --o. The bottom rail is kept solid. */
+@property --gap { syntax: '<number>'; inherits: true; initial-value: 0; }
+.si-k-shangri-la { transition: --o .7s ease-in-out, --gap .7s ease-in-out;
+  -webkit-mask-image: linear-gradient(#000, #000), repeating-linear-gradient(180deg, rgba(0,0,0,.2) 0, rgba(0,0,0,.2) calc(var(--gap, 0) * var(--fh)), #000 calc(var(--gap, 0) * var(--fh)), #000 var(--fh));
+          mask-image: linear-gradient(#000, #000), repeating-linear-gradient(180deg, rgba(0,0,0,.2) 0, rgba(0,0,0,.2) calc(var(--gap, 0) * var(--fh)), #000 calc(var(--gap, 0) * var(--fh)), #000 var(--fh));
+  -webkit-mask-size: 100% var(--barh, 8px), 100% 100%; mask-size: 100% var(--barh, 8px), 100% 100%;
+  -webkit-mask-position: left bottom, left bottom; mask-position: left bottom, left bottom; -webkit-mask-repeat: no-repeat, no-repeat; mask-repeat: no-repeat, no-repeat; }
+@media (prefers-reduced-motion: reduce) { .si-k-shangri-la { transition: none; } }
