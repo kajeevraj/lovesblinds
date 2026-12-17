@@ -2408,3 +2408,7 @@ html.lb-night .s2-stage-tab.done:not(.on) .s2-stage-num, html.lb-night .s2-fold-
 html.lb-night :is(.s2-card.on, .s2-sw.on .s2-sw-img) { box-shadow: 0 0 0 1px var(--s2-ink), 0 0 22px -6px color-mix(in srgb, var(--s2-brass-text) 70%, transparent); }
 html.lb-night .s2-line-title, html.lb-night .s2-tier-name { text-shadow: 0 0 18px color-mix(in srgb, var(--s2-brass-text) 35%, transparent); }
 html.lb-night input, html.lb-night select, html.lb-night textarea { background: var(--s2-card); color: var(--s2-ink); border-color: var(--s2-line); }
+/* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in */
+.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.28) 91%, rgba(0,0,0,0) 100%); }
+.si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }
+.si-k-roman::after { bottom: var(--full, 0px); height: var(--part, 0px); background: var(--fold) 0 0 / 100% 100% no-repeat; opacity: var(--pf, 0); }

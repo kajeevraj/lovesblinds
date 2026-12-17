@@ -213,8 +213,11 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
     if (kind === 'cellular' && st['--fh'] && rest > 0) o = { ...o, '--fh': `${parseFloat(st['--fh']) * clampN(vis / rest, 0.15, 1)}px` };
     if (kind === 'roman' && rest > 0) {
       const stack = clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34;                  // the folded part, at the bottom
-      const folds = Math.max(1, Math.round(stack / Math.max(14, (S?.h || 0) * 0.055)));       // each fold is a few inches of cloth
-      o = { ...o, '--stack': px(stack), '--k': Math.max(0.2, stack / folds / 32) };
+      // Every fold has the same size; as the shade rises the stack grows continuously: whole folds sit at the bottom and the newest one grows from nothing on top of them (nothing pops in).
+      const p0 = Math.max(14, (S?.h || 0) * 0.055);
+      const whole = Math.floor(stack / p0 + 1e-6);
+      const part = Math.max(0, stack - whole * p0);
+      o = { ...o, '--stack': px(stack), '--p0': px(p0), '--full': px(whole * p0), '--part': px(part), '--pf': (part / p0).toFixed(3) };
     }
     return o;
   };
