@@ -2295,3 +2295,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .si-curl { position: absolute; left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.1) 55%, rgba(0,0,0,0)); }
 .si-k-roman::before { inset: auto 0 0 0; height: var(--stack, 0px); background-position: left bottom; }
 .si-k-roman { background-repeat: repeat; }
+
+/* the roll of cloth under a bare roller or zebra head grows as the shade rises */
+.si-roll { z-index: 2; border-radius: 0 0 9px 9px / 0 0 6px 6px; box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+.si-roll::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(0,0,0,.22)); }

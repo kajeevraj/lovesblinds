@@ -183,7 +183,11 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const clothLook = (st, vis, rest, extra = {}) => {
     let o = { ...st, backgroundPosition: pin, ...extra };
     if (kind === 'cellular' && st['--fh'] && rest > 0) o = { ...o, '--fh': `${parseFloat(st['--fh']) * clampN(vis / rest, 0.15, 1)}px` };
-    if (kind === 'roman' && rest > 0) o = { ...o, '--stack': px(clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34) };
+    if (kind === 'roman' && rest > 0) {
+      const stack = clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34;                  // the folded part, at the bottom
+      const folds = Math.max(1, Math.round(stack / Math.max(14, (S?.h || 0) * 0.055)));       // each fold is a few inches of cloth
+      o = { ...o, '--stack': px(stack), '--k': Math.max(0.2, stack / folds / 32) };
+    }
     return o;
   };
   const curlOf = (vis, rest) => (kind === 'roller' || kind === 'zebra' || kind === 'shangri-la') && rest > 0 ? clampN((1 - vis / rest) * 22, 0, 16) : 0;
@@ -217,6 +221,9 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
           </div>
         )}
         {tdbu && <i className="si-rail" style={{ top: px(top0 - barH / 2), height: px(barH), background: barHex }} />}
+        {(kind === 'roller' || kind === 'zebra') && !wrapped && curlOf(frontBottom - top0, restDrop) > 0.5 && (
+          <div className="si-cloth si-roll" style={{ ...first.style, top: px(headH - 3), height: px(3 + curlOf(frontBottom - top0, restDrop) * 0.9) }} />
+        )}
         <div className={`si-head si-h-${kind}`} style={{ ...headStyle, height: px(headH) }}>{motorEnd && <i className={`si-motor ${endSide}`} />}</div>
         {handleParts.map((i) => {
           const y = (rails && i === 0 ? (tdbu ? top0 : mid) : S.h * P[i]) - (rails && i === 0 ? 0 : barH * 0.5);
