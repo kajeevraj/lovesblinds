@@ -2415,12 +2415,11 @@ html.lb-night input, html.lb-night select, html.lb-night textarea { background: 
 .pv-stage.si-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: calc(var(--lb-dim, 0) * .55); background: radial-gradient(70% 45% at 12% 100%, rgba(255,178,92,.32), transparent 70%), radial-gradient(60% 40% at 92% 96%, rgba(255,190,110,.22), transparent 70%); mix-blend-mode: screen; }
 html.lb-night .si-dim { color: var(--s2-ink); }
 html.lb-dim :is(input, textarea)::placeholder { color: var(--s2-muted); opacity: 1; }
-/* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in.
-   Each fold is a soft wave of light: lit on its upper face, shading into the crease under it, then a crisp crease line; the cloth above leans into the stack with a soft shadow (.si-fshadow). */
-.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.3) 0, rgba(255,255,255,.14) 22%, rgba(255,255,255,0) 48%, rgba(0,0,0,.1) 72%, rgba(0,0,0,.26) 90%, rgba(0,0,0,.4) 100%); }
+/* Roman pleats: whole pleats of one fixed size stacked at the bottom (::before), and the one being formed above them (::after), whose height and shading are set per frame
+   (see clothLook in ShadeImage.jsx). Each pleat is lit like a rounded fold: a crease shadow where the pleat above overhangs it, a lit crest, then it turns under into shade. */
+.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(0,0,0,.34) 0, rgba(0,0,0,.14) 7%, rgba(255,255,255,.04) 18%, rgba(255,255,255,.3) 38%, rgba(255,255,255,.12) 58%, rgba(0,0,0,.06) 74%, rgba(0,0,0,.2) 93%, rgba(0,0,0,.3) 100%); }
 .si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }
 .si-k-roman::after { bottom: var(--full, 0px); height: var(--part, 0px); background: var(--fold) 0 0 / 100% 100% no-repeat; opacity: var(--pf, 0); }
-.si-fshadow { position: absolute; left: 0; right: 0; bottom: var(--stack, 0px); height: 12px; z-index: 1; pointer-events: none; opacity: var(--sf, 0); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.16)); }
 /* a zebra: the back layer and the front layer are separate cloths that slip past each other (see zebraLayers in ShadeImage.jsx); the sheer bands of both let the window show through */
 .si-zl, .si-zb { background-image: none; }
 .si-zl::after, .si-zb::after { display: none; }

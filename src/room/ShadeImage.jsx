@@ -218,13 +218,16 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
       if (st['--fab']) o = { ...o, '--fh': `${parseFloat(st['--fh']) * sc}px` };
       else o = { ...o, backgroundSize: `100% ${26 * sc}px` };
     }
-    // Roman: the cloth above stays where it hangs. Each fold takes in a stretch of cloth (about 9 inches) and stacks tight (a sixth of that); raising the shade
-    // folds up more cloth at the bottom, a little at a time, so the newest fold grows from nothing while the ones under it stay put.
+    // Roman (flat fold): rings sewn on the back every `s` of cloth (about 9 in, adjusted so a whole number fit the drop) hold the cloth; the cords lift the bottom rail.
+    // The cloth above stays flat and still. The bottom rail lifts the pleats under it, each stacked tight to a fifth of the ring spacing. The one pleat being formed
+    // sits between the flat cloth and the stack: it is `s` tall while flat, then bows out and closes up (its height and its shading change smoothly) until it
+    // lies on the stack and the next one starts. Lowering runs the same thing backwards.
     if (kind === 'roman' && rest > 0 && S) {
       const hh = rails ? 0 : headH, restV = Math.max(1, rest - hh), lift = clampN(restV - (vis - hh), 0, restV);
-      const twoC = clampN(9 * (S.h / hi), 28, 140), p0 = ROMAN_R * twoC;
-      const n = lift / (twoC - p0), whole = Math.floor(n + 1e-6), part = Math.max(0, (n - whole) * p0);
-      o = { ...o, '--stack': px(n * p0), '--p0': px(p0), '--full': px(whole * p0), '--part': px(part), '--pf': (part / p0).toFixed(3), '--sf': clampN(n * p0 / p0, 0, 1).toFixed(3) };
+      const N = Math.max(2, Math.round(restV / (9 * (S.h / hi)))), sp = restV / N, p0 = ROMAN_R * sp;
+      const n = clampN(lift / (sp - p0), 0, N), whole = Math.min(N, Math.floor(n + 1e-6)), f = whole >= N ? 0 : n - whole;
+      const hf = whole >= N ? 0 : sp - f * (sp - p0), bow = f * f * (3 - 2 * f);                  // the forming pleat: its height, and how far it has bowed
+      o = { ...o, '--p0': px(p0), '--full': px(whole * p0), '--part': px(hf), '--pf': bow.toFixed(3) };
     }
     return o;
   };
@@ -288,7 +291,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
             {!soft && <i className="si-bar" style={{ background: many && extras.bottomWrap !== 'none' ? undefined : barHex, height: px(barH) }} />}
             {soft && kind !== 'roman' && <i className="si-rail" style={{ bottom: 0, top: 'auto', height: px(barH), background: barHex }} />}
-            {kind === 'roman' && <><i className="si-fshadow" /><i className="si-hem" /></>}
+            {kind === 'roman' && <i className="si-hem" />}
           </div>
         )}
         {tdbu && <i className="si-rail" style={{ top: px(top0 - barH / 2), height: px(barH), background: barHex }} />}
