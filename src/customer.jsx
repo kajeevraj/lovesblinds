@@ -4,7 +4,7 @@ import { SITE } from './data/site.js';
 import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
-import PriceHero, { StartPrice } from './components/PriceHero.jsx';
+import { StartPrice } from './components/PriceHero.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
@@ -120,6 +120,17 @@ export function Footer({ navigate, hideMessage = false }) {
           <div className="s2-footer-name">Love's Blinds</div>
           <div className="s2-footer-text">Custom made-to-measure window treatments, <strong>shipped worldwide</strong>.</div>
         </div>
+        <nav className="s2-footer-col" aria-label="Shop by style">
+          <div className="s2-footer-head">Shop</div>
+          {activeLines().map((l) => <a key={l.id} href={`/products/${l.slug}`} onClick={linkTo(navigate, `/products/${l.slug}`)}>{(TILES[l.slug]?.name || l.name)}</a>)}
+        </nav>
+        <nav className="s2-footer-col" aria-label="Help">
+          <div className="s2-footer-head">Help</div>
+          <a href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
+          <a href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>We measure for you</a>
+          <a href="/orders" onClick={linkTo(navigate, "/orders")}>My orders</a>
+          <a href="/contact" onClick={linkTo(navigate, "/contact")}>Contact</a>
+        </nav>
         <div className="s2-footer-contact">
           <div className="s2-footer-head">Questions?</div>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -219,7 +230,7 @@ const FAQ = [
 ];
 
 export function HomePage({ navigate }) {
-  const toPrice = (e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const toPrice = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
     <div className="page-fade home s2 s3">
       <section className="s3-hero" aria-labelledby="hero-title">
@@ -227,7 +238,7 @@ export function HomePage({ navigate }) {
           <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
           <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
           <div className="s3-actions">
-            <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>Build my shade</a>
+            <a className="s2-btn s2-btn-brass" href="#products" onClick={toPrice}>Build my shade</a>
             <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
         </div>
@@ -260,13 +271,6 @@ export function HomePage({ navigate }) {
             </span>
           </a>
         ))}
-      </section>
-
-      <section id="price" className="s3-sec s3-price" aria-labelledby="price-title">
-        <div className="s2-wrap">
-          <h2 id="price-title" className="s3-h2">Your size, every style, priced.</h2>
-          <PriceHero navigate={navigate} />
-        </div>
       </section>
 
       <section className="s3-sec lb-ways" aria-labelledby="ways-title">
@@ -324,7 +328,7 @@ export function HomePage({ navigate }) {
           <h2 className="s3-h2">Ready when you are.</h2>
           <p>Pick a style and see your price in a minute, or let us measure for you.</p>
           <div className="lb-final-actions">
-            <a className="s2-btn s2-btn-brass" href="#price" onClick={toPrice}>Build my shade</a>
+            <a className="s2-btn s2-btn-brass" href="#products" onClick={toPrice}>Build my shade</a>
             <a className="s2-btn s2-btn-outline" href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>Book a measuring visit</a>
           </div>
         </div>
