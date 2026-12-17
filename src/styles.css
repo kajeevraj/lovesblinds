@@ -2327,3 +2327,19 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-nav-helps { position: absolute; right: 16px; top: 0; bottom: 0; align-items: center; }
 @media (max-width: 1520px) { .lb-nav-helps { display: none; } }
 @media (max-width: 900px) { .lb-nav-cats-inner { display: block; } }
+
+/* Compact hero: the "Shop by style" title shows above the fold so the page invites a scroll */
+.s3-hero .s3-hero-copy { padding-top: 20px; padding-bottom: 14px; }
+.s3-hero .s3-hero-copy h1 { font-size: clamp(28px, 7.4vw, 40px); margin-bottom: 8px; }
+.s3-hero .s3-lede { display: none; }
+.s3-hero .s3-actions .s2-btn { min-height: 46px; font-size: 15px; }
+.s3-hero .s3-hero-photo { aspect-ratio: 2.2 / 1; }
+.s3-hero + .s3-sec { padding-top: 22px; }
+@media (min-width: 961px) {
+  .s3-hero { min-height: 0; height: 340px; }
+  .s3-hero .s3-hero-copy { padding: 24px 48px 24px max(32px, calc((100vw - 1280px) / 2 + 32px)); }
+  .s3-hero .s3-hero-copy h1 { font-size: clamp(36px, 3.6vw, 52px); }
+  .s3-hero .s3-lede { display: block; margin-bottom: 18px; }
+  .s3-hero .s3-hero-photo { aspect-ratio: auto; min-height: 0; height: 100%; }
+  .s3-hero + .s3-sec { padding-top: 36px; }
+}

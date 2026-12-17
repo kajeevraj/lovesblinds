@@ -234,10 +234,6 @@ export function HomePage({ navigate }) {
           <SitePhoto name="hero-living" alt="A bright living room with a cream roller shade pulled halfway down the window" sizes="(min-width: 960px) 55vw, 100vw" eager />
         </figure>
       </section>
-      <ul className="lb-trust" aria-label="What every order includes">
-        {TRUST.map(([t, d]) => <li key={t}><CheckIcon size={18} /><span><strong>{t}</strong><span>{d}</span></span></li>)}
-      </ul>
-
       <section id="products" className="s3-sec" aria-labelledby="lineup-title">
         <div className="s2-wrap">
           <div className="s3-head">
@@ -247,6 +243,10 @@ export function HomePage({ navigate }) {
           <LineupGrid lines={activeLines()} navigate={navigate} compact />
         </div>
       </section>
+
+      <ul className="lb-trust" aria-label="What every order includes">
+        {TRUST.map(([t, d]) => <li key={t}><CheckIcon size={18} /><span><strong>{t}</strong><span>{d}</span></span></li>)}
+      </ul>
 
       <section className="lb-banners" aria-label="Find the right shade">
         {BANNERS.map((b) => (
