@@ -2356,3 +2356,26 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-footer-col { display: flex; flex-direction: column; font-size: 15px; }
 .s2-footer-col a { color: var(--s2-ink); min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; }
 .s2-footer-col a:hover { color: var(--s2-brass-text); }
+
+/* Trust strip with icons */
+.lb-trust-icons li { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.lb-trust-icons svg { width: 30px; height: 30px; margin: 0; color: var(--s2-brass); }
+@media (min-width: 901px) { .lb-trust-icons { padding-block: 34px; } .lb-trust-icons span span { margin-inline: auto; } }
+
+/* One large photo band per style */
+.lb-bands { display: grid; gap: 0; margin-top: var(--s3-gap); }
+.lb-band { display: grid; grid-template-columns: minmax(0, 1fr); color: var(--s2-ink); text-decoration: none; background: var(--s2-cream); }
+.lb-band-photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.lb-band-photo picture, .lb-band-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lb-band-text { display: grid; gap: 10px; align-content: center; justify-items: start; padding: 26px var(--s3-side) 36px; }
+.lb-band-text strong { font: 500 clamp(26px, 6vw, 40px)/1.12 "Playfair Display", serif; }
+.lb-band-line { font-size: 16px; line-height: 1.55; color: var(--s2-muted); max-width: 34ch; }
+.lb-band-btn { margin-top: 8px; }
+.lb-band:hover .lb-band-photo img { transform: scale(1.02); }
+.lb-band-photo img { transition: transform .6s ease; }
+@media (min-width: 900px) {
+  .lb-band { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 460px; }
+  .lb-band.flip .lb-band-photo { order: 2; }
+  .lb-band-photo { aspect-ratio: auto; height: 100%; }
+  .lb-band-text { padding: 48px max(32px, 5vw); }
+}

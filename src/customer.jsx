@@ -220,6 +220,22 @@ const BANNERS = [
   { photo: "room-bedroom", slug: "roller", to: "/products/roller?fabric=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
   { photo: "zebra-dining", slug: "zebra", kicker: "Zebra shades", title: "Privacy at dinner, daylight at lunch.", cta: "Shop zebra" },
 ];
+// one large photo band per style: the photo, one line, the starting price, one button into its builder
+const BANDS = [
+  { slug: "roller", photo: "room-teen", kicker: "Roller shades", title: "Clean, simple, and dark when you need it", text: "Solar, screen view or full blackout, single or double-stack." },
+  { slug: "zebra", photo: "zebra-kitchen", kicker: "Zebra shades", title: "Slide between private and bright", text: "Sheer and solid stripes that line up for light or for privacy." },
+  { slug: "shangri-la", photo: "shangri-la-bedroom", kicker: "Shangri-La shades", title: "Soft vanes, a gentle glow", text: "Fabric vanes between two sheer layers turn to tune the light." },
+  { slug: "roman", photo: "roman-living", kicker: "Roman shades", title: "Soft folds, tailored lines", text: "Flat fabric that folds up neatly, in standard or tailored." },
+  { slug: "cellular", photo: "cellular-tdbu", kicker: "Cellular shades", title: "Honeycomb cells that insulate", text: "Light filtering or blackout, with top-down bottom-up options." },
+  { slug: "drapery", photo: "drapery-guest", kicker: "Drapery", title: "Curtains and walk-through sheers", text: "Custom curtains, and Dream Curtains for patio doors." },
+];
+const ICONS = {
+  truck: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>,
+  shield: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>,
+  ruler: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>,
+  clock: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>,
+};
+const TRUST_ICONS = ["truck", "shield", "ruler", "clock"];
 const FAQ = [
   ["What if I measure wrong?", "Follow our measuring guide and we remake it free if it still doesn't fit. That is the Love It Guarantee. We also double-check every size before anything is made."],
   ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
@@ -256,9 +272,27 @@ export function HomePage({ navigate }) {
         </div>
       </section>
 
-      <ul className="lb-trust" aria-label="What every order includes">
-        {TRUST.map(([t, d]) => <li key={t}><CheckIcon size={18} /><span><strong>{t}</strong><span>{d}</span></span></li>)}
+      <ul className="lb-trust lb-trust-icons" aria-label="What every order includes">
+        {TRUST.map(([t, d], i) => <li key={t}>{ICONS[TRUST_ICONS[i]]}<span><strong>{t}</strong><span>{d}</span></span></li>)}
       </ul>
+
+      <section className="lb-bands" aria-label="Every style">
+        {BANDS.map((b, i) => {
+          const t = TILES[b.slug], path = `/products/${b.slug}`, line = activeLines().find((l) => l.slug === b.slug);
+          return (
+            <a key={b.slug} className={`lb-band${i % 2 ? " flip" : ""}`} href={path} onClick={linkTo(navigate, path)}>
+              <span className="lb-band-photo"><SitePhoto name={b.photo} alt={t?.alt || ""} sizes="(min-width: 960px) 60vw, 100vw" /></span>
+              <span className="lb-band-text">
+                <span className="lb-banner-kicker">{b.kicker}</span>
+                <strong>{b.title}</strong>
+                <span className="lb-band-line">{b.text}</span>
+                {line && <StartPrice lineId={line.id} />}
+                <span className="s2-btn s2-btn-brass lb-band-btn">Build yours</span>
+              </span>
+            </a>
+          );
+        })}
+      </section>
 
       <section className="lb-banners" aria-label="Find the right shade">
         {BANNERS.map((b) => (
