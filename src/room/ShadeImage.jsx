@@ -20,6 +20,7 @@ import { driveNote } from './PreviewPane.jsx';
 import { HEAD_WORD } from './shadeKinds.js';
 
 const REF = 130;                  // the width (px) of the small shade the tile sizes were made for: the picture scales every tile by shade width / REF
+const ROMAN_R = 0.2;              // a Roman's folds stack tight to this share of the cloth each takes in (so the fully raised stack is about a fifth of the drop)
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 const cordColorOf = (id) => CORD_LOOP_COLORS.find((c) => c.id === id) || CORD_LOOP_COLORS[0];
 
@@ -119,11 +120,13 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const headH = g ? clampN(g.s * (kind === 'roman' ? 2.2 : kind === 'cellular' ? 1.3 : 3.1), 10, 46) : 0;
   const barH = g ? clampN(g.s * (soft ? 1.2 : 1.1), 6, 22) : 0;
   // how far each part can go: up to the headrail (with the bar or rail under it), down to the full drop; two rails never pass each other
+  // the least a compressed shade can be: cellular cells flatten to about a tenth of the drop, Roman folds stack to about a sixth
+  const minShare = kind === 'cellular' ? 0.1 : kind === 'roman' ? ROMAN_R : 0;
   const limits = (i, p) => {
     if (!S) return [0, 1];
     const top = (headH + barH) / S.h, gap = (barH * 1.4) / S.h;
     if (rails) return i === 0 ? [(headH + barH * 0.5) / S.h, Math.max((headH + barH * 0.5) / S.h, p[1] - gap)] : [Math.min(1, p[0] + gap), 1];
-    return [Math.min(top, 0.5), 1];
+    return [Math.min(Math.max(top, minShare ? (headH + minShare * (0.88 * S.h - headH)) / S.h : 0), 0.5), 1];   // a cellular or Roman never vanishes: it stacks up under the headrail and stays there
   };
   const limRef = useRef(limits); limRef.current = limits;
   const setAt = (i, v) => {
@@ -192,32 +195,39 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   // Shangri-La: the vanes open only once the shade is all the way down, and turn shut again as soon as it starts to rise (as the real shade does)
   const vanesOpen = kind === 'shangri-la' && (P[0] ?? 0) >= 0.985;
   // which part of the window each fabric covers right now (shares of the drop, by pick), for the page theme that follows the shade
-  const coverSig = curtain ? '' : `${P.map((v) => v.toFixed(3)).join(',')}|${many}|${tdbu}|${dayNight}|${vanesOpen}`;
+  // a zebra is see-through while its sheer bands line up (the two layers' slip is near a whole band pitch), and closed when solid sits over sheer
+  const zebraOpen = kind === 'zebra' && S && (() => { const pitch = parseFloat(first?.style?.['--fh']) || 28, rel = ((((0.88 * S.h - (rails ? 0 : S.h * P[0])) % pitch) + pitch) % pitch) / pitch; return Math.min(rel, 1 - rel) < 0.2; })();
+  const coverSig = curtain ? '' : `${P.map((v) => v.toFixed(3)).join(',')}|${many}|${tdbu}|${dayNight}|${vanesOpen}|${!!zebraOpen}`;
   useEffect(() => {
     if (!onCover || curtain) return;
     onCover(many ? [{ from: 0, to: P[0], i: 0 }, { from: 0, to: P[1], i: 1 }]
       : dayNight ? [{ from: 0, to: P[0], i: 0 }, { from: P[0], to: P[1], i: 1 }]
         : tdbu ? [{ from: P[0], to: P[1], i: 0 }]
-          : [{ from: 0, to: P[0], i: 0, open: vanesOpen }]);
+          : [{ from: 0, to: P[0], i: 0, open: vanesOpen || !!zebraOpen }]);
   }, [coverSig]); // eslint-disable-line react-hooks/exhaustive-deps
   // How each cloth behaves as the shade rises (so it is never just cropped):
   //   Roller, Zebra, Shangri-La: the cloth rolls up into the head, so its weave travels up with the bottom bar (pinned to the bar, not to the top) and a soft curl shows where it goes round the roll.
   //   Cellular: the pleats squeeze together as the bottom rail rises.   Roman: the flat cloth lifts and the folds stack up at the bottom, under the flat part.
-  const pin = kind === 'zebra' ? '0 100%, 0 100%' : kind === 'shangri-la' ? 'left bottom, left bottom, left bottom' : 'left bottom';
+  const pin = kind === 'roman' ? 'left top' : kind === 'shangri-la' ? 'left bottom, left bottom, left bottom' : 'left bottom';
   const restDrop = 0.88 * (S?.h || 0);
   const clothLook = (st, vis, rest, extra = {}) => {
     let o = { ...st, backgroundPosition: pin, ...extra };
-    // Zebra: two layers run round the roller in opposite directions, so as the shade rises the front layer's bands slide one way and the back layer's the other
-    // (twice the travel between them): solid over sheer closes the view, solid over solid opens it.
-    if (kind === 'zebra' && rest > 0 && st['--front']) { const run = Math.max(0, rest - vis); o.backgroundPosition = `0 calc(100% + ${run.toFixed(1)}px), 0 calc(100% - ${run.toFixed(1)}px)`; }
-    if (kind === 'cellular' && st['--fh'] && rest > 0) o = { ...o, '--fh': `${parseFloat(st['--fh']) * clampN(vis / rest, 0.15, 1)}px` };
-    if (kind === 'roman' && rest > 0) {
-      const stack = clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34;                  // the folded part, at the bottom
-      // Every fold has the same size; as the shade rises the stack grows continuously: whole folds sit at the bottom and the newest one grows from nothing on top of them (nothing pops in).
-      const p0 = Math.max(14, (S?.h || 0) * 0.055);
-      const whole = Math.floor(stack / p0 + 1e-6);
-      const part = Math.max(0, stack - whole * p0);
-      o = { ...o, '--stack': px(stack), '--p0': px(p0), '--full': px(whole * p0), '--part': px(part), '--pf': (part / p0).toFixed(3) };
+    // Cellular: the cells are real, so the same number of them squash together toward the headrail as the bottom rail rises (nothing wraps; the cloth just compresses).
+    if (kind === 'cellular' && rest > 0) {
+      const hh = rails ? 0 : headH, restV = Math.max(1, rest - hh), sc = clampN((vis - hh) / restV, 0.05, 1);
+      if (st['--fab']) o = { ...o, '--fh': `${parseFloat(st['--fh']) * sc}px` };
+      else o = { ...o, backgroundSize: `100% ${26 * sc}px` };
+    }
+    // Roman (flat fold): rings sewn on the back every `s` of cloth (about 9 in, adjusted so a whole number fit the drop) hold the cloth; the cords lift the bottom rail.
+    // The cloth above stays flat and still. The bottom rail lifts the pleats under it, each stacked tight to a fifth of the ring spacing. The one pleat being formed
+    // sits between the flat cloth and the stack: it is `s` tall while flat, then bows out and closes up (its height and its shading change smoothly) until it
+    // lies on the stack and the next one starts. Lowering runs the same thing backwards.
+    if (kind === 'roman' && rest > 0 && S) {
+      const hh = rails ? 0 : headH, restV = Math.max(1, rest - hh), lift = clampN(restV - (vis - hh), 0, restV);
+      const N = Math.max(2, Math.round(restV / (9 * (S.h / hi)))), sp = restV / N, p0 = ROMAN_R * sp;
+      const n = clampN(lift / (sp - p0), 0, N), whole = Math.min(N, Math.floor(n + 1e-6)), f = whole >= N ? 0 : n - whole;
+      const hf = whole >= N ? 0 : sp - f * (sp - p0), bow = f * f * (3 - 2 * f);                  // the forming pleat: its height, and how far it has bowed
+      o = { ...o, '--p0': px(p0), '--full': px(whole * p0), '--part': px(hf), '--pf': bow.toFixed(3) };
     }
     return o;
   };
@@ -227,6 +237,28 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const chainPart = rails ? 1 : 0;
   const handleParts = curtain ? [] : hasHandle ? P.map((_, i) => i) : chained && rails ? [0] : [];
   const partName = (i) => (many ? ['Front shade', 'Back shade'][i] : tdbu ? ['Top rail', 'Bottom rail'][i] : dayNight ? ['Middle rail', 'Bottom rail'][i] : 'Shade');
+
+  // A zebra is two layers of cloth, each a run of solid and sheer bands, hung one behind the other. Moving the shade turns the roller, and the layers slip past
+  // each other in OPPOSITE directions (the front layer one way, the back layer the other, the same amount each). Where a solid band of one layer meets a sheer band of
+  // the other the shade is closed; where solid meets solid (and sheer meets sheer) it is open. The bands repeat every `pitch`, so the slip repeats too.
+  const zebraLayers = (vis) => {
+    const st = first.style, tiled = !!st['--front'];
+    const pitch = tiled ? parseFloat(st['--fh']) : 28;
+    const sh = ((((restDrop - vis) * 0.5) % pitch) + pitch) % pitch;                    // each layer moves half of the relative slip
+    if (tiled) {
+      // both layers are the same cloth: solid bands (with the weave) and sheer bands you can see through. Each layer carries its own weave, so the texture moves with its layer.
+      const layer = (pos) => ({ '--front': st['--front'], '--fw': st['--fw'], '--fh': st['--fh'], backgroundColor: 'transparent', backgroundImage: 'var(--front)', backgroundSize: 'var(--fw) var(--fh)', backgroundRepeat: 'repeat', backgroundPosition: pos });
+      return { back: layer(`0 calc(100% - ${px(sh)})`), front: layer(`0 calc(100% + ${px(sh)})`) };
+    }
+    const solid = st.backgroundColor || '#d9cdb8';                                      // a color with no photo yet: plain bands of its solid and sheer colors
+    const sheer = (String(st.backgroundImage || '').match(/(rgba?\([^)]*\)|#[0-9a-f]{6})\s+14px/i) || [])[1] || solid;
+    const alpha = (c, a) => (c.startsWith('#') ? `rgba(${[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).join(',')},${a})` : c.replace(/^rgb\(/, 'rgba(').replace(/\)$/, `,${a})`));
+    const bands = (top, bottom) => `repeating-linear-gradient(180deg, ${top} 0 14px, ${bottom} 14px 28px)`;
+    return {
+      back: { backgroundColor: 'transparent', backgroundImage: bands(solid, alpha(sheer, 0.35)), backgroundSize: '100% 28px', backgroundRepeat: 'repeat', backgroundPosition: `0 calc(100% - ${px(sh)})` },
+      front: { backgroundColor: 'transparent', backgroundImage: bands(solid, alpha(sheer, 0.35)), backgroundSize: '100% 28px', backgroundRepeat: 'repeat', backgroundPosition: `0 calc(100% + ${px(sh)})` },
+    };
+  };
 
   const shadeBody = !g ? null : (() => {
     if (g.curtain) return null;
@@ -243,8 +275,19 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             <div className={`si-cloth si-k-${kind}`} style={{ ...clothLook(second.style, clothBottom - mid, 0.38 * S.h), top: px(mid), height: px(Math.max(0, clothBottom - mid)) }}><i className="si-bar" style={{ background: barHex, height: px(barH) }} /></div>
             <i className="si-rail" style={{ top: px(mid - barH / 2), height: px(barH), background: barHex }} />
           </>
-        ) : (
-          <div className={`si-cloth si-k-${kind}${vanesOpen ? ' vanes-open' : ''}`} style={{ ...clothLook(first.style, frontBottom - top0, tdbu ? 0.66 * S.h : restDrop, kind === 'shangri-la' ? { '--o': vanesOpen ? 0.72 : 1 } : {}), top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
+        ) : kind === 'zebra' ? (() => {
+          const z = zebraLayers(frontBottom - top0), box = { top: px(top0), height: px(Math.max(0, frontBottom - top0)) };
+          return (
+            <>
+              <div className="si-cloth si-zb" style={{ ...z.back, ...box }} />
+              <div className="si-cloth si-zl" style={{ ...z.front, ...box }}>
+                {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
+                <i className="si-bar" style={{ background: barHex, height: px(barH) }} />
+              </div>
+            </>
+          );
+        })() : (
+          <div className={`si-cloth si-k-${kind}${vanesOpen ? ' vanes-open' : ''}`} style={{ ...clothLook(first.style, frontBottom - top0, tdbu ? 0.66 * S.h : restDrop, kind === 'shangri-la' ? { '--o': vanesOpen ? 0.72 : 1, '--gap': vanesOpen ? 0.5 : 0, '--barh': px(barH), ...(first.style['--fab'] ? {} : { '--fh': '30px' }) } : {}), top: px(top0), height: px(Math.max(0, frontBottom - top0)) }}>
             {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
             {!soft && <i className="si-bar" style={{ background: many && extras.bottomWrap !== 'none' ? undefined : barHex, height: px(barH) }} />}
             {soft && kind !== 'roman' && <i className="si-rail" style={{ bottom: 0, top: 'auto', height: px(barH), background: barHex }} />}
@@ -307,7 +350,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const note = (
     <p className="pv-note">
       {sample ? 'Showing a sample color. Pick yours to see it here. ' : ''}{!w || !h ? 'Showing a typical window. Enter your size to see yours to scale. ' : ''}
-      {curtain ? '' : <>{driveNote(drv, extras, many, false, HEAD_WORD[kind])}.{chained ? (extras.cordType === 'cord-loop' ? ' Pull the cord to raise or lower.' : ' Pull the chain to raise or lower.') : ''}{withRemote ? ' Use the remote in the picture to raise or lower.' : ''}{kind === 'shangri-la' ? ' The vanes open when the shade reaches the bottom, and close before it rises.' : ''}</>}
+      {curtain ? '' : <>{driveNote(drv, extras, many, false, HEAD_WORD[kind])}.{chained ? (extras.cordType === 'cord-loop' ? ' Pull the cord to raise or lower.' : ' Pull the chain to raise or lower.') : ''}{withRemote ? ' Use the remote in the picture to raise or lower.' : ''}{kind === 'zebra' ? ' Raising or lowering slides the two layers past each other, so the sheer and solid bands open and close.' : ''}{kind === 'shangri-la' ? ' The vanes open when the shade reaches the bottom, and close before it rises.' : ''}</>}
     </p>
   );
   const tile = withRemote && (
