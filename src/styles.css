@@ -2406,3 +2406,8 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-nav-cats .lb-nav-styles > a:first-child { background: #C9A56A; color: #1E1A16; margin-right: 10px; }
 .lb-nav-cats .lb-nav-styles > a:first-child:hover { background: #F7F2EA; color: #1E1A16; }
 .lb-nav-cats a.lb-nav-help { color: #D9D0C2; }
+
+/* Spacing: more air above the benefits, a tighter gap below them */
+.lb-trust-icons { padding-top: 30px; padding-bottom: 18px; border-bottom: 0; }
+.lb-trust-icons + .s3-sec { padding-top: 24px; }
+@media (min-width: 901px) { .lb-trust-icons { padding-top: 40px; padding-bottom: 22px; } .lb-trust-icons + .s3-sec { padding-top: 28px; } }
