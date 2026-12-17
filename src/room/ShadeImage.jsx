@@ -182,6 +182,9 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const restDrop = 0.88 * (S?.h || 0);
   const clothLook = (st, vis, rest, extra = {}) => {
     let o = { ...st, backgroundPosition: pin, ...extra };
+    // Zebra: two layers run round the roller in opposite directions, so as the shade rises the front layer's bands slide one way and the back layer's the other
+    // (twice the travel between them): solid over sheer closes the view, solid over solid opens it.
+    if (kind === 'zebra' && rest > 0 && st['--front']) { const run = Math.max(0, rest - vis); o.backgroundPosition = `0 calc(100% + ${run.toFixed(1)}px), 0 calc(100% - ${run.toFixed(1)}px)`; }
     if (kind === 'cellular' && st['--fh'] && rest > 0) o = { ...o, '--fh': `${parseFloat(st['--fh']) * clampN(vis / rest, 0.15, 1)}px` };
     if (kind === 'roman' && rest > 0) {
       const stack = clampN((rest - vis) / rest, 0, 1) * (S?.h || 0) * 0.34;                  // the folded part, at the bottom
