@@ -2409,6 +2409,10 @@ html.lb-night :is(.s2-card.on, .s2-sw.on .s2-sw-img) { box-shadow: 0 0 0 1px var
 html.lb-night .s2-line-title, html.lb-night .s2-tier-name { text-shadow: 0 0 18px color-mix(in srgb, var(--s2-brass-text) 35%, transparent); }
 html.lb-night input, html.lb-night select, html.lb-night textarea { background: var(--s2-card); color: var(--s2-ink); border-color: var(--s2-line); }
 /* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in */
-.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.28) 91%, rgba(0,0,0,0) 100%); }
+.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.12) 80%, rgba(0,0,0,.36) 91%, rgba(0,0,0,0) 100%); }
 .si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }
 .si-k-roman::after { bottom: var(--full, 0px); height: var(--part, 0px); background: var(--fold) 0 0 / 100% 100% no-repeat; opacity: var(--pf, 0); }
+/* a zebra: the back layer and the front layer are separate cloths that slip past each other (see zebraLayers in ShadeImage.jsx); the sheer bands of both let the window show through */
+.si-zl, .si-zb { background-image: none; }
+.si-zl::after, .si-zb::after { display: none; }
+.si-zb { z-index: 0; } .si-zl { z-index: 1; }
