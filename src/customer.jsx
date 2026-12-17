@@ -205,7 +205,7 @@ const TRUST = [
 ];
 // two big room photos, each with one reason to buy (the full-width banners the big stores use)
 const BANNERS = [
-  { photo: "room-bedroom", slug: "roller", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
+  { photo: "room-bedroom", slug: "roller", to: "/products/roller?type=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
   { photo: "zebra-dining", slug: "zebra", kicker: "Zebra shades", title: "Privacy at dinner, daylight at lunch.", cta: "Shop zebra" },
 ];
 const FAQ = [
@@ -250,7 +250,7 @@ export function HomePage({ navigate }) {
 
       <section className="lb-banners" aria-label="Find the right shade">
         {BANNERS.map((b) => (
-          <a key={b.title} className="lb-banner" href={`/products/${b.slug}`} onClick={linkTo(navigate, `/products/${b.slug}`)}>
+          <a key={b.title} className="lb-banner" href={b.to || `/products/${b.slug}`} onClick={linkTo(navigate, b.to || `/products/${b.slug}`)}>
             <SitePhoto name={b.photo} alt="" sizes="(min-width: 900px) 50vw, 100vw" />
             <span className="lb-banner-text">
               <span className="lb-banner-kicker">{b.kicker}</span>
