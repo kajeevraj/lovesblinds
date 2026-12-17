@@ -83,13 +83,17 @@ export function Nav({ route, navigate, quoteCount, supabaseEnabled, user, signIn
       </div>
       <nav className="lb-nav-cats" aria-label="Shop by style">
         <div className="lb-nav-cats-inner">
-          <a className={route === 'products' ? 'active' : ''} href="/products" onClick={go("/products")}>All styles</a>
-          {lines.map((l) => {
-            const p = `/products/${l.slug}`;
-            return <a key={l.id} className={isHere(p) ? 'active' : ''} aria-current={isHere(p) ? 'page' : undefined} href={p} onClick={go(p)}>{NAV_LINES[l.slug]}</a>;
-          })}
           <span className="lb-nav-gap" aria-hidden="true" />
-          {help.map(([p, label]) => <a key={p} className={`lb-nav-help${isHere(p) ? ' active' : ''}`} href={p} onClick={go(p)}>{label}</a>)}
+          <div className="lb-nav-styles">
+            <a className={route === 'products' ? 'active' : ''} href="/products" onClick={go("/products")}>All styles</a>
+            {lines.map((l) => {
+              const p = `/products/${l.slug}`;
+              return <a key={l.id} className={isHere(p) ? 'active' : ''} aria-current={isHere(p) ? 'page' : undefined} href={p} onClick={go(p)}>{NAV_LINES[l.slug]}</a>;
+            })}
+          </div>
+          <div className="lb-nav-helps">
+            {help.map(([p, label]) => <a key={p} className={`lb-nav-help${isHere(p) ? ' active' : ''}`} href={p} onClick={go(p)}>{label}</a>)}
+          </div>
         </div>
       </nav>
       <div className="lb-menu" id="site-menu" hidden={!open}>
@@ -213,42 +217,11 @@ const FAQ = [
   ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
 
-// The hero: the six styles as photo strips. The strip under the cursor opens smoothly (on a phone: the strip you tap); opening one again goes to its page.
-const HERO_PHOTO = { roller: "hero-roller", zebra: "hero-zebra", "shangri-la": "hero-shangrila", roman: "hero-roman", cellular: "hero-cellular", drapery: "hero-drapery" };
-const HERO_POS = { roller: "50% 50%", zebra: "45% 50%", "shangri-la": "50% 50%", roman: "45% 50%", cellular: "50% 50%", drapery: "40% 50%" };
-
-function HeroAccordion({ navigate }) {
-  const lines = activeLines().filter((l) => TILES[l.slug]);
-  const [on, setOn] = useState(Math.max(0, lines.findIndex((l) => l.slug === "zebra")));
-  return (
-    <div className="acc" role="list" aria-label="Our six styles">
-      {lines.map((l, i) => {
-        const t = TILES[l.slug], path = `/products/${l.slug}`, open = i === on;
-        return (
-          <a key={l.id} role="listitem" className={`acc-strip${open ? " on" : ""}`} href={path}
-            onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}
-            onClick={(e) => { if (!open) { e.preventDefault(); setOn(i); } else linkTo(navigate, path)(e); }}
-            aria-label={`${t.name}: ${t.short}`}>
-            <SitePhoto name={HERO_PHOTO[l.slug] || t.photo} alt="" sizes="(min-width: 960px) 820px, 100vw" eager style={{ objectPosition: HERO_POS[l.slug] }} />
-            <span className="acc-shade" aria-hidden="true" />
-            <span className="acc-name" aria-hidden={open}>{t.name.replace(" Shades", "")}</span>
-            <span className="acc-body">
-              <strong>{t.name}</strong>
-              <span>{t.short}</span>
-              <em>Build yours <ArrowRight size={16} /></em>
-            </span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
 export function HomePage({ navigate }) {
   const toPrice = (e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
     <div className="page-fade home s2 s3">
-      <section className="s3-hero s3-hero-acc" aria-labelledby="hero-title">
+      <section className="s3-hero" aria-labelledby="hero-title">
         <div className="s3-hero-copy">
           <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
           <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
@@ -257,7 +230,9 @@ export function HomePage({ navigate }) {
             <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
         </div>
-        <HeroAccordion navigate={navigate} />
+        <figure className="s3-hero-photo">
+          <SitePhoto name="hero-living" alt="A bright living room with a cream roller shade pulled halfway down the window" sizes="(min-width: 960px) 55vw, 100vw" eager />
+        </figure>
       </section>
       <ul className="lb-trust" aria-label="What every order includes">
         {TRUST.map(([t, d]) => <li key={t}><CheckIcon size={18} /><span><strong>{t}</strong><span>{d}</span></span></li>)}
