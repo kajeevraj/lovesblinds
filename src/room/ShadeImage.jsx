@@ -7,6 +7,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getSwatch } from '../data/swatchData.js';
 import TILES from '../data/fabricTilesLg.json';
 import { fabricArtStyle, paramsOfSwatch } from '../lib/fabricArt.js';
+import { familyHex, isHex } from '../lib/swatchColor.js';
+import { resolveLook, lookOfSwatch } from './textureBrowser.js';
 import { formatInches } from '../lib/inches.js';
 import { parseMech } from '../lib/drive.js';
 import { chainColorOf, barColorOf, headColorOf, CORD_LOOP_COLORS } from '../lib/choices.js';
@@ -22,7 +24,7 @@ const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 const cordColorOf = (id) => CORD_LOOP_COLORS.find((c) => c.id === id) || CORD_LOOP_COLORS[0];
 
 // The cloth of one color: its own tile (exact), else the generated recipe (Roman, and colors with no tile yet) in the color the pickers show.
-function cloth(kind, pick, k) {
+function cloth(kind, pick, k, seen = {}) {
   const sw = pick ? getSwatch(pick.swatchId, pick.fabricId) : null;
   const t = sw && TILES[sw.id];
   if (t) {
@@ -31,7 +33,9 @@ function cloth(kind, pick, k) {
     if (t.sf) { st['--face'] = `url(${t.sf})`; st['--vn'] = t.v; st['--vk'] = t.k; }
     return { style: st, hex: t.c };
   }
-  const hex = sw?.previewColor || '#d9cdb8';
+  // a color with no cut tile: the color its own photo reads as (the same one its swatch in the picker shows), else its color family's,
+  // never one fixed beige (that made e.g. White DTL1002 show as khaki)
+  const hex = (sw && (seen[sw.id] || (isHex(sw.previewColor) ? sw.previewColor : familyHex(sw.colorFamily)))) || '#d9cdb8';
   const art = fabricArtStyle(kind === 'curtains' || kind === 'dream' ? 'roller' : kind, hex, sw ? paramsOfSwatch(sw.id) || {} : {});
   return { style: { ...art, '--fw': '120px', '--fh': '120px' }, hex };
 }
@@ -51,8 +55,20 @@ function layoutFor(W, H, wi, hi, kind, outside) {
   return { s, ow, oh, c, sill, open: { x: ox, y: oy, w: ow * s, h: oh * s }, shade: { x: ox + sx * s, y: oy + sy * s, w: wi * s, h: hi * s }, curtain };
 }
 
-export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null }) {
+export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null, onCover = null }) {
   const hubPrice = useHubPrice();
+  // the photo color of each picked color that has no cut tile (read once per color, as the picker does)
+  const [seen, setSeen] = useState({});
+  const pickIds = picks.map((p) => p?.swatchId || '').join('|');
+  useEffect(() => {
+    let dead = false;
+    for (const p of picks) {
+      const sw = p ? getSwatch(p.swatchId, p.fabricId) : null;
+      if (!sw || TILES[sw.id] || isHex(sw.previewColor) || seen[sw.id]) continue;
+      resolveLook(lookOfSwatch(sw), { small: true }).then((r) => { if (!dead && isHex(r?.hex)) setSeen((m) => ({ ...m, [sw.id]: r.hex })); }).catch(() => {});
+    }
+    return () => { dead = true; };
+  }, [pickIds]); // eslint-disable-line react-hooks/exhaustive-deps
   const ref = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -77,7 +93,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const k = g ? Math.max(0.4, g.shade.w / REF) : 1;
   const px = (v) => `${Math.round(v * 10) / 10}px`;
 
-  const first = cloth(kind, picks[0], k), second = picks[1] ? cloth(kind, picks[1], k) : first;
+  const first = cloth(kind, picks[0], k, seen), second = picks[1] ? cloth(kind, picks[1], k, seen) : first;
   const dayNight = kind === 'cellular' && style === 'day-night', tdbu = kind === 'cellular' && style === 'top-down-bottom-up';
   const many = !soft && !curtain && double && picks.length > 1;
   const barHex = soft ? headColorOf(extras.headColor).hex : barColorOf(extras.barColor).hex;
@@ -175,6 +191,15 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const wrapped = (kind === 'roller' || kind === 'zebra') && cover !== 'none';
   // Shangri-La: the vanes open only once the shade is all the way down, and turn shut again as soon as it starts to rise (as the real shade does)
   const vanesOpen = kind === 'shangri-la' && (P[0] ?? 0) >= 0.985;
+  // which part of the window each fabric covers right now (shares of the drop, by pick), for the page theme that follows the shade
+  const coverSig = curtain ? '' : `${P.map((v) => v.toFixed(3)).join(',')}|${many}|${tdbu}|${dayNight}|${vanesOpen}`;
+  useEffect(() => {
+    if (!onCover || curtain) return;
+    onCover(many ? [{ from: 0, to: P[0], i: 0 }, { from: 0, to: P[1], i: 1 }]
+      : dayNight ? [{ from: 0, to: P[0], i: 0 }, { from: P[0], to: P[1], i: 1 }]
+        : tdbu ? [{ from: P[0], to: P[1], i: 0 }]
+          : [{ from: 0, to: P[0], i: 0, open: vanesOpen }]);
+  }, [coverSig]); // eslint-disable-line react-hooks/exhaustive-deps
   // How each cloth behaves as the shade rises (so it is never just cropped):
   //   Roller, Zebra, Shangri-La: the cloth rolls up into the head, so its weave travels up with the bottom bar (pinned to the bar, not to the top) and a soft curl shows where it goes round the roll.
   //   Cellular: the pleats squeeze together as the bottom rail rises.   Roman: the flat cloth lifts and the folds stack up at the bottom, under the flat part.

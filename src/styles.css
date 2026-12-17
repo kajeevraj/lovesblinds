@@ -2394,3 +2394,17 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
   .s2-fold-sum { order: 3; flex-basis: 100%; text-align: left; padding-left: 0; }
   .s2-fold-mark { order: 2; }
 }
+
+/* ---- The page follows the shade (src/lib/shadeTheme.js): html.lb-dim while the page is dimmed, html.lb-night once its text turns light ------ */
+html.lb-dim .s2-nav { background: color-mix(in srgb, var(--s2-cream) 96%, transparent); }
+/* the price bar is the page's one always-dark strip: it keeps its own colors */
+html.lb-dim .s2-bar { --s2-ink: #1E1A16; --s2-cream: #F7F2EA; --s2-card: #FFFDF9; --s2-muted: #5E554B; --s2-line: #E4DACB; --s2-brass-text: #6B4F24; --ink: #1E1A16; --cream: #F7F2EA; --charcoal: #2c2c2a; --warm-white: #f7f4ef; }
+/* text that was a fixed dark color follows the page's own text colors */
+html.lb-dim :is(.s2-line-intro, .s2-note-box p, .s2-estimate-text, .s2-estimate-summary, .s2-checks li.done) { color: var(--s2-muted); }
+/* where the dark ink is a fill under white text (chosen chips, tabs, step numbers), the text becomes the page color, so it stays readable both ways */
+html.lb-night :is(.s2-chip.on, .s2-tab[aria-selected="true"], .s2-stage-tab.on .s2-stage-num, .pv-btn, .pv-tabs [role="tab"].on, .pv-ctl-btn.on, .s2-frac-opt:hover, .s2-btn-line:hover, .s2-btn-outline:hover, .s2-btn-more:hover) { color: var(--s2-cream); }
+html.lb-night .s2-stage-tab.done:not(.on) .s2-stage-num, html.lb-night .s2-fold-mark.is-done { background: var(--s2-brass-text); border-color: var(--s2-brass-text); color: var(--s2-cream); }
+/* in a dark room the chosen choices glow softly, like light catching them */
+html.lb-night :is(.s2-card.on, .s2-sw.on .s2-sw-img) { box-shadow: 0 0 0 1px var(--s2-ink), 0 0 22px -6px color-mix(in srgb, var(--s2-brass-text) 70%, transparent); }
+html.lb-night .s2-line-title, html.lb-night .s2-tier-name { text-shadow: 0 0 18px color-mix(in srgb, var(--s2-brass-text) 35%, transparent); }
+html.lb-night input, html.lb-night select, html.lb-night textarea { background: var(--s2-card); color: var(--s2-ink); border-color: var(--s2-line); }

@@ -6,6 +6,8 @@ import { pickByRole } from './lib/lineSelection.js';
 import { ROLLER_MODE_INFO, ROLLER_FAMILY_INFO, ROLLER_FAMILY_CARD, ROLLER_PRIVACY_NOTE } from './data/optionInfo.js';
 import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { BOTTOM_WRAPS } from './lib/choices.js';
+import { getSwatch, swatchesFor } from './data/swatchData.js';
+import { makePick } from './components/SwatchPicker.jsx';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
 const FAMILY_ORDER = ['solar', 'screen-view', 'blackout'];
@@ -42,6 +44,24 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const double = mode === 'double-stack';
   const c = { mode, front: front.pick, back: back.pick, wrap, bottomWrap };
 
+  // Double-stack starts as the usual pair, two different fabrics: a light fabric in front (the color already chosen, if it isn't blackout) and a
+  // blackout behind it, in the nearest color the blackout range has. Both can be changed; back to Single keeps the front shade.
+  const chooseMode = (m) => {
+    if (m === mode) return;
+    setMode(m);
+    if (m !== 'double-stack') { setFront((s) => ({ ...s, pick: s.pick ? { ...s.pick, role: null } : null })); return; }
+    const like = (family, near, avoid) => {
+      const list = swatchesFor('roller', family).filter((x) => x.id !== avoid);
+      return list.find((x) => near && x.colorFamily === near) || list.find((x) => x.colorFamily === 'White' || x.colorFamily === 'Cream/Ivory') || list[0] || null;
+    };
+    const cur = front.pick ? getSwatch(front.pick.swatchId, front.pick.fabricId) : null;
+    const frontFam = front.family === 'blackout' ? 'solar' : front.family;
+    const f = cur && cur.family === frontFam ? cur : like(frontFam, cur?.colorFamily);
+    const b = like('blackout', f?.colorFamily, cur?.id);
+    setFront({ family: frontFam, pick: f ? makePick(f, 'Front shade') : null });
+    setBack({ family: 'blackout', pick: b ? makePick(b, 'Back shade') : null });
+  };
+
   const shadeBlock = (st, setSt, role) => (
     <>
       <FabricType label={role ? `${role} fabric type` : 'Fabric type'} value={st.family} onChange={(f) => setSt({ family: f, pick: null })} />
@@ -55,9 +75,9 @@ export default function RollerPage({ line, navigate, edit = null }) {
       title: 'One shade or two', done: true, summary: double ? 'Double-stack' : 'Single',
       node: (
         <>
-          <Cards label="Single or double-stack" value={mode} onChange={(m) => { setMode(m); setFront((s) => ({ ...s, pick: null })); setBack((s) => ({ ...s, pick: null })); }}
+          <Cards label="Single or double-stack" value={mode} onChange={chooseMode}
             options={line.modes.map((m) => ({ id: m, label: m === 'single' ? 'Single' : 'Double-stack', desc: ROLLER_MODE_INFO[m].desc, img: ROLLER_MODE_INFO[m].img }))} />
-          {double && <p className="s2-step-hint s2-need">Double-stack needs two colors, one for the front shade and one for the back. Your price appears once both are chosen.</p>}
+          {double && <p className="s2-step-hint s2-need">Two fabrics on one window: we've started you with a light fabric in front and a blackout behind it. Change either one below.</p>}
         </>
       ),
     },

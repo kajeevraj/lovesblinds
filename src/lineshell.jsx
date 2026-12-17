@@ -32,6 +32,8 @@ import { useSizeLimits, limitLineFor } from './lib/sizeLimits.js';
 import { checkSize, clampQty, TYPO_TEXT } from './lib/limits.js';
 import { Footer } from './customer.jsx';
 import { DEFAULT_SIZE, SwatchPriceContext } from './lib/swatchPrices.js';
+import { blockOf, darknessOf, setShadeDarkness } from './lib/shadeTheme.js';
+import { getSwatch } from './data/swatchData.js';
 
 // The 3D preview (three.js) is its own chunk, fetched after the page is up; the style photo shows until it is ready (or for good without WebGL).
 import ShadeImage from './room/ShadeImage.jsx';
@@ -113,33 +115,15 @@ function FoldStep({ n, fold, title, hint, summary, done, open, onToggle, childre
   );
 }
 
-// Which step of a stage is open: at first the first one not done yet (or `initial`: null = all folded); tapping a step opens it (and folds the
-// open one). When the open step's choice changes and it is done, the next step opens by itself, unless the step says noAuto (typing a size, or
-// a step with several choices inside).
-function useFolds(items, initial = undefined) {
-  const [open, setOpen] = useState(() => (initial !== undefined ? initial : (items.find((i) => !i.done) || items[0])?.key ?? null));
-  const prev = useRef(null);
-  const sig = items.map((i) => `${i.key}=${i.summary ?? ''}|${i.done ? 1 : 0}`).join('~');
-  useEffect(() => {
-    const before = prev.current;
-    prev.current = Object.fromEntries(items.map((i) => [i.key, i.summary ?? null]));
-    if (!before) return undefined;
-    const idx = items.findIndex((i) => i.key === open);
-    const cur = items[idx];
-    if (!cur || cur.noAuto || !cur.done || before[cur.key] === undefined || before[cur.key] === (cur.summary ?? null)) return undefined;
-    const next = items[idx + 1]?.key ?? null;
-    const t = setTimeout(() => {
-      setOpen(next);
-      requestAnimationFrame(() => {
-        // the folded step got shorter, so bring the next one (or, after the last, the one just folded) back into view
-        const el = document.querySelector(`[data-fold="${CSS.escape(next ?? cur.key)}"]`);
-        const top = el ? el.getBoundingClientRect().top : 0;
-        if (el && (top < 80 || top > window.innerHeight * 0.6)) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }, 450);
-    return () => clearTimeout(t);
-  }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { open, toggle: (key) => setOpen((o) => (o === key ? null : key)) };
+// Which steps of a stage are folded. Every step starts open (or, while editing an item, folded to its summary line), and only the customer
+// folds or opens one: choosing an option never moves the page, so options can be tried and compared freely (KAJ, Dec 17 2026).
+function useFolds(keys, startFolded = false) {
+  const [folded, setFolded] = useState(() => new Set(startFolded ? keys : []));
+  return {
+    isOpen: (key) => !folded.has(key),
+    toggle: (key) => setFolded((f) => { const n = new Set(f); if (n.has(key)) n.delete(key); else n.add(key); return n; }),
+    open: (key) => setFolded((f) => { if (!f.has(key)) return f; const n = new Set(f); n.delete(key); return n; }),
+  };
 }
 
 // The button at the end of a stage, with a quiet line under it when something in that stage is still open (moving on is never blocked).
@@ -245,6 +229,15 @@ export default function LineShell({
   const ctlKnown = ctlIds.map((id) => ctlPrices[id]).filter((p) => p != null);
   const ctlLow = ctlKnown.length === ctlIds.length && ctlIds.length > 1 && Math.max(...ctlKnown) - Math.min(...ctlKnown) >= 1 ? Math.min(...ctlKnown) : null;
   const ctlTag = (id) => (ctlLow == null ? null : ctlPrices[id] - ctlLow >= 1 ? `+$${Math.round(ctlPrices[id] - ctlLow)}` : 'Included');
+  // The page dims as the shade in the picture comes down, by how much light its fabric keeps out (a blackout all the way down: a dark room)
+  const [cover, setCover] = useState(null);
+  const darkness = !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
+    const pk = preview.picks?.[sg.i];
+    const sw = pk ? getSwatch(pk.swatchId, pk.fabricId) : null;
+    return { from: sg.from, to: sg.to, block: pk ? blockOf(preview.kind, sw || pk, { lining: preview.lining, open: sg.open }) : 0 };     // the sample shown before a color is picked doesn't dim the page
+  }));
+  useEffect(() => { setShadeDarkness(darkness); }, [darkness]);
+  useEffect(() => () => setShadeDarkness(0), []);
   const [remoteLit, setRemoteLit] = useState(null);
   const flashRemote = (id) => { setRemoteLit(id); setTimeout(() => setRemoteLit((l) => (l === id ? null : l)), 320); };
   // a section that offers fewer choices (regular Curtains: manual only, no motor yet) resets a choice it does not have
@@ -367,12 +360,8 @@ export default function LineShell({
   const controlName = mechName(line.id, mech, mechObj?.name, selection);
   const controlTag = ctlTag(usesDrive(line.id) ? drive.movement : mech);
   const controlSummary = [controlName, controlTag && controlTag !== 'Included' ? controlTag : null].filter(Boolean).join(' · ');
-  const designFolds = useFolds(designSteps.filter((st) => st.done !== undefined).map((st) => ({ key: st.title, done: st.done, summary: st.summary })));
-  const fitFolds = useFolds([
-    { key: 'Size', done: sized && !tooSmall, summary: null, noAuto: true },
-    ...(!hideMount ? [{ key: 'Mount', done: true, summary: mountObj?.name }] : []),
-    ...(!hideControl ? [{ key: controlTitle, done: true, summary: controlSummary, noAuto: true }] : []),
-  ], edit ? null : undefined);
+  const designFolds = useFolds(designSteps.map((st) => st.title), !!edit);
+  const fitFolds = useFolds(['Size', 'Mount', controlTitle], !!edit);
   const stageDone = [optionsReady, sized && !tooSmall, false];
   const extrasShown = Object.keys(chosen).some((key) => key !== 'bottomWrap');
   const extrasSummary = extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ');
@@ -409,7 +398,7 @@ export default function LineShell({
                   <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
                     mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
                     extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                    fallback={null} />
+                    fallback={null} onCover={setCover} />
                 </div>
               ) : <Gallery photos={photos} photoNote={photoNote} chip={chip} />}
             </div>
@@ -442,28 +431,27 @@ export default function LineShell({
               <div className="s2-stage" hidden={stage !== 0}>
                 {designSteps.map((st) => (st.done === undefined
                   ? <Step key={st.title} n={++k} title={st.title} hint={st.hint}>{st.node}</Step>
-                  : <FoldStep key={st.title} n={++k} fold={st.title} title={st.title} hint={st.hint} summary={st.summary} done={st.done} open={designFolds.open === st.title} onToggle={() => designFolds.toggle(st.title)}>{st.node}</FoldStep>))}
+                  : <FoldStep key={st.title} n={++k} fold={st.title} title={st.title} hint={st.hint} summary={st.summary} done={st.done} open={designFolds.isOpen(st.title)} onToggle={() => designFolds.toggle(st.title)}>{st.node}</FoldStep>))}
                 <StageNext label="Next: Size & fit" note={!optionsReady ? `Still to choose: ${colorNeeds.replace(/^Pick (a |an )?/, '').toLowerCase()}` : null} onClick={() => setStage(1)} />
               </div>
 
               {/* 2. Size & fit: size, mount, how it moves (with its motor choices and the "+$X" each adds), then the small finishing choices folded away */}
               <div className="s2-stage" hidden={stage !== 1}>
-                <FoldStep n={(k = 1)} fold="Size" title="Size" summary={sized ? `${formatInches(width)} × ${formatInches(height)} in` : null} done={sized && !tooSmall} open={fitFolds.open === 'Size'} onToggle={() => fitFolds.toggle('Size')}
+                <FoldStep n={(k = 1)} fold="Size" title="Size" summary={sized ? `${formatInches(width)} × ${formatInches(height)} in` : null} done={sized && !tooSmall} open={fitFolds.isOpen('Size')} onToggle={() => fitFolds.toggle('Size')}
                   hint={<>{sizeHint ? `${sizeHint} ` : ''}Not sure? <a href="/measure" onClick={(e) => { e.preventDefault(); navigate('measure'); }}>See how to measure</a>.</>}>
                   <SizeFields size={size} onChange={setSize} />
                   {tooSmall && <p className="s2-size-msg is-error" role="alert">{chk.tooSmall.map((t) => <span key={t.dim}>{t.text} </span>)}Please enter a larger size.</p>}
                   {chk.typo && <p className="s2-size-msg is-warn" role="status">{TYPO_TEXT}</p>}
-                  {!sized && <button type="button" className="s2-link s2-fold-skip" onClick={() => fitFolds.toggle(hideMount ? controlTitle : 'Mount')}>I'll add my size later</button>}
                 </FoldStep>
 
                 {!hideMount && (
-                  <FoldStep n={++k} fold="Mount" title="Mount" summary={mountObj?.name} done open={fitFolds.open === 'Mount'} onToggle={() => fitFolds.toggle('Mount')}>
+                  <FoldStep n={++k} fold="Mount" title="Mount" summary={mountObj?.name} done open={fitFolds.isOpen('Mount')} onToggle={() => fitFolds.toggle('Mount')}>
                     <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
                   </FoldStep>
                 )}
 
                 {!hideControl && (
-                  <FoldStep n={++k} fold={controlTitle} title={controlTitle} summary={controlSummary} done open={fitFolds.open === controlTitle} onToggle={() => fitFolds.toggle(controlTitle)}>
+                  <FoldStep n={++k} fold={controlTitle} title={controlTitle} summary={controlSummary} done open={fitFolds.isOpen(controlTitle)} onToggle={() => fitFolds.toggle(controlTitle)}>
                     <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                       options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
                         id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
