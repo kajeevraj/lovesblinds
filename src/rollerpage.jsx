@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FAMILY_LABELS } from './lib/selection.js';
 import { startFor } from './lib/drafts.js';
-import { wantedFamily } from './lib/wantedFamily.js';
+import { wantedFamily, forgetWantedFamily } from './lib/wantedFamily.js';
 import { pickByRole } from './lib/lineSelection.js';
+import { useLineCatalog } from './lib/useCatalog.js';
 import { ROLLER_MODE_INFO, ROLLER_FAMILY_INFO, ROLLER_FAMILY_CARD, ROLLER_PRIVACY_NOTE } from './data/optionInfo.js';
 import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { BOTTOM_WRAPS } from './lib/choices.js';
@@ -33,7 +34,8 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const sel = start?.selection;
   const shade = (pk, fam) => ({ family: pk?.family || fam || 'solar', pick: pk || null });
   // a link can ask for a fabric type (?fabric=blackout from every "blackout" link on the site): it wins over an older unfinished shade
-  const asked = edit ? null : wantedFamily(FAMILY_ORDER);
+  const [asked] = useState(() => (edit ? null : wantedFamily(FAMILY_ORDER)));
+  useEffect(() => { forgetWantedFamily(); }, []);
   const [mode, setMode] = useState(sel?.mode || 'single');
   const [front, setFront] = useState(() => {
     const st = shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily);
@@ -44,6 +46,21 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const [bottomWrap, setBottomWrap] = useState(sel?.extras?.bottomWrap || 'wrapped');
   const double = mode === 'double-stack';
   const c = { mode, front: front.pick, back: back.pick, wrap, bottomWrap };
+
+  // Switching fabric type: the shade moves to that type's nearest color, and comes back to the customer's own color if they return to a type
+  // they had already picked from. A pick that doesn't belong to its shade's type (an old saved shade, a link) is moved the same way.
+  const lastPick = useRef({});
+  const setType = (setSt, role) => (f) => setSt((s) => {
+    if (s.pick) lastPick.current[`${role || 'single'}|${s.family}`] = s.pick;
+    const back = lastPick.current[`${role || 'single'}|${f}`];
+    return { family: f, pick: back ? { ...back, role: role || null } : s.pick ? pickInFamily('roller', f, s.pick, role || null) : null };
+  });
+  const catalog = useLineCatalog('roller');
+  useEffect(() => {
+    if (catalog.status !== 'ready') return;
+    const fix = (s) => { const sw = s.pick ? getSwatch(s.pick.swatchId, s.pick.fabricId) : null; return sw && sw.family && sw.family !== s.family ? { ...s, pick: pickInFamily('roller', s.family, s.pick) } : s; };
+    setFront((s) => fix(s)); setBack((s) => fix(s));
+  }, [catalog.status, front.family, back.family, front.pick?.swatchId, back.pick?.swatchId]);
 
   // Double-stack starts as the usual pair, two different fabrics: a light fabric in front (the color already chosen, if it isn't blackout) and a
   // blackout behind it, in the nearest color the blackout range has. Both can be changed; back to Single keeps the front shade.
@@ -62,7 +79,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
 
   const shadeBlock = (st, setSt, role) => (
     <>
-      <FabricType label={role ? `${role} fabric type` : 'Fabric type'} value={st.family} onChange={(f) => setSt((s) => ({ family: f, pick: s.pick ? pickInFamily('roller', f, s.pick, role || null) : null }))} />
+      <FabricType label={role ? `${role} fabric type` : 'Fabric type'} value={st.family} onChange={setType(setSt, role)} />
       <ColorStep key={`${role}-${st.family}`} id={`c-${role || 'single'}`} lineKey="roller" family={st.family} role={role}
         value={st.pick} onChange={(pick) => setSt({ ...st, pick })} />
     </>
