@@ -2327,3 +2327,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-nav-helps { position: absolute; right: 16px; top: 0; bottom: 0; align-items: center; }
 @media (max-width: 1180px) { .lb-nav-helps { display: none; } }
 @media (max-width: 900px) { .lb-nav-cats-inner { display: block; } }
+/* a zebra: the back layer and the front layer are separate cloths that slip past each other (see zebraLayers in ShadeImage.jsx); the front one's sheer bands let the back one show */
+.si-zl { background-image: none; }
+.si-zl::after, .si-zb::after { display: none; }
+.si-zb { z-index: 0; } .si-zl { z-index: 1; }
