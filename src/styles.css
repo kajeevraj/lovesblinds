@@ -2327,3 +2327,8 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-nav-helps { position: absolute; right: 16px; top: 0; bottom: 0; align-items: center; }
 @media (max-width: 1180px) { .lb-nav-helps { display: none; } }
 @media (max-width: 900px) { .lb-nav-cats-inner { display: block; } }
+
+/* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in */
+.si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.28) 91%, rgba(0,0,0,0) 100%); }
+.si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }
+.si-k-roman::after { bottom: var(--full, 0px); height: var(--part, 0px); background: var(--fold) 0 0 / 100% 100% no-repeat; opacity: var(--pf, 0); }
