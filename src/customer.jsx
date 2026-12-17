@@ -118,7 +118,7 @@ export function Footer({ navigate, hideMessage = false }) {
       <div className="s2-wrap s2-footer-inner">
         <div className="s2-footer-brand">
           <div className="s2-footer-name">Love's Blinds</div>
-          <div className="s2-footer-text">Custom made-to-measure window treatments, <strong>shipped worldwide</strong>.</div>
+          <div className="s2-footer-text">Custom shades and curtains, cut to your exact window, <strong>shipped worldwide</strong>.</div>
         </div>
         <nav className="s2-footer-col" aria-label="Shop by style">
           <div className="s2-footer-head">Shop</div>
@@ -245,6 +245,48 @@ const FAQ = [
   ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
 
+// The hero photo: pick a style and the room changes to it, with its real starting price. Cycles by itself until the visitor picks one.
+const SHOW = [
+  { slug: "roller", photo: "hero-roller", name: "Roller", alt: "A bright kitchen with a roller shade at the window" },
+  { slug: "zebra", photo: "hero-zebra", name: "Zebra", alt: "A home office with a zebra shade at the window" },
+  { slug: "shangri-la", photo: "hero-shangrila", name: "Shangri-La", alt: "A bedroom with a Shangri-La shade at the window" },
+  { slug: "roman", photo: "hero-roman", name: "Roman", alt: "A dining room with a Roman shade at the window" },
+  { slug: "cellular", photo: "hero-cellular", name: "Cellular", alt: "A room with a cellular shade at the window" },
+  { slug: "drapery", photo: "hero-drapery", name: "Drapery", alt: "A bedroom with sheer curtains at the window" },
+];
+function HeroShowcase({ navigate }) {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)) return undefined;
+    const t = setInterval(() => setI((n) => (n + 1) % SHOW.length), 4500);
+    return () => clearInterval(t);
+  }, [auto]);
+  const line = activeLines().find((l) => l.slug === SHOW[i].slug);
+  const path = `/products/${SHOW[i].slug}`;
+  return (
+    <figure className="s3-hero-photo hs">
+      {SHOW.map((s, n) => (
+        <span key={s.slug} className={`hs-slide${n === i ? " on" : ""}`} aria-hidden={n !== i}>
+          <SitePhoto name={s.photo} alt={n === i ? s.alt : ""} sizes="(min-width: 960px) 55vw, 100vw" eager={n === 0} />
+        </span>
+      ))}
+      <figcaption className="hs-bar">
+        <a className="hs-cta" href={path} onClick={linkTo(navigate, path)}>
+          <strong>{SHOW[i].name}</strong>
+          {line && <StartPrice lineId={line.id} />}
+          <ArrowRight size={16} />
+        </a>
+        <span className="hs-chips" role="group" aria-label="Choose a style">
+          {SHOW.map((s, n) => (
+            <button key={s.slug} type="button" className={n === i ? "on" : ""} aria-pressed={n === i} onClick={() => { setAuto(false); setI(n); }}>{s.name}</button>
+          ))}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function HomePage({ navigate }) {
   const toPrice = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
@@ -252,15 +294,13 @@ export function HomePage({ navigate }) {
       <section className="s3-hero" aria-labelledby="hero-title">
         <div className="s3-hero-copy">
           <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
-          <p className="s3-lede">Type your size and see every style priced at once. No call, no waiting.</p>
+          <p className="s3-lede">Pick a style, choose a color, enter your size. See your price before you send a thing.</p>
           <div className="s3-actions">
             <a className="s2-btn s2-btn-brass" href="#products" onClick={toPrice}>Build my shade</a>
             <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
         </div>
-        <figure className="s3-hero-photo">
-          <SitePhoto name="hero-living" alt="A bright living room with a cream roller shade pulled halfway down the window" sizes="(min-width: 960px) 55vw, 100vw" eager />
-        </figure>
+        <HeroShowcase navigate={navigate} />
       </section>
       <ul className="lb-trust lb-trust-icons" aria-label="What every order includes">
         {TRUST.map(([t, d], i) => <li key={t}>{ICONS[TRUST_ICONS[i]]}<span><strong>{t}</strong>{d ? <span>{d}</span> : null}</span></li>)}
@@ -288,7 +328,7 @@ export function HomePage({ navigate }) {
                 <strong>{b.title}</strong>
                 <span className="lb-band-line">{b.text}</span>
                 {line && <StartPrice lineId={line.id} />}
-                <span className="s2-btn s2-btn-brass lb-band-btn">Build yours</span>
+                <span className="s2-btn s2-btn-brass lb-band-btn">Build my shade</span>
               </span>
             </a>
           );
