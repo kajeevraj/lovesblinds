@@ -1458,7 +1458,7 @@ a.s2-link, button.s2-link { display: inline-flex; align-items: center; }
 @media (max-width: 959px) {
   /* phone: the preview comes first and stays under the top of the screen while you work through the steps. One size that never changes by itself, so
      nothing jumps under a finger; a button folds it away. */
-  .s2-line-photo.has-preview { position: sticky; top: 0; z-index: 12; background: var(--s2-cream); margin: 0 -16px; padding: 4px 16px 8px; border-bottom: 1px solid var(--s2-line); }
+  .s2-line-photo.has-preview { position: sticky; top: var(--s2-nav-h, 102px); z-index: 12; background: var(--s2-cream); margin: 0 -16px; padding: 4px 16px 8px; border-bottom: 1px solid var(--s2-line); }
   .has-preview .pv-stage { aspect-ratio: auto; height: min(75vw, 40vh); min-height: 220px; max-height: none; }        /* about 4:3, never more than 40% of the screen */
   .has-preview .pv-stage.pv-room { height: auto; min-height: 0; }                                                          /* the room view takes the height its own crop needs */
   .has-preview .pv-tabs { margin-bottom: 4px; }
@@ -1470,7 +1470,7 @@ a.s2-link, button.s2-link { display: inline-flex; align-items: center; }
   .has-preview .pv-slide:focus-within { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .has-preview.collapsed .pv-wrap, .has-preview.collapsed .s2-photo-frame, .has-preview.collapsed .s2-gallery, .has-preview.collapsed .s2-photo-note { display: none; }
   .has-preview.collapsed .pv-tabs { margin-bottom: 0; }
-  .s2-line-steps :is(.s2-step, input, button, a, textarea, .s2-sw-cell, .s2-swgrid, .s2-swprev) { scroll-margin-top: calc(var(--pv-strip, 42vh) + 12px); scroll-margin-bottom: 96px; }      /* focus and scrolling land clear of the strip (its current height) and the price bar */
+  .s2-line-steps :is(.s2-step, input, button, a, textarea, .s2-sw-cell, .s2-swgrid, .s2-swprev) { scroll-margin-top: calc(var(--pv-strip, 42vh) + var(--s2-nav-h, 102px) + 12px); scroll-margin-bottom: 96px; }      /* focus and scrolling land clear of the strip (its current height) and the price bar */
 }
 @media (max-width: 959px) and (orientation: landscape) and (max-height: 520px) {
   /* a landscape phone: the preview on the left (it stays in view), the steps on the right */
@@ -1479,7 +1479,7 @@ a.s2-link, button.s2-link { display: inline-flex; align-items: center; }
   .has-preview .pv-stage { height: calc(100vh - 150px); }
   .has-preview .pv-collapse { display: none; }
   .s2-line-steps { flex: 1 1 auto; }
-  .s2-line-steps :is(.s2-step, input, button, a, textarea, .s2-sw-cell) { scroll-margin-top: 16px; }
+  .s2-line-steps :is(.s2-step, input, button, a, textarea, .s2-sw-cell) { scroll-margin-top: 128px; }
 }
 
 /* Notes and toasts on a page with a preview: bottom right, small, so they never cover the 3D view (which is on the left, or at the top on a phone) */
@@ -2051,7 +2051,8 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 }
 @media (min-width: 960px) {
   .s2-line-grid { flex-wrap: nowrap; gap: 72px; }
-  .s2-line-photo { flex: 0 0 46%; top: 24px; }
+  .s2-line-photo { flex: 0 0 46%; top: 128px; }          /* below the two-row sticky header, so the top of the picture (the cassette) is never hidden */
+  .s2-line-photo .pv-stage.si-stage { max-height: calc(100vh - 230px); margin: 0 auto; }
   .s2-line-steps { flex: 1 1 0; max-width: 620px; }
 }
 
@@ -2274,7 +2275,7 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .s2-bar-basis { font-weight: 400; color: var(--s2-muted); font-size: .85em; }
 
 @media (max-width: 959px) {
-  .s2-stages { position: relative; scroll-margin-top: calc(var(--pv-strip, 42vh) + 8px); }
+  .s2-stages { position: relative; scroll-margin-top: calc(var(--pv-strip, 42vh) + var(--s2-nav-h, 102px) + 8px); }
   .s2-stage-tab button { flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; padding: 6px 2px 10px; }
   .s2-stage-next .s2-btn { width: 100%; }
   .s2-line-steps { gap: 24px; }
@@ -2419,3 +2420,19 @@ html.lb-dim :is(input, textarea)::placeholder { color: var(--s2-muted); opacity:
 .si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.28) 91%, rgba(0,0,0,0) 100%); }
 .si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }
 .si-k-roman::after { bottom: var(--full, 0px); height: var(--part, 0px); background: var(--fold) 0 0 / 100% 100% no-repeat; opacity: var(--pf, 0); }
+/* ---- The picture follows the option being chosen (builder): .si-cam glides in on that part; parts can be tapped to open their option ---- */
+.si-cam { inset: 0; transform-origin: 0 0; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.si-cam > * { position: absolute; }
+.si-stage:not(.zoomed) .si-cam { transition-duration: .35s; }
+.si-stage.zoomed .si-dim { opacity: 0; }
+.si-dim { transition: opacity .25s ease; }
+.si-tag { left: 12px; top: 12px; z-index: 7; max-width: calc(100% - 90px); padding: 7px 12px; border-radius: 99px; background: rgba(255, 253, 249, .94); color: #1E1A16; font: 600 12px/1.2 "Montserrat", sans-serif; letter-spacing: .02em; box-shadow: 0 4px 14px -6px rgba(40, 30, 15, .45); animation: si-tag-in .35s ease both; pointer-events: none; }
+@keyframes si-tag-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.si-hot { z-index: 4; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.si-hot:hover, .si-hot:focus-visible { outline: 2px solid rgba(201, 154, 74, .9); outline-offset: 1px; box-shadow: 0 0 0 6px rgba(201, 154, 74, .16); }
+.si-hot-frame { z-index: 0; }
+/* the part being chosen glows softly, the way a showroom light picks it out */
+.si-stage.focus-head .si-head, .si-stage.focus-control :is(.si-motor, .si-chain-loop), .si-stage.focus-bar .si-bar, .si-stage.focus-frame .si-casing { box-shadow: 0 0 0 2px rgba(201, 154, 74, .85), 0 0 18px 2px rgba(201, 154, 74, .35); transition: box-shadow .3s ease; }
+@media (prefers-reduced-motion: reduce) { .si-cam { transition: none; } }
+.s2-flash { animation: s2-flash 1.4s ease; }
+@keyframes s2-flash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 3px rgba(201, 154, 74, .45); } }

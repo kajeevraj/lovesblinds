@@ -55,7 +55,7 @@ function layoutFor(W, H, wi, hi, kind, outside) {
   return { s, ow, oh, c, sill, open: { x: ox, y: oy, w: ow * s, h: oh * s }, shade: { x: ox + sx * s, y: oy + sy * s, w: wi * s, h: hi * s }, curtain };
 }
 
-export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null, onCover = null }) {
+export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null, onCover = null, focus = null, focusLabel = null, onPart = null, hotParts = [] }) {
   const hubPrice = useHubPrice();
   // the photo color of each picked color that has no cut tile (read once per color, as the picker does)
   const [seen, setSeen] = useState({});
@@ -320,9 +320,32 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
     </div>
   );
 
+  // The picture follows the option being chosen (builder thread): it glides in on that part of the shade (the cassette end, the chain or
+  // motor end, a corner of the window frame for the mount, the bottom rail), and the parts can be tapped to open their option.
+  const cam = (() => {
+    if (!g || !focus || g.curtain || !S) return null;
+    const right = endSide === 'right';
+    const r = focus === 'head' ? { x: right ? S.x + S.w * 0.4 : S.x - 24, y: Math.min(S.y, o.y - g.c * g.s) - 24, w: S.w * 0.6 + 24, h: headH + 150 }
+      : focus === 'control' ? (withRemote ? { x: right ? S.x + S.w * 0.4 : S.x - 20, y: S.y - 18, w: S.w * 0.6 + 20, h: Math.max(170, S.h * 0.5) }
+        : { x: right ? S.x + S.w - 120 : S.x - 50, y: S.y - 18, w: 170, h: Math.min(S.h * 0.8, 340) })
+        : focus === 'frame' ? { x: o.x - g.c * g.s - 34, y: o.y - g.c * g.s - 34, w: 210, h: 180 }
+          : focus === 'bar' ? { x: S.x - 24, y: S.y + clothBottom - 80, w: S.w * 0.55, h: 130 }
+            : null;
+    if (!r) return null;
+    const sc = clampN(Math.min(box.w / r.w, box.h / r.h) * 0.9, 1, 1.9);
+    if (sc < 1.06) return null;
+    const tx = clampN(box.w / 2 - sc * (r.x + r.w / 2), box.w * (1 - sc), 0), ty = clampN(box.h / 2 - sc * (r.y + r.h / 2), box.h * (1 - sc), 0);
+    return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+  })();
+  const hot = (part, label, st) => (onPart && hotParts.includes(part)
+    ? <button key={part} type="button" className={`si-hot si-hot-${part}`} style={st} aria-label={label} title={label} onClick={(e) => { e.stopPropagation(); onPart(part); }} /> : null);
+  const hotHead = g && S && !g.curtain ? hot('head', 'Change the top of the shade', { left: px(S.x - 4), top: px(S.y - 4), width: px(S.w + 8), height: px(headH + 8) }) : null;
+  const hotFrame = g && S && !g.curtain ? hot('frame', 'Change how it mounts', { left: px(o.x - g.c * g.s - 6), top: px(o.y - g.c * g.s - 6), width: px(o.w + 2 * g.c * g.s + 12), height: px(o.h + 2 * g.c * g.s + 12) }) : null;   // under the shade: only the frame around it takes the tap
+
   return (
     <div className="pv">
-      <div className={`pv-stage ready si-stage${shown ? ' in' : ''}`} ref={ref} role="group" aria-label={`Your ${kind === 'curtains' ? 'curtains' : kind === 'dream' ? 'Dream Curtains' : `${kind} shade`}${w && h ? `, ${formatInches(w)} by ${formatInches(h)} inches` : ''}`}>
+      <div className={`pv-stage ready si-stage${shown ? ' in' : ''}${cam ? ` zoomed focus-${focus}` : ''}`} ref={ref} role="group" aria-label={`Your ${kind === 'curtains' ? 'curtains' : kind === 'dream' ? 'Dream Curtains' : `${kind} shade`}${w && h ? `, ${formatInches(w)} by ${formatInches(h)} inches` : ''}`}>
+        <div className="si-cam" style={{ transform: cam || 'none' }}>
         <div className="si-wall" />
         <div className="si-fallback" aria-hidden={!!g}>{!g && fallback}</div>
         {g && (
@@ -330,7 +353,13 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             <i className="si-sill" style={{ left: px(o.x - g.c * g.s - 1.4 * g.s), top: px(o.y + o.h + g.c * g.s - 0.2 * g.s), width: px(o.w + 2 * g.c * g.s + 2.8 * g.s), height: px(g.sill * g.s) }} />
             <i className="si-casing" style={{ left: px(o.x - g.c * g.s), top: px(o.y - g.c * g.s), width: px(o.w + 2 * g.c * g.s), height: px(o.h + 2 * g.c * g.s), borderWidth: px(g.c * g.s) }} />
             <i className="si-glass" style={{ left: px(o.x), top: px(o.y), width: px(o.w), height: px(o.h) }} />
-            {shadeBody}{curtainBody}
+            {hotFrame}{shadeBody}{curtainBody}{hotHead}
+          </>
+        )}
+        </div>
+        {g && (
+          <>
+            {focusLabel && cam && <span className="si-tag" aria-live="polite">{focusLabel}</span>}
             {withRemote && !g.curtain && <HandRemote type={remoteType} lit={lit} onPress={press} shades={many ? ['Front shade', 'Back shade'] : null} upperLabel={dayNight ? 'Middle rail' : null} />}
             {w && h && (
               <>

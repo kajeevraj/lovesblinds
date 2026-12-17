@@ -97,11 +97,26 @@ export const MOUNT_PICTURES = {
 };
 
 // Top cover choices, for Roller and Zebra ("No fabric wrap" is the supplier's deduction, applied to cost before the markup).
+// Small drawings for the top cover and bottom rail cards: the top (or bottom) of a shade, its rail wrapped in the fabric or left plain.
+function RailPic({ at, wrapped }) {
+  const top = at === "top";
+  const rail = top ? { y: 6, h: 14 } : { y: 40, h: 9 };
+  return (
+    <svg className="s2-railpic" width="72" height="56" viewBox="0 0 72 56" fill="none" aria-hidden="true">
+      <defs><pattern id={`s2w-${at}`} width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#D9CCB6" /><path d="M0 4L4 0" stroke="#C3B497" strokeWidth=".8" /></pattern></defs>
+      <rect x="10" y={top ? 18 : 4} width="52" height={top ? 34 : 38} fill="url(#s2w-top)" opacity=".9" />
+      <rect x="8" y={rail.y} width="56" height={rail.h} rx={top ? 3 : 2} fill={wrapped ? `url(#s2w-${at})` : "#F4F1EA"} stroke="#8C8173" strokeWidth="1.2" />
+      {top && !wrapped && <path d="M11 10h50" stroke="#fff" strokeWidth="1.5" opacity=".9" />}
+    </svg>
+  );
+}
 export const COVERS = [
-  { id: "wrapped", label: "Fabric-wrapped cassette", desc: "A neat cover over the roll, wrapped in your fabric." },
-  { id: "none", label: "No fabric wrap", desc: "The cassette stays plain instead of being wrapped in your fabric." },
+  { id: "wrapped", label: "Fabric-wrapped cassette", desc: "A neat cover over the roll, wrapped in your fabric.", picture: <RailPic at="top" wrapped /> },
+  { id: "none", label: "No fabric wrap", desc: "The cassette stays plain instead of being wrapped in your fabric.", picture: <RailPic at="top" /> },
 ];
 export const coverName = (id) => COVERS.find((c) => c.id === id)?.label || null;
+export const railPicture = (id) => <RailPic at="bottom" wrapped={id === 'wrapped'} />;
+
 export function TopCoverStep({ value, onChange }) {
   return <Cards label="Top cover" min={220} value={value} onChange={onChange} options={COVERS} />;
 }

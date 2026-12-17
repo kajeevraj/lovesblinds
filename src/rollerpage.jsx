@@ -5,7 +5,7 @@ import { wantedFamily, forgetWantedFamily } from './lib/wantedFamily.js';
 import { pickByRole } from './lib/lineSelection.js';
 import { useLineCatalog } from './lib/useCatalog.js';
 import { ROLLER_MODE_INFO, ROLLER_FAMILY_INFO, ROLLER_FAMILY_CARD, ROLLER_PRIVACY_NOTE } from './data/optionInfo.js';
-import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
+import { Cards, ColorStep, TopCoverStep, coverName, railPicture } from './components/s2.jsx';
 import { BOTTOM_WRAPS } from './lib/choices.js';
 import { getSwatch, swatchesFor } from './data/swatchData.js';
 import { makePick } from './components/SwatchPicker.jsx';
@@ -109,7 +109,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
     node: <TopCoverStep value={wrap} onChange={setWrap} />,
   }, ...(double ? [{
     title: 'Bottom rail', finish: true, summary: BOTTOM_WRAPS.find((b) => b.id === bottomWrap)?.label, hint: 'The bar along the bottom of each shade.',
-    node: <Cards label="Bottom rail" min={220} value={bottomWrap} onChange={setBottomWrap} options={BOTTOM_WRAPS.map((b) => ({ id: b.id, label: b.label, desc: b.desc }))} />,
+    node: <Cards label="Bottom rail" min={220} value={bottomWrap} onChange={setBottomWrap} options={BOTTOM_WRAPS.map((b) => ({ id: b.id, label: b.label, desc: b.desc, picture: railPicture(b.id) }))} />,
   }] : [])];
 
   return (

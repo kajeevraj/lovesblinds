@@ -98,10 +98,13 @@ const STAGES = ['Design', 'Size & fit', 'Review'];
 
 // One step of a stage that folds to a single line (its name, what is chosen, ✓) when it is not the open one. Only one is open at a time.
 // The content stays mounted while folded, so nothing chosen or typed is lost.
-function FoldStep({ n, fold, title, hint, summary, done, open, onToggle, children }) {
+// which part of the picture an option is about (the picture glides to it while the customer is choosing it)
+const PART_OF = { 'Top cover': 'head', 'Bottom rail': 'bar', Valance: 'head', Headrail: 'head' };
+
+function FoldStep({ n, fold, title, hint, summary, done, open, onToggle, part = null, children }) {
   const id = `s2-fold${useId().replace(/:/g, '')}`;
   return (
-    <section className={`s2-step s2-fold${open ? ' open' : ''}${done ? ' done' : ''}`} data-fold={fold}>
+    <section className={`s2-step s2-fold${open ? ' open' : ''}${done ? ' done' : ''}`} data-fold={fold} data-part={part || undefined}>
       <h2 className="s2-fold-head">
         <button type="button" className="s2-fold-btn" aria-expanded={open} aria-controls={id} onClick={onToggle}>
           <span className="s2-step-title">{n != null && <span className="s2-step-num">{String(n).padStart(2, '0')}</span>}<span className="s2-step-name">{title}</span></span>
@@ -374,6 +377,37 @@ export default function LineShell({
   const controlSummary = [controlName, controlTag && controlTag !== 'Included' ? controlTag : null].filter(Boolean).join(' · ');
   const designFolds = useFolds(designSteps.map((st) => st.title), !!edit);
   const fitFolds = useFolds(['Size', 'Mount', controlTitle], !!edit);
+
+  // The picture follows the option being chosen: a tap or a change inside an option glides the picture in on that part (with a label of what
+  // is chosen), and it eases back out after a few quiet seconds, or as soon as the customer touches the picture to move the shade.
+  const [focus, setFocus] = useState(null);
+  const focusTimer = useRef(0);
+  const focusOn = (part) => {
+    clearTimeout(focusTimer.current);
+    setFocus(part);
+    if (part) focusTimer.current = setTimeout(() => setFocus(null), 4500);
+  };
+  useEffect(() => () => clearTimeout(focusTimer.current), []);
+  const onOptionsClick = (e) => { const el = e.target.closest?.('[data-part]'); if (el) focusOn(el.dataset.part); };
+  const coverStep = finishSteps.find((st) => PART_OF[st.title] === 'head');
+  const barStep = finishSteps.find((st) => PART_OF[st.title] === 'bar');
+  const focusLabel = focus === 'head' ? (coverStep?.summary || null) : focus === 'control' ? controlSummary : focus === 'frame' ? (mountObj?.name || null) : focus === 'bar' ? (barStep?.summary || null) : null;
+  // tapping a part of the picture opens its option on Size & fit and brings it into view
+  const hotParts = [!hideMount && 'frame', (coverStep || !hideControl) && 'head'].filter(Boolean);
+  const openPart = (part) => {
+    const want = part === 'head' && !coverStep ? 'control' : part;
+    setStage(1);
+    if (want === 'frame') fitFolds.open('Mount');
+    if (want === 'control') fitFolds.open(controlTitle);
+    setTimeout(() => {
+      const el = document.querySelector(`.s2-stage:not([hidden]) [data-part="${want}"]`);
+      if (!el) return;
+      const det = el.closest('details'); if (det) det.open = true;
+      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      el.classList.add('s2-flash'); setTimeout(() => el.classList.remove('s2-flash'), 1400);
+    }, 60);
+    focusOn(want);
+  };
   const stageDone = [optionsReady, sized && !tooSmall, false];
   const extrasShown = Object.keys(chosen).some((key) => key !== 'bottomWrap');
   const extrasSummary = extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ');
@@ -406,16 +440,16 @@ export default function LineShell({
                 </div>
               )}
               {preview ? (
-                <div className="pv-wrap">
+                <div className="pv-wrap" onPointerDownCapture={(e) => { if (!e.target.closest('.si-hot')) focusOn(null); }}>
                   <ShadeImage kind={preview.kind} picks={shownPicks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
                     mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
                     extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                    fallback={null} onCover={setCover} />
+                    fallback={null} onCover={setCover} focus={focus} focusLabel={focusLabel} onPart={openPart} hotParts={hotParts} />
                 </div>
               ) : <Gallery photos={photos} photoNote={photoNote} chip={chip} />}
             </div>
 
-            <div className="s2-line-steps">
+            <div className="s2-line-steps" onClickCapture={onOptionsClick}>
               {edit && (
                 <div className="s2-editing" role="status" ref={editingRef}>
                   <span>You’re changing: <strong>{[edit.product.name, edit.roomLabel ? `${edit.roomLabel}${edit.windowLabel ? ` · ${edit.windowLabel}` : ''}` : edit.colorName].filter(Boolean).join(', ')}</strong></span>
@@ -457,13 +491,13 @@ export default function LineShell({
                 </FoldStep>
 
                 {!hideMount && (
-                  <FoldStep n={++k} fold="Mount" title="Mount" summary={mountObj?.name} done open={fitFolds.isOpen('Mount')} onToggle={() => fitFolds.toggle('Mount')}>
+                  <FoldStep n={++k} fold="Mount" title="Mount" part="frame" summary={mountObj?.name} done open={fitFolds.isOpen('Mount')} onToggle={() => fitFolds.toggle('Mount')}>
                     <Cards label="Mount type" min={220} value={mount} onChange={setMount} options={mountOptions} />
                   </FoldStep>
                 )}
 
                 {!hideControl && (
-                  <FoldStep n={++k} fold={controlTitle} title={controlTitle} summary={controlSummary} done open={fitFolds.isOpen(controlTitle)} onToggle={() => fitFolds.toggle(controlTitle)}>
+                  <FoldStep n={++k} fold={controlTitle} title={controlTitle} part="control" summary={controlSummary} done open={fitFolds.isOpen(controlTitle)} onToggle={() => fitFolds.toggle(controlTitle)}>
                     <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                       options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
                         id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
@@ -513,10 +547,10 @@ export default function LineShell({
                 {finishShown && (
                   <MoreOptions title="Finishing details" summary={finishSummary}>
                     {finishSteps.map((st) => (
-                      <div key={st.title} className="s2-more-group"><h3>{st.title}</h3>{st.hint && <p className="s2-step-hint">{st.hint}</p>}{st.node}</div>
+                      <div key={st.title} className="s2-more-group" data-part={PART_OF[st.title] || undefined}><h3>{st.title}</h3>{st.hint && <p className="s2-step-hint">{st.hint}</p>}{st.node}</div>
                     ))}
                 {usesDrive(line.id) && (drive.movement === 'chain' || drive.movement === 'motorized' || drive.movement === 'two-in-one') && (
-                  <div className="s2-more-group"><h3>{drive.movement === 'chain' ? 'Chain side' : 'Motor side'}</h3>
+                  <div className="s2-more-group" data-part="control"><h3>{drive.movement === 'chain' ? 'Chain side' : 'Motor side'}</h3>
                     {sideHint && <p className="s2-step-hint">{sideHint}</p>}
                     <Cards label="Side" min={140} value={drive.side} onChange={(id) => setMech(formatMech(line.id, { ...drive, side: id }))}
                       options={(drive.movement === 'two-in-one' ? ['right'] : Object.keys(SIDE_NAME)).map((id) => ({ id, label: SIDE_NAME[id] }))} />
@@ -524,23 +558,23 @@ export default function LineShell({
                 )}
 
                     {chosen.chainColor && opts.isOn('chain-color', chosen.chainColor) && (
-                      <div className="s2-more-group"><h3>Chain color</h3>
+                      <div className="s2-more-group" data-part="control"><h3>Chain color</h3>
                         <ColorDots label="Chain color" value={chosen.chainColor} onChange={(id) => setExtras((e) => ({ ...e, chainColor: id }))} options={CHAIN_COLORS.filter((x) => opts.isOn('chain-color', x.id))} /></div>
                     )}
                     {chosen.cordColor && (
-                      <div className="s2-more-group"><h3>Cord loop color</h3>
+                      <div className="s2-more-group" data-part="control"><h3>Cord loop color</h3>
                         <ColorDots label="Cord loop color" value={chosen.cordColor} onChange={(id) => setExtras((e) => ({ ...e, cordColor: id }))} options={CORD_LOOP_COLORS.filter((x) => opts.isOn('cord-loop-color', x.id))} /></div>
                     )}
                     {chosen.barColor && (
-                      <div className="s2-more-group"><h3>Bottom bar color</h3>
+                      <div className="s2-more-group" data-part="bar"><h3>Bottom bar color</h3>
                         <ColorDots label="Bottom bar color" value={chosen.barColor} onChange={(id) => setExtras((e) => ({ ...e, barColor: id }))} options={BAR_COLORS.filter((x) => opts.isOn('bar-color', x.id))} /></div>
                     )}
                     {chosen.headColor && (
-                      <div className="s2-more-group"><h3>{HEAD_COLOR_LABEL[line.id]}</h3>
+                      <div className="s2-more-group" data-part="head"><h3>{HEAD_COLOR_LABEL[line.id]}</h3>
                         <ColorDots label={HEAD_COLOR_LABEL[line.id]} value={chosen.headColor} onChange={(id) => setExtras((e) => ({ ...e, headColor: id }))} options={HEAD_COLORS.filter((x) => opts.isOn('head-color', x.id))} /></div>
                     )}
                     {chosen.rollDir && (
-                      <div className="s2-more-group"><h3>Roll direction</h3>
+                      <div className="s2-more-group" data-part="head"><h3>Roll direction</h3>
                         <div className="s2-cards" role="group" aria-label="Roll direction" style={{ '--min': '200px' }}>
                           {ROLL_DIRECTIONS.filter((x) => opts.isOn('roll-direction', x.id)).map((r) => (
                             <button key={r.id} type="button" className={`s2-card with-pic${chosen.rollDir === r.id ? ' on' : ''}`} aria-pressed={chosen.rollDir === r.id} onClick={() => setExtras((e) => ({ ...e, rollDir: r.id }))}>
