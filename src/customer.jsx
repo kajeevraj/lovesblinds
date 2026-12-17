@@ -209,14 +209,6 @@ const BANNERS = [
   { photo: "room-bedroom", slug: "roller", to: "/products/roller?fabric=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
   { photo: "zebra-dining", slug: "zebra", kicker: "Zebra shades", title: "Privacy at dinner, daylight at lunch.", cta: "Shop zebra" },
 ];
-// shop by need: the way people actually start ("I need it dark", "I have a patio door"), each one opens the right builder
-const NEEDS = [
-  { photo: "room-bedroom", to: "/products/roller?fabric=blackout", label: "Room darkening", sub: "Blackout roller shades" },
-  { photo: "solar", to: "/products/roller", label: "Cut the glare", sub: "Solar and screen view" },
-  { photo: "zebra-kitchen", to: "/products/zebra", label: "Privacy with light", sub: "Zebra shades" },
-  { photo: "roller-motorized", to: "/products/roller", label: "Motorized", sub: "Remote, app and smart home" },
-  { photo: "dream-curtains", to: "/products/dream-curtains", label: "Patio doors", sub: "Walk-through sheer curtains" },
-];
 const FAQ = [
   ["What if I measure wrong?", "Follow our measuring guide and we remake it free if it still doesn't fit. That is the Love It Guarantee. We also double-check every size before anything is made."],
   ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
@@ -250,22 +242,6 @@ export function HomePage({ navigate }) {
             <a className="s3-textlink s3-head-link" href="/products" onClick={linkTo(navigate, "/products")}>See all <ArrowRight size={16} /></a>
           </div>
           <LineupGrid lines={activeLines()} navigate={navigate} compact />
-        </div>
-      </section>
-
-      <section className="s3-sec lb-needs" aria-labelledby="needs-title">
-        <div className="s2-wrap">
-          <div className="s3-head"><h2 id="needs-title" className="s3-h2">Shop by what you need</h2></div>
-          <ul className="lb-needs-row">
-            {NEEDS.map((n) => (
-              <li key={n.label}>
-                <a href={n.to} onClick={linkTo(navigate, n.to)}>
-                  <SitePhoto name={n.photo} alt="" sizes="(min-width: 960px) 240px, 46vw" />
-                  <strong>{n.label}</strong><span>{n.sub}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
