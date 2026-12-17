@@ -212,7 +212,7 @@ const STEPS = [
 const TRUST = [
   ["Free shipping on every order", "Already in the price, so no surprise at checkout"],
   ["The Love It Guarantee", "Followed our guide and it doesn't fit? We remake it free"],
-  ["Self-measure or in-person", "In-person measuring in Milwaukee, Chicago and the NC Triangle"],
+  ["Self-measure or in-person", ""],
   ["Written quote in 48 hours", "Then made to your size and shipped in 2-3 weeks"],
 ];
 // two big room photos, each with one reason to buy (the full-width banners the big stores use)
@@ -262,6 +262,10 @@ export function HomePage({ navigate }) {
           <SitePhoto name="hero-living" alt="A bright living room with a cream roller shade pulled halfway down the window" sizes="(min-width: 960px) 55vw, 100vw" eager />
         </figure>
       </section>
+      <ul className="lb-trust lb-trust-icons" aria-label="What every order includes">
+        {TRUST.map(([t, d], i) => <li key={t}>{ICONS[TRUST_ICONS[i]]}<span><strong>{t}</strong>{d ? <span>{d}</span> : null}</span></li>)}
+      </ul>
+
       <section id="products" className="s3-sec" aria-labelledby="lineup-title">
         <div className="s2-wrap">
           <div className="s3-head">
@@ -272,9 +276,6 @@ export function HomePage({ navigate }) {
         </div>
       </section>
 
-      <ul className="lb-trust lb-trust-icons" aria-label="What every order includes">
-        {TRUST.map(([t, d], i) => <li key={t}>{ICONS[TRUST_ICONS[i]]}<span><strong>{t}</strong><span>{d}</span></span></li>)}
-      </ul>
 
       <section className="lb-bands" aria-label="Every style">
         {BANDS.map((b, i) => {

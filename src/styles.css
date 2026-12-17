@@ -2381,3 +2381,28 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 }
 @media (max-width: 960px) { .lb-nav-phone span { display: none; } }
 @media (max-width: 820px) { .lb-nav-phone { display: none; } }
+
+/* Trust strip right under the hero: compact */
+@media (min-width: 901px) {
+  .lb-trust-icons { padding-block: 16px; }
+  .lb-trust-icons li { flex-direction: row; align-items: center; text-align: left; gap: 12px; }
+  .lb-trust-icons svg { flex: none; }
+  .lb-trust-icons span span { margin-inline: 0; }
+}
+@media (max-width: 900px) {
+  .lb-trust-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding-block: 14px; }
+  .lb-trust-icons li { gap: 6px; }
+  .lb-trust-icons svg { width: 24px; height: 24px; }
+  .lb-trust-icons strong { font-size: 13px; }
+  .lb-trust-icons span span { font-size: 12px; }
+}
+
+/* Styles bar: dark for contrast, All styles as a pill, hover = opposite-color box */
+.lb-nav-cats { background: #1E1A16; border-top: 0; }
+.lb-nav-cats a { color: #F7F2EA; border-bottom: 0; margin: 6px 2px; min-height: 36px; border-radius: 6px; transition: background .15s, color .15s; }
+.lb-nav-cats a:hover { background: #F7F2EA; color: #1E1A16; border-bottom-color: transparent; }
+.lb-nav-cats a.active { background: rgba(247,242,234,.16); color: #fff; border-bottom-color: transparent; }
+.lb-nav-cats a.active:hover { background: #F7F2EA; color: #1E1A16; }
+.lb-nav-cats .lb-nav-styles > a:first-child { background: #C9A56A; color: #1E1A16; margin-right: 10px; }
+.lb-nav-cats .lb-nav-styles > a:first-child:hover { background: #F7F2EA; color: #1E1A16; }
+.lb-nav-cats a.lb-nav-help { color: #D9D0C2; }
