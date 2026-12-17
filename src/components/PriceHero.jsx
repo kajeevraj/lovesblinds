@@ -219,9 +219,9 @@ function setSelIfChanged(setSel) {
   return (d) => setSel((o) => (o.sw === d.sw && o.price === d.price && o.loading === d.loading && o.colors === d.colors && o.tiles === d.tiles && o.result === d.result && o.line === d.line && !!o.req === !!d.req ? o : d));
 }
 
-// "About $X for a 24 × 36 in window": a style's price at one small size, from the same price function as everything else,
+// "About $X for a 36 × 60 in window": a style's price at one small size, from the same price function as everything else,
 // so the style cards can show a real number. Uses the style's first color (the order the price hero uses).
-const START_W = 24, START_H = 36;
+const START_W = 36, START_H = 60;
 export function StartPrice({ lineId }) {
   const style = STYLES.find((s) => s.id === lineId);
   const colors = useStyleColors(style || STYLES[0]);
