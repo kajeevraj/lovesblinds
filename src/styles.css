@@ -2325,5 +2325,5 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-nav-cats-inner { position: relative; display: flex; justify-content: center; }
 .lb-nav-gap { display: none; }
 .lb-nav-helps { position: absolute; right: 16px; top: 0; bottom: 0; align-items: center; }
-@media (max-width: 1180px) { .lb-nav-helps { display: none; } }
+@media (max-width: 1520px) { .lb-nav-helps { display: none; } }
 @media (max-width: 900px) { .lb-nav-cats-inner { display: block; } }
