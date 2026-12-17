@@ -20,6 +20,7 @@ import { driveNote } from './PreviewPane.jsx';
 import { HEAD_WORD } from './shadeKinds.js';
 
 const REF = 130;                  // the width (px) of the small shade the tile sizes were made for: the picture scales every tile by shade width / REF
+const ROMAN_R = 0.2;              // a Roman's folds stack tight to this share of the cloth each takes in (so the fully raised stack is about a fifth of the drop)
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 const cordColorOf = (id) => CORD_LOOP_COLORS.find((c) => c.id === id) || CORD_LOOP_COLORS[0];
 
@@ -120,7 +121,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const barH = g ? clampN(g.s * (soft ? 1.2 : 1.1), 6, 22) : 0;
   // how far each part can go: up to the headrail (with the bar or rail under it), down to the full drop; two rails never pass each other
   // the least a compressed shade can be: cellular cells flatten to about a tenth of the drop, Roman folds stack to about a sixth
-  const minShare = kind === 'cellular' ? 0.1 : kind === 'roman' ? 0.16 : 0;
+  const minShare = kind === 'cellular' ? 0.1 : kind === 'roman' ? ROMAN_R : 0;
   const limits = (i, p) => {
     if (!S) return [0, 1];
     const top = (headH + barH) / S.h, gap = (barH * 1.4) / S.h;
@@ -221,9 +222,9 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
     // folds up more cloth at the bottom, a little at a time, so the newest fold grows from nothing while the ones under it stay put.
     if (kind === 'roman' && rest > 0 && S) {
       const hh = rails ? 0 : headH, restV = Math.max(1, rest - hh), lift = clampN(restV - (vis - hh), 0, restV);
-      const twoC = clampN(9 * (S.h / hi), 28, 140), p0 = 0.16 * twoC;
+      const twoC = clampN(9 * (S.h / hi), 28, 140), p0 = ROMAN_R * twoC;
       const n = lift / (twoC - p0), whole = Math.floor(n + 1e-6), part = Math.max(0, (n - whole) * p0);
-      o = { ...o, '--stack': px(n * p0), '--p0': px(p0), '--full': px(whole * p0), '--part': px(part), '--pf': (part / p0).toFixed(3) };
+      o = { ...o, '--stack': px(n * p0), '--p0': px(p0), '--full': px(whole * p0), '--part': px(part), '--pf': (part / p0).toFixed(3), '--sf': clampN(n * p0 / p0, 0, 1).toFixed(3) };
     }
     return o;
   };
@@ -287,7 +288,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
             {curlOf(frontBottom - top0, restDrop) > 0.5 && <i className="si-curl" style={{ height: px(curlOf(frontBottom - top0, restDrop)) }} />}
             {!soft && <i className="si-bar" style={{ background: many && extras.bottomWrap !== 'none' ? undefined : barHex, height: px(barH) }} />}
             {soft && kind !== 'roman' && <i className="si-rail" style={{ bottom: 0, top: 'auto', height: px(barH), background: barHex }} />}
-            {kind === 'roman' && <i className="si-hem" />}
+            {kind === 'roman' && <><i className="si-fshadow" /><i className="si-hem" /></>}
           </div>
         )}
         {tdbu && <i className="si-rail" style={{ top: px(top0 - barH / 2), height: px(barH), background: barHex }} />}
