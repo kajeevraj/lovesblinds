@@ -106,7 +106,8 @@ export function OrderOnlyBar() {
 // ("3 × $130 = $390"). Right, "Your cart". The main button follows the page: Add to cart when this blind is ready and not yet
 // added, Save changes while editing, Checkout otherwise (and nothing while the cart is empty and nothing is being built).
 // `pick` is the color chosen so far; `mode` is 'add' | 'save' | 'checkout'; `onAction` adds or saves.
-export function PriceBar({ view, qty = 1, pick = null, mode = 'checkout', onAction, canAct = true }) {
+// `next` ({ label, onClick }) replaces the main button while the customer is still on an earlier stage of the builder.
+export function PriceBar({ view, qty = 1, pick = null, mode = 'checkout', onAction, canAct = true, next = null }) {
   const cart = useCart();
   const priced = view.kind === 'price';
   const byEmail = view.kind === 'custom' || view.kind === 'request' || view.kind === 'error';
@@ -114,19 +115,21 @@ export function PriceBar({ view, qty = 1, pick = null, mode = 'checkout', onActi
   let body;
   if (!pick) body = <span className="s2-bar-muted">{label}: choose a color and size</span>;
   else {
-    const price = priced ? (qty > 1 ? <><span className="s2-bar-price-long">{qty} × {money(view.price)} = </span>{money(view.price * qty)}</> : money(view.price)) : null;
+    const from = priced && view.basis === 'default';
+    const price = from ? <>{money(view.price)}<span className="s2-bar-basis"> for 36 × 60</span></> : priced ? (qty > 1 ? <><span className="s2-bar-price-long">{qty} × {money(view.price)} = </span>{money(view.price * qty)}</> : money(view.price)) : null;
     body = (
       <>
         <Dot pick={pick} size={32} />
         <span className="s2-bar-blind-text">
-          <span className="s2-bar-kick">{label}</span>
+          <span className="s2-bar-kick">{priced && view.basis === 'default' ? 'From' : label}</span>
           <span className="s2-bar-color">{pick.displayName}</span>
           {priced ? <span className="s2-bar-price">{price}</span> : <span className="s2-bar-muted">{byEmail ? 'Price by email' : view.kind === 'toosmall' ? 'Larger size needed' : 'Choose a size'}</span>}
         </span>
       </>
     );
   }
-  const button = mode === 'save' ? { label: 'Save changes', onClick: onAction, disabled: !canAct }
+  const button = next ? { label: next.label, onClick: next.onClick }
+    : mode === 'save' ? { label: 'Save changes', onClick: onAction, disabled: !canAct }
     : mode === 'add' ? { label: 'Add to cart', onClick: onAction, disabled: !canAct }
       : cart.items.length > 0 ? { label: 'Checkout', onClick: cart.goCheckout } : null;
   return (
