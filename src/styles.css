@@ -2429,3 +2429,4 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .hs-cta .lb-start { display: inline; margin: 0; }
 .hs-cta .lb-start b { color: #fff; font-size: 14px; }
 .hs-chips { margin-right: 4px; }
+@media (max-width: 760px) { .hs-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .hs-chips::-webkit-scrollbar { display: none; } .hs-chips button { flex: none; } .hs-bar { padding-top: 24px; } }
