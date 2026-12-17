@@ -33,6 +33,8 @@ import { checkSize, clampQty, TYPO_TEXT } from './lib/limits.js';
 import { Footer } from './customer.jsx';
 import { DEFAULT_SIZE, SwatchPriceContext } from './lib/swatchPrices.js';
 import { blockOf, darknessOf, setShadeDarkness } from './lib/shadeTheme.js';
+import { likeSwatch } from './lib/likeSwatch.js';
+import { makePick } from './components/SwatchPicker.jsx';
 import { getSwatch } from './data/swatchData.js';
 
 // The 3D preview (three.js) is its own chunk, fetched after the page is up; the style photo shows until it is ready (or for good without WebGL).
@@ -231,10 +233,15 @@ export default function LineShell({
   const ctlTag = (id) => (ctlLow == null ? null : ctlPrices[id] - ctlLow >= 1 ? `+$${Math.round(ctlPrices[id] - ctlLow)}` : 'Included');
   // The page dims as the shade in the picture comes down, by how much light its fabric keeps out (a blackout all the way down: a dark room)
   const [cover, setCover] = useState(null);
+  // Before a color is picked, the picture wears a real color from the chosen fabric type (so choosing Blackout shows a blackout fabric, never
+  // a sample that isn't one); the steps still ask the customer to pick their color.
+  const famSig = preview?.families?.join('|') || '';
+  const samples = useMemo(() => (preview?.families || []).map((f) => { const sw = f ? likeSwatch(preview.kind, f) : null; return sw ? makePick(sw, null) : null; }), [famSig, preview?.kind, catalog.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shownPicks = preview ? preview.picks.map((pk, i) => pk || samples[i] || null) : null;
   const drapes = preview && (preview.kind === 'curtains' || preview.kind === 'dream');
   const darkness = drapes ? darknessOf([{ from: 0, to: 0.4, block: blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null) }])   // curtains drawn open at the sides still take some light
     : !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
-    const pk = preview.picks?.[sg.i];
+    const pk = shownPicks?.[sg.i];
     const sw = pk ? getSwatch(pk.swatchId, pk.fabricId) : null;
     return { from: sg.from, to: sg.to, block: blockOf(preview.kind, sw || pk || null, { lining: preview.lining, open: sg.open }) };     // before a color is picked, the sample still dims the page like a typical fabric of this style
   }));
@@ -397,7 +404,7 @@ export default function LineShell({
               )}
               {preview ? (
                 <div className="pv-wrap">
-                  <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
+                  <ShadeImage kind={preview.kind} picks={shownPicks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
                     mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
                     extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
                     fallback={null} onCover={setCover} />

@@ -8,6 +8,7 @@ import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { BOTTOM_WRAPS } from './lib/choices.js';
 import { getSwatch, swatchesFor } from './data/swatchData.js';
 import { makePick } from './components/SwatchPicker.jsx';
+import { likeSwatch, pickInFamily } from './lib/likeSwatch.js';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
 const FAMILY_ORDER = ['solar', 'screen-view', 'blackout'];
@@ -36,7 +37,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
   const [mode, setMode] = useState(sel?.mode || 'single');
   const [front, setFront] = useState(() => {
     const st = shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily);
-    return asked && st.family !== asked ? { family: asked, pick: null } : st;
+    return asked && st.family !== asked ? { family: asked, pick: st.pick ? pickInFamily('roller', asked, st.pick) : null } : st;
   });
   const [back, setBack] = useState(shade(sel?.mode === 'double-stack' ? pickByRole(sel, 'Back') : null, start?.ui?.backFamily));
   const [wrap, setWrap] = useState(sel?.cover || 'wrapped');
@@ -50,10 +51,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
     if (m === mode) return;
     setMode(m);
     if (m !== 'double-stack') { setFront((s) => ({ ...s, pick: s.pick ? { ...s.pick, role: null } : null })); return; }
-    const like = (family, near, avoid) => {
-      const list = swatchesFor('roller', family).filter((x) => x.id !== avoid);
-      return list.find((x) => near && x.colorFamily === near) || list.find((x) => x.colorFamily === 'White' || x.colorFamily === 'Cream/Ivory') || list[0] || null;
-    };
+    const like = (family, near, avoid) => likeSwatch('roller', family, near, avoid);
     const cur = front.pick ? getSwatch(front.pick.swatchId, front.pick.fabricId) : null;
     const frontFam = front.family === 'blackout' ? 'solar' : front.family;
     const f = cur && cur.family === frontFam ? cur : like(frontFam, cur?.colorFamily);
@@ -64,7 +62,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
 
   const shadeBlock = (st, setSt, role) => (
     <>
-      <FabricType label={role ? `${role} fabric type` : 'Fabric type'} value={st.family} onChange={(f) => setSt({ family: f, pick: null })} />
+      <FabricType label={role ? `${role} fabric type` : 'Fabric type'} value={st.family} onChange={(f) => setSt((s) => ({ family: f, pick: s.pick ? pickInFamily('roller', f, s.pick, role || null) : null }))} />
       <ColorStep key={`${role}-${st.family}`} id={`c-${role || 'single'}`} lineKey="roller" family={st.family} role={role}
         value={st.pick} onChange={(pick) => setSt({ ...st, pick })} />
     </>
@@ -102,7 +100,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
       photos={PHOTOS.roller}
       photoNote="Photos show the style. Your color is shown in the swatch." 
       chip={front.pick}
-      preview={{ kind: 'roller', picks: double ? [front.pick, back.pick] : [front.pick], double, cover: wrap, bottomWrap }}
+      preview={{ kind: 'roller', picks: double ? [front.pick, back.pick] : [front.pick], families: double ? [front.family, back.family] : [front.family], double, cover: wrap, bottomWrap }}
       leadSteps={leadSteps} tailSteps={tailSteps} c={c}
       colorNeeds={double ? 'Pick a front and a back color' : 'Pick a color'}
       checks={double

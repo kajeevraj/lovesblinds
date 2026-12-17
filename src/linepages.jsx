@@ -9,6 +9,7 @@ import { Cards, ColorStep, TopCoverStep, coverName } from './components/s2.jsx';
 import { startFor } from './lib/drafts.js';
 import { wantedFamily } from './lib/wantedFamily.js';
 import { pickByRole } from './lib/lineSelection.js';
+import { pickInFamily } from './lib/likeSwatch.js';
 import LineShell, { PAGE, PHOTOS } from './lineshell.jsx';
 
 const NOTE = 'Photo shows the style. Your color is shown in the swatch.';
@@ -94,7 +95,7 @@ export function CellularPage({ line, navigate, edit = null }) {
   const asked = edit ? null : wantedFamily(['light-filtering', 'blackout']);        // ?fabric=blackout from a link
   const savedFamily = (sel?.type !== 'day-night' && sel?.picks?.[0]?.family) || start?.ui?.family || 'light-filtering';
   const [family, setFamily] = useState(asked || savedFamily);
-  const [pick, setPick] = useState(sel && sel.type !== 'day-night' && (!asked || asked === savedFamily) ? sel.picks?.[0] || null : null);
+  const [pick, setPick] = useState(() => (sel && sel.type !== 'day-night' ? (!asked || asked === savedFamily ? sel.picks?.[0] || null : pickInFamily('cellular', asked, sel.picks?.[0] || null)) : null));
   const [day, setDay] = useState(sel?.type === 'day-night' ? pickByRole(sel, 'Day') : null);
   const [night, setNight] = useState(sel?.type === 'day-night' ? pickByRole(sel, 'Night') : null);
   const dn = type === 'day-night';
@@ -120,7 +121,7 @@ export function CellularPage({ line, navigate, edit = null }) {
         title: 'Light filtering or blackout, and color', done: !!pick, summary: pick ? `${FAMILY_LABELS[family]} · ${pick.displayName}` : null,
         node: (
           <>
-            <Cards label="Light filtering or blackout" min={200} value={family} onChange={(f) => { setFamily(f); setPick(null); }}
+            <Cards label="Light filtering or blackout" min={200} value={family} onChange={(f) => { setFamily(f); setPick((pk) => (pk ? pickInFamily('cellular', f, pk) : null)); }}
               options={line.families.map((f) => ({ id: f, label: FAMILY_LABELS[f] }))} />
             <ColorStep key={family} id="c-cellular" lineKey="cellular" family={family} value={pick} onChange={setPick} />
           </>
@@ -130,7 +131,7 @@ export function CellularPage({ line, navigate, edit = null }) {
   return (
     <LineShell line={line} navigate={navigate} edit={edit} start={start} ui={{ family }} title={PAGE.cellular.title} intro={PAGE.cellular.intro}
       photos={photos} photoNote={NOTE} chip={dn ? night || day : pick}
-      preview={{ kind: 'cellular', picks: dn ? [day, night] : [pick], style: type, family }}
+      preview={{ kind: 'cellular', picks: dn ? [day, night] : [pick], families: dn ? ['light-filtering', 'blackout'] : [family], style: type, family }}
       c={{ type, pick, day, night }}
       colorNeeds={dn ? 'Pick a day and a night color' : 'Pick a color'}
       checks={dn ? [{ label: 'Day color', done: !!day }, { label: 'Night color', done: !!night }] : [{ label: 'Color', done: !!pick }]}

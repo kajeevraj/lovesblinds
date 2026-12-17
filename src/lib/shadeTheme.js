@@ -53,29 +53,34 @@ const shift = (lab, dL) => [Math.max(0, Math.min(1, lab[0] + dL)), lab[1], lab[2
 const INK_DAY = hex2('#0C0906'), INK_NIGHT = hex2('#FFF8EC');          // dark ink, and warm lamplight
 const BRASS_DAY = hex2('#6B4F24'), BRASS_NIGHT = hex2('#E6BE78');
 
-// the softest mix of `color` toward `bg` that still reads at `min`:1 on both page and card
-const softest = (color, bg, card, max, min) => {
-  for (let t = max; t > 0; t -= 0.02) { const c = mix(color, bg, t); if (contrast(c, bg) >= min && contrast(c, card) >= min) return c; }
-  return color;
-};
-
 // The page colors for darkness d (0 to 1), as the site's own CSS variables.
-export function themeFor(d) {
-  d = Math.max(0, Math.min(1, d));
+// the color on the way from `color` toward `toward` that first reads at `min`:1 on both page and card (moves in small steps, so it never jumps)
+const readable = (color, toward, bg, card, min) => {
+  for (let t = 0; t <= 1.0001; t += 0.02) { const c = mix(color, toward, t); if (contrast(c, bg) >= min && contrast(c, card) >= min) return c; }
+  return toward;
+};
+const INK_SITE = hex2('#1E1A16');                                        // the site's own ink, where the dimming starts from
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+// The page colors for darkness d (0 to 1) and how far the text has turned from dark ink to lamplight (n, 0 to 1), as the site's own CSS
+// variables. Everything moves continuously with d and n, so nothing on the page ever snaps from one color to another.
+export function themeFor(d, n = null) {
+  d = clamp01(d);
   const warm = Math.sin(Math.PI * d) * 0.022;                            // dusk keeps a little warmth, so the middle reads as lamplit, not grey
   const lab = mix(BG0, BG1, d).map((v, i) => (i === 1 ? v + warm * 0.35 : i === 2 ? v + warm : v));
   const bg = fromLab(lab);
-  const night = contrast(INK_NIGHT, bg) > contrast(INK_DAY, bg);
+  if (n == null) n = contrast(INK_NIGHT, bg) > contrast(INK_DAY, bg) ? 1 : 0;
+  n = clamp01(n);
   // cards sit a touch away from the text color, so text on a card always reads a little better than on the page
-  const card = fromLab(shift(lab, night ? (lab[0] < 0.42 ? 0.035 : -0.03) : 0.03));
-  const ink = night ? INK_NIGHT : INK_DAY;
-  const mutedDay = hex2('#5E554B');                                      // the site's own muted text, kept while it still reads
-  const muted = !night && contrast(mutedDay, bg) >= 4.6 && contrast(mutedDay, card) >= 4.6 ? mutedDay : softest(ink, bg, card, 0.38, 4.6);
-  const accent0 = night ? BRASS_NIGHT : BRASS_DAY;
-  const accent = contrast(accent0, bg) >= 4.5 && contrast(accent0, card) >= 4.5 ? accent0 : softest(ink, bg, card, 0.25, 4.5);
+  const nightShift = -0.03 + 0.065 * clamp01((0.5 - lab[0]) / 0.2);
+  const card = fromLab(shift(lab, 0.03 * (1 - n) + nightShift * n));
+  const dayInk = mix(INK_SITE, INK_DAY, clamp01(d / 0.15));
+  const ink = mix(dayInk, INK_NIGHT, n);
+  const muted = readable(mix(ink, bg, 0.38), ink, bg, card, 4.6);
+  const accent = readable(mix(BRASS_DAY, BRASS_NIGHT, n), ink, bg, card, 4.5);
   const line = mix(bg, ink, 0.09 + 0.11 * d);
   return {
-    night,
+    night: n >= 0.5,
     vars: {
       '--s2-cream': toHex(bg), '--cream': toHex(bg), '--warm-white': toHex(bg), '--charcoal': toHex(ink), '--s2-card': toHex(card), '--s2-ink': toHex(ink), '--ink': toHex(ink),
       '--s2-muted': toHex(muted), '--s2-brass-text': toHex(accent), '--s2-line': toHex(line), '--swatch-edge': toHex(mix(bg, ink, 0.25)),
@@ -84,29 +89,43 @@ export function themeFor(d) {
   };
 }
 
-// Moves the page's colors toward `target` darkness over a fraction of a second (so a jump, like choosing another fabric, fades instead of
-// snapping), and puts the plain colors back when the product page closes.
-let cur = 0, goal = 0, raf = 0, last = 0;
+// Where the text has to swap from dark ink to lamplight (the darkness at which both read equally well), found once.
+const SWAP = (() => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (themeFor(m).night) hi = m; else lo = m; } return (lo + hi) / 2; })();
+
+// The page follows `target` darkness smoothly: darkness eases toward it (a fabric change or a page load fades over about a second, a drag is
+// followed closely), and when it crosses the swap point the text cross-fades from ink to lamplight over about a fifth of a second, with a little
+// slack either side so dragging the shade back and forth around that point doesn't flicker. The plain colors come back when the page closes.
+let cur = 0, goal = 0, ink = 0, raf = 0, last = 0;
 const KEYS = Object.keys(themeFor(0).vars);
 function paint() {
   const root = document.documentElement;
-  if (cur < 0.004) { KEYS.forEach((k) => root.style.removeProperty(k)); root.classList.remove('lb-dim', 'lb-night'); return; }
-  const t = themeFor(cur);
+  if (cur < 0.004 && ink < 0.004) { KEYS.forEach((k) => root.style.removeProperty(k)); root.classList.remove('lb-dim', 'lb-night'); return; }
+  const t = themeFor(cur, ink);
   for (const [k, v] of Object.entries(t.vars)) root.style.setProperty(k, v);
   root.classList.add('lb-dim'); root.classList.toggle('lb-night', t.night);
 }
+const inkGoalOf = (d, n) => (d > SWAP + 0.03 ? 1 : d < SWAP - 0.03 ? 0 : n >= 0.5 ? 1 : 0);
+// one frame of the fade: darkness `d` and text `n` move toward `g` over `dt` seconds (exported for the frame-by-frame check)
+export function advance(d, n, g, dt) {
+  // ease, but never faster than the whole range in 0.9 s, so a sudden change (a new fabric, a page load) is a fade, not a jump
+  const want = (g - d) * (1 - Math.exp(-dt / 0.14));
+  d += Math.sign(want) * Math.min(Math.abs(want), dt / 0.9);
+  if (Math.abs(g - d) < 0.002) d = g;
+  const ig = inkGoalOf(d, n);
+  n += Math.sign(ig - n) * Math.min(Math.abs(ig - n), dt / 0.22);
+  return [d, n, d === g && n === ig];
+}
 export function setShadeDarkness(target) {
   if (typeof window === 'undefined') return;
-  goal = Math.max(0, Math.min(1, target || 0));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur = goal; paint(); return; }
+  goal = clamp01(target || 0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur = goal; ink = inkGoalOf(cur, ink); paint(); return; }
   if (raf) return;
   last = performance.now();
   const step = (now) => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    cur += (goal - cur) * (1 - Math.exp(-dt / 0.16));
-    if (Math.abs(goal - cur) < 0.002) cur = goal;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    let done; [cur, ink, done] = advance(cur, ink, goal, dt);
     paint();
-    raf = cur === goal ? 0 : requestAnimationFrame(step);
+    raf = done ? 0 : requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
 }
