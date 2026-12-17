@@ -24,12 +24,15 @@ function FabricType({ value, onChange, label }) {
   );
 }
 
+// ?type=blackout (from a homepage tile, banner or search) opens the page with that fabric type already chosen
+const wantedFamily = () => { const q = new URLSearchParams(window.location.search), t = q.get('fabric') || q.get('light') || q.get('type'); return ['solar', 'screen-view', 'blackout'].includes(t) ? t : null; };
+
 export default function RollerPage({ line, navigate, edit = null }) {
   const [start] = useState(() => startFor(line.id, edit));
   const sel = start?.selection;
   const shade = (pk, fam) => ({ family: pk?.family || fam || 'solar', pick: pk || null });
   const [mode, setMode] = useState(sel?.mode || 'single');
-  const [front, setFront] = useState(shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily));
+  const [front, setFront] = useState(() => { const w = edit ? null : wantedFamily(); return w ? { family: w, pick: null } : shade((sel?.mode === 'double-stack' ? pickByRole(sel, 'Front') : sel?.picks?.[0]), start?.ui?.frontFamily); });
   const [back, setBack] = useState(shade(sel?.mode === 'double-stack' ? pickByRole(sel, 'Back') : null, start?.ui?.backFamily));
   const [wrap, setWrap] = useState(sel?.cover || 'wrapped');
   const [bottomWrap, setBottomWrap] = useState(sel?.extras?.bottomWrap || 'wrapped');

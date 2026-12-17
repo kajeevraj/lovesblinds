@@ -15,7 +15,7 @@ export function Step({ n, title, hint, children }) {
   const id = `s2-step-${n ?? title}`;
   return (
     <section className={`s2-step${n == null ? ' s2-step-sub' : ''}`} aria-labelledby={id}>
-      <h2 id={id} className="s2-step-title">{n != null && <span className="s2-step-num">{n}</span>}{title}</h2>
+      <h2 id={id} className="s2-step-title">{n != null && <span className="s2-step-num">{String(n).padStart(2, '0')}</span>}<span className="s2-step-name">{title}</span></h2>
       {hint && <p className="s2-step-hint">{hint}</p>}
       {children}
     </section>

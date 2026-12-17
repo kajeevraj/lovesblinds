@@ -8,6 +8,15 @@
    1248
   ]
  },
+ "cellular-laundry": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
  "cellular-tdbu": {
   "width": 1248,
   "height": 832,
@@ -18,6 +27,42 @@
   ]
  },
  "cellular": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "detail-cellular": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "detail-roman": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "detail-zebra": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "drapery-guest": {
   "width": 1248,
   "height": 832,
   "widths": [
@@ -44,7 +89,88 @@
    1248
   ]
  },
+ "hero-cellular": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "hero-drapery": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
  "hero-living": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "hero-roller": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "hero-roman": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "hero-shangrila": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "hero-zebra": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "roller-motorized": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "roman-kitchen": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "roman-living": {
   "width": 1248,
   "height": 832,
   "widths": [
@@ -71,7 +197,34 @@
    1248
   ]
  },
+ "room-gym": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
  "room-kitchen": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "room-media": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "room-nursery": {
   "width": 1248,
   "height": 832,
   "widths": [
@@ -89,7 +242,43 @@
    1248
   ]
  },
+ "room-playroom": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "room-sunroom": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "room-teen": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
  "screen-view": {
+  "width": 1248,
+  "height": 832,
+  "widths": [
+   480,
+   800,
+   1248
+  ]
+ },
+ "shangri-la-bedroom": {
   "width": 1248,
   "height": 832,
   "widths": [

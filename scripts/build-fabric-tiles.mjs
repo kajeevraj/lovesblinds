@@ -21,6 +21,8 @@ const { photoCropTexture, cropResample, blur, makeTileable, TILE_BAND } = await 
 const { bandsOf } = await import('../src/lib/zebraPhoto.js');
 const { zebraColors } = await import('../src/lib/textureType.js');
 
+// LARGE=1 writes the same tiles at 8 px per CSS px (public/images/fabric-lg, src/data/fabricTilesLg.json) for the big product-page picture
+const LARGE = process.env.LARGE === '1';
 const args = process.argv.slice(2), SHEET = args.includes('--sheet'), ONLY = args.find((a) => a.startsWith('--only='))?.slice(7);
 const report = JSON.parse(readFileSync('docs/texture-types/report.json', 'utf8'));
 const TILE = 256;
@@ -312,9 +314,9 @@ for (const r of report) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const img = { rgb: data, w: info.width, h: info.height }, line = r.line;
   const t = line === 'zebra' ? zebra(img, r.colorFamily) : line === 'cellular' ? cellular(img) : line === 'shangri-la' ? shangri(img) : woven(img);
-  const code = r.id.split(':').slice(1).join('_'), dst = `public/images/fabric/${line}/${code}.webp`;
+  const code = r.id.split(':').slice(1).join('_'), dst = `public/images/${LARGE ? 'fabric-lg' : 'fabric'}/${line}/${code}.webp`;
   mkdirSync(dirname(dst), { recursive: true });
-  const px2 = (v) => Math.max(4, Math.round(v * 2));
+  const px2 = (v) => Math.max(4, Math.round(v * (LARGE ? 8 : 2)));
   await sharp(Buffer.from(t.tile), { raw: { width: t.W, height: t.H, channels: 3 } }).resize(px2(t.w), px2(t.h), { fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 92 }).toFile(dst);
   out[r.id] = { f: '/' + dst.replace(/^public\//, ''), w: t.w, h: t.h, c: hexOfRgb(meanRgb(t.tile)) };
   if (t.alpha) {          // zebra: the front layer, sheer rows see-through
@@ -329,6 +331,6 @@ for (const r of report) {
   }
   rows.push({ id: r.id, name: r.name, photo: file, w: t.w, h: t.h, dst, note: t.note });
 }
-if (!ONLY) writeFileSync('src/data/fabricTiles.json', JSON.stringify(out));
+if (!ONLY) writeFileSync(LARGE ? 'src/data/fabricTilesLg.json' : 'src/data/fabricTiles.json', JSON.stringify(out));
 console.log(`${Object.keys(out).length} tiles written, ${miss} without a local photo`);
 writeFileSync('/tmp/fabric-tiles-rows.json', JSON.stringify(rows));

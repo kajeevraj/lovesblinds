@@ -179,3 +179,17 @@ export const MagnifierIcon = ({ size = 18 }) => (
     <circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /><path d="M10.5 7.8v5.4M7.8 10.5h5.4" />
   </svg>
 );
+
+// Three lines: opens the menu on a phone.
+export const MenuIcon = ({ size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
+    <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+  </svg>
+);
+
+// A small tick, for the facts under the homepage headline.
+export const CheckIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <polyline points="5 12.5 10 17 19 7.5" />
+  </svg>
+);

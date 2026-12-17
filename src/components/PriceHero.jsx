@@ -218,3 +218,18 @@ const noop = () => {};
 function setSelIfChanged(setSel) {
   return (d) => setSel((o) => (o.sw === d.sw && o.price === d.price && o.loading === d.loading && o.colors === d.colors && o.tiles === d.tiles && o.result === d.result && o.line === d.line && !!o.req === !!d.req ? o : d));
 }
+
+// "About $X for a 36 × 60 in window": a style's price at one small size, from the same price function as everything else,
+// so the style cards can show a real number. Uses the style's first color (the order the price hero uses).
+const START_W = 36, START_H = 60;
+export function StartPrice({ lineId }) {
+  const style = STYLES.find((s) => s.id === lineId);
+  const colors = useStyleColors(style || STYLES[0]);
+  const line = getLine(lineId);
+  const sw = style ? colors[0] : null;
+  const req = sw && line ? priceRequest(line, choiceFor(lineId, sw), defaultMovement(lineId), START_W, START_H) : null;
+  const { result } = usePriceState(req);
+  const price = result && result.price != null ? Number(result.price) : null;
+  if (!style) return <span className="lb-start">Priced to your size</span>;
+  return <span className="lb-start">{price != null ? <>About <b>{money(price)}</b> for {START_W} × {START_H} in</> : <span className="lb-start-wait">Pricing…</span>}</span>;
+}

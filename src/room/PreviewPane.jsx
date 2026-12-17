@@ -21,7 +21,7 @@ const SAMPLE = { roller: 'rlf-soft-cream', zebra: 'zeb-cream' };
 const ROLLER_BY_FAMILY = { solar: 'roller-solar', 'screen-view': 'roller-screen', blackout: 'roller-blackout' };
 // what the drawing shows, in a sentence
 // `rails`: a cellular shade with two rails that move (top-down/bottom-up, day & night); `head`: where the motor is ("roller", "headrail", "cassette")
-function driveNote(d, extras, many, rails = false, head = 'roller') {
+export function driveNote(d, extras, many, rails = false, head = 'roller') {
   const side = SIDE_NAME[d.side].toLowerCase();
   if (d.movement === 'chain' && extras?.cordType === 'cord-loop') return `Cord loop, on the ${side}, ${cordColorOf(extras.cordColor).label.toLowerCase()}`;
   if (d.movement === 'chain') return `Continuous chain, on the ${side}${extras?.chainColor ? `, ${chainColorOf(extras.chainColor).label.toLowerCase()}` : ''}`;

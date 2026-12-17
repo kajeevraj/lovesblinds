@@ -4,12 +4,13 @@ import { SITE } from './data/site.js';
 import { summarize, describeItem, describeInternal, displayNameOf, useMissingNames } from './lib/selection.js';
 import { BrandPanel } from './components/Showcase.jsx';
 import SitePhoto from './components/SitePhoto.jsx';
-import PriceHero from './components/PriceHero.jsx';
+import { StartPrice } from './components/PriceHero.jsx';
 import { CATEGORY_ICONS, ArrowRight, XIcon } from './icons.jsx';
 import { ExplainerImg } from './components/ExplainerImg.jsx';
 import ProfileMenu from './components/ProfileMenu.jsx';
 import GoogleSignIn from './components/GoogleSignIn.jsx';
-import { CartIcon } from './icons.jsx';
+import { CartIcon, MenuIcon, CheckIcon, MagnifierIcon } from './icons.jsx';
+import SiteSearch from './components/SiteSearch.jsx';
 import { profileOf, saveProfile, EMPTY_ADDRESS } from './lib/profile.js';
 import { COUNTRIES } from './data/countries.js';
 import { sentEstimate } from './lib/orders.js';
@@ -34,30 +35,76 @@ function useWide(query) {
   return on;
 }
 
+// The header, laid out like the big shade stores: a top row with the logo, a search bar, the phone number, sign in and cart,
+// and under it every style by name, so any product is one click from any page. On a phone the styles become a row you swipe,
+// the search opens from its icon, and the menu holds the rest.
+const NAV_LINES = { roller: "Roller", zebra: "Zebra", "shangri-la": "Shangri-La", roman: "Roman", cellular: "Cellular", drapery: "Drapery" };
 export function Nav({ route, navigate, quoteCount, supabaseEnabled, user, signInWithGoogle, signOut, authLoading }) {
   const cart = useCart();
-  const goContact = (e) => { e.preventDefault(); navigate("contact"); };
-  // Google's own (personalized) button fits on desktop; on a phone the compact "Sign in" button keeps the bar on one line
   const roomy = useWide('(min-width: 760px)');
+  const [open, setOpen] = useState(false);
+  const [seek, setSeek] = useState(false);
+  const here = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '';
+  useEffect(() => { setOpen(false); setSeek(false); }, [route, here]);
+  useEffect(() => {
+    if (!open && !seek) return undefined;
+    const esc = (e) => { if (e.key === 'Escape') { setOpen(false); setSeek(false); } };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open, seek]);
+  const go = (path) => (e) => { setOpen(false); linkTo(navigate, path)(e); };
+  const lines = activeLines().filter((l) => NAV_LINES[l.slug]);
+  const help = [["/measure", "How to measure"], ["/contact?topic=visit", "We measure for you"], ["/contact", "Contact"]];
+  const isHere = (p) => here === p || (p.startsWith('/products/') && here.startsWith(p));
   return (
-    <header className="s2-nav">
-      <nav className="s2-nav-inner" aria-label="Main">
-        <a className="s2-wordmark" href="/" onClick={linkTo(navigate, "/")}>Love's Blinds</a>
-        <div className="s2-nav-links">
-          <a className={route === "products" ? "active" : ""} href="/products" onClick={linkTo(navigate, "/products")}>Products</a>
-          <a className={route === "measure" ? "active" : ""} href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-          <a className={route === "contact" ? "active" : ""} href="/contact" onClick={goContact}>Contact</a>
-        </div>
+    <header className={`s2-nav lb-nav${open ? ' is-open' : ''}${seek ? ' is-seeking' : ''}`}>
+      <div className="lb-nav-top">
+        <a className="s2-wordmark" href="/" onClick={go("/")}>Love's Blinds</a>
+        <div className="lb-nav-search"><SiteSearch navigate={navigate} autoFocus={seek} onDone={() => setSeek(false)} /></div>
         <div className="s2-nav-right">
-          <a className="s2-order-pill" href="/order" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); cart.setPanelOpen(true); }} aria-haspopup="dialog" aria-label={quoteCount > 0 ? `Cart, ${quoteCount} item${quoteCount === 1 ? '' : 's'}` : 'Cart'}>
-            <CartIcon size={18} />
-            Cart{quoteCount > 0 ? ` (${quoteCount})` : ""}
-          </a>
+          <a className="lb-nav-phone" href={SITE.phoneHref}><span>Questions? Call</span> {SITE.phone}</a>
+          {!roomy && (
+            <button type="button" className="lb-icon-btn lb-seek-btn" aria-expanded={seek} aria-label={seek ? "Close search" : "Search"} onClick={() => { setSeek((v) => !v); setOpen(false); }}>
+              {seek ? <XIcon size={20} /> : <MagnifierIcon size={20} />}
+            </button>
+          )}
           {supabaseEnabled && (user
             ? <ProfileMenu user={user} authLoading={authLoading} signInWithGoogle={signInWithGoogle} signOut={signOut} navigate={navigate} />
-            : <GoogleSignIn gis={roomy} text="signin" label="Sign in" disabled={authLoading} onFallback={signInWithGoogle} />)}
+            : roomy && <GoogleSignIn gis={roomy} text="signin" label="Sign in" disabled={authLoading} onFallback={signInWithGoogle} />)}
+          <a className="s2-order-pill" href="/order" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); setOpen(false); cart.setPanelOpen(true); }} aria-haspopup="dialog" aria-label={quoteCount > 0 ? `Cart, ${quoteCount} item${quoteCount === 1 ? '' : 's'}` : 'Cart'}>
+            <CartIcon size={20} />
+            <span className="s2-order-pill-text">Cart</span>
+            {quoteCount > 0 && <span className="s2-order-count">{quoteCount}</span>}
+          </a>
+          <button type="button" className="s2-menu-btn" aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => { setOpen((o) => !o); setSeek(false); }}>
+            {open ? <XIcon size={22} /> : <MenuIcon size={22} />}
+          </button>
+        </div>
+      </div>
+      <nav className="lb-nav-cats" aria-label="Shop by style">
+        <div className="lb-nav-cats-inner">
+          <span className="lb-nav-gap" aria-hidden="true" />
+          <div className="lb-nav-styles">
+            <a className={route === 'products' ? 'active' : ''} href="/products" onClick={go("/products")}>All styles</a>
+            {lines.map((l) => {
+              const p = `/products/${l.slug}`;
+              return <a key={l.id} className={isHere(p) ? 'active' : ''} aria-current={isHere(p) ? 'page' : undefined} href={p} onClick={go(p)}>{NAV_LINES[l.slug]}</a>;
+            })}
+          </div>
+          <div className="lb-nav-helps">
+            {help.map(([p, label]) => <a key={p} className={`lb-nav-help${isHere(p) ? ' active' : ''}`} href={p} onClick={go(p)}>{label}</a>)}
+          </div>
         </div>
       </nav>
+      <div className="lb-menu" id="site-menu" hidden={!open}>
+        <a href="/products" onClick={go("/products")}>All styles</a>
+        {lines.map((l) => <a key={l.id} href={`/products/${l.slug}`} onClick={go(`/products/${l.slug}`)}>{l.name}</a>)}
+        {help.map(([p, label]) => <a key={p} href={p} onClick={go(p)}>{label}</a>)}
+        <a href={SITE.phoneHref}>Call {SITE.phone}</a>
+        {supabaseEnabled && !user && (
+          <button type="button" className="s2-nav-signin" onClick={() => { setOpen(false); signInWithGoogle(); }} disabled={authLoading}>Sign in</button>
+        )}
+      </div>
     </header>
   );
 }
@@ -71,12 +118,24 @@ export function Footer({ navigate, hideMessage = false }) {
       <div className="s2-wrap s2-footer-inner">
         <div className="s2-footer-brand">
           <div className="s2-footer-name">Love's Blinds</div>
-          <div className="s2-footer-text">Custom made-to-measure window treatments, <strong>shipped worldwide</strong>.</div>
+          <div className="s2-footer-text">Custom shades and curtains, cut to your exact window, <strong>shipped worldwide</strong>.</div>
         </div>
+        <nav className="s2-footer-col" aria-label="Shop by style">
+          <div className="s2-footer-head">Shop</div>
+          {activeLines().map((l) => <a key={l.id} href={`/products/${l.slug}`} onClick={linkTo(navigate, `/products/${l.slug}`)}>{(TILES[l.slug]?.name || l.name)}</a>)}
+        </nav>
+        <nav className="s2-footer-col" aria-label="Help">
+          <div className="s2-footer-head">Help</div>
+          <a href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
+          <a href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>We measure for you</a>
+          <a href="/orders" onClick={linkTo(navigate, "/orders")}>My orders</a>
+          <a href="/contact" onClick={linkTo(navigate, "/contact")}>Contact</a>
+        </nav>
         <div className="s2-footer-contact">
           <div className="s2-footer-head">Questions?</div>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
+          <div className="s2-footer-hours">Support hours: {SITE.hours}</div>
           {!hideMessage && <a className="s2-footer-msg" href="/contact" onClick={linkTo(navigate, "/contact")}>Send us a message</a>}
         </div>
       </div>
@@ -104,16 +163,16 @@ export function PhotoPH({ label, sub, aspect, className = "", style = {} }) {
 
 // Photo, name and one-line description for each line on the home page and the Products page (copy from the approved mockup).
 const TILES = {
-  roller: { photo: "blackout", alt: "Charcoal blackout roller shade in a bedroom", name: "Roller Shades", text: "Clean and simple. Choose solar, screen view or full blackout fabric." },
-  zebra: { photo: "zebra-dining", alt: "Beige zebra shade in a dining room", name: "Zebra Shades", text: "Alternating sheer and solid stripes. Slide them to let light in or close for privacy." },
-  "shangri-la": { photo: "shangri-la", alt: "Shangri-La shade with soft fabric vanes between two sheers", name: "Shangri-La Shades", text: "Soft fabric vanes floating between two sheers. Tilt for gentle, even light." },
-  roman: { photo: "roman", alt: "Linen Roman shade half raised in a dining room", name: "Roman Shades", text: "Soft fabric folds that stack neatly when raised. Warm and tailored." },
-  cellular: { photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air inside to insulate your home. Top-down options available." },
-  drapery: { photo: "drapery", alt: "Floor-to-ceiling sheer curtains in a bedroom", name: "Drapery", text: "Custom curtains and Dream Curtains, the walk-through sheer for patio doors." },
+  roller: { short: "Solar, screen view or blackout", photo: "blackout", alt: "Charcoal blackout roller shade in a bedroom", name: "Roller Shades", text: "Clean and simple. Choose solar, screen view or full blackout fabric." },
+  zebra: { short: "Sheer and solid stripes that slide", photo: "zebra-dining", alt: "Beige zebra shade in a dining room", name: "Zebra Shades", text: "Alternating sheer and solid stripes. Slide them to let light in or close for privacy." },
+  "shangri-la": { short: "Soft vanes between two sheers", photo: "shangri-la", alt: "Shangri-La shade with soft fabric vanes between two sheers", name: "Shangri-La Shades", text: "Soft fabric vanes floating between two sheers. Tilt for gentle, even light." },
+  roman: { short: "Soft folds, tailored lines", photo: "roman", alt: "Linen Roman shade half raised in a dining room", name: "Roman Shades", text: "Soft fabric folds that stack neatly when raised. Warm and tailored." },
+  cellular: { short: "Honeycomb cells that insulate", photo: "cellular", alt: "Grey cellular shade in a bedroom", name: "Cellular Shades", text: "Honeycomb cells trap air inside to insulate your home. Top-down options available." },
+  drapery: { short: "Curtains and walk-through sheers", photo: "drapery", alt: "Floor-to-ceiling sheer curtains in a bedroom", name: "Drapery", text: "Custom curtains and Dream Curtains, the walk-through sheer for patio doors." },
 };
 const TILE_SIZES = "(min-width: 1100px) 400px, (min-width: 700px) 45vw, 92vw";
 
-function LineTile({ line, navigate, level = 3 }) {
+function LineTile({ line, navigate, level = 3, compact = false }) {
   const H = `h${level}`;
   const path = `/products/${line.slug}`;
   const t = TILES[line.slug];
@@ -126,17 +185,18 @@ function LineTile({ line, navigate, level = 3 }) {
       </div>
       <div className="s2-tile-body">
         <H className="s2-tile-name">{t?.name || line.name}</H>
-        <p className="s2-tile-text">{t?.text || line.blurb}</p>
-        <span className="s2-tile-cta">Build yours →</span>
+        <p className="s2-tile-text">{compact ? (t?.short || t?.text || line.blurb) : (t?.text || line.blurb)}</p>
+        {compact && <StartPrice lineId={line.id} />}
+        {!compact && <span className="s2-tile-cta">Build yours →</span>}
       </div>
     </a>
   );
 }
 
-function LineupGrid({ lines, navigate, level = 3 }) {
+function LineupGrid({ lines, navigate, level = 3, compact = false }) {
   return (
-    <div className="s2-tiles">
-      {lines.map(l => <LineTile key={l.id} line={l} navigate={navigate} level={level} />)}
+    <div className={`s2-tiles${compact ? ' s3-tiles' : ''}`}>
+      {lines.map(l => <LineTile key={l.id} line={l} navigate={navigate} level={level} compact={compact} />)}
     </div>
   );
 }
@@ -147,152 +207,205 @@ const STEPS = [
   ["Measure your window", "Width and height, with our guide. We do the math."],
   ["Pick your shade", "Style, color and control. Your price updates as you go."],
   ["Send your order", "We check every number and reply with a written quote within 48 hours."],
-  ["Hang it", "Made to your measurements and shipped free in two to three weeks."],
+  ["Hang it", "Made to your size and shipped free in two to three weeks."],
 ];
-const FACTS = [
-  ["Free shipping on every order", "It is already in the price, so nothing is added at checkout."],
-  ["Written quote in 48 hours", "We check every size before anything is made."],
-  ["At your door in 2-3 weeks", "Cut to your measurements, then shipped."],
-  ["Love It Guarantee", "Followed our measuring guide and it still doesn't fit? We remake it free."],
+const TRUST = [
+  ["Free shipping on every order", "Already in the price, so no surprise at checkout"],
+  ["The Love It Guarantee", "Followed our guide and it doesn't fit? We remake it free"],
+  ["Self-measure or in-person", ""],
+  ["Written quote in 48 hours", "Then made to your size and shipped in 2-3 weeks"],
 ];
+// two big room photos, each with one reason to buy (the full-width banners the big stores use)
+const BANNERS = [
+  { photo: "room-bedroom", slug: "roller", to: "/products/roller?fabric=blackout", kicker: "Blackout roller shades", title: "Dark when you sleep. Bright when you don't.", cta: "Shop blackout" },
+  { photo: "zebra-dining", slug: "zebra", kicker: "Zebra shades", title: "Privacy at dinner, daylight at lunch.", cta: "Shop zebra" },
+];
+// one large photo band per style: the photo, one line, the starting price, one button into its builder
+const BANDS = [
+  { slug: "roller", photo: "room-teen", kicker: "Roller shades", title: "Clean, simple, and dark when you need it", text: "Solar, screen view or full blackout, single or double-stack." },
+  { slug: "zebra", photo: "zebra-kitchen", kicker: "Zebra shades", title: "Slide between private and bright", text: "Sheer and solid stripes that line up for light or for privacy." },
+  { slug: "shangri-la", photo: "shangri-la-bedroom", kicker: "Shangri-La shades", title: "Soft vanes, a gentle glow", text: "Fabric vanes between two sheer layers turn to tune the light." },
+  { slug: "roman", photo: "roman-living", kicker: "Roman shades", title: "Soft folds, tailored lines", text: "Flat fabric that folds up neatly, in standard or tailored." },
+  { slug: "cellular", photo: "cellular-tdbu", kicker: "Cellular shades", title: "Honeycomb cells that insulate", text: "Light filtering or blackout, with top-down bottom-up options." },
+  { slug: "drapery", photo: "drapery-guest", kicker: "Drapery", title: "Curtains and walk-through sheers", text: "Custom curtains, and Dream Curtains for patio doors." },
+];
+const ICONS = {
+  truck: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>,
+  shield: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>,
+  ruler: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>,
+  clock: <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>,
+};
+const TRUST_ICONS = ["truck", "shield", "ruler", "clock"];
 const FAQ = [
   ["What if I measure wrong?", "Follow our measuring guide and we remake it free if it still doesn't fit. That is the Love It Guarantee. We also double-check every size before anything is made."],
   ["How long does it take?", "You get a written quote within 48 hours. After you confirm, your shades ship in two to three weeks."],
   ["Is shipping really free?", "Yes. Shipping is included in the price of every order, so the price you see is the price you pay."],
   ["Do I need to add or subtract anything when I measure?", "No. You measure your window. We work out every deduction and overlap on our side."],
+  ["Can you measure for me?", "Yes, in the Milwaukee area, the Chicago area and the North Carolina Triangle (Raleigh, Durham, Chapel Hill). Book an in-person measure and we come to your home and take every measurement. Anywhere else, measuring yourself takes about five minutes with our guide, and the Love It Guarantee covers you."],
   ["Are your shades safe around children and pets?", "Yes. Zero-gravity and motorized shades have no cords at all. Zero gravity means the shade stays wherever you let go."],
 ];
-const LIGHT = [
-  { photo: "room-office", slug: "zebra", title: "Soft, glowing light", text: "Zebra and Shangri-La shades for a home office" },
-  { photo: "room-kitchen", slug: "roman", title: "Warm and tailored", text: "Roman shades for kitchens and dining rooms" },
-  { photo: "room-bedroom", slug: "roller", title: "Room darkening", text: "Blackout roller shades for bedrooms, nurseries and home theaters" },
-  { photo: "screen-view", slug: "roller", title: "Less glare, keep the view", text: "Solar and screen view roller shades" },
+
+// The hero photo: pick a style and the room changes to it, with its real starting price. Cycles by itself until the visitor picks one.
+const SHOW = [
+  { slug: "roller", photo: "hero-roller", name: "Roller", alt: "A bright kitchen with a roller shade at the window" },
+  { slug: "zebra", photo: "hero-zebra", name: "Zebra", alt: "A home office with a zebra shade at the window" },
+  { slug: "shangri-la", photo: "hero-shangrila", name: "Shangri-La", alt: "A bedroom with a Shangri-La shade at the window" },
+  { slug: "roman", photo: "hero-roman", name: "Roman", alt: "A dining room with a Roman shade at the window" },
+  { slug: "cellular", photo: "hero-cellular", name: "Cellular", alt: "A room with a cellular shade at the window" },
+  { slug: "drapery", photo: "hero-drapery", name: "Drapery", alt: "A bedroom with sheer curtains at the window" },
 ];
-const MEASURE = [
-  ["Choose inside or outside mount", "Inside sits within the window frame. Outside covers the frame from the wall."],
-  ["Measure the width in three places", "Top, middle and bottom. For inside mount, use the smallest number."],
-  ["Measure the height in three places", "Left, center and right. For inside mount, use the largest number."],
-];
+function HeroShowcase({ navigate }) {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)) return undefined;
+    const t = setInterval(() => setI((n) => (n + 1) % SHOW.length), 4500);
+    return () => clearInterval(t);
+  }, [auto]);
+  const line = activeLines().find((l) => l.slug === SHOW[i].slug);
+  const path = `/products/${SHOW[i].slug}`;
+  return (
+    <figure className="s3-hero-photo hs">
+      {SHOW.map((s, n) => (
+        <span key={s.slug} className={`hs-slide${n === i ? " on" : ""}`} aria-hidden={n !== i}>
+          <SitePhoto name={s.photo} alt={n === i ? s.alt : ""} sizes="(min-width: 960px) 55vw, 100vw" eager={n === 0} />
+        </span>
+      ))}
+      <figcaption className="hs-bar">
+        <a className="hs-cta" href={path} onClick={linkTo(navigate, path)}>
+          <strong>{SHOW[i].name}</strong>
+          {line && <StartPrice lineId={line.id} />}
+          <ArrowRight size={16} />
+        </a>
+        <span className="hs-chips" role="group" aria-label="Choose a style">
+          {SHOW.map((s, n) => (
+            <button key={s.slug} type="button" className={n === i ? "on" : ""} aria-pressed={n === i} onClick={() => { setAuto(false); setI(n); }}>{s.name}</button>
+          ))}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function HomePage({ navigate }) {
-  const toProducts = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const toPrice = (e) => { e.preventDefault(); document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return (
-    <div className="page-fade home s2">
-      <div className="s2-bar" role="note">
-        <span>Free shipping on every order</span><span>Written quote in 48 hours</span><span>Ships in 2-3 weeks</span>
-      </div>
-
-      <section className="s2-hero2">
-        <div className="s2-wrap s2-hero2-grid">
-          <div className="s2-hero2-top">
-            <div className="s2-hero2-copy">
-              <p className="s2-eyebrow">Custom made to measure</p>
-              <h1>Custom shades, cut to your exact window.</h1>
-              <p className="s2-hero-text">Type your window size and see every style priced at once. No call, no waiting.</p>
-              <div className="s2-btn-row">
-                <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure</a>
-                <a className="s2-btn s2-btn-line" href="#products" onClick={toProducts}>See every style</a>
-              </div>
-            </div>
-            <figure className="s2-hero2-photo"><SitePhoto name="hero-living" alt="A bright living room with a roller shade half lowered over a tall window" sizes="(min-width: 960px) 46vw, 92vw" eager /></figure>
+    <div className="page-fade home s2 s3">
+      <section className="s3-hero" aria-labelledby="hero-title">
+        <div className="s3-hero-copy">
+          <h1 id="hero-title">Custom shades, cut to your exact window.</h1>
+          <p className="s3-lede">Pick a style, choose a color, enter your size. See your price before you send a thing.</p>
+          <div className="s3-actions">
+            <a className="s2-btn s2-btn-brass" href="#products" onClick={toPrice}>Build my shade</a>
+            <a className="s3-textlink" href="/measure" onClick={linkTo(navigate, "/measure")}>How to measure <ArrowRight size={16} /></a>
           </div>
-          <PriceHero navigate={navigate} />
+        </div>
+        <HeroShowcase navigate={navigate} />
+      </section>
+      <ul className="lb-trust lb-trust-icons" aria-label="What every order includes">
+        {TRUST.map(([t, d], i) => <li key={t}>{ICONS[TRUST_ICONS[i]]}<span><strong>{t}</strong>{d ? <span>{d}</span> : null}</span></li>)}
+      </ul>
+
+      <section id="products" className="s3-sec" aria-labelledby="lineup-title">
+        <div className="s2-wrap">
+          <div className="s3-head">
+            <h2 id="lineup-title" className="s3-h2">Shop by style</h2>
+            <a className="s3-textlink s3-head-link" href="/products" onClick={linkTo(navigate, "/products")}>See all <ArrowRight size={16} /></a>
+          </div>
+          <LineupGrid lines={activeLines()} navigate={navigate} compact />
         </div>
       </section>
 
-      <section className="s2-facts" aria-label="Why order from us">
-        <ul className="s2-wrap s2-facts-grid">
-          {FACTS.map(([t, d]) => (
-            <li key={t} className="s2-fact"><div className="s2-fact-title">{t}</div><div className="s2-fact-text">{d}</div></li>
-          ))}
-        </ul>
-      </section>
 
-      <section className="s2-wrap s2-light" aria-labelledby="light-title">
-        <div className="s2-sec-head">
-          <div>
-            <p className="s2-eyebrow">Start with how it should feel</p>
-            <h2 id="light-title" className="s2-h2">How much light do you want?</h2>
-          </div>
-        </div>
-        <div className="s2-light-grid">
-          {LIGHT.map((c) => (
-            <a key={c.title} className="s2-light-card" href={`/products/${c.slug}`} onClick={linkTo(navigate, `/products/${c.slug}`)}>
-              <SitePhoto name={c.photo} alt="" sizes={TILE_SIZES} />
-              <div className="s2-light-label">
-                <div className="s2-light-title">{c.title}</div>
-                <div className="s2-light-text">{c.text}</div>
-              </div>
+      <section className="lb-bands" aria-label="Every style">
+        {BANDS.map((b, i) => {
+          const t = TILES[b.slug], path = `/products/${b.slug}`, line = activeLines().find((l) => l.slug === b.slug);
+          return (
+            <a key={b.slug} className={`lb-band${i % 2 ? " flip" : ""}`} href={path} onClick={linkTo(navigate, path)}>
+              <span className="lb-band-photo"><SitePhoto name={b.photo} alt={t?.alt || ""} sizes="(min-width: 960px) 60vw, 100vw" /></span>
+              <span className="lb-band-text">
+                <span className="lb-banner-kicker">{b.kicker}</span>
+                <strong>{b.title}</strong>
+                <span className="lb-band-line">{b.text}</span>
+                {line && <StartPrice lineId={line.id} />}
+                <span className="s2-btn s2-btn-brass lb-band-btn">Build my shade</span>
+              </span>
             </a>
-          ))}
-        </div>
+          );
+        })}
       </section>
 
-      <section id="products" className="s2-wrap s2-products" aria-labelledby="lineup-title">
-        <div className="s2-sec-head">
-          <div>
-            <p className="s2-eyebrow">Our shades</p>
-            <h2 id="lineup-title" className="s2-h2">Choose your style</h2>
-          </div>
-          <p className="s2-sec-text">Pick one to see every fabric and watch your price update as you build.</p>
-        </div>
-        <LineupGrid lines={activeLines()} navigate={navigate} />
+      <section className="lb-banners" aria-label="Find the right shade">
+        {BANNERS.map((b) => (
+          <a key={b.title} className="lb-banner" href={b.to || `/products/${b.slug}`} onClick={linkTo(navigate, b.to || `/products/${b.slug}`)}>
+            <SitePhoto name={b.photo} alt="" sizes="(min-width: 900px) 50vw, 100vw" />
+            <span className="lb-banner-text">
+              <span className="lb-banner-kicker">{b.kicker}</span>
+              <strong>{b.title}</strong>
+              <span className="lb-banner-cta">{b.cta} <ArrowRight size={16} /></span>
+            </span>
+          </a>
+        ))}
       </section>
 
-      <section id="how" className="s2-how" aria-labelledby="how-title">
+      <section className="s3-sec lb-ways" aria-labelledby="ways-title">
         <div className="s2-wrap">
-          <h2 id="how-title" className="s2-h2 s2-how-head">You measure the window. We do the math.</h2>
-          <ol className="s2-how-grid">
+          <h2 id="ways-title" className="s3-h2">Two ways to get your size</h2>
+          <div className="lb-ways-grid">
+            <div className="lb-way">
+              <h3>Measure it yourself</h3>
+              <p>About five minutes with a tape measure. Write down the width and height, and we work out every deduction on our side. Backed by the Love It Guarantee.</p>
+              <a className="s2-btn s2-btn-brass" href="/measure" onClick={linkTo(navigate, "/measure")}>Read the measuring guide</a>
+            </div>
+            <div className="lb-way">
+              <h3>We measure for you</h3>
+              <p>Rather not? In these areas we come to your home and measure every window for you. Book a visit and we reply within 1 business day.</p>
+              <ul className="lb-areas" aria-label="Where we measure in person">
+                {SITE.visitAreas.map(([a, d]) => <li key={a}><strong>{a}</strong><span>{d}</span></li>)}
+              </ul>
+              <a className="s2-btn s2-btn-outline" href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>Book a measuring visit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" className="s3-dark" aria-labelledby="how-title">
+        <div className="s2-wrap s3-how">
+          <div className="s3-how-intro">
+            <h2 id="how-title" className="s3-h2">You measure the window. We do the math.</h2>
+            <p>We check every size before anything is made, and reply with a written quote within 48 hours.</p>
+          </div>
+          <ol className="s3-steps">
             {STEPS.map(([t, d], n) => (
-              <li key={t} className="s2-how-step">
-                <span className="s2-how-num" aria-hidden="true">{n + 1}</span>
-                <div><div className="s2-how-title">{t}</div><div className="s2-how-text">{d}</div></div>
-              </li>
+              <li key={t}><span className="s3-step-num" aria-hidden="true">{n + 1}</span><div><strong>{t}</strong><span>{d}</span></div></li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section id="measure" className="s2-measure" aria-labelledby="measure-title">
-        <div className="s2-wrap s2-measure-grid">
-          <div className="s2-measure-intro">
-            <p className="s2-eyebrow s2-eyebrow-light">Measure at home</p>
-            <h2 id="measure-title" className="s2-h2">Measuring takes about five minutes.</h2>
-            <p className="s2-measure-text">All you need is a tape measure. Measure to the nearest 1/8 inch, and we double-check every size before anything is made.</p>
-            <a className="s2-btn s2-btn-sand" href="/measure" onClick={linkTo(navigate, "/measure")}>Read the full guide</a>
+          <div className="s3-guarantee">
+            <strong>The Love It Guarantee</strong>
+            <span>Followed our measuring guide and it still doesn't fit? We remake it free.</span>
           </div>
-          <ol className="s2-measure-steps">
-            {MEASURE.map(([t, d], n) => (
-              <li key={t} className="s2-measure-step">
-                <span className="s2-measure-num" aria-hidden="true">{n + 1}</span>
-                <div><div className="s2-measure-title">{t}</div><div className="s2-measure-body">{d}</div></div>
-              </li>
+        </div>
+      </section>
+
+      <section className="s3-sec" aria-labelledby="faq-title">
+        <div className="s2-wrap s3-faq">
+          <h2 id="faq-title" className="s3-h2">Questions we hear most</h2>
+          <div className="s2-faq-list">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="s2-faq-item"><summary>{q}</summary><p>{a}</p></details>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="s2-wrap s2-promise" aria-labelledby="promise-title">
-        <p className="s2-eyebrow">Our promise</p>
-        <h2 id="promise-title" className="s2-h2">The Love It Guarantee</h2>
-        <p className="s2-promise-text">Followed our measuring guide and it still doesn't fit? We remake it free. You measure the window and we work out the rest, so a good measurement is all it takes.</p>
-        <a className="s2-btn s2-btn-line" href="/measure" onClick={linkTo(navigate, "/measure")}>See the measuring guide</a>
-      </section>
-
-      <section className="s2-wrap s2-faq" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="s2-h2">Questions we hear most</h2>
-        <div className="s2-faq-list">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="s2-faq-item"><summary>{q}</summary><p>{a}</p></details>
-          ))}
-        </div>
-      </section>
-
-      <section className="s2-final" aria-label="Start your order">
+      <section className="s3-final" aria-label="Start your order">
         <div className="s2-wrap">
-          <h2 className="s2-h2">Ready when you are.</h2>
-          <p>Pick a style and see your price in a minute.</p>
-          <a className="s2-btn s2-btn-brass" href="#products" onClick={toProducts}>Build my shade</a>
+          <h2 className="s3-h2">Ready when you are.</h2>
+          <p>Pick a style and see your price in a minute, or let us measure for you.</p>
+          <div className="lb-final-actions">
+            <a className="s2-btn s2-btn-brass" href="#products" onClick={toPrice}>Build my shade</a>
+            <a className="s2-btn s2-btn-outline" href="/contact?topic=visit" onClick={linkTo(navigate, "/contact?topic=visit")}>Book a measuring visit</a>
+          </div>
         </div>
       </section>
 
@@ -330,7 +443,7 @@ export function ProductsPage({ navigate, location, setLocation }) {
         </div>
       </section>
       <section className="s2-wrap s2-page-body">
-        <LineupGrid lines={lines} navigate={navigate} level={2} />
+        <LineupGrid lines={lines} navigate={navigate} level={2} compact />
       </section>
       <Footer navigate={navigate} />
     </div>
@@ -644,10 +757,14 @@ export function MeasureGuidePage({ navigate, quoteCount }) {
   );
 }
 
-const CONTACT_TOPICS = ["General question", "Question about an order or estimate", "Trade / wholesale"];
+const VISIT_TOPIC = "Book an in-person measure";
+const CONTACT_TOPICS = ["General question", VISIT_TOPIC, "Question about an order or estimate", "Trade / wholesale"];
 
-export function ContactPage({ navigate }) {
-  const [f, setF] = useState({ name: "", email: "", phone: "", topic: CONTACT_TOPICS[0], subject: "", message: "", zx_kv_q7: "" });
+export function ContactPage({ navigate, search = "" }) {
+  const visit = new URLSearchParams(search).get("topic") === "visit";
+  const [f, setF] = useState({ name: "", email: "", phone: "", topic: visit ? VISIT_TOPIC : CONTACT_TOPICS[0], subject: "", message: "", zx_kv_q7: "" });
+  useEffect(() => { if (visit) setF((v) => ({ ...v, topic: VISIT_TOPIC })); }, [visit]);
+  const asVisit = f.topic === VISIT_TOPIC;
   const [status, setStatus] = useState("idle");        // idle | sending | sent | failed
   const [error, setError] = useState("");
   const [errors, setErrors] = useState({});
@@ -685,9 +802,11 @@ export function ContactPage({ navigate }) {
     <div className="page-fade s2 s2-inner">
       <section className="s2-wrap s2-page-head">
         <div>
-          <p className="s2-eyebrow">Contact</p>
-          <h1 className="s2-page-title">Drop us a line.</h1>
-          <p className="s2-page-lede">Have a project in mind or a question about a fabric? Send us a note.</p>
+          <p className="s2-eyebrow">{asVisit ? "We measure for you" : "Contact"}</p>
+          <h1 className="s2-page-title">{asVisit ? "Book an in-person measure." : "Drop us a line."}</h1>
+          <p className="s2-page-lede">{asVisit
+            ? "We measure in person in the Milwaukee area, the Chicago area and the North Carolina Triangle. Tell us your town and which windows, and we reply within 1 business day to set a time. Somewhere else? Our measuring guide takes about five minutes."
+            : "Have a project in mind or a question about a fabric? Send us a note."}</p>
         </div>
       </section>
       <section className="contact-page s2-wrap s2-page-body">
@@ -714,7 +833,7 @@ export function ContactPage({ navigate }) {
                     </div>
                   </fieldset>
                   <div className="full"><label className="label" htmlFor="c-subject">Subject (optional)</label><input id="c-subject" className="input" placeholder="Quick question about cellular shades…" value={f.subject} onChange={set("subject")} /></div>
-                  <div className="full"><label className="label" htmlFor="c-message">Message</label><textarea id="c-message" className={`textarea${errors.message ? " input-error" : ""}`} rows="5" placeholder="Tell us a bit about your project." value={f.message} onChange={set("message")} aria-invalid={!!errors.message} />{errors.message && <span className="field-error" role="alert">{errors.message}</span>}</div>
+                  <div className="full"><label className="label" htmlFor="c-message">Message</label><textarea id="c-message" className={`textarea${errors.message ? " input-error" : ""}`} rows="5" placeholder={asVisit ? "Your town or ZIP code, how many windows, and good days and times for a visit." : "Tell us a bit about your project."} value={f.message} onChange={set("message")} aria-invalid={!!errors.message} />{errors.message && <span className="field-error" role="alert">{errors.message}</span>}</div>
                   {/* a field people never see; a bot that fills it in is ignored */}
                   <div className="spam-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="zx_kv_q7" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.zx_kv_q7} onChange={set("zx_kv_q7")} /></label></div>
                   {status === "failed" && <div className="full send-error" role="alert">{error}</div>}
@@ -725,6 +844,7 @@ export function ContactPage({ navigate }) {
           <div className="contact-details">
             <h2 className="contact-details-title">Prefer to talk?</h2>
             <div className="contact-detail-row"><div className="label">Phone</div><div className="val"><a href={SITE.phoneHref}>{SITE.phone}</a></div></div>
+            <div className="contact-detail-row"><div className="label">Support hours</div><div className="val">{SITE.hours}</div></div>
             <div className="contact-detail-row"><div className="label">Email</div><div className="val"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></div>
           </div>
         </div>

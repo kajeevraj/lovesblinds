@@ -1,7 +1,7 @@
 // The shared layout of every redesigned product page: sticky photo on the left, numbered steps on the right,
 // then size, mount, control, room, quantity, the estimate and the sticky price bar.
 // A line page supplies its own steps (fabric, color, style ...) and its price configuration; everything else is here.
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCompactStrip } from './lib/useCompactStrip.js';
 import SitePhoto from './components/SitePhoto.jsx';
 import { MOUNTS, getMechanism } from './data/lines.js';
@@ -33,7 +33,7 @@ import { checkSize, clampQty, TYPO_TEXT } from './lib/limits.js';
 import { Footer } from './customer.jsx';
 
 // The 3D preview (three.js) is its own chunk, fetched after the page is up; the style photo shows until it is ready (or for good without WebGL).
-const PreviewPane = lazy(() => import('./room/PreviewPane.jsx'));
+import ShadeImage from './room/ShadeImage.jsx';
 const usePhoneMedia = (q) => { const [m, setM] = useState(() => matchMedia(q).matches); useEffect(() => { const mq = matchMedia(q); const f = () => setM(mq.matches); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f); }, [q]); return m; };
 
 // Title, intro and photos of each line (names and photos from the approved mockup).
@@ -48,22 +48,44 @@ export const PAGE = {
 
 export const PHOTOS = {
   roller: [
-    { name: 'solar', alt: 'Light grey solar roller shades in a home office' },
-    { name: 'screen-view', alt: 'Grey screen view roller shade with the garden visible through it' },
-    { name: 'blackout', alt: 'Charcoal blackout roller shade in a bedroom' },
+    { name: 'solar', alt: 'Charcoal solar roller shade in a home office, the garden softly visible through it' },
+    { name: 'screen-view', alt: 'Grey screen view roller shades with the garden visible through them' },
+    { name: 'blackout', alt: 'Charcoal blackout roller shade in a bedroom, side channels sealing the edges' },
+    { name: 'room-nursery', alt: 'Blackout roller shade in a nursery' },
+    { name: 'room-media', alt: 'Blackout roller shade in a basement media room' },
+    { name: 'roller-motorized', alt: 'Motorized grey roller shade rising, with the remote on the bedside table' },
+    { name: 'room-sunroom', alt: 'Solar roller shades in a sunroom' },
+    { name: 'room-gym', alt: 'Grey solar roller shade in a home gym' },
+    { name: 'room-teen', alt: 'Navy roller shade in a teenager\'s bedroom' },
   ],
   zebra: [
     { name: 'zebra-dining', alt: 'Beige zebra shade in a dining room' },
     { name: 'zebra-kitchen', alt: 'Zebra shade over a kitchen window' },
-    { name: 'zebra-grey', alt: 'Grey zebra shades above a bed' },
+    { name: 'zebra-grey', alt: 'Grey zebra shade above a bed' },
+    { name: 'room-playroom', alt: 'Grey and white zebra shade in a kids playroom' },
+    { name: 'detail-zebra', alt: 'Close-up of a zebra shade, solid and sheer bands' },
   ],
-  'shangri-la': [{ name: 'shangri-la', alt: 'Shangri-La shade with soft fabric vanes between two sheers' }],
-  roman: [{ name: 'roman', alt: 'Linen Roman shade half raised in a dining room' }],
+  'shangri-la': [
+    { name: 'shangri-la', alt: 'Shangri-La shade with soft fabric vanes between two sheers in a living room' },
+    { name: 'shangri-la-bedroom', alt: 'Shangri-La shade glowing with morning light in a bedroom' },
+  ],
+  roman: [
+    { name: 'roman', alt: 'Linen Roman shade half raised in a dining room' },
+    { name: 'roman-kitchen', alt: 'White linen Roman shade over a farmhouse kitchen sink' },
+    { name: 'roman-living', alt: 'Sage Roman shades with linen drapery in a formal living room' },
+    { name: 'detail-roman', alt: 'Close-up of linen Roman shade folds' },
+  ],
   cellular: [
-    { name: 'cellular', alt: 'Grey cellular shade in a bedroom' },
+    { name: 'cellular', alt: 'White cellular shade in a nursery' },
     { name: 'cellular-tdbu', alt: 'Top-down bottom-up cellular shade lowered from the top' },
+    { name: 'cellular-laundry', alt: 'Cellular shade over a laundry room window' },
+    { name: 'detail-cellular', alt: 'Close-up of cellular shade pleats' },
   ],
-  curtains: [{ name: 'drapery', alt: 'Floor-to-ceiling sheer curtains in a bedroom' }],
+  curtains: [
+    { name: 'drapery', alt: 'Floor-to-ceiling linen curtains in a living room' },
+    { name: 'drapery-guest', alt: 'Navy curtains over white sheers in a guest room' },
+    { name: 'roman-living', alt: 'Linen drapery panels beside Roman shades' },
+  ],
   'dream-curtains': [{ name: 'dream-curtains', alt: 'Dream Curtains, soft vertical panels beside a patio door' }],
 };
 
@@ -267,17 +289,14 @@ export default function LineShell({
                   <button type="button" className="pv-collapse" aria-expanded={!dock.collapsed} onClick={() => setDock((d) => ({ ...d, collapsed: !d.collapsed }))}>{dock.collapsed ? 'Show preview' : 'Hide preview'}</button>
                 </div>
               )}
-              <Gallery photos={photos} photoNote={photoNote} chip={chip}
-                config={preview ? (
-                  <div className="pv-wrap">
-                    <Suspense fallback={<div className="pv"><div className="pv-stage"><div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div></div></div>}>
-                      <PreviewPane kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
-                        mount={mount} mech={mech} cover={preview.cover} style={preview.style} lining={preview.lining} family={preview.family} phone={phone} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
-                        extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                        fallback={<div className="s2-photo-frame"><SitePhoto name={photos[0].name} alt={photos[0].alt} sizes="(min-width: 960px) 45vw, 92vw" eager /></div>} />
-                    </Suspense>
-                  </div>
-                ) : null} />
+              {preview ? (
+                <div className="pv-wrap">
+                  <ShadeImage kind={preview.kind} picks={preview.picks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
+                    mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
+                    extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
+                    fallback={null} />
+                </div>
+              ) : <Gallery photos={photos} photoNote={photoNote} chip={chip} />}
             </div>
 
             <div className="s2-line-steps">
@@ -414,6 +433,15 @@ export default function LineShell({
               {tail}
             </div>
           </div>
+          {preview && photos?.length > 0 && (
+            <section className="s2-looks" aria-label="Style photos">
+              <h2 className="s2-looks-title">See the style</h2>
+              <div className="s2-looks-row">
+                {photos.map((ph) => <figure key={ph.name}><div className="s2-photo-frame"><SitePhoto name={ph.name} alt={ph.alt} sizes="(min-width: 960px) 30vw, 80vw" /></div></figure>)}
+              </div>
+              <p className="s2-photo-note"><span aria-hidden="true">ⓘ</span> {photoNote || 'Photos show the style. Your color is shown in the picture above.'}</p>
+            </section>
+          )}
         </div>
         <PriceBar view={view} qty={n} pick={chip || null} mode={edit ? 'save' : (canAdd && !justAdded ? 'add' : 'checkout')} onAction={handleAdd} canAct={canAdd} />
         <Footer navigate={navigate} />

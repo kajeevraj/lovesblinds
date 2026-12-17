@@ -206,6 +206,7 @@ export function DraperyPage({ line, navigate, edit = null }) {
       header={tabs}
       photos={PHOTOS[section]} photoNote={NOTE} chip={curtains ? pick : dream} hideMount hideControl sizeHint={curtains ? MEASURE_HELP : null}
       mechList={curtains ? line.mechanisms.filter((m) => m.id === 'manual') : line.mechanisms}
+      preview={{ kind: curtains ? 'curtains' : 'dream', picks: [curtains ? pick : dream], curtain: { panels: curtains ? panels : null, fullness, styleId, stack: dreamOpts.stack } }}
       c={{ section, pick, styleId, fullness, returnTo, lining, panels, hardware, hardwareIncomplete, dream, dreamOpts }}
       colorNeeds={missingText}
       checks={curtains

@@ -394,7 +394,7 @@ export default function App() {
       {onOrderPage && <Suspense fallback={<div className="page-loading" aria-busy="true" />}><OrderPage search={search} navigate={navigate} activeOrderId={activeOrderId} onOrderSent={handleOrderSent} onSubmitted={clearQuote} user={user} /></Suspense>}
       {route === "orders"   && <OrdersPage viewId={new URLSearchParams(search).get('view')} orderAgain={orderAgain} navigate={navigate} orders={orders} activeOrderId={activeOrderId} openOrder={openOrder} createOrder={createOrder} renameOrder={renameOrder} deleteOrder={deleteOrder} user={user} signOut={signOut} signInWithGoogle={handleSignIn} supabaseEnabled={supabaseEnabled} quoteCount={q} ordersLength={orders.length} dbError={dbError} />}
       {route === "profile"  && <ProfilePage navigate={navigate} user={user} authLoading={authLoading} signInWithGoogle={handleSignIn} supabaseEnabled={supabaseEnabled} />}
-      {route === "contact"  && <ContactPage navigate={navigate} quoteCount={q} />}
+      {route === "contact"  && <ContactPage navigate={navigate} quoteCount={q} search={search} />}
       {(route === "privacy" || route === "terms" || route === "notfound") && <Suspense fallback={<div className="page-loading" aria-busy="true" />}><Legal page={route} navigate={navigate} /></Suspense>}
       </main>
       {/* product pages have their own bar (the item being built plus the order); the other customer pages get the order part alone, never on the order page */}
