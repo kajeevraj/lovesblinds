@@ -2408,6 +2408,13 @@ html.lb-night .s2-stage-tab.done:not(.on) .s2-stage-num, html.lb-night .s2-fold-
 html.lb-night :is(.s2-card.on, .s2-sw.on .s2-sw-img) { box-shadow: 0 0 0 1px var(--s2-ink), 0 0 22px -6px color-mix(in srgb, var(--s2-brass-text) 70%, transparent); }
 html.lb-night .s2-line-title, html.lb-night .s2-tier-name { text-shadow: 0 0 18px color-mix(in srgb, var(--s2-brass-text) 35%, transparent); }
 html.lb-night input, html.lb-night select, html.lb-night textarea { background: var(--s2-card); color: var(--s2-ink); border-color: var(--s2-line); }
+/* the room in the picture dims with the page: the wall, window trim and sill lose the daylight, the shade's room side dims a little less
+   (it still shows its true color), and the uncovered glass keeps the daylight outside. Lamplight warms the wall as the room goes dark. */
+.si-wall, .si-casing, .si-sill { filter: brightness(calc(1 - var(--lb-dim, 0) * .78)) saturate(calc(1 + var(--lb-dim, 0) * .25)); }
+.si-shade > :not(.si-grip):not(.si-chain-loop) { filter: brightness(calc(1 - var(--lb-dim, 0) * .5)); }
+.pv-stage.si-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: calc(var(--lb-dim, 0) * .55); background: radial-gradient(70% 45% at 12% 100%, rgba(255,178,92,.32), transparent 70%), radial-gradient(60% 40% at 92% 96%, rgba(255,190,110,.22), transparent 70%); mix-blend-mode: screen; }
+html.lb-night .si-dim { color: var(--s2-ink); }
+html.lb-dim :is(input, textarea)::placeholder { color: var(--s2-muted); opacity: 1; }
 /* Roman folds: whole folds of one fixed size at the bottom (::before), and the newest fold growing from nothing above them (::after), so the stack grows smoothly with no fold popping in */
 .si-k-roman::before, .si-k-roman::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; --fold: linear-gradient(180deg, rgba(255,255,255,.2) 0, rgba(255,255,255,.04) 69%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.28) 91%, rgba(0,0,0,0) 100%); }
 .si-k-roman::before { top: auto; bottom: 0; height: var(--full, 0px); background: var(--fold) left bottom / 100% var(--p0, 24px) repeat-y; }

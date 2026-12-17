@@ -6,11 +6,13 @@
 // How much light a fabric keeps out, 0 to 1, when it covers the window.
 export function blockOf(kind, swatch, { lining = null, open = false } = {}) {
   const fam = swatch?.family || null;
-  if (kind === 'roller') return fam === 'blackout' ? 0.97 : fam === 'screen-view' ? 0.42 : 0.58;     // solar
-  if (kind === 'cellular') return fam === 'blackout' ? 0.95 : 0.5;
-  if (kind === 'roman') return lining === 'blackout' ? 0.92 : lining === 'light-filtering' ? 0.5 : 0.36;
-  if (kind === 'zebra') return 0.5;
-  if (kind === 'shangri-la') return open ? 0.28 : 0.5;
+  // (light fabrics stop a little short of the middle, where the text has to swap from dark to light, so a lowered light shade never rests there)
+  if (kind === 'roller') return fam === 'blackout' ? 0.97 : fam === 'screen-view' ? 0.36 : 0.58;     // solar
+  if (kind === 'cellular') return fam === 'blackout' ? 0.95 : 0.44;
+  if (kind === 'roman') return lining === 'blackout' ? 0.92 : lining === 'light-filtering' ? 0.44 : 0.32;
+  if (kind === 'zebra') return open ? 0.3 : 0.44;                    // bands lined up (see-through) or closed
+  if (kind === 'shangri-la') return open ? 0.34 : 0.44;               // the vanes open at the bottom and let a little light back in
+  if (kind === 'curtains') return fam === 'blackout' ? 0.9 : 0.4;
   return 0.4;
 }
 
@@ -35,18 +37,20 @@ const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 
 const Y = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
 const contrast = (a, b) => { const x = Y(a) + 0.05, y = Y(b) + 0.05; return x > y ? x / y : y / x; };
 
-// a color along stops [[at, '#hex'], ...]
-const along = (stops, d) => {
-  for (let i = 1; i < stops.length; i++) {
-    const [a, ca] = stops[i - 1], [b, cb] = stops[i];
-    if (d <= b) return mix(hex2(ca), hex2(cb), b > a ? (d - a) / (b - a) : 1);
-  }
-  return hex2(stops[stops.length - 1][1]);
+// OKLab, so the page gets darker by the same amount for each inch the shade comes down (a straight line in how dark it looks, not in RGB)
+const toLab = (c) => {
+  const [r, g, b] = c.map(lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
 };
-// the page: cream, dimming gently (light fabrics stay in this part), then quickly through dusk into a dark room (only near-blackout gets there)
-const BG = [[0, '#F7F2EA'], [0.55, '#CFC4B2'], [0.68, '#2B241C'], [1, '#0F0C09']];
-const CARD = [[0, '#FFFDF9'], [0.55, '#DDD3C3'], [0.68, '#342C23'], [1, '#1A1511']];
-const INK_DAY = hex2('#120E0A'), INK_NIGHT = hex2('#FBF2E1');          // dark ink, and warm lamplight
+const fromLab = ([L, A, B]) => {
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  const gam = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055);
+  return [gam(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), gam(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
+};
+const BG0 = toLab(hex2('#F7F2EA')), BG1 = toLab(hex2('#0F0C09'));     // daylight cream, and the dark room
+const shift = (lab, dL) => [Math.max(0, Math.min(1, lab[0] + dL)), lab[1], lab[2]];
+const INK_DAY = hex2('#0C0906'), INK_NIGHT = hex2('#FFF8EC');          // dark ink, and warm lamplight
 const BRASS_DAY = hex2('#6B4F24'), BRASS_NIGHT = hex2('#E6BE78');
 
 // the softest mix of `color` toward `bg` that still reads at `min`:1 on both page and card
@@ -57,14 +61,19 @@ const softest = (color, bg, card, max, min) => {
 
 // The page colors for darkness d (0 to 1), as the site's own CSS variables.
 export function themeFor(d) {
-  const bg = along(BG, d), card = along(CARD, d);
+  d = Math.max(0, Math.min(1, d));
+  const warm = Math.sin(Math.PI * d) * 0.022;                            // dusk keeps a little warmth, so the middle reads as lamplit, not grey
+  const lab = mix(BG0, BG1, d).map((v, i) => (i === 1 ? v + warm * 0.35 : i === 2 ? v + warm : v));
+  const bg = fromLab(lab);
   const night = contrast(INK_NIGHT, bg) > contrast(INK_DAY, bg);
+  // cards sit a touch away from the text color, so text on a card always reads a little better than on the page
+  const card = fromLab(shift(lab, night ? (lab[0] < 0.42 ? 0.035 : -0.03) : 0.03));
   const ink = night ? INK_NIGHT : INK_DAY;
   const mutedDay = hex2('#5E554B');                                      // the site's own muted text, kept while it still reads
   const muted = !night && contrast(mutedDay, bg) >= 4.6 && contrast(mutedDay, card) >= 4.6 ? mutedDay : softest(ink, bg, card, 0.38, 4.6);
   const accent0 = night ? BRASS_NIGHT : BRASS_DAY;
   const accent = contrast(accent0, bg) >= 4.5 && contrast(accent0, card) >= 4.5 ? accent0 : softest(ink, bg, card, 0.25, 4.5);
-  const line = night ? mix(bg, ink, 0.2) : mix(hex2('#E4DACB'), hex2('#9C9080'), d / 0.6 > 1 ? 1 : d / 0.6);
+  const line = mix(bg, ink, 0.09 + 0.11 * d);
   return {
     night,
     vars: {

@@ -231,10 +231,12 @@ export default function LineShell({
   const ctlTag = (id) => (ctlLow == null ? null : ctlPrices[id] - ctlLow >= 1 ? `+$${Math.round(ctlPrices[id] - ctlLow)}` : 'Included');
   // The page dims as the shade in the picture comes down, by how much light its fabric keeps out (a blackout all the way down: a dark room)
   const [cover, setCover] = useState(null);
-  const darkness = !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
+  const drapes = preview && (preview.kind === 'curtains' || preview.kind === 'dream');
+  const darkness = drapes ? darknessOf([{ from: 0, to: 0.4, block: blockOf('curtains', getSwatch(preview.picks?.[0]?.swatchId, preview.picks?.[0]?.fabricId) || preview.picks?.[0] || null) }])   // curtains drawn open at the sides still take some light
+    : !preview || !cover ? 0 : darknessOf(cover.map((sg) => {
     const pk = preview.picks?.[sg.i];
     const sw = pk ? getSwatch(pk.swatchId, pk.fabricId) : null;
-    return { from: sg.from, to: sg.to, block: pk ? blockOf(preview.kind, sw || pk, { lining: preview.lining, open: sg.open }) : 0 };     // the sample shown before a color is picked doesn't dim the page
+    return { from: sg.from, to: sg.to, block: blockOf(preview.kind, sw || pk || null, { lining: preview.lining, open: sg.open }) };     // before a color is picked, the sample still dims the page like a typical fabric of this style
   }));
   useEffect(() => { setShadeDarkness(darkness); }, [darkness]);
   useEffect(() => () => setShadeDarkness(0), []);
