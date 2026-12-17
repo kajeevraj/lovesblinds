@@ -2379,3 +2379,5 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
   .lb-band-photo { aspect-ratio: auto; height: 100%; }
   .lb-band-text { padding: 48px max(32px, 5vw); }
 }
+@media (max-width: 960px) { .lb-nav-phone span { display: none; } }
+@media (max-width: 820px) { .lb-nav-phone { display: none; } }
