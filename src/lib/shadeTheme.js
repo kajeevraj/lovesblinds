@@ -1,19 +1,48 @@
+import { getFabric } from '../data/swatchData.js';
+
 // The page follows the shade: as a shade comes down, the page dims by how much light that fabric keeps out. A blackout shade all the way down
 // turns the page to a dark room, its text and choices lit like lamplight; a solar or screen fabric only dims it a little (KAJ, Dec 17 2026).
 // Text is always the color with the most contrast against the page at that moment (never below about 4.3:1, and that only for an instant
 // as the room passes through the middle), and the muted and accent text are only as soft as their contrast allows.
 
-// How much light a fabric keeps out, 0 to 1, when it covers the window.
+// How much light a fabric keeps out, 0 to 1, when it covers the window (KAJ, Dec 17: it depends on the fabric, translucent does less).
+// Read from the fabric's own specs where the catalog has them: its opacity class, or for screen and solar fabrics their openness %;
+// otherwise from its fabric type. Only real blackout (0.9 and up) also darkens the page; every level dims the room in the picture.
+const OPACITY = {
+  blackout: 0.97, dimout: 0.82, 'room darkening': 0.82, 'semi-blackout': 0.72,
+  'light filtering': 0.5, 'light-filtering': 0.5, translucent: 0.45, 'semi-transparent': 0.36, 'semi-sheer': 0.3, 'visual contact outside': 0.3, sheer: 0.2,
+};
+// screen fabrics by openness: 0% (a closed screen) dims a lot, 8% lets most of the view and light through
+const OPEN = [[0, 0.76], [0.5, 0.71], [1, 0.66], [3, 0.55], [5, 0.46], [8, 0.36], [14, 0.25]];
+const byOpenness = (o) => {
+  for (let i = 1; i < OPEN.length; i++) if (o <= OPEN[i][0]) { const [a, va] = OPEN[i - 1], [b, vb] = OPEN[i]; return va + ((o - a) / (b - a)) * (vb - va); }
+  return OPEN[OPEN.length - 1][1];
+};
+export function fabricBlock(swatch) {
+  const sp = (swatch?.fabricId && getFabric(swatch.fabricId)?.specs) || {};
+  const op = String(sp.opacity || '').trim().toLowerCase();
+  const o = parseFloat(String(sp.openness || '').replace('%', ''));
+  if (Number.isFinite(o) && (swatch?.family === 'screen-view' || swatch?.family === 'solar' || !op)) return byOpenness(o);
+  return OPACITY[op] ?? null;
+}
 export function blockOf(kind, swatch, { lining = null, open = false } = {}) {
   const fam = swatch?.family || null;
-  // (light fabrics stop a little short of the middle, where the text has to swap from dark to light, so a lowered light shade never rests there)
-  if (kind === 'roller') return fam === 'blackout' ? 0.97 : fam === 'screen-view' ? 0.36 : 0.58;     // solar
-  if (kind === 'cellular') return fam === 'blackout' ? 0.95 : 0.44;
-  if (kind === 'roman') return lining === 'blackout' ? 0.92 : lining === 'light-filtering' ? 0.44 : 0.32;
-  if (kind === 'zebra') return open ? 0.3 : 0.44;                    // bands lined up (see-through) or closed
-  if (kind === 'shangri-la') return open ? 0.34 : 0.44;               // the vanes open at the bottom and let a little light back in
-  if (kind === 'curtains') return fam === 'blackout' ? 0.9 : 0.4;
-  return 0.4;
+  const own = swatch ? fabricBlock(swatch) : null;
+  if (kind === 'roller') {
+    if (fam === 'blackout') return 0.97;
+    const b = own ?? (fam === 'screen-view' ? 0.5 : 0.45);              // screen view and solar fabrics with no specs: typical 3-5% openness
+    return fam === 'solar' || fam === 'screen-view' ? Math.min(b, 0.85) : b;   // a "blackout" solar listing is still a solar weave
+  }
+  if (kind === 'cellular') return fam === 'blackout' ? 0.95 : 0.5;
+  if (kind === 'roman') return lining === 'blackout' ? 0.92 : lining === 'light-filtering' ? 0.55 : Math.min(own ?? 0.32, 0.5);   // unlined: the face fabric alone
+  if (kind === 'zebra') {
+    // the solid bands set the level when the bands are closed; lined up, the sheer bands let about half the light back in
+    const solid = own ?? 0.55;
+    return open ? solid * 0.5 : solid >= 0.95 ? 0.92 : solid;
+  }
+  if (kind === 'shangri-la') { const b = own ?? 0.45; return open ? b * 0.7 : b; }   // the vanes open at the bottom and let some light back in
+  if (kind === 'curtains') return fam === 'blackout' ? 0.9 : own ?? 0.4;
+  return own ?? 0.4;
 }
 
 // How dark the room is, 0 to 1: one minus the light that gets through, averaged over the window's height.
