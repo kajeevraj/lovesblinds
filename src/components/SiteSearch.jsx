@@ -13,6 +13,7 @@ const WORDS = {
   drapery: 'drapery drapes curtains curtain panels pleat ripple fold sheer dream curtains walk through patio sliding door track',
 };
 const PAGES = [
+  { label: 'Blackout roller shades', sub: 'Darkest option, for bedrooms and theaters', path: '/products/roller?fabric=blackout', words: 'blackout dark darkening sleep nursery bedroom theater media room night shift total darkness' },
   { label: 'How to measure', sub: 'Five minutes with a tape measure', path: '/measure', words: 'measure measuring guide inside outside mount size width height how' },
   { label: 'We measure for you', sub: 'Book an in-person measuring visit', path: '/contact?topic=visit', words: 'in person visit measure for me appointment come to my home installer measuring service book' },
   { label: 'Motorized shades', sub: 'Remote, app and smart-home motors', path: '/products/roller', words: 'motor motorized remote app smart alexa google home matter zigbee battery automatic electric' },
