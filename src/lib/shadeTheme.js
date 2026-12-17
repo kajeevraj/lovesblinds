@@ -10,10 +10,11 @@ import { getFabric } from '../data/swatchData.js';
 // otherwise from its fabric type. Only real blackout (0.9 and up) also darkens the page; every level dims the room in the picture.
 const OPACITY = {
   blackout: 0.97, dimout: 0.82, 'room darkening': 0.82, 'semi-blackout': 0.72,
-  'light filtering': 0.5, 'light-filtering': 0.5, translucent: 0.45, 'semi-transparent': 0.36, 'semi-sheer': 0.3, 'visual contact outside': 0.3, sheer: 0.2,
+  'light filtering': 0.5, 'light-filtering': 0.5, translucent: 0.3,
+  'semi-transparent': 0.12, 'semi-sheer': 0.1, 'visual contact outside': 0.08, transparent: 0.05, sheer: 0.05,   // KAJ: see-through fabrics barely dim
 };
-// screen fabrics by openness: 0% (a closed screen) dims a lot, 8% lets most of the view and light through
-const OPEN = [[0, 0.76], [0.5, 0.71], [1, 0.66], [3, 0.55], [5, 0.46], [8, 0.36], [14, 0.25]];
+// screen fabrics by openness: 0% (a closed screen) dims the most, 8% and up are nearly see-through
+const OPEN = [[0, 0.6], [0.5, 0.52], [1, 0.45], [3, 0.3], [5, 0.2], [8, 0.12], [14, 0.06]];
 const byOpenness = (o) => {
   for (let i = 1; i < OPEN.length; i++) if (o <= OPEN[i][0]) { const [a, va] = OPEN[i - 1], [b, vb] = OPEN[i]; return va + ((o - a) / (b - a)) * (vb - va); }
   return OPEN[OPEN.length - 1][1];
