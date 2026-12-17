@@ -2282,3 +2282,5 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
   .s2-review-row { padding: 14px; }
 }
 @media (max-width: 430px) { .s2-bar-basis { display: none; } }
+/* what a control choice adds to the price ("+$45"), next to its name */
+.s2-card-price { display: block; margin-top: 2px; font: 600 13px/1.3 "Montserrat", sans-serif; color: var(--s2-brass-text); font-variant-numeric: tabular-nums; }

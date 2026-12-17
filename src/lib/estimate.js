@@ -69,3 +69,27 @@ export function useHardwareState(req) {
   if (!req) return { loading: false, result: null };
   return state.key === key ? { loading: false, result: state.res } : { loading: true, result: null };
 }
+
+// Prices of a few alternatives side by side (the control choices: "+$40"): { id: price | null }. Each request is asked once per page.
+const altCache = new Map();
+export function useAltPrices(reqs) {
+  const [state, setState] = useState({ key: '', prices: {} });
+  const key = JSON.stringify(reqs);
+  useEffect(() => {
+    const ids = Object.keys(reqs).filter((id) => reqs[id]);
+    if (!ids.length) return undefined;
+    let live = true;
+    const t = setTimeout(async () => {
+      const out = {};
+      await Promise.all(ids.map(async (id) => {
+        const k = JSON.stringify(reqs[id]);
+        if (!altCache.has(k)) altCache.set(k, estimatePrice(reqs[id]).catch(() => null));
+        const r = await altCache.get(k);
+        out[id] = r && r.price != null ? r.price : null;
+      }));
+      if (live) setState({ key, prices: out });
+    }, 400);
+    return () => { live = false; clearTimeout(t); };
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return state.key === key ? state.prices : {};
+}

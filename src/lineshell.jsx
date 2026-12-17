@@ -11,7 +11,7 @@ import { extrasFor, extrasText, CHAIN_COLORS, CORD_TYPES, CORD_LOOP_COLORS, BAR_
 import { useLineOptions } from './lib/lineOptions.js';
 import { useHubPrice } from './lib/hubPrice.js';
 import { zigbeeNote } from './lib/hub.js';
-import { priceRequest, usePriceState } from './lib/estimate.js';
+import { priceRequest, usePriceState, useAltPrices } from './lib/estimate.js';
 import { CORD_LOOP_LINES } from './lib/choices.js';
 import { buildSelection } from './lib/lineSelection.js';
 import { formatInches } from './lib/inches.js';
@@ -166,6 +166,13 @@ export default function LineShell({
     const next = movements.includes(d.movement) ? formatMech(line.id, d) : formatMech(line.id, parseMech(line.id, movements[0] || defaultMovement(line.id, { double }), { double }));
     if (next !== mech) setMech(next);
   }, [double, mech, movements.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  // what each way of raising it costs next to the cheapest one ("+$45"), for this color and size (36 x 60 until a size is entered)
+  const ctlIds = usesDrive(line.id) ? movements : (mechList || line.mechanisms).map((m) => m.id);
+  const mechFor = (id) => (usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id);
+  const ctlPrices = useAltPrices(tooSmall || hideControl ? {} : Object.fromEntries(ctlIds.map((id) => [id, priceRequest(line, { ...c, extras }, mechFor(id), sized ? width : DEFAULT_SIZE.w, sized ? height : DEFAULT_SIZE.h)])));
+  const ctlKnown = ctlIds.map((id) => ctlPrices[id]).filter((p) => p != null);
+  const ctlLow = ctlKnown.length === ctlIds.length && ctlIds.length > 1 && Math.max(...ctlKnown) - Math.min(...ctlKnown) >= 1 ? Math.min(...ctlKnown) : null;
+  const ctlTag = (id) => (ctlLow == null ? null : ctlPrices[id] - ctlLow >= 1 ? `+$${Math.round(ctlPrices[id] - ctlLow)}` : 'Included');
   const [remoteLit, setRemoteLit] = useState(null);
   const flashRemote = (id) => { setRemoteLit(id); setTimeout(() => setRemoteLit((l) => (l === id ? null : l)), 320); };
   // a section that offers fewer choices (regular Curtains: manual only, no motor yet) resets a choice it does not have
@@ -369,7 +376,7 @@ export default function LineShell({
                     <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                       options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
                         id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
-                        badge: [opts.best === (m.id || m) && 'Best value', opts.top === (m.id || m) && 'Top of the line'].filter(Boolean),
+                        badge: [opts.best === (m.id || m) && 'Best value', opts.top === (m.id || m) && 'Top of the line'].filter(Boolean), price: ctlTag(m.id || m),
                       }))} />
                     {usesDrive(line.id) && drive.movement === 'chain' && CORD_LOOP_LINES.includes(line.id) && opts.isOn('control', 'chain') && (
                       <Cards label="Chain or cord loop" min={200} value={chosen.cordType || 'chain'} onChange={(id) => setExtras((e) => ({ ...e, cordType: id }))}

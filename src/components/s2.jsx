@@ -37,6 +37,7 @@ export function Cards({ label, options, value, onChange, min = 200, disabledIds 
             {pic && <span className="s2-card-pic">{pic}</span>}
             <span className="s2-card-text">
               <span className="s2-card-name">{o.label}</span>
+              {o.price && <span className="s2-card-price">{o.price}</span>}
               {o.badge && [].concat(o.badge).length > 0 && <span className="s2-badges">{[].concat(o.badge).map((b) => <span key={b} className="s2-badge">{b}</span>)}</span>}
               {o.desc && <span className="s2-card-desc">{o.desc}</span>}
             </span>
