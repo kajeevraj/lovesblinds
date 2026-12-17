@@ -48,22 +48,44 @@ export const PAGE = {
 
 export const PHOTOS = {
   roller: [
-    { name: 'solar', alt: 'Light grey solar roller shades in a home office' },
-    { name: 'screen-view', alt: 'Grey screen view roller shade with the garden visible through it' },
-    { name: 'blackout', alt: 'Charcoal blackout roller shade in a bedroom' },
+    { name: 'solar', alt: 'Charcoal solar roller shade in a home office, the garden softly visible through it' },
+    { name: 'screen-view', alt: 'Grey screen view roller shades with the garden visible through them' },
+    { name: 'blackout', alt: 'Charcoal blackout roller shade in a bedroom, side channels sealing the edges' },
+    { name: 'room-nursery', alt: 'Blackout roller shade in a nursery' },
+    { name: 'room-media', alt: 'Blackout roller shade in a basement media room' },
+    { name: 'roller-motorized', alt: 'Motorized grey roller shade rising, with the remote on the bedside table' },
+    { name: 'room-sunroom', alt: 'Solar roller shades in a sunroom' },
+    { name: 'room-gym', alt: 'Grey solar roller shade in a home gym' },
+    { name: 'room-teen', alt: 'Navy roller shade in a teenager\'s bedroom' },
   ],
   zebra: [
     { name: 'zebra-dining', alt: 'Beige zebra shade in a dining room' },
     { name: 'zebra-kitchen', alt: 'Zebra shade over a kitchen window' },
-    { name: 'zebra-grey', alt: 'Grey zebra shades above a bed' },
+    { name: 'zebra-grey', alt: 'Grey zebra shade above a bed' },
+    { name: 'room-playroom', alt: 'Grey and white zebra shade in a kids playroom' },
+    { name: 'detail-zebra', alt: 'Close-up of a zebra shade, solid and sheer bands' },
   ],
-  'shangri-la': [{ name: 'shangri-la', alt: 'Shangri-La shade with soft fabric vanes between two sheers' }],
-  roman: [{ name: 'roman', alt: 'Linen Roman shade half raised in a dining room' }],
+  'shangri-la': [
+    { name: 'shangri-la', alt: 'Shangri-La shade with soft fabric vanes between two sheers in a living room' },
+    { name: 'shangri-la-bedroom', alt: 'Shangri-La shade glowing with morning light in a bedroom' },
+  ],
+  roman: [
+    { name: 'roman', alt: 'Linen Roman shade half raised in a dining room' },
+    { name: 'roman-kitchen', alt: 'White linen Roman shade over a farmhouse kitchen sink' },
+    { name: 'roman-living', alt: 'Sage Roman shades with linen drapery in a formal living room' },
+    { name: 'detail-roman', alt: 'Close-up of linen Roman shade folds' },
+  ],
   cellular: [
-    { name: 'cellular', alt: 'Grey cellular shade in a bedroom' },
+    { name: 'cellular', alt: 'White cellular shade in a nursery' },
     { name: 'cellular-tdbu', alt: 'Top-down bottom-up cellular shade lowered from the top' },
+    { name: 'cellular-laundry', alt: 'Cellular shade over a laundry room window' },
+    { name: 'detail-cellular', alt: 'Close-up of cellular shade pleats' },
   ],
-  curtains: [{ name: 'drapery', alt: 'Floor-to-ceiling sheer curtains in a bedroom' }],
+  curtains: [
+    { name: 'drapery', alt: 'Floor-to-ceiling linen curtains in a living room' },
+    { name: 'drapery-guest', alt: 'Navy curtains over white sheers in a guest room' },
+    { name: 'roman-living', alt: 'Linen drapery panels beside Roman shades' },
+  ],
   'dream-curtains': [{ name: 'dream-curtains', alt: 'Dream Curtains, soft vertical panels beside a patio door' }],
 };
 

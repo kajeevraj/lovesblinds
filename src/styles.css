@@ -2237,3 +2237,6 @@ body:is(:has(.has-preview), :has(.rl)) .snackbar { right: 12px; bottom: 84px; ma
 .lb-areas li { display: flex; flex-direction: column; padding: 8px 14px; border: 1px solid var(--s2-line); border-radius: 12px; background: var(--s2-cream); }
 .lb-areas strong { font-size: 15px; color: var(--s2-ink); }
 .lb-areas span { font-size: 13px; color: var(--s2-muted); }
+
+/* Photo rows with many pictures: fixed-width cards that scroll sideways instead of squeezing */
+@media (min-width: 960px) { .s2-looks-row figure { flex: 0 0 min(30vw, 340px); } }
