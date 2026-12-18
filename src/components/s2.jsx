@@ -1,14 +1,23 @@
 // Shared building blocks of the redesigned product pages (Stage 2): numbered steps, choice cards, the color step,
 // the size step, mount pictures, the estimate card and the sticky price bar.
-import { useId, useMemo, useState } from 'react';
+import { createContext, useContext, useId, useMemo, useState } from 'react';
 import { entriesFor, fabricsFor, tileSrc, tileFallbacks } from '../data/swatchData.js';
 import { ExplainerImg, hasExplainer } from './ExplainerImg.jsx';
+import { optionIcon } from './optionIcons.jsx';
 import { SwatchImg, SwatchTile, SwatchDialog, makePick, labelOf } from './SwatchPicker.jsx';
 import { useCatalogStatus } from '../lib/useCatalog.js';
 import { DREAM_STYLE_INFO } from '../data/optionInfo.js';
 import { blinds } from '../lib/itemView.js';
 import { MAX_QTY, clampQty } from '../lib/limits.js';
 import { useSwatchPrices, TIER_NAMES, TIER_NOTES } from '../lib/swatchPrices.js';
+
+// Hovering an option with a mouse previews it in the builder's picture (LineShell provides this; elsewhere it is null and nothing happens).
+// peek(group, id, text) while (id may be a function, read only when the preview is shown) the pointer is over an option, peek(group, null) when it leaves.
+export const PeekContext = createContext(null);
+export const peekProps = (peek, group, id, text, chosen = false) => (peek ? {
+  onPointerEnter: (e) => { if (e.pointerType === 'mouse') { if (chosen) peek(group, null); else peek(group, id, text); } },
+  onPointerLeave: (e) => { if (e.pointerType === 'mouse') peek(group, null); },
+} : {});
 
 // ---- Steps -------------------------------------------------------------------------------------------------------
 
@@ -26,14 +35,19 @@ export function Step({ n, title, hint, children }) {
 // Cards for a simple choice: name, one-line explanation, and a picture when one exists.
 // An option can carry a quiet `badge` ("Best value") and can be `plain` (no picture emphasis: used for Chain).
 export function Cards({ label, options, value, onChange, min = 200, disabledIds = [], stack = false }) {
+  const peek = useContext(PeekContext);
+  // the builder's own drawings, used only when every card of the group has one (so a group never mixes cards with and without)
+  const icons = options.map((o) => optionIcon(label, o.id));
+  const useIcons = icons.every(Boolean);
   return (
     <div className="s2-cards" role="group" aria-label={label} style={{ "--min": `${min}px` }}>
-      {options.map((o) => {
+      {options.map((o, i) => {
         const on = value === o.id;
-        const pic = !o.plain && (o.picture || (o.img && hasExplainer(o.img) ? <ExplainerImg name={o.img} alt="" /> : null));
+        const pic = !o.plain && (o.picture || (o.img && hasExplainer(o.img) ? <ExplainerImg name={o.img} alt="" /> : null) || (useIcons ? icons[i] : null));
+        const off = disabledIds.includes(o.id);
         return (
           <button key={o.id} type="button" className={`s2-card${on ? " on" : ""}${pic ? " with-pic" : ""}${stack && pic ? " stack" : ""}${o.plain ? " plain" : ""}`} aria-pressed={on}
-            disabled={disabledIds.includes(o.id)} onClick={() => onChange(o.id)}>
+            disabled={off} onClick={() => { peek?.(label, null, null, true); onChange(o.id); }} {...(off ? {} : peekProps(peek, label, o.id, o.label, on))}>
             {pic && <span className="s2-card-pic">{pic}</span>}
             <span className="s2-card-text">
               <span className="s2-card-name">{o.label}</span>
@@ -50,10 +64,11 @@ export function Cards({ label, options, value, onChange, min = 200, disabledIds 
 
 // A row of small round color dots (chain color, cord loop color, bottom bar color, metal finish): the name is always written next to the dot.
 export function ColorDots({ label, options, value, onChange }) {
+  const peek = useContext(PeekContext);
   return (
     <div className="s2-cdots" role="group" aria-label={label}>
       {options.map((o) => (
-        <button key={o.id} type="button" className={`s2-cdot${value === o.id ? " on" : ""}`} aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
+        <button key={o.id} type="button" className={`s2-cdot${value === o.id ? " on" : ""}`} aria-pressed={value === o.id} onClick={() => { peek?.(label, null, null, true); onChange(o.id); }} {...peekProps(peek, label, o.id, o.label, value === o.id)}>
           <span className="s2-cdot-chip" style={{ background: o.hex }} aria-hidden="true" />
           <span className="s2-cdot-name">{o.label}</span>
         </button>
@@ -140,6 +155,7 @@ const MANY = 12;     // from this many colors on, the filter chips and the searc
 // a row of color-family filters and the search when a line has many colors. Used by the product pages (ColorStep) and the room visualizer's panel.
 // `entries` come from entriesFor(); `activeId` is the picked swatch id; `onChoose(entry)` is called when a swatch is picked.
 export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, codeText, prices = {}, tiers = null }) {
+  const peek = useContext(PeekContext);
   const [query, setQuery] = useState("");
   const [color, setColor] = useState(null);
   const [view, setView] = useState(null);
@@ -190,7 +206,8 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
                   const on = activeId === s.id;
                   const p = prices[s.id];
                   return (
-                    <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}${p ? `, ${money(p)}` : ''}`} title={`${labelOf(e)} (${codeOf(s, on)})`} onClick={() => onChoose(e)}>
+                    <button key={s.id} type="button" className={`s2-sw${on ? " on" : ""}`} aria-pressed={on} aria-label={`${labelOf(e)} ${codeOf(s, on)}${p ? `, ${money(p)}` : ''}`} title={`${labelOf(e)} (${codeOf(s, on)})`} onClick={() => { peek?.('color', null, null, true); onChoose(e); }}
+                      {...peekProps(peek, 'color', () => ({ pick: makePick(s, role, s.styles?.[0] || null), role }), labelOf(e), on)}>
                       <span className="s2-sw-img"><SwatchTile swatch={s} size={96} /></span>
                       <span className="s2-sw-name s2-sr">{labelOf(e)}</span><span className="s2-sw-code s2-sr">{codeOf(s, on)}</span>
                       {p > 0 && <span className="s2-sw-price" aria-hidden="true">{money(p)}</span>}

@@ -1,11 +1,11 @@
 // The shared layout of every redesigned product page: sticky photo on the left, numbered steps on the right,
 // then size, mount, control, room, quantity, the estimate and the sticky price bar.
 // A line page supplies its own steps (fabric, color, style ...) and its price configuration; everything else is here.
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useCompactStrip } from './lib/useCompactStrip.js';
 import SitePhoto from './components/SitePhoto.jsx';
 import { MOUNTS, getMechanism } from './data/lines.js';
-import { CONTROL_COPY, CONTROL_IMG, MOUNT_INFO, POWER_COPY, SOLAR_COPY, MOTOR_CONTROL_COPY, SIDE_NOTE_BATTERY, SIDE_NOTE_WIRED, SIDE_NOTE_TWO_IN_ONE } from './data/optionInfo.js';
+import { CONTROL_COPY, MOUNT_INFO, POWER_COPY, SOLAR_COPY, MOTOR_CONTROL_COPY, SIDE_NOTE_BATTERY, SIDE_NOTE_WIRED, SIDE_NOTE_TWO_IN_ONE } from './data/optionInfo.js';
 import { usesDrive, mechName, parseMech, formatMech, pricingOptions, movementsFor, defaultMovement, motorControlsFor, powersFor, cellularMotorName, MOVEMENT_NAME, POWER_NAME, MOTOR_CONTROL_NAME, SIDE_NAME } from './lib/drive.js';
 import { extrasFor, extrasText, CHAIN_COLORS, CORD_TYPES, CORD_LOOP_COLORS, BAR_COLORS, ROLL_DIRECTIONS, HEAD_COLORS, HEAD_COLOR_LABEL } from './lib/choices.js';
 import { useLineOptions } from './lib/lineOptions.js';
@@ -19,7 +19,8 @@ import { summarize } from './lib/selection.js';
 import { CatalogStatusContext, useLineCatalog } from './lib/useCatalog.js';
 import { SimpleRemote } from './room/remotes.jsx';
 import { isMotorized, remoteFor, shadeCount, SHARE_NOTE, WORKS_NOTE } from './lib/remote.js';
-import { Step, Cards, ColorDots, MoreOptions, RollDiagram, MOUNT_PICTURES, EstimateCard, QtyField, priceView } from './components/s2.jsx';
+import { Step, Cards, ColorDots, MoreOptions, RollDiagram, MOUNT_PICTURES, EstimateCard, QtyField, priceView, PeekContext, peekProps } from './components/s2.jsx';
+import { optionIcon } from './components/optionIcons.jsx';
 import Gallery from './components/Gallery.jsx';
 import SizeFields, { EMPTY_SIZE, sizeNumbers } from './components/SizeFields.jsx';
 import RoomFields, { splitRoom, roomLabelOf } from './components/RoomFields.jsx';
@@ -385,7 +386,7 @@ export default function LineShell({
   const focusOn = (part) => {
     clearTimeout(focusTimer.current);
     setFocus(part);
-    if (part) focusTimer.current = setTimeout(() => setFocus(null), 4500);
+    if (part) focusTimer.current = setTimeout(() => setFocus(null), 5500);
   };
   useEffect(() => () => clearTimeout(focusTimer.current), []);
   const onOptionsClick = (e) => { const el = e.target.closest?.('[data-part]'); if (el) focusOn(el.dataset.part); };
@@ -408,6 +409,46 @@ export default function LineShell({
     }, 60);
     focusOn(want);
   };
+  // Hovering an option with a mouse shows it in the picture before it is chosen (desktop only: a tap chooses). The picture glides to that part
+  // and its label says "Preview"; moving the mouse away brings back what is chosen. Prices and the page's light follow only what is chosen.
+  const [peek, setPeekState] = useState(null);
+  const peekTimer = useRef(0);
+  const onPeek = useCallback((group, id, text, now = false) => {
+    clearTimeout(peekTimer.current);
+    if (id == null) { if (now) setPeekState(null); else peekTimer.current = setTimeout(() => setPeekState(null), 260); return; }
+    peekTimer.current = setTimeout(() => setPeekState({ group, id: typeof id === 'function' ? id() : id, text }), 90);
+  }, []);
+  useEffect(() => () => clearTimeout(peekTimer.current), []);
+  const peekView = (() => {
+    if (!peek || !preview || drapes) return null;
+    const { group, id } = peek;
+    const fm = (patch) => (usesDrive(line.id) ? formatMech(line.id, { ...drive, ...patch }) : null);
+    if (group === 'color') {
+      const slot = preview.roles ? Math.max(0, preview.roles.indexOf(id.role)) : 0;
+      return { picks: shownPicks.map((pk, i) => (i === slot ? id.pick : pk)) };
+    }
+    if (group === 'Mount type') return { mount: id, part: 'frame' };
+    if (group === 'Control') return { mech: usesDrive(line.id) ? fm({ movement: id }) : id, part: 'control' };
+    if (group === 'Power') return { mech: fm({ power: id }), part: 'control' };
+    if (group === 'Solar panel') return { mech: fm({ solar: id === 'solar' }), part: 'control' };
+    if (group === 'Motor control') return { mech: fm({ control: id }), part: 'control' };
+    if (group === 'Side') return { mech: fm({ side: id }), part: 'control' };
+    if (group === 'Chain or cord loop') return { extras: { cordType: id }, part: 'control' };
+    if (group === 'Chain color') return { extras: { chainColor: id }, part: 'control' };
+    if (group === 'Cord loop color') return { extras: { cordColor: id }, part: 'control' };
+    if (group === 'Bottom bar color') return { extras: { barColor: id }, part: 'bar' };
+    if (group === HEAD_COLOR_LABEL[line.id]) return { extras: { headColor: id }, part: 'head' };
+    if (group === 'Roll direction') return { extras: { rollDir: id }, part: 'head' };
+    if (group === 'Top cover') return { cover: id, part: 'head' };
+    if (group === 'Bottom rail') return { bottomWrap: id, part: 'bar' };
+    if (group === 'Style' && preview.kind === 'roman') return { style: id };
+    return null;
+  })();
+  const pvMech = peekView?.mech || mech;
+  const pvMove = usesDrive(line.id) ? parseMech(line.id, pvMech, { double }).movement : drive.movement;
+  const pvExtras = { ...extrasFor(line.id, pvMove, { ...extras, ...(peekView?.extras || {}) }, { double }), bottomWrap: peekView?.bottomWrap ?? preview?.bottomWrap };
+  const picFocus = peekView ? (peekView.part || null) : focus;
+  const picLabel = peekView ? peek.text : focusLabel;
   const stageDone = [optionsReady, sized && !tooSmall, false];
   const extrasShown = Object.keys(chosen).some((key) => key !== 'bottomWrap');
   const extrasSummary = extrasText({ ...chosen, bottomWrap: undefined }, line.id).join(' · ');
@@ -426,6 +467,7 @@ export default function LineShell({
   return (
     <CatalogStatusContext.Provider value={catalog}>
     <SwatchPriceContext.Provider value={swatchCtx}>
+    <PeekContext.Provider value={preview && !drapes ? onPeek : null}>
       <div className="page-fade s2 s2-line">
         <div className="s2-wrap">
           <nav className="s2-crumbs" aria-label="Breadcrumb">
@@ -441,10 +483,10 @@ export default function LineShell({
               )}
               {preview ? (
                 <div className="pv-wrap" onPointerDownCapture={(e) => { if (!e.target.closest('.si-hot')) focusOn(null); }}>
-                  <ShadeImage kind={preview.kind} picks={shownPicks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
-                    mount={mount} mech={mech} cover={preview.cover} style={preview.style} curtain={preview.curtain || null} remoteType={remote.type} shareNote={motorized && remote.count >= 2}
-                    extras={{ ...extrasFor(line.id, drive.movement, extras, { double }), bottomWrap: preview.bottomWrap }}
-                    fallback={null} onCover={setCover} focus={focus} focusLabel={focusLabel} onPart={openPart} hotParts={hotParts} />
+                  <ShadeImage kind={preview.kind} picks={peekView?.picks || shownPicks} double={!!preview.double} width={parseFloat(width) || null} height={parseFloat(height) || null}
+                    mount={peekView?.mount || mount} mech={pvMech} cover={peekView?.cover || preview.cover} style={peekView?.style || preview.style} curtain={preview.curtain || null}
+                    remoteType={remote.type} shareNote={motorized && remote.count >= 2}
+                    extras={pvExtras} fallback={null} onCover={setCover} focus={picFocus} focusLabel={picLabel} peeking={!!peekView} onPart={openPart} hotParts={hotParts} />
                 </div>
               ) : <Gallery photos={photos} photoNote={photoNote} chip={chip} />}
             </div>
@@ -500,7 +542,7 @@ export default function LineShell({
                   <FoldStep n={++k} fold={controlTitle} title={controlTitle} part="control" summary={controlSummary} done open={fitFolds.isOpen(controlTitle)} onToggle={() => fitFolds.toggle(controlTitle)}>
                     <Cards label="Control" min={170} stack value={usesDrive(line.id) ? drive.movement : mech} onChange={(id) => setMech(usesDrive(line.id) ? formatMech(line.id, { ...drive, movement: id }) : id)}
                       options={(usesDrive(line.id) ? movements.map((m) => ({ id: m, name: MOVEMENT_NAME[m] })) : (mechList || line.mechanisms)).map((m) => ({
-                        id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], img: CONTROL_IMG[line.id]?.[m.id || m], plain: (m.id || m) === 'chain',
+                        id: m.id || m, label: m.name, desc: CONTROL_COPY[m.id || m], picture: optionIcon('Control', m.id || m),
                         badge: [opts.best === (m.id || m) && 'Best value', opts.top === (m.id || m) && 'Top of the line'].filter(Boolean), price: ctlTag(m.id || m),
                       }))} />
                     {usesDrive(line.id) && drive.movement === 'chain' && CORD_LOOP_LINES.includes(line.id) && opts.isOn('control', 'chain') && (
@@ -577,7 +619,7 @@ export default function LineShell({
                       <div className="s2-more-group" data-part="head"><h3>Roll direction</h3>
                         <div className="s2-cards" role="group" aria-label="Roll direction" style={{ '--min': '200px' }}>
                           {ROLL_DIRECTIONS.filter((x) => opts.isOn('roll-direction', x.id)).map((r) => (
-                            <button key={r.id} type="button" className={`s2-card with-pic${chosen.rollDir === r.id ? ' on' : ''}`} aria-pressed={chosen.rollDir === r.id} onClick={() => setExtras((e) => ({ ...e, rollDir: r.id }))}>
+                            <button key={r.id} type="button" className={`s2-card with-pic${chosen.rollDir === r.id ? ' on' : ''}`} aria-pressed={chosen.rollDir === r.id} onClick={() => { onPeek(null, null, null, true); setExtras((e) => ({ ...e, rollDir: r.id })); }} {...peekProps(preview && !drapes ? onPeek : null, 'Roll direction', r.id, r.label, chosen.rollDir === r.id)}>
                               <span className="s2-card-pic"><RollDiagram dir={r.id} /></span>
                               <span className="s2-card-text"><span className="s2-card-name">{r.label}</span><span className="s2-card-desc">{r.desc}</span></span>
                             </button>
@@ -632,6 +674,7 @@ export default function LineShell({
           next={!edit && stage < 2 ? { label: stage === 0 ? 'Next: Size' : 'Next: Review', onClick: () => setStage(stage + 1) } : null} />
         <Footer navigate={navigate} />
       </div>
+    </PeekContext.Provider>
     </SwatchPriceContext.Provider>
     </CatalogStatusContext.Provider>
   );

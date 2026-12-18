@@ -55,7 +55,7 @@ function layoutFor(W, H, wi, hi, kind, outside) {
   return { s, ow, oh, c, sill, open: { x: ox, y: oy, w: ow * s, h: oh * s }, shade: { x: ox + sx * s, y: oy + sy * s, w: wi * s, h: hi * s }, curtain };
 }
 
-export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null, onCover = null, focus = null, focusLabel = null, onPart = null, hotParts = [] }) {
+export default function ShadeImage({ kind, picks, double, width, height, mount, mech, cover, style = null, extras = {}, remoteType = 'ch1', shareNote = false, curtain = null, fallback = null, onCover = null, focus = null, focusLabel = null, peeking = false, onPart = null, hotParts = [] }) {
   const hubPrice = useHubPrice();
   // the photo color of each picked color that has no cut tile (read once per color, as the picker does)
   const [seen, setSeen] = useState({});
@@ -332,11 +332,16 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
           : focus === 'bar' ? { x: S.x - 24, y: S.y + clothBottom - 80, w: S.w * 0.55, h: 130 }
             : null;
     if (!r) return null;
-    const sc = clampN(Math.min(box.w / r.w, box.h / r.h) * 0.9, 1, 1.9);
-    if (sc < 1.06) return null;
+    const sc = clampN(Math.min(box.w / r.w, box.h / r.h) * 0.9, 1, 1.65);
+    if (sc < 1.08) return null;
     const tx = clampN(box.w / 2 - sc * (r.x + r.w / 2), box.w * (1 - sc), 0), ty = clampN(box.h / 2 - sc * (r.y + r.h / 2), box.h * (1 - sc), 0);
-    return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    return `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
   })();
+  // the label of what the picture is showing: it stays in place while it fades out, so it never blinks away
+  const tagOn = !!(focusLabel && (cam || peeking));
+  const lastTag = useRef({ text: null, peek: false });
+  if (tagOn) lastTag.current = { text: focusLabel, peek: peeking };
+  const tagText = lastTag.current.text, tagPeek = lastTag.current.peek;
   const hot = (part, label, st) => (onPart && hotParts.includes(part)
     ? <button key={part} type="button" className={`si-hot si-hot-${part}`} style={st} aria-label={label} title={label} onClick={(e) => { e.stopPropagation(); onPart(part); }} /> : null);
   const hotHead = g && S && !g.curtain ? hot('head', 'Change the top of the shade', { left: px(S.x - 4), top: px(S.y - 4), width: px(S.w + 8), height: px(headH + 8) }) : null;
@@ -359,7 +364,7 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
         </div>
         {g && (
           <>
-            {focusLabel && cam && <span className="si-tag" aria-live="polite">{focusLabel}</span>}
+            <span className={`si-tag${tagOn ? ' on' : ''}${tagPeek ? ' peek' : ''}`} aria-live="polite" aria-hidden={!tagOn}>{tagPeek && <em>Preview</em>}{tagText}</span>
             {withRemote && !g.curtain && <HandRemote type={remoteType} lit={lit} onPress={press} shades={many ? ['Front shade', 'Back shade'] : null} upperLabel={dayNight ? 'Middle rail' : null} />}
             {w && h && (
               <>

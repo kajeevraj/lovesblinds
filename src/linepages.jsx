@@ -141,7 +141,7 @@ export function CellularPage({ line, navigate, edit = null }) {
   return (
     <LineShell line={line} navigate={navigate} edit={edit} start={start} ui={{ family }} title={PAGE.cellular.title} intro={PAGE.cellular.intro}
       photos={photos} photoNote={NOTE} chip={dn ? night || day : pick}
-      preview={{ kind: 'cellular', picks: dn ? [day, night] : [pick], families: dn ? ['light-filtering', 'blackout'] : [family], style: type, family }}
+      preview={{ kind: 'cellular', picks: dn ? [day, night] : [pick], families: dn ? ['light-filtering', 'blackout'] : [family], roles: dn ? ['Day (light-filtering)', 'Night (blackout)'] : null, style: type, family }}
       c={{ type, pick, day, night }}
       colorNeeds={dn ? 'Pick a day and a night color' : 'Pick a color'}
       checks={dn ? [{ label: 'Day color', done: !!day }, { label: 'Night color', done: !!night }] : [{ label: 'Color', done: !!pick }]}

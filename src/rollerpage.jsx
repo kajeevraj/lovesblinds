@@ -117,7 +117,7 @@ export default function RollerPage({ line, navigate, edit = null }) {
       photos={PHOTOS.roller}
       photoNote="Photos show the style. Your color is shown in the swatch." 
       chip={front.pick}
-      preview={{ kind: 'roller', picks: double ? [front.pick, back.pick] : [front.pick], families: double ? [front.family, back.family] : [front.family], double, cover: wrap, bottomWrap }}
+      preview={{ kind: 'roller', picks: double ? [front.pick, back.pick] : [front.pick], families: double ? [front.family, back.family] : [front.family], roles: double ? ['Front shade', 'Back shade'] : null, double, cover: wrap, bottomWrap }}
       leadSteps={leadSteps} tailSteps={tailSteps} c={c}
       colorNeeds={double ? 'Pick a front and a back color' : 'Pick a color'}
       checks={double
