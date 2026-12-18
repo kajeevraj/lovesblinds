@@ -86,8 +86,9 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
   const sample = !picks.some(Boolean);
   const drv = parseMech(kind === 'curtains' || kind === 'dream' ? 'drapery' : kind, mech, { double });
   const soft = kind === 'cellular' || kind === 'roman' || kind === 'shangri-la';
-  // the remote sits on the wall to the right of the window: keep that strip clear so it never covers the shade
-  const remoteRoom = (drv.movement === 'motorized' || drv.movement === 'two-in-one') && kind !== 'curtains' && kind !== 'dream'
+  // the remote sits on the wall to the right of the window: that strip is always kept clear (with or without a motor), so choosing a motor
+  // never moves the window in the picture
+  const remoteRoom = kind !== 'curtains' && kind !== 'dream'
     ? ((kind === 'cellular' && (style === 'top-down-bottom-up' || style === 'day-night')) || (double && kind !== 'cellular' && kind !== 'roman' && kind !== 'shangri-la') ? 108 : 64) : 0;
   const g = box.w > 10 && box.h > 10 ? layoutFor(box.w - remoteRoom, box.h, wi, hi, kind, mount === 'outside') : null;
   const k = g ? Math.max(0.4, g.shade.w / REF) : 1;
@@ -375,8 +376,8 @@ export default function ShadeImage({ kind, picks, double, width, height, mount, 
           </>
         )}
       </div>
-      {tile}
-      {note}
+      {/* the note first and the remote's box under it, in a block that keeps its height: choosing a motor adds the box without moving anything */}
+      <div className={`pv-foot${remoteRoom ? ' has-room' : ''}`}>{note}{tile}</div>
     </div>
   );
 }

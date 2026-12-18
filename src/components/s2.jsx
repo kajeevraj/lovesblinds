@@ -154,7 +154,7 @@ const MANY = 12;     // from this many colors on, the filter chips and the searc
 // The color picker itself: a grid of real fabric swatches (soft rounded squares), a larger preview of the picked one with its name and code,
 // a row of color-family filters and the search when a line has many colors. Used by the product pages (ColorStep) and the room visualizer's panel.
 // `entries` come from entriesFor(); `activeId` is the picked swatch id; `onChoose(entry)` is called when a swatch is picked.
-export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, codeText, prices = {}, tiers = null }) {
+export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, codeText, prices = {}, tiers = null, priced = false }) {
   const peek = useContext(PeekContext);
   const [query, setQuery] = useState("");
   const [color, setColor] = useState(null);
@@ -210,7 +210,7 @@ export function SwatchBrowser({ id, entries, activeId, role = null, onChoose, co
                       {...peekProps(peek, 'color', () => ({ pick: makePick(s, role, s.styles?.[0] || null), role }), labelOf(e), on)}>
                       <span className="s2-sw-img"><SwatchTile swatch={s} size={96} /></span>
                       <span className="s2-sw-name s2-sr">{labelOf(e)}</span><span className="s2-sw-code s2-sr">{codeOf(s, on)}</span>
-                      {p > 0 && <span className="s2-sw-price" aria-hidden="true">{money(p)}</span>}
+                      {(priced || p > 0) && <span className="s2-sw-price" aria-hidden="true">{p > 0 ? money(p) : '\u00a0'}</span>}
                     </button>
                   );
                 })}
@@ -271,10 +271,10 @@ export function ColorStep({ id, lineKey, family = null, role = null, value, onCh
   const chooseStyle = (st) => onChange(makePick(picked.swatch, role, styles.find((x) => x.style === st)));
   return (
     <>
-      {sp.enabled && Object.keys(sp.prices).length > 0 && (
+      {sp.enabled && (
         <p className="s2-step-hint s2-price-basis">{sp.sized ? 'Prices are for your size.' : 'Prices are for a 36 × 60 in window until you enter your size.'}</p>
       )}
-      <SwatchBrowser id={id} entries={entries} activeId={activeId} role={role} onChoose={choose} codeText={codeOf} prices={sp.enabled ? sp.prices : {}} tiers={sp.enabled ? sp.tiers : null} />
+      <SwatchBrowser id={id} entries={entries} activeId={activeId} role={role} onChoose={choose} codeText={codeOf} prices={sp.enabled ? sp.prices : {}} tiers={sp.enabled ? sp.tiers : null} priced={sp.enabled} />
       <p className="s2-sr" aria-live="polite">{picked ? `${role ? `${role}: ` : "Selected: "}${labelOf(picked)} (${value?.code || (picked.swatch.styles?.length ? picked.swatch.styles.map((x) => x.code).join(" / ") : picked.swatch.code)})` : ""}</p>
       {picked && styles.length > 0 && (
         <div className="s2-color-style">
@@ -299,7 +299,8 @@ const money = (n) => `$${Number(n).toLocaleString("en-US")}`;
 // What the page says about the price, from the database answer. kind: waiting | loading | price | custom | request | error
 export function priceView(req, state) {
   if (!req) return { kind: "waiting" };
-  if (state.loading) return { kind: "loading" };
+  // while a new price loads, the last one stays in place (dimmed): the price boxes never empty and refill, so nothing on the page moves
+  if (state.loading) return state.last?.price != null ? { kind: "price", price: state.last.price, pending: true } : { kind: "loading" };
   const r = state.result;
   if (!r || r.error) return { kind: "error" };
   if (r.price_on_request) return { kind: "request" };
@@ -348,7 +349,7 @@ export function EstimateCard({ view, checks, summary, qty = 1, qtyField = null, 
       {view.kind === "price" && view.basis === "default" && (
         <>
           <div className="s2-eyebrow">From</div>
-          <div className="s2-estimate-price">{money(view.price)}</div>
+          <div className={`s2-estimate-price${view.pending ? " is-pending" : ""}`}>{money(view.price)}</div>
           <p className="s2-estimate-text">That's for a 36 × 60 in window. Enter your size to see your price.</p>
           {summary && <div className="s2-estimate-summary">{summary.map((l, i) => <div key={i}>{l}</div>)}</div>}
         </>
@@ -356,7 +357,7 @@ export function EstimateCard({ view, checks, summary, qty = 1, qtyField = null, 
       {view.kind === "price" && view.basis !== "default" && (
         <>
           <div className="s2-eyebrow">Your estimate</div>
-          <div className="s2-estimate-price">{money(view.price * qty)}</div>
+          <div className={`s2-estimate-price${view.pending ? " is-pending" : ""}`}>{money(view.price * qty)}</div>
           {qty > 1 && <div className="s2-estimate-each">{money(view.price)} each · {blinds(qty)}</div>}
           <p className="s2-estimate-text">{ESTIMATE_TEXT}</p>
           {summary && <div className="s2-estimate-summary">{summary.map((l, i) => <div key={i}>{l}</div>)}</div>}

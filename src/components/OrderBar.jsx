@@ -123,7 +123,7 @@ export function PriceBar({ view, qty = 1, pick = null, mode = 'checkout', onActi
         <span className="s2-bar-blind-text">
           <span className="s2-bar-kick">{priced && view.basis === 'default' ? 'From' : label}</span>
           <span className="s2-bar-color">{pick.displayName}</span>
-          {priced ? <span className="s2-bar-price">{price}</span> : <span className="s2-bar-muted">{byEmail ? 'Price by email' : view.kind === 'toosmall' ? 'Larger size needed' : 'Choose a size'}</span>}
+          {priced ? <span className={`s2-bar-price${view.pending ? ' is-pending' : ''}`}>{price}</span> : <span className="s2-bar-muted">{byEmail ? 'Price by email' : view.kind === 'toosmall' ? 'Larger size needed' : 'Choose a size'}</span>}
         </span>
       </>
     );

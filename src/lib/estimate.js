@@ -39,7 +39,7 @@ export function usePriceState(req) {
     return () => { clearTimeout(t); ctl.abort(); };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!req) return { loading: false, result: null };
-  return state.key === key ? { loading: false, result: state.res } : { loading: true, result: null };
+  return state.key === key ? { loading: false, result: state.res } : { loading: true, result: null, last: state.res };
 }
 
 // The track or rod for curtains ("Add a track or rod"): the database works the price out (hardware_estimate, migration 20) and answers only
@@ -91,5 +91,6 @@ export function useAltPrices(reqs) {
     }, 400);
     return () => { live = false; clearTimeout(t); };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return state.key === key ? state.prices : {};
+  // while new prices load, the last ones stay (a price tag never blinks away, so the cards never change height)
+  return Object.keys(reqs).some((id) => reqs[id]) ? state.prices : {};
 }

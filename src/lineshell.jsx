@@ -195,7 +195,7 @@ export default function LineShell({
     [JSON.stringify(swatchReq?.options), swatchReq?.line, sized, width, height]); // eslint-disable-line react-hooks/exhaustive-deps
   const { selection, missing } = buildSelection(line, { ...c, mech, extras });
   const optionsReady = missing.length === 0;
-  const canAdd = optionsReady && sized && !tooSmall && view.kind !== 'loading' && view.kind !== 'waiting';
+  const canAdd = optionsReady && sized && !tooSmall && view.kind !== 'loading' && view.kind !== 'waiting' && !view.pending;
   // The builder runs in three stages, one on screen at a time: Design (fabric, color, style), Size & fit (size, mount, control) and Review.
   // Editing from the cart opens on Review; "Add another like this" on Size & fit; "Finish choosing" on the first stage still missing something.
   const [stage, setStageRaw] = useState(() => {

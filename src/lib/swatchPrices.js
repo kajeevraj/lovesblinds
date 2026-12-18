@@ -69,6 +69,6 @@ export function useSwatchPrices(ids) {
     }, 300);
     return () => { clearTimeout(t); ctl.abort(); };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  const fresh = state.key === key;
-  return { prices: fresh ? state.prices : {}, tiers: state.tiers, sized: !!ctx?.width, enabled: !!ctx && !ctx.off };
+  // while new prices load the last ones stay, so the price under each swatch never blinks away (no line of swatches changes height)
+  return { prices: key ? state.prices : {}, tiers: state.tiers, sized: !!ctx?.width, enabled: !!ctx && !ctx.off };
 }
